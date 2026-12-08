@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>完美校园协议（水电查询） · 全平台协议文档库</title>
+<meta name="description" content="完美校园协议（水电查询）">
+<meta property="og:title" content="完美校园协议（水电查询） · 全平台协议文档库">
+<meta property="og:description" content="完美校园协议（水电查询）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">14 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>完美校园协议（水电查询）</h1>
+<blockquote>这个平台<strong>没有加密、不需要登录</strong>，只要学号就能查寝室水电。</blockquote>
+<blockquote>四个平台里最简单、也最稳的一个。</blockquote>
+<hr>
+<h2>一、接口</h2>
+<pre><code>POST https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEServlet
+Content-Type: application/x-www-form-urlencoded</code></pre>
+<p><strong>参数全在 query string 里</strong>：</p>
+<div class="md-table"><table><thead><tr><th>参数</th><th>说明</th></tr></thead><tbody><tr><td><code>param</code></td><td>URL 编码的 JSON</td></tr><tr><td><code>customercode</code></td><td><strong>学校代码，河南工大 = 43</strong>（必须小写）</td></tr><tr><td><code>method</code></td><td>方法名</td></tr><tr><td><code>command</code></td><td>部分接口需要</td></tr></tbody></table></div>
+<hr>
+<h2>二、两个核心方法</h2>
+<h3>2.1 查绑定房间</h3>
+<pre><code>POST /SWAEServlet?param={&quot;cmd&quot;:&quot;getbindroom&quot;,&quot;account&quot;:&quot;&lt;学号&gt;&quot;}&amp;customercode=43&amp;method=getbindroom</code></pre>
+<p><strong>实测回包</strong>：</p>
+<pre><code>{&quot;code_&quot;:0,&quot;sign&quot;:&quot;6F12213383DCC3F0&quot;,&quot;result_&quot;:&quot;true&quot;,
+ &quot;body&quot;:&quot;{\&quot;result\&quot;:\&quot;0\&quot;,\&quot;ver\&quot;:2,\&quot;isshowsubsidy\&quot;:0,\&quot;existflag\&quot;:\&quot;0\&quot;,\&quot;message\&quot;:\&quot;操作成功\&quot;}&quot;,
+ &quot;message_&quot;:&quot;获取成功！&quot;}</code></pre>
+<p><strong>注意</strong>：对<strong>不存在的学号</strong>也回 <code>result:0 / 操作成功</code>，只是房间列表为空。</p>
+<p>所以不能凭 <code>code_=0</code> 判断成功，要看 <code>body</code> 里的房间数组。</p>
+<h3>2.2 查房间详情（水电）</h3>
+<pre><code>POST /SWAEServlet?param={&quot;cmd&quot;:&quot;h5_getstuindexpage&quot;,&quot;roomverify&quot;:&quot;&lt;房间号&gt;&quot;,&quot;account&quot;:&quot;&lt;学号&gt;&quot;,&quot;timestamp&quot;:&quot;&lt;时间戳&gt;&quot;}
+     &amp;customercode=43&amp;method=h5_getstuindexpage&amp;command=JBSWaterElecService</code></pre>
+<p><strong>实测回包</strong>（故意传非数字的 roomverify）：</p>
+<pre><code>{&quot;code_&quot;:0,&quot;sign&quot;:&quot;826F17AC8B918F20&quot;,&quot;result_&quot;:&quot;true&quot;,
+ &quot;body&quot;:&quot;{\&quot;result\&quot;:\&quot;-1000213\&quot;,\&quot;message\&quot;:\&quot;接收数据异常: for input string: \\\&quot;probe\\\&quot;\&quot;,\&quot;ver\&quot;:3}&quot;,
+ &quot;message_&quot;:&quot;获取成功！&quot;}</code></pre>
+<p>⇒ <strong><code>roomverify</code> 必须是数字</strong>（<code>getbindroom</code> 拿到的那个数字串）。</p>
+<hr>
+<h2>三、响应结构</h2>
+<p><strong>三层嵌套</strong>，要逐层剥：</p>
+<pre><code>{
+  &quot;code_&quot;: 0,              // 外层状态
+  &quot;sign&quot;: &quot;...&quot;,           // 一个校验串
+  &quot;result_&quot;: &quot;true&quot;,
+  &quot;body&quot;: &quot;{...}&quot;          // ← 里面还是 JSON 字符串
+}</code></pre>
+<p><code>body</code> 解开之后：</p>
+<pre><code>{
+  &quot;result&quot;: &quot;0&quot;,           // &quot;0&quot; = 成功，负数 = 错误码
+  &quot;ver&quot;: 2,
+  &quot;message&quot;: &quot;操作成功&quot;,
+  &quot;data&quot;: { ... }          // 具体数据，字段名随接口变
+}</code></pre>
+<p><strong><code>unwrap</code> 的判定</strong>：<code>ok = &quot;body 能解析成 JSON&quot;</code>，<strong>不是</strong> <code>code_==0</code>。</p>
+<p>因为对无效学号也会回 <code>code_=0</code>。</p>
+<hr>
+<h2>四、能拿到的数据</h2>
+<p>从 <code>h5_getstuindexpage</code> 的 <code>body</code> 里：</p>
+<div class="md-table"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>房间号 / 楼栋</td><td></td></tr><tr><td>余额</td><td>剩余金额</td></tr><tr><td>今日用电</td><td>度</td></tr><tr><td>电价</td><td>元/度</td></tr><tr><td>近 7 天</td><td>每天用量数组</td></tr><tr><td>近 3 月</td><td>每月用量数组</td></tr></tbody></table></div>
+<p><strong>具体字段名的同义兜底</strong>在 <code>WanxiaoApi.kt</code> 里做了（不同学校返回的键名不一样）。</p>
+<hr>
+<h2>五、注意事项</h2>
+<ol><li><strong><code>customercode</code> 必须小写</strong>：<code>43</code> 可以，某些学校代码大写会回 <code>code_ 55 无效的参数</code></li><li><strong>不需要登录</strong>：只要学号</li><li><strong>房间要先在完美校园 App 里绑过</strong>，否则 <code>getbindroom</code> 返回空列表</li><li><strong>没有签名、没有加密</strong> —— 参数就是明文 JSON</li></ol>
+<hr>
+<h2>六、代码位置</h2>
+<ul><li><code>app/src/main/java/com/haut/assistant/net/api/WanxiaoApi.kt</code></li><li><code>rooms(sid)</code> → <code>List&lt;Room&gt;</code></li><li><code>water(sid, verify)</code> → <code>Water</code></li><li><code>call(param, method, command)</code> → 统一请求 + 三层解包</li><li>单测：<code>WanxiaoApiTest</code>（17 项）</li></ul>
+<hr>
+<h2>七、实测记录</h2>
+<div class="md-table"><table><thead><tr><th>请求</th><th>回包</th></tr></thead><tbody><tr><td><code>getbindroom</code> + 假学号</td><td><code>{&quot;code_&quot;:0,...,&quot;body&quot;:&quot;{\&quot;result\&quot;:\&quot;0\&quot;,\&quot;message\&quot;:\&quot;操作成功\&quot;}&quot;}</code></td></tr><tr><td><code>h5_getstuindexpage</code> + <code>roomverify=probe</code></td><td><code>{&quot;result&quot;:&quot;-1000213&quot;,&quot;message&quot;:&quot;接收数据异常: for input string: \&quot;probe\&quot;&quot;}</code></td></tr><tr><td>瞎编的 <code>cmd</code></td><td><code>{&quot;result&quot;:&quot;-1000213&quot;,&quot;message&quot;:&quot;接收数据异常: null&quot;}</code></td></tr></tbody></table></div>
+<p><strong>两个都回 <code>code_=0</code></strong> —— 所以判成功只能靠 <code>body</code> 里的 <code>result</code> 和实际数据。</p></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-12.html">← 上一篇</a>
+    <a href="doc-haut-protocol-14.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

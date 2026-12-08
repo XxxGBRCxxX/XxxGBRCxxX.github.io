@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>闪动校园协议 · 全平台协议文档库</title>
+<meta name="description" content="闪动校园协议">
+<meta property="og:title" content="闪动校园协议 · 全平台协议文档库">
+<meta property="og:description" content="闪动校园协议">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">13 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E6%8F%92%E4%BB%B6%E5%8D%8F%E8%AE%AE/02-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E6%8F%92%E4%BB%B6%E5%8D%8F%E8%AE%AE/02-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>闪动校园协议</h1>
+<blockquote>状态：⚠ <strong>部分</strong> —— 登录/加密/错误码已实测；跑步记录等接口路径<strong>未验</strong></blockquote>
+<p>校园跑步打卡平台（<code>com.huachenjie.shandong_school</code>）。</p>
+<hr>
+<h2>一、基础信息</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th><th>来源</th></tr></thead><tbody><tr><td>BASE</td><td><code>https://api.huachenjie.com</code></td><td>抓包</td></tr><tr><td>路径前缀</td><td><code>/run-front</code></td><td>抓包</td></tr><tr><td>UA</td><td><code>ShanDong/{appVersion} ({brand};Android {sysVer})</code></td><td>抓包</td></tr><tr><td>Content-Type</td><td><code>application/json; charset=utf-8</code></td><td>抓包</td></tr><tr><td>appCode</td><td><code>SD001</code></td><td>抓包</td></tr><tr><td>platform</td><td><code>2</code>（Android）</td><td>抓包</td></tr></tbody></table></div>
+<p><strong>当前版本</strong>（2026-10-23 抓包）：</p>
+<pre><code>appVersion    2.0.9
+buildVersion  26101018
+systemVersion 13
+modelName     samsung SM-A5460     （客户端发的是「品牌 机型」，空格分隔）</code></pre>
+<hr>
+<h2>二、三个加密（<strong>全部实测通过</strong>）</h2>
+<h3>2.1 请求头 <code>sign</code></h3>
+<pre><code>sign = base64( AES-256-CBC( swap8(sha256hex(原始请求体)) ) )</code></pre>
+<ul><li><code>swap8(h)</code> = 十六进制串的<strong>末 8 位 + 中间 + 前 8 位</strong></li><li>KEY = <code>F44B0282BEA83557</code>（16 字符，<strong>补 \\x00 到 32 字节</strong>）</li><li>IV = <code>01234ABCDEF56789</code></li></ul>
+<p><strong>是对「原始 JSON 字符串」算的</strong>，所以：</p>
+<ul><li>key 顺序变了 → sign 就错</li><li>空格有无变了 → sign 就错</li></ul>
+<p>客户端用 <code>Gson</code>（无空格），所以 <code>json.dumps(..., separators=(&quot;,&quot;, &quot;:&quot;))</code>。</p>
+<h3>2.2 密码字段</h3>
+<pre><code>password = base64( AES-256-CBC(明文) + PKCS7 )</code></pre>
+<p><strong>和 sign 用同一套 KEY / IV</strong>。</p>
+<p><strong>实测验证</strong>（这条最硬）：</p>
+<pre><code>明文  114514Agbrc
+→     iMZsoPf3eAqxKgyrBxgt4Q==
+抓包里  iMZsoPf3eAqxKgyrBxgt4Q==</code></pre>
+<p><strong>逐字节相同</strong>。</p>
+<h3>2.3 滑块点位</h3>
+<pre><code>pointJson = base64( AES-128-ECB({&quot;x&quot;:…,&quot;y&quot;:…}) )</code></pre>
+<p>KEY = <code>Ukp3hmSe7BmMcgbE</code>（<strong>另一套</strong>，16 字节正好 AES-128）。</p>
+<p><strong>数字按浮点序列化</strong>：<code>15</code> 要写成 <code>&quot;15.0&quot;</code>。</p>
+<h3>2.4 反向：解密</h3>
+<p>同一套 KEY/IV 也能解：</p>
+<pre><code>67DboQXwaFZrlFyoTbvD/w==  →  186****5998</code></pre>
+<p><code>loginCheck</code> 回的 <code>phone</code> 就是这么解的 —— <strong>实测解出了正确手机号</strong>。</p>
+<hr>
+<h2>三、登录流程</h2>
+<h3>3.1 三步</h3>
+<pre><code>① POST /run-front/auth/loginCheck        ← 前置检查
+       {&quot;loginName&quot;: &quot;&lt;手机号&gt;&quot;}
+       v: loginCheck, api: auth
+
+② POST /run-front/auth/loginPassword     ← 密码登录
+       {&quot;loginName&quot;: &quot;&lt;手机号&gt;&quot;, &quot;password&quot;: &quot;&lt;AES&gt;&quot;}
+       v: loginPassword, api: auth
+
+③ 如果 ② 回 1600 → 滑块
+       POST /run-front/captcha/get       {&quot;captchaType&quot;: &quot;blockPuzzle&quot;}
+       POST /run-front/captcha/check     {&quot;captchaType&quot;,&quot;pointJson&quot;,&quot;token&quot;}
+       再重发 ② 带上 captchaPoint</code></pre>
+<h3>3.2 <code>loginCheck</code> 回什么</h3>
+<pre><code>{&quot;code&quot;: 0, &quot;message&quot;: &quot;成功&quot;, &quot;data&quot;: {
+    &quot;phone&quot;: &quot;67DboQXwaFZrlFyoTbvD/w==&quot;,
+    &quot;passwordType&quot;: 1
+}}</code></pre>
+<div class="md-table"><table><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody><tr><td><code>phone</code></td><td>账号（AES 加密，可解）</td></tr><tr><td><code>passwordType</code></td><td><code>1</code> = 密码登录可用</td></tr></tbody></table></div>
+<p><strong>这一步入参只有一个 <code>loginName</code></strong>，很适合当「账号是否存在」的探测。</p>
+<h3>3.3 请求体字段顺序（<strong>必须固定</strong>）</h3>
+<p>公共参数 9 个在前、业务字段在后：</p>
+<pre><code>modelName, appVersion, buildVersion, channel, appCode, deviceId,
+systemVersion, platform, timestamp,      ← 公共（9 个）
+loginName, password                       ← 业务</code></pre>
+<p>抓包核对过，完全一致。</p>
+<hr>
+<h2>四、错误码（<strong>实测</strong>）</h2>
+<div class="md-table"><table><thead><tr><th>code</th><th>消息</th><th>真实含义</th><th>该怎么办</th></tr></thead><tbody><tr><td><code>0</code></td><td>成功</td><td>登录成功</td><td>—</td></tr><tr><td><code>1002</code></td><td>密码不能为空</td><td>参数没给</td><td>补参数</td></tr><tr><td><code>1006</code></td><td>您的手速太快了</td><td><strong>风控</strong></td><td><strong>等 1~2 分钟再说，连着试会更久</strong></td></tr><tr><td><code>1600</code></td><td>—</td><td><strong>要滑块</strong></td><td>走 captcha 流程</td></tr><tr><td><code>1603</code></td><td>密码错误次数过多，请修改密码或稍后再试</td><td><strong>账号被临时锁</strong></td><td><strong>等 15~30 分钟</strong>，或去 App 改密码</td></tr><tr><td><code>1604</code></td><td>密码不正确</td><td>密码错</td><td>核对密码</td></tr><tr><td><code>1537</code></td><td>—</td><td>设备指纹被拉黑</td><td>换 deviceId</td></tr><tr><td><code>1101</code></td><td>—</td><td>滑块没过</td><td>重试滑块</td></tr></tbody></table></div>
+<h3>这几个码要分清</h3>
+<p><code>1603</code> 和 <code>1604</code> <strong>不是一回事</strong>：</p>
+<ul><li><strong>1604</strong> = 这一次的密码不对</li><li><strong>1603</strong> = <strong>试太多次了，账号被锁一会儿</strong></li></ul>
+<p>连着试会先吃 <code>1006</code>（手速太快），再吃 <code>1603</code>（次数过多）。</p>
+<p><strong>调试时看到 <code>1603</code> 不代表密码错，只代表试太多了。</strong></p>
+<hr>
+<h2>五、调试踩过的坑</h2>
+<h3>5.1 「密码不正确」可能是真的密码错</h3>
+<p>2026-10-23 实际排查过程：</p>
+<ol><li>用户给的密码 <code>114514Agbrc</code>，App 里登不上（抓包回 <code>1604</code>）</li><li>我本地算出的 <code>AES(114514Agbrc)</code> 与抓包的 <code>password</code> <strong>逐字节相同</strong></li><li>请求体也与抓包<strong>逐字相同</strong></li><li>服务器还是回 <code>1604</code></li></ol>
+<p><strong>结论：客户端实现完全正确，是密码本身不对。</strong></p>
+<p><strong>判断方法</strong>：<code>loginCheck</code> 能通（账号存在）+ <code>password</code> 加密和抓包一致 + 仍回 <code>1604</code></p>
+<p>→ 就是密码错，不是代码错。</p>
+<h3>5.2 试太多会把账号锁住</h3>
+<p>调试时连着试了几次，错误码变成：</p>
+<pre><code>1603  密码错误次数过多，请修改密码或稍后再试
+1006  您的手速太快了</code></pre>
+<p><strong>这时候再怎么试都没用</strong>，得等。</p>
+<p><strong>所以：调试登录不要循环重试</strong>，一次不成先看错误码。</p>
+<h3>5.3 设备指纹</h3>
+<p><code>deviceId</code> 是 16 位十六进制。上游实现<strong>每次随机生成</strong>（<code>secrets.token_hex(8)</code>）。</p>
+<p>但<strong>闪动每学期只让绑 3 台设备</strong> —— 频繁换 deviceId 会烧掉名额。</p>
+<p><strong>所以</strong>：一个 QQ 号固定一个 deviceId，存起来复用。</p>
+<h3>5.4 网络层有额外保护</h3>
+<p>2.0.9 的包里出现了 <code>libNetHTProtect.so</code>（网易易盾通信保护）。</p>
+<p><strong>静态看不出影响</strong>，实际抓包（用系统证书）能正常解出明文，说明它没对 HTTP body 做额外加密。</p>
+<hr>
+<h2>六、代码</h2>
+<div class="md-table"><table><thead><tr><th>位置</th><th>作用</th></tr></thead><tbody><tr><td><code>shandong_client.py</code>（bot）</td><td><code>compute_sign</code> / <code>encrypt_password</code> / <code>build_login_payload</code></td></tr><tr><td><code>SdCrypto.kt</code>（App）</td><td>同上，Kotlin 版</td></tr><tr><td><code>07-shandong-run/reference/upstream/inverx877/</code></td><td>上游参考实现（<code>client.py</code> / <code>transport.py</code> / <code>crypto.py</code>）</td></tr></tbody></table></div>
+<p><strong>App 的 <code>PROFILE_209</code></strong>：</p>
+<pre><code>appVersion = &quot;2.0.9&quot;
+buildVersion = &quot;26101018&quot;
+signKey = k32(&quot;F44B0282BEA83557&quot;)
+fieldKey = k32(&quot;F44B0282BEA83557&quot;)   // 和 signKey 同一把
+iv = &quot;01234ABCDEF56789&quot;
+sliderKey = &quot;Ukp3hmSe7BmMcgbE&quot;</code></pre>
+<hr>
+<h2>七、没验到的</h2>
+<div class="md-table"><table><thead><tr><th>接口</th><th>状态</th></tr></thead><tbody><tr><td><code>/run/startSunRun_v2</code> 等跑步接口</td><td><strong>没验</strong> —— 要登录成功才能调</td></tr><tr><td><code>/captcha/get</code> <code>/captcha/check</code></td><td>路径见过，<strong>没实际走过滑块</strong></td></tr><tr><td>跑步记录 / 围栏 / 排行榜</td><td>上游有实现，<strong>本地没验</strong></td></tr></tbody></table></div>
+<p><strong>为什么没验</strong>：登录进不去（密码问题），拿不到 token。</p>
+<hr>
+<h2>八、怎么继续</h2>
+<p>拿到<strong>能登录成功的账号</strong>之后：</p>
+<ol><li>用 <code>login_by_password</code> 拿到 <code>token</code> / <code>satoken</code></li><li>逐个试 <code>client.py</code> 里那些路径（<code>/run/...</code>、<code>/school/...</code>、<code>/account/...</code>）</li><li>每验通一个就在本文档加一行「✅ 已验 + 回包样例」</li></ol>
+<p><strong>别急着把上游的路径全抄进来</strong> —— 没验的路径写进文档，</p>
+<p>下一个人会以为能用，调半天才发现是猜的。</p></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-11.html">← 上一篇</a>
+    <a href="doc-haut-protocol-13.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>学习通英语听力助手 · YG</title>
-<meta name="description" content="针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从 iframe 与网络请求里嗅探听力音频，调用 ASR 转写成文字，再交给 AI 逐题给出答案，面板里点一下即可应用到页面；还支持看原文、翻中文、把播放器就地换成文字。当前版本 v1.3.0。">
-<meta property="og:title" content="学习通英语听力助手 · YG">
-<meta property="og:description" content="针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从 iframe 与网络请求里嗅探听力音频，调用 ASR 转写成文字，再交给 AI 逐题给出答案，面板里点一下即可应用到页面；还支持看原文、翻中文、把播放器就地换成文字。当前版本 v1.3.0。">
+<title>学习通英语听力助手 · XxxGBRCxxX</title>
+<meta name="description" content="针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从页面主世界、DOM 与网络请求三层嗅探听力音频，解析出 iframe 里的真实直链，调用语音识别转成文字，再交给 AI 逐题给出答案，面板里点一下就能应用到页面或一键全应用。另有原文页可看整页转写、翻成中文，页面上还能把播放器就地换成文字；转写带清洗与缓存，答案解析兼容多种写法，漏答会自动补问，所有配置与 key 只留在本机。">
+<meta property="og:title" content="学习通英语听力助手 · XxxGBRCxxX">
+<meta property="og:description" content="针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从页面主世界、DOM 与网络请求三层嗅探听力音频，解析出 iframe 里的真实直链，调用语音识别转成文字，再交给 AI 逐题给出答案，面板里点一下就能应用到页面或一键全应用。另有原文页可看整页转写、翻成中文，页面上还能把播放器就地换成文字；转写带清洗与缓存，答案解析兼容多种写法，漏答会自动补问，所有配置与 key 只留在本机。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
     <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
     <a href="../index.html#qq">交流群</a>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -27,14 +28,17 @@
     <div class="dh-grid">
       <div>
         <h1>学习通英语听力助手</h1>
-        <p class="lede">嗅探听力音频，ASR 转写后让 AI 逐题给答案</p>
+        <p class="lede">嗅探听力音频，转写后让 AI 逐题给答案</p>
         <div class="meta-list">
           <span class="pill brand">工具 / 插件</span>
+          <span class="pill ver">v1.3.0</span>
           <span class="pill">Chrome</span><span class="pill">Edge</span>
-          <span class="pill">JavaScript</span><span class="pill">Chrome MV3</span><span class="pill">Python</span>
+          <span class="pill">JavaScript（ES Module）</span><span class="pill">Chrome MV3 扩展</span><span class="pill">Shadow DOM</span><span class="pill">chrome.storage.local / downloads / webRequest</span><span class="pill">OpenAI 兼容 ASR 接口</span><span class="pill">阿里云百炼多模态接口</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/cx-listening-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/cx-listening-helper/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          
           <a class="btn btn-ghost" href="#shots">看界面截图</a>
         </div>
       </div>
@@ -45,23 +49,119 @@
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从 iframe 与网络请求里嗅探听力音频，调用 ASR 转写成文字，再交给 AI 逐题给出答案，面板里点一下即可应用到页面；还支持看原文、翻中文、把播放器就地换成文字。当前版本 v1.3.0。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从页面主世界、DOM 与网络请求三层嗅探听力音频，解析出 iframe 里的真实直链，调用语音识别转成文字，再交给 AI 逐题给出答案，面板里点一下就能应用到页面或一键全应用。另有原文页可看整页转写、翻成中文，页面上还能把播放器就地换成文字；转写带清洗与缓存，答案解析兼容多种写法，漏答会自动补问，所有配置与 key 只留在本机。</p>
       <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.3.0 全链路可用；只适配 exam-ans 页面，改版要手改 OPT_GROUP_SELS；自定义 radio 有 isTrusted 校验时只能手点。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，逐条对应源码里的实现</p>
-    <div class="feature-grid">
-      <div class="feature"><h4>音频三层嗅探</h4><p>主世界钩住媒体元素的 src 与 fetch/XHR，再扫 DOM 的 audio/source，最后用 webRequest 观察媒体请求。</p></div>
-      <div class="feature"><h4>题目提取三策略</h4><p>以选项组为锚点：class 命中、只剩一个字母 A–H 的徽标叶子节点、以及剥掉 A. 前缀的老式页面。</p></div>
-      <div class="feature"><h4>iframe 音频归属</h4><p>超星音频是带 filename 与 objectid 的 iframe，靠同源直读、objectid 匹配、/ananas/status 三层取真链。</p></div>
-      <div class="feature"><h4>转写清洗与缓存</h4><p>去掉「字幕由…提供」「[音乐]」这类幻觉尾巴并折叠复读；清洗后按音频 URL 缓存，上限 300 条。</p></div>
-      <div class="feature"><h4>三个答题后端</h4><p>DeepSeek 官方 API、任意 OpenAI 兼容端点，以及免 key 的网页版——后台开标签页代填代读。</p></div>
-      <div class="feature"><h4>答案解析与补答</h4><p>兼容 1:A、第1题：A、**1:A** 等写法，多选去重；AI 漏答的题只带缺的那几道再问一次。</p></div>
-      <div class="feature"><h4>一键应用到页面</h4><p>点卡片里的选项即选中打勾，「全部应用」逐题自动点；按显示顺序点，间隔 240~700ms 随机。</p></div>
-      <div class="feature"><h4>原文可见与替换播放器</h4><p>答案卡片、音频条目、原文页都能看转写；播放器旁一键隐藏 iframe、原地显示原文并可中英切换。</p></div>
+    <p class="sub">共 40 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">安装与入口<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>扩展加载与首次配置</h4><p>Chrome 或 Edge 111+ 打开扩展页进开发人员模式，加载含清单的目录；首次装完自动开控制台，配好两条通道后刷新学习通页面才注入。</p></div>
+        <div class="feature"><h4>三个界面</h4><p>工具栏弹窗看进度与答案，页内 Shadow DOM 悬浮面板做逐题操作，控制台负责配 key、自测、历史与帮助，三处职责不重叠。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">音频采集<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>页面主世界网络钩子</h4><p>在页面自己的执行环境里包住媒体元素的地址写入、属性设置与网络请求，播放器一取地址就被记下，绕开扩展与页面隔离。</p></div>
+        <div class="feature"><h4>DOM 扫描补齐</h4><p>再扫页面里的音频、视频、source 与带 data-src 的节点，把主世界漏掉的地址补上，两条来源合并后按文件名去重。</p></div>
+        <div class="feature"><h4>网络请求旁听</h4><p>后台按扩展名与媒体类型观察所有请求，抓播放器真正拉取的音频流，域名不写死，CDN 换域名也不用改代码。</p></div>
+        <div class="feature"><h4>iframe 音频归属</h4><p>超星音频藏在带文件名与对象编号的 iframe 里，先同源直读内部播放器，再用对象编号匹配已抓地址，最后请求状态接口拿直链。</p></div>
+        <div class="feature"><h4>音频回放列表</h4><p>面板音频页按抓取顺序列出每条音频，带播放器可回放、带下载键可单下；一条都没抓到时会提示先让播放器播一下。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">题目提取<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>三条探测路径</h4><p>先按已知选项容器类名找，再找只剩一个连号字母的徽标叶子节点，最后认选项文字自带字母前缀的老式页面，前一条不通才退下一条。</p></div>
+        <div class="feature"><h4>以选项组为锚点</h4><p>一组选项就是一道题，避免大题带小问时整页被判成一题；每题取前面最近的音频，没有就继承上一题。</p></div>
+        <div class="feature"><h4>水印与题号头过滤</h4><p>取文字时跳过水印节点，并按两到四个汉字加十到十四位数字的规律丢掉水印行；只有题号没有题干的标成缺题干，提示模型从录音推。</p></div>
+        <div class="feature"><h4>选项按显示顺序点</h4><p>页面会打乱显示字母与真实编号，所以点选一律按屏幕上的第几个选项点，不按字母去找，避免选中错项。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">转写<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>三种识别通道</h4><p>OpenAI 兼容接口（OpenAI、硅基流动、Groq 都走这条）、阿里云百炼的多模态接口，以及「关闭识别」走手动贴原文。</p></div>
+        <div class="feature"><h4>连通性自测</h4><p>各通道点一次测试就发一段一秒静音音频，返回成功即说明地址、key、模型与网络这条链通了，返回空文本也属正常。</p></div>
+        <div class="feature"><h4>转写清洗</h4><p>去掉字幕提供商、感谢观看、音乐符号这类幻觉尾巴，相邻重复行去重，同一句循环三遍以上的直接折叠成一句。</p></div>
+        <div class="feature"><h4>转写缓存</h4><p>清洗后的结果按音频地址存本机，上限三百条、单条截五千字，同一页重跑直接命中；控制台可一键清空缓存。</p></div>
+        <div class="feature"><h4>限流退避</h4><p>识别被限流或返回 429 时按零点八、一点六、三点二秒逐次退避重试三次，仍失败就把这条标红，不影响其他音频继续。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">AI 答题<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>三个答题后端</h4><p>DeepSeek 官方接口、任意 OpenAI 兼容端点，以及完全免 key 的网页版：后台开一个标签页代填提问、读回复、再关掉。</p></div>
+        <div class="feature"><h4>提示词构造</h4><p>把每段音频的转写与整页原文按顺序拼进提示词，附上题号、题型与选项，要求只回题号到答案的对应关系。</p></div>
+        <div class="feature"><h4>答案解析</h4><p>兼容 1:A、1.A、第1题：A、加粗包一层等写法，多选去重，不会把「the answer is A」这类句子当成答案。</p></div>
+        <div class="feature"><h4>漏答补问</h4><p>AI 少答几题时只把缺的那几道再问一次，补回来的答案合并进结果，不整页重跑也不重复计费。</p></div>
+        <div class="feature"><h4>空题目拦截</h4><p>页面上一道题都没提取到时直接报错停下，不再拿空列表去问模型，避免模型凭空编出一整套答案。</p></div>
+        <div class="feature"><h4>批量翻译</h4><p>转写完成后可按需把英文原文成批翻成中文，走同一个 AI 通道多一次请求；失败只标翻译失败，原文照常可用。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">应用到页面<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>单题点选</h4><p>点卡片里的某个选项就往页面对应选项发一串鼠标事件并滚动到该题，选中态由页面自己渲染，点完回读是否已选中。</p></div>
+        <div class="feature"><h4>全部应用</h4><p>一键逐题点选，每题之间随机间隔两三百到七百毫秒，模拟人的节奏；中途可取消，已点的不会回退。</p></div>
+        <div class="feature"><h4>自动应用倒计时</h4><p>开着「自动」时结果一出就显示倒计时条，默认三秒后自动逐题点选，倒计时秒数可改成零即立刻点，默认关闭。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">原文与翻译<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>原文页四视图</h4><p>原文页顶部有原文、译文、双语与翻译四个按钮，双语并排显示；文本可编辑，改完错字能拿改后的文本重新作答。</p></div>
+        <div class="feature"><h4>用这段原文作答</h4><p>不想花钱识别时，把听写或复制的原文粘进文本框，点一下就用这段文字直接去要答案，跳过识别整条链。</p></div>
+        <div class="feature"><h4>页面上显示文字</h4><p>每段听力播放器旁多一个按钮，点了隐藏播放器、原地显示这段原文，再点文字在英文与中文之间切换，收起后播放器回来。</p></div>
+        <div class="feature"><h4>答案与音频跟随原文</h4><p>答案卡片的题卡底部、音频条目下方都会跟一段对应原文并带语言角标，看答案时不用来回切页。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">导出与下载<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>导出菜单五项</h4><p>面板底部菜单可复制原文、导出原文文本、复制答案、导出答案文本、下载全部音频；弹窗里也有单独的导出原文按钮。</p></div>
+        <div class="feature"><h4>导出文件格式</h4><p>导出的 txt 带字节序标记与回车换行，记事本打开不乱码；落在下载目录下的学习通听力文件夹，文件名含试卷名与时间戳。</p></div>
+        <div class="feature"><h4>下载听力音频</h4><p>单个音频点下载键，全部下载按顺序间隔两百多毫秒逐个下，复用浏览器登录态所以带鉴权的 CDN 也能取；临时地址会单独报出。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">界面<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>弹窗</h4><p>弹窗顶部显示页面是否受支持与当前标签页，下面是阶段进度、音频题目已答三个计数、开始或取消、显示面板、全部应用等按钮与答案列表。</p></div>
+        <div class="feature"><h4>页内面板</h4><p>悬浮面板有采集、转写、作答三步步骤条与进度条，答案、原文、音频三个标签页，可拖标题栏移动、收起、隐藏，不挡答题区。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">配置与历史<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>面板行为设置</h4><p>可设打开页面自动显示面板、翻译模式、结果出来自动应用、倒计时秒数、下载目录层级、网页版答题时保留标签页排错。</p></div>
+        <div class="feature"><h4>运行历史</h4><p>记录最近三十次运行，只存本机，可在控制台刷新或清空；首页概览显示两条通道状态、历史次数与最近一次的摘要。</p></div>
+        <div class="feature"><h4>凭据只留本机</h4><p>key 只写进扩展本机存储，不上传任何第三方；权限只用存储、网络观察、标签页、脚本注入与下载五项，各自有明确用途。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">诊断与边界<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>页面调试命令</h4><p>页面控制台挂一组调试命令：看识别用了哪条策略与每题挂哪段音频、看题目与音频、直接跑、全部应用、导出原文与答案、下载音频。</p></div>
+        <div class="feature"><h4>适配与改版应对</h4><p>只适配学习通的听力考试页；页面改版导致取不到题时先看诊断输出的策略与选项组数，把新的选项容器类名补进探测列表。</p></div>
+        <div class="feature"><h4>已知限制</h4><p>自定义单选框若校验事件可信度就只能手点；临时地址音频下不下来；识别与答题都要联网，配错 key 会直接报 401 或 400。</p></div>
+      </div>
     </div>
   </section>
 
@@ -82,28 +182,34 @@
     <h2>技术细节</h2>
     <p class="sub">技术栈、参考项目与引用资源</p>
     <div class="two-col">
-      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Chrome MV3</span><span class="tag">Python</span></div>
-        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">是拿着保存下来的真实考试页一轮轮改出来的：先把 DOM 结构和音频地址摸清再动笔，页面一改版就先补一条诊断命令，整个仓库没有一行是从模板抄来的。</p>
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">JavaScript（ES Module）</span><span class="tag">Chrome MV3 扩展</span><span class="tag">Shadow DOM</span><span class="tag">chrome.storage.local / downloads / webRequest</span><span class="tag">OpenAI 兼容 ASR 接口</span><span class="tag">阿里云百炼多模态接口</span></div>
+        <p class="tech-arch">纯前端扩展，没有服务端：background 的服务工作线程是状态机与唯一出口，按标签页保存阶段、计数与结果，负责下载音频、调语音识别与模型、清洗转写、缓存与历史；content 脚本分主世界钩子、嗅探、题目提取、页内替换与面板、编排五块，用消息与后台通信；popup 与 app 是两套界面，只发消息不直接碰页面，所以请求都在后台发，天然绕开页面内容安全策略。</p>
+        <ul class="tech-notes"><li>音频地址三层兜底：主世界钩住媒体元素与网络调用，DOM 再扫一遍，最后靠后台旁听请求补齐，少一层就会漏音频。</li><li>题目以选项组为锚点提取，三条探测路径依次尝试，前一条命中就不再往下试，避免把大题与小问重复计数成两道题。</li><li>转写先清洗再缓存，幻觉尾巴与复读在同一处处理，命中缓存就不再调识别接口，省下整页重跑的费用，上限三百条。</li><li>免 key 模式用原生赋值方式驱动网页版输入框并等回复，标签页关不关由设置决定，方便排错，也顺手复用了登录态。</li><li>导出文本带字节序标记与回车换行，下载走浏览器下载接口复用登录态，重名自动加序号，临时地址会单独报出。</li></ul>
       </div>
-      <div class="panel"><h3>参考的开源项目</h3><ul><li>本项目为原创实现，未直接复用他人代码。</li></ul></div>
-      <div class="panel"><h3>引用的资源与服务</h3><ul><li>硅基流动 SenseVoice：https://api.siliconflow.cn/v1，模型 FunAudioLLM/SenseVoiceSmall（免费额度）</li><li>OpenAI Whisper：https://api.openai.com/v1，模型 whisper-1</li><li>Groq Whisper：https://api.groq.com/openai/v1，模型 whisper-large-v3</li><li>阿里云百炼 qwen3-asr-flash（中文听力识别）</li><li>DeepSeek API：https://api.deepseek.com，模型 deepseek-chat</li><li>Chrome 扩展 API：storage / webRequest / tabs / scripting / downloads</li></ul></div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://api.siliconflow.cn/v1" target="_blank" rel="noopener">硅基流动 SenseVoice 接口（OpenAI 兼容）</a></li><li><a href="https://api.openai.com/v1" target="_blank" rel="noopener">OpenAI Whisper 接口</a></li><li><a href="https://api.groq.com/openai/v1" target="_blank" rel="noopener">Groq Whisper 接口</a></li><li><a href="https://api.deepseek.com" target="_blank" rel="noopener">DeepSeek API</a></li><li><a href="https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" target="_blank" rel="noopener">阿里云百炼多模态识别接口</a></li><li><a href="https://mooc1.chaoxing.com/ananas/status/" target="_blank" rel="noopener">超星音频状态接口（取直链）</a></li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li><a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek 网页版（免 key 答题通道）</a></li><li><a href="https://mooc1.chaoxing.com/module/audioplay.html" target="_blank" rel="noopener">学习通音频播放器模块</a></li><li><a href="https://s2.cldisk.com" target="_blank" rel="noopener">学习通音频 CDN</a></li></ul></div>
       
     </div>
   </section>
 
   <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="xuetangx.html"><span>← 上一个项目</span><b>学堂在线刷课助手</b></a>
+    <a class="sib next" href="haut-protocol.html"><span>下一个项目 →</span><b>全平台协议文档库</b></a>
+  </nav>
+
   <section class="qq-band" id="qq">
-  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <a class="qq-shot" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
   <div class="qq-copy">
     <h3>加入 QQ 交流群</h3>
-    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
-    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
   </div>
 </section>
   </div>
 </main>
 <footer class="wrap">
-  <div>© 2026 YG · 项目与文档索引</div>
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
   <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>

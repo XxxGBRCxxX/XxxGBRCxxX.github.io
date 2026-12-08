@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>工大小助手 · YG</title>
-<meta name="description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、抢课、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。纯本地执行、无中转服务器，当前 Alpha 9.31。">
-<meta property="og:title" content="工大小助手 · YG">
-<meta property="og:description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、抢课、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。纯本地执行、无中转服务器，当前 Alpha 9.31。">
+<title>工大小助手 · XxxGBRCxxX</title>
+<meta name="description" content="河南工业大学在校生的第三方教务与校园助手，Android 原生应用，Kotlin + Compose，当前 Alpha 9.31。课表、成绩、抢课、教务十六个页面、图书馆约座与签到、学习通签到、校园跑、场馆、宿舍水电、快递、校园网与消息中心都在一部手机里，另有一个真能动手的 AI：点屏幕、读写文件、跑 Python、接 MCP。请求直连学校系统，账号密码用 Keystore 加密存在本机。">
+<meta property="og:title" content="工大小助手 · XxxGBRCxxX">
+<meta property="og:description" content="河南工业大学在校生的第三方教务与校园助手，Android 原生应用，Kotlin + Compose，当前 Alpha 9.31。课表、成绩、抢课、教务十六个页面、图书馆约座与签到、学习通签到、校园跑、场馆、宿舍水电、快递、校园网与消息中心都在一部手机里，另有一个真能动手的 AI：点屏幕、读写文件、跑 Python、接 MCP。请求直连学校系统，账号密码用 Keystore 加密存在本机。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
     <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
     <a href="../index.html#qq">交流群</a>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -27,14 +28,17 @@
     <div class="dh-grid">
       <div>
         <h1>工大小助手</h1>
-        <p class="lede">河工大学生的教务与校园生活助手，还带一个会动手的 AI</p>
+        <p class="lede">河工大学生的教务与校园助手，带一个会动手的 AI</p>
         <div class="meta-list">
           <span class="pill brand">成品应用</span>
+          <span class="pill ver">v9.31.0</span>
           <span class="pill">Android</span>
-          <span class="pill">Kotlin</span><span class="pill">Jetpack Compose</span><span class="pill">Room</span><span class="pill">OkHttp</span><span class="pill">jsoup</span>
+          <span class="pill">Kotlin 2.0.21</span><span class="pill">Jetpack Compose（BOM 2024.09）</span><span class="pill">Material 3</span><span class="pill">Room 2.6.1</span><span class="pill">DataStore</span><span class="pill">OkHttp 4.12</span><span class="pill">jsoup 1.17.2</span><span class="pill">ZXing core 3.5.3</span><span class="pill">CameraX 1.3.4</span><span class="pill">Coil 2.7</span><span class="pill">WorkManager 2.9.1</span><span class="pill">RemoteViews 小组件</span><span class="pill">Android Keystore</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-assistant" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/haut-assistant/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          
           <a class="btn btn-ghost" href="#shots">看界面截图</a>
         </div>
       </div>
@@ -73,23 +77,177 @@
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、抢课、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。纯本地执行、无中转服务器，当前 Alpha 9.31。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">河南工业大学在校生的第三方教务与校园助手，Android 原生应用，Kotlin + Compose，当前 Alpha 9.31。课表、成绩、抢课、教务十六个页面、图书馆约座与签到、学习通签到、校园跑、场馆、宿舍水电、快递、校园网与消息中心都在一部手机里，另有一个真能动手的 AI：点屏幕、读写文件、跑 Python、接 MCP。请求直连学校系统，账号密码用 Keystore 加密存在本机。</p>
       <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：Alpha 9.31 可日常用，27 个路由、单测 4010 项全过；不足是 lint 还留 5 个 error，语音识别与 AI 代操作只在模拟器验过。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，逐条对应源码里的实现</p>
-    <div class="feature-grid">
-      <div class="feature"><h4>教务登录与多账号</h4><p>走学校统一身份认证的 CAS 跳转登录正方教务，四步进度可见；多账号各自隔离 Cookie 与缓存，密码用 Keystore 加密只存在本机。</p></div>
-      <div class="feature"><h4>课表与课前提醒</h4><p>周网格课表支持手动增删改与单双周，按本校 11 节课时间排布，课前提醒真排系统闹钟，可导出本周与带周次的全部课表 PDF。</p></div>
-      <div class="feature"><h4>成绩与绩点</h4><p>拉回成绩后按学期筛选、标记课程，算出加权平均绩点、已修学分与挂科门数，能导出 PDF 或一整张长图。</p></div>
-      <div class="feature"><h4>抢课引擎</h4><p>流水线四步循环重取教学班 id，轮询余量后直接提交；支持每轮随机延迟、抢到即通知、自动接下一门与多账号同抢。</p></div>
-      <div class="feature"><h4>图书馆借阅与座位</h4><p>书目检索只留封面、作者与馆藏位置并可一键委托预约；座位与研讨间隔间按可约数量排序，连座与座位图都能直接点。</p></div>
-      <div class="feature"><h4>工大 AI 对话</h4><p>内置助手能调上百个本地工具：查课表成绩、算绩点、列文件、建定时任务、设提醒，回答里标出执行步数与耗时。</p></div>
-      <div class="feature"><h4>AI 代操作手机</h4><p>悬浮球接管界面，按步点按与输入，界面上写着第几步在做什么；做不了会如实说没找到哪个应用，而不是静默失败。</p></div>
-      <div class="feature"><h4>导出与桌面小组件</h4><p>成绩单、学习统计、教务信息页都能导出图片或 PDF；桌面两张小组件分别显示当前课、下一节与今日是否上完。</p></div>
+    <p class="sub">共 74 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">课表与时间<span>7</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>周课表网格</h4><p>从教务拉本学期课表画成周网格，横竖各一个滚动状态互不抢手势，一屏放下七天，进页面自动滚到本周那一列。</p></div>
+        <div class="feature"><h4>手动增删改课</h4><p>课块能新建、编辑、删除，周次与单双周自己填；改的只是本机数据，不回传教务，课块上只写课程名与学分学时。</p></div>
+        <div class="feature"><h4>上课时间引擎</h4><p>十一节固定时刻表：上午八点半、下午两点半、晚上七点半开课；大课间与第十到十一节之间的间隔可调，也能按单课覆盖。</p></div>
+        <div class="feature"><h4>全部课程</h4><p>列出这学期选的每一门课，包括没排进课表的；标出理论课与特殊课并写清为什么算特殊课，可以按课程名搜索。</p></div>
+        <div class="feature"><h4>课程详情</h4><p>页首放大地点、时间与老师，下面是完整字段；课程性质取自成绩表，班级那一栏只认用户备注并标出处，不猜。</p></div>
+        <div class="feature"><h4>桌面小组件</h4><p>两张原生卡片：两格课表卡与今日课卡，显示当前课、下一节与剩余时间，点一下进课表，开机与升级后自动刷新。</p></div>
+        <div class="feature"><h4>校历与课表角标</h4><p>把教务校历事件解析后存进本机数据库，按月份分组列出，课表表头带角标，点开看当天事件详情。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">提醒与通知<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>课前提醒</h4><p>每门课单独开关与提前分钟数，排的是系统闹钟而不是轮询，开机后自动重排，改时间规则会跟着重算。</p></div>
+        <div class="feature"><h4>上课倒计时</h4><p>通知栏常驻一条：今天第几节、下一节几点、还剩多久，正在上课就报这节课还剩多少；今天没课就写没课。</p></div>
+        <div class="feature"><h4>自动签到</h4><p>被闹钟叫醒后按规则判断要不要签：开关关着、会话过期、刚跑过、夜里不打扰时段一律跳过，并说清是哪一种。</p></div>
+        <div class="feature"><h4>消息中心</h4><p>通知都收进主页右上角铃铛的收件箱：按类别筛、单条删除、未读数，点开回到对应页面，划掉也不会丢。</p></div>
+        <div class="feature"><h4>定时任务</h4><p>到点说一句话或替我跑一句提问，用精确闹钟排在锁屏省电下也准；没授准点闹钟权限就退化成不精确并如实说明。</p></div>
+        <div class="feature"><h4>事件触发规则</h4><p>别的应用弹通知、电量低、插拔电、亮熄屏、开机、网络切换时触发动作，靠系统广播与通知使用权，不需要 root。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">教务查询<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>教务十六个页面</h4><p>学籍、学业预警、旷课预警、公选课学分、最近使用、新闻公告、首页各区、评价未提交数、毕设与学分确认时间等十六页都读出来排成表。</p></div>
+        <div class="feature"><h4>教务菜单与入口</h4><p>教务里的页面菜单从教务首页真 HTML 解析，不写死；教务已从底部栏挪进更多页，界面写清去处，一个功能只留一个入口。</p></div>
+        <div class="feature"><h4>个人信息解析</h4><p>多策略抠姓名、学号、班级、学院与入学照片，命中即停；照片按类型依次试，认出教务的占位头像会直说没照片。</p></div>
+        <div class="feature"><h4>登录凭据</h4><p>按域分组看教务、图书馆与智慧空间三处会话，点开才显示、标红提示敏感、可复制；清一处只清这一处。</p></div>
+        <div class="feature"><h4>工大新闻与天气</h4><p>抓学校与教务处的公开列表页加上天气，抓不到就写清是连不上、对面拒绝还是页面改版，不拿暂无数据糊过去。</p></div>
+        <div class="feature"><h4>请假与违纪</h4><p>先走协议读表，读不到就切官方网页；原生页一个写请求都没有，提交动作永远只在网页那一层发生。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">成绩与学业<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>成绩查询</h4><p>按学期筛选、给成绩做标记、算平均绩点，可导出成绩单的 PDF 与图片，学期与课程性质跟着成绩表走。</p></div>
+        <div class="feature"><h4>学习统计</h4><p>最近几天的上课时长与各学期绩点变化画成折线，另有阶段进度条与分钟标注，图表能导出成图片。</p></div>
+        <div class="feature"><h4>学时统计</h4><p>按学院的第二课堂认定办法算学时与学分，六大类要求、学期与毕业差额都列出来；超三学时的条目只提示不拦截。</p></div>
+        <div class="feature"><h4>粘贴导入学时</h4><p>把活动清单粘进来批量导入，逐条选类别与学时、带截图存本机；导出成 Excel 交上去，判不出类别的单独放一栏。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">抢课<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>一键抢课</h4><p>按自己定的时间规则在后台轮询，每轮重取教学班 id，抢到就通知；冲突只贴教务原话，客户端不做本地预判。</p></div>
+        <div class="feature"><h4>抢课任务与设置</h4><p>任务能暂停、恢复、删除，多账号可以抢同一门课且每个账号一行开关；随机延迟与自动抢下一门的轮数也在设置里。</p></div>
+        <div class="feature"><h4>非选课期说明</h4><p>不在选课时间段就不硬试，页面写明窗口关闭或还没开放，避免拿账号白挨风控；有原话就贴原话。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">图书馆<span>8</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>图书检索</h4><p>智能检索只留封面、作者与馆藏位置，高级检索带字段、匹配、排序与筛选；一本书的详情分六块展示。</p></div>
+        <div class="feature"><h4>馆藏与还书提醒</h4><p>馆藏位置、借阅趋势与电子版二维码都能看，快到期时提醒还书；图书馆登录态与教务分开，各一份 Cookie。</p></div>
+        <div class="feature"><h4>约座位</h4><p>按馆舍、楼层、区域方位多选筛选，只看能约的；座位图一格一个座位并写几号桌几位，连坐能约两到四个。</p></div>
+        <div class="feature"><h4>我的预约</h4><p>座位与研讨间分开列，按签到、违约、取消分类可折叠；能取消，已结束的记录能删掉也能恢复。</p></div>
+        <div class="feature"><h4>图书馆签到</h4><p>在我的里签到、临时离开、回到座位与签退，签到前请你开蓝牙；服务器原话照实显示，不说成网络问题。</p></div>
+        <div class="feature"><h4>违约与自动取消</h4><p>显示距离违约还剩多少分钟并每秒倒计时，可在剩五、十、三十分钟时替你退掉，省下一次违约与可能的封禁。</p></div>
+        <div class="feature"><h4>预约助手</h4><p>按每周几或某一天到点自动约座位，只在七点半到二十二点之间动手，约成功后还能续约，失败写原因。</p></div>
+        <div class="feature"><h4>座位提醒</h4><p>开始前与结束前各可提前几分钟提醒，一条预约最多两个闹钟，档位自选也能关掉，开机后重新排。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">学习通<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>学习通签到</h4><p>填活动 id 与坐标签到，也有扫二维码那一路；按账号分别存签到自拍，照片只在本机，不上传别处。</p></div>
+        <div class="feature"><h4>批量与组合签到</h4><p>多个账号可以批量签、按课程组合签，签到列表与日志一页看完，失败写清是哪一步失败。</p></div>
+        <div class="feature"><h4>学习通待办</h4><p>逐门课抠出课程标识后读作业与考试列表，还读综合成绩；这一页只做读，点开详情是浏览器里的原页面。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">校园跑<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>自动校园跑</h4><p>把跑步平台的链路跑通：登录票据、设备标识、轨迹与步频按规则生成，提交前把轨迹平滑一次去掉跳点。</p></div>
+        <div class="feature"><h4>轨迹与配速</h4><p>可选轨迹形状、配速与分段，实时地图看跑到的位置与进度，跑完出成绩卡与分段明细，里程不变。</p></div>
+        <div class="feature"><h4>跑完润色</h4><p>跑完可以请工大 AI 把这段路写成一句人话说明，开关在 AI 设置里；不开就按原始数据出成绩卡。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">场馆与自习<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>抢场地</h4><p>看羽毛球馆与乒乓球馆的时段与余量，点一下真约；允许真提交默认关着，号变了把分享链接粘进来就能认。</p></div>
+        <div class="feature"><h4>场地预约计划</h4><p>按星期与时刻定计划，到点提醒并把预约页推到眼前；提交要过学校的滑块码，所以不替你提交。</p></div>
+        <div class="feature"><h4>自习找空教室</h4><p>按本机课表反推哪间教室这一节没课，页面顶上写清这是推算而不是教务的查询结果，也不当成有人在用的保证。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">生活服务<span>7</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>宿舍水电</h4><p>查宿舍电费与水费，欠费时记一条消息并发通知；页面自己记学号，帮室友查不用重新登录。</p></div>
+        <div class="feature"><h4>校园网状态</h4><p>只读认证服务器的状态与用量，掉线记消息并通知、点通知进认证页；不发假的重连请求。</p></div>
+        <div class="feature"><h4>流量月报</h4><p>服务器只给累计量，月报靠本机采样差算；本月样本不足两条就说还没攒够，不拿零冒充这个月没用流量。</p></div>
+        <div class="feature"><h4>快递查询</h4><p>填五家平台的 key，一个单号按顺序接力查；单号先按规则认公司，认不出让你在界面上选，不硬塞默认公司。</p></div>
+        <div class="feature"><h4>胖乖设备</h4><p>看洗衣机、吹风机等设备忙闲，空出来就记一条消息并提醒一次；页面不写已预约，因为并没有替你占住。</p></div>
+        <div class="feature"><h4>校园地图</h4><p>内置学校自己的三维地图站，站内跳转留在应用内，加载失败给再试一次与用浏览器打开两条路。</p></div>
+        <div class="feature"><h4>常用电话与校园应用</h4><p>学校常用电话一页可直接拨；常用软件按格子排，装了直接拉起，没装走应用商店，商店也没有才开网页。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">AI 助手<span>8</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>工大 AI 对话</h4><p>接学校的 AI 通道，回答保留 Markdown，LaTeX 公式与 HTML 片段都能渲染，回答下面可复制、朗读、重试、分享。</p></div>
+        <div class="feature"><h4>语音与视频通话</h4><p>点麦克风把输入区换成按住说话，松手转字发出去；通话页有呼吸圈，视频与共享屏幕都在同一页。</p></div>
+        <div class="feature"><h4>AI 操作手机</h4><p>能点屏幕、长按、滚动、开深链、调亮度音量手电筒、读传感器与剪贴板，写操作要逐项授权并弹确认。</p></div>
+        <div class="feature"><h4>AI 文件与 Python</h4><p>读写工作区、批量改名、全文搜索、压缩解压都在工具里，另有 Python 工具可跑一段脚本用现成小库发请求。</p></div>
+        <div class="feature"><h4>技能与工具插件</h4><p>技能可增删启停，插件像 mod 一样自己写工具（文本、HTTP、shell、串联），加载即用，插件统一前缀防自递归。</p></div>
+        <div class="feature"><h4>MCP 与子代理</h4><p>能接 MCP 服务当工具，也能派子代理跑独立任务，思考与调工具的每一步都在回答下就地展开可点开。</p></div>
+        <div class="feature"><h4>悬浮球</h4><p>悬浮球长按直接说话，点开是状态气泡；工具名单跟着设置里的档位与开关同步，未登录时点它直接去登录。</p></div>
+        <div class="feature"><h4>提示词与上下文</h4><p>能力表只在新会话注入一次，长内容外置成攻略按需读，设置里能预览真正注入的提示词与上一轮的字数。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">文件与传输<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>文件小工具</h4><p>浏览、预览、压缩解压、文本转 PDF 都在这一页；解压会挡目录穿越与压缩炸弹，不安全的条目跳过并计数。</p></div>
+        <div class="feature"><h4>全部文件访问</h4><p>要清理手机或整理文件夹才需要开共享存储权限，得跳系统设置手动开；不开也不影响课表成绩这些。</p></div>
+        <div class="feature"><h4>局域网传文件</h4><p>在这页起一个临时服务，同网段另一台设备的浏览器打开就能下载；白名单整串比对文件名，目录穿越没有落点。</p></div>
+        <div class="feature"><h4>下载器</h4><p>多线程分段下载：小文件单流、慢连接拆段、每段重试与字节数校验；右上角有下载管理器看进度与速度。</p></div>
+        <div class="feature"><h4>扫一扫与分享码</h4><p>扫码与生成二维码共用一套，扫码页连着相机预览逐帧识别；分享码能把课表或文件发给同学。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">导出与分享<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>导出 PDF 与图片</h4><p>课表、成绩、教务信息与学习统计都能出 PDF 或图片，本周课表与全部课表各一份，全部课表带周次列。</p></div>
+        <div class="feature"><h4>生成图片</h4><p>成绩单、学习统计与教务页三套图一处点一下出图，长正文不会压到页脚，出图后可存可分享。</p></div>
+        <div class="feature"><h4>软件介绍图</h4><p>介绍图在应用内按一千零八十乘一千六百二十出图，含能做什么的清单与免责声明，分享给同学就是这一张。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">账号与安全<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>统一登录</h4><p>走统一身份认证的 CAS 为主、教务自带页作回落；登录四步有进度，密码用 Keystore 加密存在本机。</p></div>
+        <div class="feature"><h4>多账号隔离</h4><p>多账号的课表、凭据与缓存各自分开；Cookie 按域名、路径、名字三元组存，同名时最长路径优先。</p></div>
+        <div class="feature"><h4>自动登录</h4><p>可记住教务密码，掉线时替你自动登录一次；说密码不对就彻底停手，开关旁写着这样做的风险原文。</p></div>
+        <div class="feature"><h4>操作审计与日志</h4><p>本地的写操作与网络请求都记下来可查，日志页能筛能导出，失败带原因码，隐私字段先脱敏。</p></div>
+        <div class="feature"><h4>权限体检</h4><p>一页列清每个权限干什么用、缺了哪几项，逐项给去允许的按钮；另有能力自检与无障碍检查当场说结果。</p></div>
+        <div class="feature"><h4>校外 WebVPN</h4><p>校外自动走学校的 WebVPN 中转，校内直连更快；票据过期会补登一次再重试，补不上就直说要重登。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">设置与外观<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>主题与外观</h4><p>主题色与深浅色可跟随系统，课表跨昼夜自动换配色；卡片大圆角、底栏浮动，宽屏左右两栏各自滚动。</p></div>
+        <div class="feature"><h4>设置与关于</h4><p>通知、闹钟、工具域、库与登录都在设置里分块；关于页列能做什么、最近更新与已知限制，版本号从构建信息读。</p></div>
+      </div>
     </div>
   </section>
 
@@ -113,28 +271,34 @@
     <h2>技术细节</h2>
     <p class="sub">技术栈、参考项目与引用资源</p>
     <div class="two-col">
-      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Room</span><span class="tag">OkHttp</span><span class="tag">jsoup</span></div>
-        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">功能由人按真实痛点点名，AI 写 Compose 界面、解析逻辑与单测，人上真账号走查并在交接文档里记门禁数字与「还没验到什么」，红了先判断哪边错。</p>
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">Kotlin 2.0.21</span><span class="tag">Jetpack Compose（BOM 2024.09）</span><span class="tag">Material 3</span><span class="tag">Room 2.6.1</span><span class="tag">DataStore</span><span class="tag">OkHttp 4.12</span><span class="tag">jsoup 1.17.2</span><span class="tag">ZXing core 3.5.3</span><span class="tag">CameraX 1.3.4</span><span class="tag">Coil 2.7</span><span class="tag">WorkManager 2.9.1</span><span class="tag">RemoteViews 小组件</span><span class="tag">Android Keystore</span></div>
+        <p class="tech-arch">五百多个 Kotlin 文件按层分：net 层用 OkHttp，每个 host 一个客户端并挂该账号的 CookieJar；data 层是 Room 九张表、DataStore 偏好与 Keystore 密文；core/time 是上课时间引擎；各业务模块自带零 Android 依赖的纯逻辑层；界面是 Compose 的二十多个路由加五格底部栏。没有后端，全部直连学校系统，离线读 Room 缓存。</p>
+        <ul class="tech-notes"><li>每个 OkHttpClient 必须挂上该账号的 CookieJar，漏挂就一个 Cookie 都发不出去，而且不报错，只表现为一直要求登录。</li><li>选课的教学班 id 绝不缓存，每轮重新展开详情取新的；选课冲突只贴教务原话，客户端不做本地预判，也不预告能不能选上。</li><li>失败分四态：成功、要登录、对面拒绝、连不上。界面必须说清是哪一种，对面拒绝的分支重试一万次也没用，不许写成网络问题。</li><li>上课时间是十一节的固定表，不再按上一门下课顺延；单课覆盖存在偏好里，导出图与通知读同一份，周次优先级与课表页对齐。</li><li>签到这类写动作要么在官方网页里发生、要么先弹确认，不做静默重试，也不伪造成功的回执，失败就把服务器原话贴出来。</li><li>纯逻辑层零 Android 依赖，四千零一十例单测钉着；改协议先改这一层，界面只负责显示与如实说话。</li></ul>
       </div>
-      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://jsoup.org/" target="_blank" rel="noopener">jsoup（解析教务与图书馆的 HTML 表单）</a></li><li><a href="https://square.github.io/okhttp/" target="_blank" rel="noopener">OkHttp（网络请求与按账号隔离的 CookieJar）</a></li></ul></div>
-      <div class="panel"><h3>引用的资源与服务</h3><ul><li>正方教务系统（jwglxt）与学校统一身份认证 CAS 登录链路</li><li>图书馆书目系统与智慧空间预约系统，两个系统各自登录、各自 CookieJar</li><li>校园地图：https://gis.haut.edu.cn/#/（WebView 内嵌，站内跳转留在应用内）</li><li>校外代理形态：https://webvpn.haut.edu.cn/webvpn/…（WebVPN 两段 base64 编码）</li><li>Android Room 本地库 9 张表（version = 2，手写 MIGRATION_1_2），课表成绩校历离线可看</li><li>通知与定时：系统 AlarmManager 课前闹钟 + WorkManager 考试安排每日检查</li></ul></div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://github.com/square/okhttp" target="_blank" rel="noopener">OkHttp</a></li><li><a href="https://jsoup.org/" target="_blank" rel="noopener">jsoup</a></li><li><a href="https://developer.android.com/jetpack/androidx/releases/room" target="_blank" rel="noopener">Room 持久化库</a></li><li><a href="https://developer.android.com/media/camera/camerax" target="_blank" rel="noopener">CameraX</a></li><li><a href="https://coil-kt.github.io/coil/" target="_blank" rel="noopener">Coil 图片加载</a></li><li><a href="https://github.com/zxing/zxing" target="_blank" rel="noopener">ZXing（二维码编码）</a></li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li><a href="https://jwglxt.haut.edu.cn" target="_blank" rel="noopener">教务系统</a></li><li><a href="https://mapp.haut.edu.cn/cas/login" target="_blank" rel="noopener">统一身份认证</a></li><li><a href="https://webvpn.haut.edu.cn" target="_blank" rel="noopener">学校 WebVPN</a></li><li><a href="https://libspace.haut.edu.cn" target="_blank" rel="noopener">图书馆（智慧空间）</a></li><li><a href="https://gis.haut.edu.cn/#/" target="_blank" rel="noopener">校园地图</a></li><li><a href="https://chat.haut.edu.cn" target="_blank" rel="noopener">工大 AI</a></li><li><a href="https://xgxt.haut.edu.cn" target="_blank" rel="noopener">学工系统（请假与违纪）</a></li><li><a href="https://xqh5.17wanxiao.com" target="_blank" rel="noopener">宿舍水电（万校园）</a></li><li><a href="https://mobilelearn.chaoxing.com" target="_blank" rel="noopener">学习通签到页</a></li><li><a href="https://api.kuaidi100.com" target="_blank" rel="noopener">快递 100 接口</a></li><li><a href="https://api.open-meteo.com" target="_blank" rel="noopener">天气接口（Open-Meteo）</a></li><li><a href="https://qm.qq.com/q/4OQImGYN9K" target="_blank" rel="noopener">QQ 群入口</a></li></ul></div>
       
     </div>
   </section>
 
   <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="steamhelper.html"><span>← 上一个项目</span><b>SteamHelper</b></a>
+    <a class="sib next" href="windows-cleaner.html"><span>下一个项目 →</span><b>WindowsCleaner</b></a>
+  </nav>
+
   <section class="qq-band" id="qq">
-  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <a class="qq-shot" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
   <div class="qq-copy">
     <h3>加入 QQ 交流群</h3>
-    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
-    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
   </div>
 </section>
   </div>
 </main>
 <footer class="wrap">
-  <div>© 2026 YG · 项目与文档索引</div>
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
   <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>附录：抓包与复现 · 全平台协议文档库</title>
+<meta name="description" content="附录：抓包与复现">
+<meta property="og:title" content="附录：抓包与复现 · 全平台协议文档库">
+<meta property="og:description" content="附录：抓包与复现">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">37 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/%E9%99%84%E5%BD%95-%E6%8A%93%E5%8C%85%E4%B8%8E%E5%A4%8D%E7%8E%B0.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/%E9%99%84%E5%BD%95-%E6%8A%93%E5%8C%85%E4%B8%8E%E5%A4%8D%E7%8E%B0.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>附录：抓包与复现</h1>
+<h2>1. 环境</h2>
+<div class="md-table"><table><thead><tr><th>工具</th><th>用途</th></tr></thead><tbody><tr><td>Charles / mitmproxy</td><td>HTTPS 抓包（需装证书；Android 7+ 需把证书装进系统信任区或用可调试包）</td></tr><tr><td>HTTP Toolkit</td><td>单应用抓包，省去全局代理</td></tr><tr><td>curl / Node fetch</td><td>复现请求（签名要自己算）</td></tr></tbody></table></div>
+<h2>2. 复现狐友签名（Node）</h2>
+<pre><code>const crypto = require('crypto');
+const SALT = '1m0960g2530s03t3';
+function sign(biz, id) {
+  const m = Object.assign({}, biz, id);          // id = S-PID/S-PPID/S-CID
+  const str = Object.keys(m).sort().map(k =&gt; k + '=' + m[k]).join('');
+  return crypto.createHash('md5').update(str + SALT, 'utf8').digest('hex');
+}</code></pre>
+<p>拿到 <code>sig</code> 后拼 query，带全套设备头请求即可。</p>
+<h2>3. 复现时最容易踩的五个坑</h2>
+<ol><li><strong>参数放 body</strong>：狐友读接口只认 query，body 不参与签名；</li><li><strong>udid 每次换</strong>：会被当串设备（300009/40110）；</li><li><strong>上传不带 <code>file_metas</code></strong>：回 100000 但图片是空的；</li><li><strong>时间字段读错</strong>：狐友帖子时间在 <code>score</code>（毫秒），不是 <code>at</code>；</li><li><strong>头像当帖子图</strong>：<code>picFeed.pics</code> 才是帖子图，<code>avatar/avatarHd</code> 是头像。</li></ol>
+<h2>4. 文档维护</h2>
+<ul><li>每次平台改版，先跑 <code>curl</code> 验证一遍再改代码；</li><li>新增接口请补到对应 md 的表格里，并标注验证状态（✅/🟡/⚪）；</li><li>本目录随交付包一起打包，日期见文件名。</li></ul></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-35.html">← 上一篇</a>
+    <a href="doc-haut-protocol-37.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

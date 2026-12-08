@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>闪动校园协议（8.6.8） · 全平台协议文档库</title>
+<meta name="description" content="闪动校园协议（8.6.8）">
+<meta property="og:title" content="闪动校园协议（8.6.8） · 全平台协议文档库">
+<meta property="og:description" content="闪动校园协议（8.6.8）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">12 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/05-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/05-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>闪动校园协议（8.6.8）</h1>
+<blockquote>验证状态：⚪ 待抓包 / 🟡 社区实现可参考。这里只记结构，不复述绕过步骤。</blockquote>
+<h2>1. 已知结构</h2>
+<div class="md-table"><table><thead><tr><th>环节</th><th>说明</th></tr></thead><tbody><tr><td>登录</td><td>账号密码 + <strong>滑块验证码</strong>，密码/参数经 AES 加密后提交</td></tr><tr><td>签名</td><td>请求头带 <code>sign</code>/<code>timestamp</code>/<code>nonce</code>，算法随版本变</td></tr><tr><td>跑步记录</td><td><code>record</code> 列表接口（只读）</td></tr><tr><td>围栏</td><td>电子围栏点位接口（只读）</td></tr></tbody></table></div>
+<p>社区实现参考：<code>https://github.com/windyxyz/shandong_school-8.6.8</code>（<code>login_cli.py</code> 可拿 token）。</p>
+<h2>2. 本项目用法</h2>
+<p><code>astrbot_plugin_haut_services</code> 只做<strong>只读</strong>：登录后查记录/围栏，不模拟跑步。配置项 <code>shandong_service_base</code> 指向自建服务，插件不内置签名逻辑。</p>
+<h2>3. 坑</h2>
+<ul><li>登录要过滑块，纯 HTTP 复现需要打码平台或人工 token；</li><li>token 有效期短，过期要重登；</li><li>不同学校 <code>schoolId</code> 不同，接口域名也可能不同。</li></ul></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-10.html">← 上一篇</a>
+    <a href="doc-haut-protocol-12.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

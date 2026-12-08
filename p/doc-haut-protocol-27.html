@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>05 · 写接口契约与实测 · 全平台协议文档库</title>
+<meta name="description" content="05 · 写接口契约与实测">
+<meta property="og:title" content="05 · 写接口契约与实测 · 全平台协议文档库">
+<meta property="og:description" content="05 · 写接口契约与实测">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">28 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E7%8B%90%E5%8F%8B-v2/05-%E5%86%99%E6%8E%A5%E5%8F%A3%E5%A5%91%E7%BA%A6%E4%B8%8E%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E7%8B%90%E5%8F%8B-v2/05-%E5%86%99%E6%8E%A5%E5%8F%A3%E5%A5%91%E7%BA%A6%E4%B8%8E%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>05 · 写接口契约与实测</h1>
+<blockquote>全部字段来自网关的 <code>200003</code> 自报（缺什么它会直接说），状态码实测于 2026-10-25。</blockquote>
+<blockquote>写操作一律 <strong>GET/POST + query 参数 + 后台签名</strong>；签名口径见 <code>02-三套签名体系.md</code> A 节。</blockquote>
+<h2>1. 网关语义（决定一切）</h2>
+<div class="md-table"><table><thead><tr><th>status</th><th>desc</th><th>含义</th></tr></thead><tbody><tr><td><code>100000</code></td><td>success</td><td>成功</td></tr><tr><td><code>200001</code></td><td>服务器有点累，歇会再来</td><td>与 300009 同源，网关侧拒绝</td></tr><tr><td><code>200002</code></td><td>Request api not found.</td><td>路径不存在 / 方法不对</td></tr><tr><td><code>200003</code></td><td>列出缺哪个参数（常带 <code>header:S-PID</code>）</td><td>半张接口文档</td></tr><tr><td><code>200005</code></td><td>Http get is not supported</td><td>只收 POST</td></tr><tr><td><code>300009</code></td><td>服务器有点累，歇会再来</td><td><strong>身份（token/S-PID）与签名 appid 不同源</strong>，不是限流</td></tr><tr><td><code>400001</code></td><td>n:sig check fail!</td><td>签名错（POST 把参数放 body 时会踩）</td></tr><tr><td><code>40110</code></td><td>登录失败，请重新登录</td><td>token 无效/过期</td></tr><tr><td><code>411000</code></td><td>访问过于频繁</td><td>真限流，探测间隔 ≥2s</td></tr></tbody></table></div>
+<p><strong>关键实测</strong>：给 <code>/v8/comment/list</code> 这种纯读接口<strong>加上 <code>S-PID</code> 头</strong>也会变 <code>300009</code> ⇒ 300009 的触发条件是「带了身份头，而签名 appid 与身份不同源」。</p>
+<h2>2. 发帖</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>路径</td><td><code>/v7/feeds/text</code>（另有 <code>/330000/v7/feeds/dynamic</code>、<code>/v7/feeds/video/create</code>）</td></tr><tr><td>参数</td><td><code>user_id</code>、<code>token</code>、<code>content</code>、<code>circle_id</code>（<code>board_id</code> 可选，树洞=<code>810664********7872</code>）</td></tr><tr><td>鉴权</td><td><strong>只校验 token 参数</strong>（不带身份头）</td></tr><tr><td>实测</td><td>假 token → <code>40110 登录失败</code>（说明到达身份校验，没有 appid 比对）⇒ <strong>一次真 token 即可发</strong></td></tr></tbody></table></div>
+<h2>3. 评论</h2>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th><th>参数（网关自报）</th><th>备注</th></tr></thead><tbody><tr><td>文字评论</td><td><code>/v8/comment/text</code></td><td><code>header:S-PID</code>、<code>comment_type</code>、<code>tid</code>、<code>feed_id</code>、<code>text</code></td><td>顶层评论 <code>tid=0</code>；回复某条评论 <code>tid=&lt;commentId&gt;</code></td></tr><tr><td>图片评论</td><td><code>/v8/comment/pic</code></td><td><code>dynamic_pic</code>、<code>header:S-PID</code>、<code>comment_type</code>、<code>tid</code>、<code>feed_id</code></td><td><code>dynamic_pic</code> 取值待验</td></tr><tr><td>表情评论</td><td><code>/v8/comment/sticker</code></td><td><code>sticker</code>、<code>header:S-PID</code>、<code>comment_type</code>、<code>tid</code>、<code>feed_id</code></td><td>平台表情（<code>/comment/fast/list/v20</code> 取列表）</td></tr><tr><td>点赞评论</td><td><code>/comment/like/v20</code></td><td><code>header:S-PID</code>、<code>comment_id</code>、<code>type</code>、<code>feed_id</code></td><td><strong>只收 POST</strong>（GET → 200005）</td></tr><tr><td>楼中楼读取</td><td><code>/v8/comment/replylist</code></td><td>未验</td><td></td></tr></tbody></table></div>
+<p><strong>GET 可用</strong>：<code>GET /v8/comment/text?feed_id=…&amp;tid=0&amp;text=…</code> 会回 <code>200003 header:S-PID</code> ——</p>
+<p>说明 <code>feed_id/tid/text</code> 已被接受，<strong>只差身份头</strong>。</p>
+<h2>4. 关系 / 转发 / 消息</h2>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th><th>参数</th></tr></thead><tbody><tr><td>关注（回关）</td><td><code>/v6/user_relations/create</code></td><td><code>follower_user_id</code>、<code>follow_user_id</code>、<code>token</code></td></tr><tr><td>取关</td><td><code>/v7/user/relation/delete</code></td><td><code>user_id</code>、<code>token</code></td></tr><tr><td>批量关注</td><td><code>/v6/user_relations/create/batch</code></td><td>未验</td></tr><tr><td>转发</td><td><code>/v6/feeds/repost</code></td><td><code>user_id</code>、<code>repost_feed_id</code>、<code>type</code>、<code>token</code></td></tr><tr><td>删帖 / 删评</td><td><code>/330000/v6/feeds/delete</code>、<code>/330000/v6/feeds/comment/remove</code></td><td>未验</td></tr><tr><td>消息列表（私信+通知）</td><td><code>/user/msg/list/v21</code></td><td><code>type</code>、<code>score</code>、<code>header:S-PID</code></td></tr><tr><td>通知列表</td><td><code>/user/msg/notification/list/v20</code></td><td>未验</td></tr><tr><td>消息删除</td><td><code>/user/msg/delete/v20</code></td><td>未验</td></tr><tr><td><strong>私信发送</strong></td><td>未定位（<code>csmsg-ol</code> 下 <code>/v6/messages/send</code> 等猜测全部「路径不存在」）</td><td>—</td></tr></tbody></table></div>
+<h2>5. 资料完善（登录后照抄）</h2>
+<div class="md-table"><table><thead><tr><th>目的</th><th>路径</th></tr></thead><tbody><tr><td>我的资料</td><td><code>/330000/v8/userapi/user/show</code>（<code>profile_user_id</code>）、<code>/330000/v7/userapi/ex/show</code>（要 <code>header:s-pid</code>）</td></tr><tr><td>资料更新</td><td><code>/330000/v5/users/update</code>、<code>/330000/v5/users/first/update</code></td></tr><tr><td>头像</td><td><code>/330000/v7/users/avatar/upload</code>、<code>/330000/v5/users/update/avatar</code></td></tr><tr><td>匿名区昵称</td><td><code>/330000/v8/userapi/anonymous/name/replace</code>（+<code>/replaceable</code> 查能否改）</td></tr><tr><td>个性标签</td><td><code>/330000/v8/userapi/personality/category/update</code></td></tr><tr><td>行业 / 地区</td><td><code>/330000/v8/userapi/industry/list</code>（✅ 匿名可读）、<code>/330000/v8/userapi/get/area</code>（要 <code>inf_vs</code>）、<code>/330000/v6/get/industry</code>、<code>/330000/v6/get/area</code></td></tr><tr><td>学校 / 教育</td><td><code>/330000/v6/users/school/update</code>、<code>/v6/search/school</code>、<code>/v8/upload/pvt/pic/school_identity_auth</code></td></tr><tr><td>简介类</td><td><code>/330000/v7/userapi/cid/update</code>（<code>type</code>、<code>suid</code>）、<code>/330000/v8/users/set/profilefs</code></td></tr></tbody></table></div>
+<h2>6. 圈子</h2>
+<div class="md-table"><table><thead><tr><th>动作</th><th>路径</th></tr></thead><tbody><tr><td>申请加入</td><td><code>/330000/v8/circle/dojoinrequest</code></td></tr><tr><td>是否在圈</td><td><code>/330000/v8/circle/user/exist</code>（带前缀时实测 200002，无前缀未试）</td></tr><tr><td>批量加入 / 退圈</td><td><code>/330000/v8/circle/user/batch/join</code>、<code>/330000/v8/circle/user/exit</code></td></tr><tr><td>搜索圈子</td><td><code>/circle/search/v21</code>、<code>/330000/v8/circle/search/user</code></td></tr><tr><td>置顶 / 加精</td><td><code>/330000/v8/circle/feed/top</code>、<code>/330000/v8/circle/feed/addGood</code></td></tr><tr><td>圈子资料</td><td><code>/circle/show/v20</code>（✅ 匿名可读）、<code>/circle/show/v21</code></td></tr></tbody></table></div>
+<h2>7. 「同源会话」拿到之后的自检顺序</h2>
+<pre><code>1. GET  /v7/feeds/show?feed_id=&lt;自己的帖&gt;        → 确认签名 OK
+2. GET  /v8/comment/text?...&amp;text=测试           → 看是否仍 300009
+3. GET  /v7/feeds/text?content=…&amp;circle_id=…     → 发帖（真 token 参数）
+4. GET  /v6/user_relations/create?...            → 回关
+5. GET  /user/msg/list/v21?type=1                → 私信/通知</code></pre>
+<p>任一步返回 <code>300009</code> 就说明该路径要 App 侧 appid 的会话；返回 <code>100000</code> 就直接接上去跑日常流程。</p></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-26.html">← 上一篇</a>
+    <a href="doc-haut-protocol-28.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

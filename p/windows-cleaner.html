@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>WindowsCleaner · YG</title>
-<meta name="description" content="面向 Windows 10/11 的常驻小工具：点住任意弹窗，就能查出进程、签名身份、启动参数与关联持久化项；持久化扫描覆盖启动项、计划任务、WMI 订阅、服务驱动与浏览器通知。处置全部要用户勾选，删服务先导出注册表，目录只改名不删，终止进程先挂起再统一结束并复查复活。现为 0.9.4。">
-<meta property="og:title" content="WindowsCleaner · YG">
-<meta property="og:description" content="面向 Windows 10/11 的常驻小工具：点住任意弹窗，就能查出进程、签名身份、启动参数与关联持久化项；持久化扫描覆盖启动项、计划任务、WMI 订阅、服务驱动与浏览器通知。处置全部要用户勾选，删服务先导出注册表，目录只改名不删，终止进程先挂起再统一结束并复查复活。现为 0.9.4。">
+<title>WindowsCleaner · XxxGBRCxxX</title>
+<meta name="description" content="WindowsCleaner 是给不懂电脑的人做的 Windows 弹窗溯源与清理工具：按快捷键点住烦人的弹窗，它直接告诉你这是哪个程序、谁把它拉起来的。它不做一键清理，扫描只读不删，任何改动都要先备份、逐条确认，破坏性步骤还要求逐字输入确认短语。除溯源外还有进程管理器、互拉关系分析、卸载引导、复活链检查与受控重置，并把技术词统一翻成人话，托盘常驻、支持命令行自检。">
+<meta property="og:title" content="WindowsCleaner · XxxGBRCxxX">
+<meta property="og:description" content="WindowsCleaner 是给不懂电脑的人做的 Windows 弹窗溯源与清理工具：按快捷键点住烦人的弹窗，它直接告诉你这是哪个程序、谁把它拉起来的。它不做一键清理，扫描只读不删，任何改动都要先备份、逐条确认，破坏性步骤还要求逐字输入确认短语。除溯源外还有进程管理器、互拉关系分析、卸载引导、复活链检查与受控重置，并把技术词统一翻成人话，托盘常驻、支持命令行自检。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
     <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
     <a href="../index.html#qq">交流群</a>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -27,14 +28,17 @@
     <div class="dh-grid">
       <div>
         <h1>WindowsCleaner</h1>
-        <p class="lede">先查清弹窗是谁弹的，再逐项确认、可回退地清掉它</p>
+        <p class="lede">不搞一键清理，只把弹窗背后的程序挖出来</p>
         <div class="meta-list">
           <span class="pill brand">成品应用</span>
+          <span class="pill ver">v0.9.9</span>
           <span class="pill">Windows</span>
-          <span class="pill">C#</span><span class="pill">.NET 8</span><span class="pill">WPF</span>
+          <span class="pill">C# / .NET 8</span><span class="pill">WPF（net8.0-windows）</span><span class="pill">.NET Framework 4.8 启动器</span><span class="pill">命名管道进程间通信</span><span class="pill">Win32 P/Invoke</span><span class="pill">PowerShell 构建脚本</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/windows-cleaner" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/windows-cleaner/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          
           <a class="btn btn-ghost" href="#shots">看界面截图</a>
         </div>
       </div>
@@ -73,23 +77,101 @@
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">面向 Windows 10/11 的常驻小工具：点住任意弹窗，就能查出进程、签名身份、启动参数与关联持久化项；持久化扫描覆盖启动项、计划任务、WMI 订阅、服务驱动与浏览器通知。处置全部要用户勾选，删服务先导出注册表，目录只改名不删，终止进程先挂起再统一结束并复查复活。现为 0.9.4。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">WindowsCleaner 是给不懂电脑的人做的 Windows 弹窗溯源与清理工具：按快捷键点住烦人的弹窗，它直接告诉你这是哪个程序、谁把它拉起来的。它不做一键清理，扫描只读不删，任何改动都要先备份、逐条确认，破坏性步骤还要求逐字输入确认短语。除溯源外还有进程管理器、互拉关系分析、卸载引导、复活链检查与受控重置，并把技术词统一翻成人话，托盘常驻、支持命令行自检。</p>
       <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：0.9.4：编译 0 错误、单测全过，真机溯源 232 与 91 毫秒；不足是 UAC 提权链路、计划任务现场枚举与互拉同关未真跑。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，逐条对应源码里的实现</p>
-    <div class="feature-grid">
-      <div class="feature"><h4>弹窗溯源</h4><p>快捷键进入靶标模式，自身先最小化，点住任意窗口即返回进程名、路径、父进程链、签名者与窗口类，并区分浏览器通知通道与系统组件。</p></div>
-      <div class="feature"><h4>持久化扫描</h4><p>快扫查启动项、启动文件夹、计划任务与服务；深扫再加 WMI 订阅、TaskCache 隐藏项与浏览器通知来源，可按风险筛选并导出报告。</p></div>
-      <div class="feature"><h4>进程管理器</h4><p>两秒刷新一轮的进程表，显示 CPU、工作集、读写字节与 TCP/UDP 连接数；可打开所在文件夹、按路径反查装卸载、勾选后强制结束。</p></div>
-      <div class="feature"><h4>进程关系与互拉同时关闭</h4><p>静态分析同目录兄弟、组内父子与共享命名对象，可选 15 秒动态观测；互拉的一组先全部挂起、确认挂住后才统一终止，再 5 秒复查。</p></div>
-      <div class="feature"><h4>卸载引导</h4><p>有卸载程序就直接调用；没有则走熔断流程：查服务与驱动、停服务、导出 .reg 备份后删服务、pnputil 卸驱动，最后把目录改名而不是删除。</p></div>
-      <div class="feature"><h4>复活链检查</h4><p>卸载或关闭之后，逐条列出还有什么会把它拉回来（计划任务、服务、启动项、WMI、进程），并说明删了安不安全、不删会怎样。</p></div>
-      <div class="feature"><h4>受控重置</h4><p>三个条件同时满足才解锁；生成备份清单只算大小、不复制文件，强制输入「我已备份」，只把用户送到 Windows 恢复界面，工具本身不格式化。</p></div>
-      <div class="feature"><h4>默认应用与浏览器初始页</h4><p>读出当前默认浏览器、邮件、音乐、图片、PDF 各是哪个程序；检查各浏览器启动方式与主页是否被改，可备份后改回空白页。</p></div>
+    <p class="sub">共 28 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">弹窗溯源<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>抓取弹窗并定位程序</h4><p>按 Ctrl+Alt+P 后把鼠标移到弹窗上，程序按坐标取窗口句柄，回传进程、路径、签名、启动参数与进程来源链。</p></div>
+        <div class="feature"><h4>进程来源链</h4><p>从弹窗所属进程逐级向上列出父进程，直到资源管理器或系统服务，说明这次弹窗是谁启动、启动时带了什么参数。</p></div>
+        <div class="feature"><h4>关联持久化项</h4><p>用弹窗程序路径去和上一次扫描结果比对，列出可能把它拉起来的启动项、计划任务与服务，并提示先做一次深度扫描。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">持久化扫描<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>快速扫描与深度扫描</h4><p>快速扫描看常见自启位置，深度扫描再加上隐藏计划任务、WMI 订阅、服务与浏览器通知来源；扫描只读，不删任何东西。</p></div>
+        <div class="feature"><h4>风险分级与筛选</h4><p>每条结果给出高危、中危、低危与证据来源，可按全部、只看高危、高危加中危三档筛选，展开能看这一条的完整说明。</p></div>
+        <div class="feature"><h4>计划任务处置</h4><p>对单条计划任务可禁用、启用、修改启动命令或删除，改前先备份任务定义，破坏性动作一律交给提权进程一条一条执行。</p></div>
+        <div class="feature"><h4>导出扫描报告</h4><p>把当前结果导出成可读报告，含路径、签名、持久化位置与判定理由，方便转给懂电脑的人复核，不用口头描述。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">进程管理器<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>进程列表与自动刷新</h4><p>每两秒刷新一次，列出进程号、CPU 占用、内存、磁盘读写与连接数，可隐藏系统进程、只看常见进程。</p></div>
+        <div class="feature"><h4>结束前准入判定</h4><p>结束前先判定：系统序号靠前的关键进程、安全软件、Windows 目录内的程序一律拒绝并说明原因，自己是允许但会警告。</p></div>
+        <div class="feature"><h4>打开位置与卸载入口</h4><p>选中进程可打开所在文件夹；确认这只是关掉这一次、不删文件之后才强制结束，也能直接跳去卸载引导处理这个软件。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">互拉关系<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>互拉关系分析</h4><p>静态分析同目录兄弟进程、组内父子关系与共享的命名互斥体和事件，找出互相拉起的看门狗组合，只报告不自动处置。</p></div>
+        <div class="feature"><h4>观察十五秒</h4><p>选中一组后观察十五秒，记录期间谁启动了谁，用实际事件纠正静态分析的误判，再决定要不要把整组一起关。</p></div>
+        <div class="feature"><h4>同时关闭一组</h4><p>先把整组挂起再统一终止，五秒后复查有没有复活，并提醒关闭进程不等于卸载，启动项、任务与服务都还在。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">卸载引导<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>卸载引导</h4><p>列出已安装程序与卸载方式，有自带卸载程序就调它；没有也不直接删目录，先查服务与驱动、熔断、停服务、改名目录。</p></div>
+        <div class="feature"><h4>生成清理方案</h4><p>按步骤生成清理方案，每一步写明要做什么、是否需要管理员，破坏性步骤执行前先导出注册表或做备份。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">复活链<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>复活链检查</h4><p>输入目标路径与关键词，逐条检查启动项、计划任务、服务、驱动与 WMI 订阅，回答删掉之后会不会又被拉回来。</p></div>
+        <div class="feature"><h4>导出复活链报告</h4><p>把逐条结论导出成报告，含证据、能不能安全删除、不删会怎么样，方便事后核对或交给别人继续处理。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">受控重置<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>受控系统重置</h4><p>条件都满足才解锁，先只生成备份清单（工具不替你复制文件），再引导进系统重置界面，绝不代替你格式化。</p></div>
+        <div class="feature"><h4>重启进入恢复环境</h4><p>先要有备份清单，再逐字输入确认短语，才允许把机器送进 Windows 恢复环境，属于实在没办法时的最后手段。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">日志与设置<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>操作日志</h4><p>扫描结果、用户确认、执行的动作与备份路径一行一条记在本机，可一键打开日志目录，日志只写本地不上传。</p></div>
+        <div class="feature"><h4>通俗语言模式</h4><p>默认开启，把判定理由和提示翻成人话，但文件路径、服务名这类技术标识保持原样，免得和系统里对不上。</p></div>
+        <div class="feature"><h4>日夜主题</h4><p>跟随系统、日间、夜间三档，夜间只压暗底色，红黄绿三档风险色保持可辨，标题栏颜色也一起跟着改。</p></div>
+        <div class="feature"><h4>术语与进程对照表</h4><p>设置页内置术语对照与常用进程对照，遇到看不懂的词或进程名可以现场查，不用再去搜索引擎里翻。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">默认应用<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>默认应用一览</h4><p>只读展示当前默认应用与各类文件的默认打开方式，需要修改时引导到系统设置，避免和系统抢着写同一处配置。</p></div>
+        <div class="feature"><h4>浏览器初始页体检</h4><p>读 Chrome、Edge、Firefox 等浏览器的启动页与主页设置，列出被改过的项，可先备份再改回空白页。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">启动与部署<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>启动器与自动提权</h4><p>启动器先看有没有装运行时，缺了就打开官方下载页；主程序默认请求管理员权限，取消也能以标准用户运行。</p></div>
+        <div class="feature"><h4>加入群聊</h4><p>首次启动弹一次群二维码，可复制群号或直接点链接进群，之后随时能在设置里重新打开这个窗口。</p></div>
+        <div class="feature"><h4>命令行自检</h4><p>支持自检与后台扫描参数，可在没有界面的机器上验签名、进程、WMI 与命令行，也支持托盘常驻与热键。</p></div>
+      </div>
     </div>
   </section>
 
@@ -111,28 +193,34 @@
     <h2>技术细节</h2>
     <p class="sub">技术栈、参考项目与引用资源</p>
     <div class="two-col">
-      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">WPF</span></div>
-        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">代码由 AI 按任务书 M1–M5 分段写出，人只定边界：不做一键清理、每个动作可回退、说不清就说不清。踩过的坑都写回 README。</p>
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">C# / .NET 8</span><span class="tag">WPF（net8.0-windows）</span><span class="tag">.NET Framework 4.8 启动器</span><span class="tag">命名管道进程间通信</span><span class="tag">Win32 P/Invoke</span><span class="tag">PowerShell 构建脚本</span></div>
+        <p class="tech-arch">解决方案分界面、核心、后台、提权、安装与启动器六个工程：WPF 界面只管展示和确认，扫描在后台进程里做，管理员操作由短命的提权进程一次执行一条，三者用命名管道通信。数据落在本机应用数据目录（可用环境变量改），单文件 exe 由一条构建脚本完成编译、自检与发布。</p>
+        <ul class="tech-notes"><li>抓取弹窗不让用户去点窗口：按坐标取句柄之后还要再核对进程号与窗口类名，避免把自家窗口当成要分析的目标。</li><li>所有破坏性动作都交给提权进程单条执行，界面进程不碰系统，请求文件带完整性校验，防止中途被换成别的操作。</li><li>扫描只读，白名单把系统关键服务与受保护目录挡在外面，微软签名的对象一律降级处理，不靠进程名字去猜好坏。</li><li>单测用工程自带的运行器跑，不依赖测试框架；构建脚本一次完成编译、自检与单文件发布，避免手工打包漏文件。</li><li>风险颜色不走主题色变量，夜间模式下仍保持红黄绿三档可辨，避免暗色主题把告警色吃掉，让高危看起来和正常一样。</li></ul>
       </div>
-      <div class="panel"><h3>参考的开源项目</h3><ul><li>本项目为原创实现，未直接复用他人代码。</li></ul></div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0" target="_blank" rel="noopener">.NET 8 官方下载页</a></li></ul></div>
       <div class="panel"><h3>引用的资源与服务</h3><ul><li>微软 .NET 8 桌面运行时：启动器检测缺失并引导到官方下载页，自包含单文件会把运行时打进 exe</li><li>WPF / net8.0-windows 与 .NET Framework 4.8 启动器（Win10 1903+ 自带，免安装）</li><li>Windows 未文档化 API NtSuspendProcess，以及 GetExtendedTcpTable / GetProcessIoCounters 等系统调用</li><li>系统自带命令 schtasks、pnputil、reg export 与 Windows 恢复环境入口 shutdown /r /o</li></ul></div>
       
     </div>
   </section>
 
   <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="haut-assistant.html"><span>← 上一个项目</span><b>工大小助手</b></a>
+    <a class="sib next" href="huyou-deepseek.html"><span>下一个项目 →</span><b>狐友 × DeepSeek 运营</b></a>
+  </nav>
+
   <section class="qq-band" id="qq">
-  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <a class="qq-shot" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
   <div class="qq-copy">
     <h3>加入 QQ 交流群</h3>
-    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
-    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
   </div>
 </section>
   </div>
 </main>
 <footer class="wrap">
-  <div>© 2026 YG · 项目与文档索引</div>
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
   <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>

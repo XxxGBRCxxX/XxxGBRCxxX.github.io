@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>huyou-node 面板 &amp; AstrBot 插件接口 · 全平台协议文档库</title>
+<meta name="description" content="huyou-node 面板 &amp; AstrBot 插件接口">
+<meta property="og:title" content="huyou-node 面板 &amp; AstrBot 插件接口 · 全平台协议文档库">
+<meta property="og:description" content="huyou-node 面板 &amp; AstrBot 插件接口">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">34 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/07-QQ%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%9D%A2%E6%9D%BF%E6%8E%A5%E5%8F%A3.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/07-QQ%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%9D%A2%E6%9D%BF%E6%8E%A5%E5%8F%A3.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>huyou-node 面板 &amp; AstrBot 插件接口</h1>
+<blockquote>验证状态：✅ 本机与服务器均实测。</blockquote>
+<h2>1. 面板 API（<code>huyou-node</code>，默认端口 8899）</h2>
+<p>鉴权：<code>?token=&lt;security.token&gt;</code>；<code>DISABLE_AUTH=1</code> 仅限本机调试。</p>
+<div class="md-table"><table><thead><tr><th>接口</th><th>方法</th><th>说明</th></tr></thead><tbody><tr><td><code>/api/ping</code></td><td>GET</td><td>连通性探针（<strong>免令牌</strong>）：<code>{ok,app,host,port,uptime_sec}</code></td></tr><tr><td><code>/api/state</code></td><td>GET</td><td>面板总状态</td></tr><tr><td><code>/api/account/summary</code></td><td>GET</td><td>当前账号摘要</td></tr><tr><td><code>/api/hot/today</code></td><td>GET</td><td>热门前 10：<code>items[]</code>（feedId/author/content/exposure/comments/<strong>time</strong>/images[]）</td></tr><tr><td><code>/api/hot/item?feedId=</code></td><td>GET</td><td>单帖详情：正文/作者/time/图片/浏览/评论前 5</td></tr><tr><td><code>/api/user/info?uid=</code></td><td>GET</td><td>用户资料（不带 uid = 自己）</td></tr><tr><td><code>/api/user/find?name=</code></td><td>GET</td><td>按昵称找人（自己/圈子作者/评论者）</td></tr><tr><td><code>/api/user/search?kw=</code></td><td>GET</td><td>先试狐友搜索接口，失败退回本地扫描</td></tr><tr><td><code>/api/user/avatar?uid=</code></td><td>GET</td><td>直接回头像二进制</td></tr><tr><td><code>/api/weekly/preview</code></td><td>GET</td><td>周报正文（<code>refresh=1</code> 强制刷新，回 header/account）</td></tr><tr><td><code>/api/weekly/card.png</code></td><td>GET</td><td>周报图片</td></tr><tr><td><code>/api/stickers/pick.png</code></td><td>GET</td><td>本地表情包挑一张</td></tr><tr><td><code>/api/memes</code></td><td>GET</td><td>表情包池</td></tr><tr><td><code>/api/stats</code>、<code>/api/stats/week</code></td><td>GET</td><td>统计</td></tr><tr><td><code>/api/logs</code>、<code>/api/logs/days</code></td><td>GET</td><td>日志</td></tr><tr><td><code>/api/session</code></td><td>GET/POST</td><td>会话（登录态）</td></tr><tr><td><code>POST /api/login/...</code></td><td>POST</td><td>扫码/密码登录（面板用）</td></tr></tbody></table></div>
+<h2>2. AstrBot 插件</h2>
+<div class="md-table"><table><thead><tr><th>插件</th><th>指令</th><th>依赖</th></tr></thead><tbody><tr><td><code>astrbot_plugin_huyou_daily</code></td><td><code>/狐友热门</code>、<code>/狐友热门 N</code>、<code>/狐友周报</code>、`/狐友播报 开\</td><td>关<code>、</code>/狐友状态<code>、</code>/表情包`</td><td><code>base_url</code>、<code>token</code>、<code>push_umo</code>、<code>push_hour</code></td></tr><tr><td><code>astrbot_plugin_huyou_info</code></td><td>`/狐友查信息 &lt;ID\</td><td>昵称\</td><td>h5链接&gt;<code>、</code>&lt;ID&gt; 头像`</td><td><code>base_url</code>、<code>token</code></td></tr><tr><td><code>astrbot_plugin_haut_campus</code></td><td><code>/HAUT</code>、<code>/HAUT 插件</code>、<code>/复读</code>、<code>/群聊数据</code>、<code>/群搜索</code></td><td>无（群管功能需 <code>astrbot_plugin_group_stats</code>）</td></tr><tr><td><code>astrbot_plugin_group_stats</code></td><td><code>/群统计</code>、<code>/活跃榜</code>、`/群聊数据 [day\</td><td>week\</td><td>month\</td><td>all]<code>、</code>/群搜索 ...`</td><td>本地 SQLite</td></tr></tbody></table></div>
+<h2>3. 配置要点</h2>
+<pre><code>{
+  &quot;base_url&quot;: &quot;http://&lt;面板公网IP&gt;:8899&quot;,
+  &quot;token&quot;: &quot;&lt;面板 security.token&gt;&quot;,
+  &quot;push_umo&quot;: &quot;aiocqhttp:GroupMessage:&lt;群号&gt;&quot;,
+  &quot;push_hour&quot;: 8
+}</code></pre>
+<ul><li><code>base_url</code> 不是狐友 token，而是<strong>面板令牌</strong>；</li><li>两台机器部署时安全组要放行 8899，来源填 AstrBot 机器 IP；</li><li>面板 <code>security.allow_ips</code> 若启用，要把 AstrBot IP 加进去。</li></ul></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-32.html">← 上一篇</a>
+    <a href="doc-haut-protocol-34.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

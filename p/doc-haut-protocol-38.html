@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>河工大助手 · 协议文档 · 全平台协议文档库</title>
+<meta name="description" content="河工大助手 · 协议文档">
+<meta property="og:title" content="河工大助手 · 协议文档 · 全平台协议文档库">
+<meta property="og:description" content="河工大助手 · 协议文档">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">39 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E6%8F%92%E4%BB%B6%E5%8D%8F%E8%AE%AE/README.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E6%8F%92%E4%BB%B6%E5%8D%8F%E8%AE%AE/README.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>河工大助手 · 协议文档</h1>
+<p>这一套文档记的是<strong>各平台接口长什么样、哪些验过、哪些没验</strong>。</p>
+<p>写给两种人：半年后的自己，和接手的人。</p>
+<hr>
+<h2>一、平台成熟度</h2>
+<div class="md-table"><table><thead><tr><th>平台</th><th>状态</th><th>依据</th><th>文档</th></tr></thead><tbody><tr><td><strong>胖乖生活</strong></td><td>✅ 可用</td><td>全部接口对着实机抓包核过</td><td><a href="01-胖乖生活.md" target="_blank" rel="noopener">01</a></td></tr><tr><td><strong>闪动校园</strong></td><td>⚠ 部分</td><td>签名算法确认；接口路径<strong>未验</strong></td><td><a href="02-闪动校园.md" target="_blank" rel="noopener">02</a></td></tr><tr><td><strong>完美校园</strong></td><td>⚠ 骨架</td><td>只有数据结构；接口路径<strong>未验</strong></td><td><a href="03-完美校园.md" target="_blank" rel="noopener">03</a></td></tr><tr><td><strong>教务系统</strong></td><td>✅ 可用</td><td>长期在用</td><td><a href="04-教务系统.md" target="_blank" rel="noopener">04</a></td></tr><tr><td><strong>校园资讯</strong></td><td>✅ 可用</td><td>open-meteo + 官网公开页</td><td><a href="05-校园资讯.md" target="_blank" rel="noopener">05</a></td></tr></tbody></table></div>
+<p><strong>「未验」是什么意思</strong>：没抓到过真实请求，路径是空的。文档里写明「不知道」，</p>
+<p>而不是编一个看起来像的填上 —— 后者会让下一个人以为能用，调半天才发现是猜的。</p>
+<hr>
+<h2>二、通用约定</h2>
+<p>见 <a href="06-通用约定.md" target="_blank" rel="noopener">06-通用约定.md</a>，要点：</p>
+<ul><li><strong>结果类型</strong>：<code>Ok</code> / <code>Rejected</code> / <code>NeedLogin</code> / <code>Failed</code> 四种，调用方按类型分派</li><li><strong>错误分类</strong>：连不上 / 对面拒绝 / 回了网页 / 字段读不懂 —— <strong>不混成一句「网络错误」</strong></li><li><strong>代理</strong>：<code>ProxyMode.NONE</code> 是默认，需要时显式开</li></ul>
+<hr>
+<h2>三、代码在哪</h2>
+<pre><code>astrbot_plugin_haut_services/
+└── haut_protocol/
+    ├── core/
+    │   ├── http.py      HTTP 客户端（带代理、超时、错误分类）
+    │   ├── result.py    Result 四种类型
+    │   ├── errors.py    HttpError 等
+    │   └── trace.py     请求追踪（调试用）
+    └── platforms/
+        ├── pangguai.py  胖乖生活（完整）
+        ├── shandong.py  闪动校园（只有签名）
+        └── wanxiao.py   完美校园（只有结构）</code></pre>
+<p><strong>注意</strong>：<code>haut_protocol</code> 是一套<strong>独立的协议层</strong>，插件实际用的是 <code>main.py</code> 里的</p>
+<p><code>pg_call</code> / <code>_PG_PATHS</code>。两边逻辑一致但代码分开 —— 接口变了要改两处。</p>
+<p>这是个已知的技术债，见 <a href="06-通用约定.md" target="_blank" rel="noopener">06-通用约定.md</a> 最后一节。</p>
+<hr>
+<h2>四、这份文档怎么来的</h2>
+<p>胖乖那部分：<strong>2026-10-23 用 MuMu 模拟器 + Reqable 抓包</strong>得到的。</p>
+<p>抓包步骤记在 <code>01-胖乖生活.md</code> 末尾，以后再抓别的接口可以照做。</p>
+<p>其余部分：长期开发和实机验证积累。</p>
+<p><strong>每条接口都标了「怎么确认的」</strong> —— 抓包、还是从界面反推、还是没验。</p>
+<p>这个标注比接口本身更重要：它决定了你能信多少。</p></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-37.html">← 上一篇</a>
+    <span></span>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

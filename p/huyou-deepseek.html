@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>狐友 × DeepSeek 运营 · YG</title>
-<meta name="description" content="围绕校园社区狐友的账号运营系统：按「鲸鱼娘」人设每天 6–8 帖，自动回自己帖下的评论、回关新粉、去圈子里评别人的帖、回私信，周日发带卡片的周报。读写走自行推导的签名协议，scheduler 到点调度，限速与熔断兜住风控；webui.py 是只监听本机的面板。自检 99 项全过，现已归档保留。">
-<meta property="og:title" content="狐友 × DeepSeek 运营 · YG">
-<meta property="og:description" content="围绕校园社区狐友的账号运营系统：按「鲸鱼娘」人设每天 6–8 帖，自动回自己帖下的评论、回关新粉、去圈子里评别人的帖、回私信，周日发带卡片的周报。读写走自行推导的签名协议，scheduler 到点调度，限速与熔断兜住风控；webui.py 是只监听本机的面板。自检 99 项全过，现已归档保留。">
+<title>狐友 × DeepSeek 运营 · XxxGBRCxxX</title>
+<meta name="description" content="狐友 DeepSeek 运营是一套零依赖的命令行加持网页面板：扫码登录后，按各自周期定时发帖、回评论、回楼中楼、自动回关、评圈子与回私信，每个动作发不发由模型决定，再由账本预占、回读核验与文案查重三层去重挡住重复。配置、会话、账本与日志全部落在本地文本文件里，面板能看到调度状态、数据快照与周报，想停就停，不用碰服务器。">
+<meta property="og:title" content="狐友 × DeepSeek 运营 · XxxGBRCxxX">
+<meta property="og:description" content="狐友 DeepSeek 运营是一套零依赖的命令行加持网页面板：扫码登录后，按各自周期定时发帖、回评论、回楼中楼、自动回关、评圈子与回私信，每个动作发不发由模型决定，再由账本预占、回读核验与文案查重三层去重挡住重复。配置、会话、账本与日志全部落在本地文本文件里，面板能看到调度状态、数据快照与周报，想停就停，不用碰服务器。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
     <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
     <a href="../index.html#qq">交流群</a>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -27,14 +28,17 @@
     <div class="dh-grid">
       <div>
         <h1>狐友 × DeepSeek 运营</h1>
-        <p class="lede">把人设养号做成一整套定时扫描与看板</p>
+        <p class="lede">让一个账号像人在运营狐友圈子</p>
         <div class="meta-list">
           <span class="pill brand">成品应用</span>
+          
           <span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">Python</span><span class="pill">WebUI</span><span class="pill">systemd</span><span class="pill">DeepSeek API</span>
+          <span class="pill">Node.js 18 及以上（零运行时依赖）</span><span class="pill">原生 http 与 crypto 模块</span><span class="pill">DeepSeek 对话接口</span><span class="pill">可选 sharp 图片处理</span><span class="pill">单文件 HTML 面板</span><span class="pill">命令行子命令 + 计划任务</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/huyou-deepseek" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/huyou-deepseek/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          
           <a class="btn btn-ghost" href="#shots">看界面截图</a>
         </div>
       </div>
@@ -45,23 +49,97 @@
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">围绕校园社区狐友的账号运营系统：按「鲸鱼娘」人设每天 6–8 帖，自动回自己帖下的评论、回关新粉、去圈子里评别人的帖、回私信，周日发带卡片的周报。读写走自行推导的签名协议，scheduler 到点调度，限速与熔断兜住风控；webui.py 是只监听本机的面板。自检 99 项全过，现已归档保留。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">狐友 DeepSeek 运营是一套零依赖的命令行加持网页面板：扫码登录后，按各自周期定时发帖、回评论、回楼中楼、自动回关、评圈子与回私信，每个动作发不发由模型决定，再由账本预占、回读核验与文案查重三层去重挡住重复。配置、会话、账本与日志全部落在本地文本文件里，面板能看到调度状态、数据快照与周报，想停就停，不用碰服务器。</p>
       <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：功能齐、自检 99 项全过，真发验证过回复与发帖；不足是楼中楼只能按坐标走界面、图片上传拿不到 URL、读配额易被限速打满。现已归档，不再加功能。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，逐条对应源码里的实现</p>
-    <div class="feature-grid">
-      <div class="feature"><h4>每日发帖计划</h4><p>以日期做随机种子，算出起床、早饭、上午、中午、下午、傍晚、睡觉七段的时刻，随机省一段或多一条夜宵，同日重启不重算。</p></div>
-      <div class="feature"><h4>定时调度</h4><p>任务表加确定性抖动，管着发帖、回评、评别人、回关、追问入队、刷自己帖子、记快照七件事；宽限 35 分钟，错过不补发一串。</p></div>
-      <div class="feature"><h4>评论回复与去重</h4><p>只回自己帖下的顶层评论，每条最多一次，去重账本留 800 条；楼中楼协议读不到，就按 replyCount 增量入队，交给界面回填。</p></div>
-      <div class="feature"><h4>主动社交</h4><p>读关注增量列表回关新粉，从圈子最新流里挑真帖评论，跳过广告、匿名与自己；每小时评论 2 条、回关 6 次，同帖 7 天只评一次。</p></div>
-      <div class="feature"><h4>限速与熔断</h4><p>读 8 秒、写 20 秒、社交 45 秒三档节流，参数全部来自 settings；连续 3 次失败即暂停并指数退避到 30 分钟，成功一次自愈。</p></div>
-      <div class="feature"><h4>统计与周报卡片</h4><p>粉丝、访客、逐帖曝光与圈子翻页曝光都进快照；周报用周增量写一条人设帖，再用 Pillow 出一张深色数据卡片 PNG。</p></div>
-      <div class="feature"><h4>本地面板</h4><p>webui.py 只监听 127.0.0.1:8899：趋势折线、今日计划、任务表、日志、评论与发帖手动补刀、模型管理、接口自检，改参即落盘。</p></div>
-      <div class="feature"><h4>模型润色</h4><p>接 OpenAI 兼容接口（默认 deepseek-chat），按回复、追问、发帖、私信四套提示词改写文案；没配 key 或调用失败就原样发出。</p></div>
+    <p class="sub">共 30 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">登录与会话<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>扫码登录</h4><p>面板里点扫码，程序取登录二维码并每几秒轮询一次状态，过期就换一张；登录成功后写进本地会话文件，重启仍可用。</p></div>
+        <div class="feature"><h4>手机验证码登录</h4><p>本账号没有密码，只能扫码或用手机验证码：发码、验码、查会话、保存四步走完才落盘，中途失败不留下半条会话。</p></div>
+        <div class="feature"><h4>会话信息卡</h4><p>面板显示头像、昵称、简介、粉丝、关注、访客、新访客、帖子数与地区，也显示会话长度、签发时间与剩余有效期。</p></div>
+        <div class="feature"><h4>网页端代开</h4><p>把会话注入浏览器再打开狐友网页端对应页面，用来人工核对帖子和评论到底发出去了没有，不靠接口回包猜。</p></div>
+        <div class="feature"><h4>单实例锁</h4><p>启动先抢本地锁文件，抢不到就直接退出，避免循环任务、面板和一键任务同时跑，把同一批评论回两遍。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">内容发布<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>定时发帖</h4><p>按计划里的时刻挑稿发布，发完把文案指纹写进账本；同一天不会重发同一条，跨天还留一段宽限时间。</p></div>
+        <div class="feature"><h4>今日计划</h4><p>每天生成六到八条发帖时刻与稿子，纯逻辑算出来、同日重启不重算，并自动避开最近已经发过的内容。</p></div>
+        <div class="feature"><h4>带图发帖与图文合一</h4><p>支持先传图再带图发帖、图文合一评论，也能删掉已发内容；图片处理是可选依赖，没装也能只发文字。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">互动与回复<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>评论区回复</h4><p>定时扫新评论，按人设与上下文写回复，回之前先回读确认，一条评论只回一次，账本里记着防止重复的标记。</p></div>
+        <div class="feature"><h4>楼中楼回复</h4><p>只回「我最后一句之后对方还没回过」的新子回复，先增量扫再用深扫兜底，避免在同一层楼里刷屏。</p></div>
+        <div class="feature"><h4>好友动态评论</h4><p>定时看互关好友的新动态并评论，同一个人有冷却时间，评论要过复读闸和判重才发，不发重复的套话。</p></div>
+        <div class="feature"><h4>圈子评论</h4><p>在所属圈子里挑帖子评论，每小时有上限，同一帖在账本里记一段时间，避免同一圈子反复出现同一个人。</p></div>
+        <div class="feature"><h4>表情包回复</h4><p>从几百张表情包里按场景挑一张配文字，一天之内不重复同一张；可以把不想用的图写进屏蔽清单。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">好友与私信<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>自动回关</h4><p>定时检查新增关注并回关，有每日上限与账本记录；模型判断不值得回关的会记一段冷却，不会一直重试。</p></div>
+        <div class="feature"><h4>私信自动回复</h4><p>定时看私信并回复，同一个人有冷却、账本记较长时间；模型可以决定这条不回，回了也要过判重。</p></div>
+        <div class="feature"><h4>互关判定</h4><p>用接口返回的双向标志判断互关，阈值可配，决定谁能进好友评论与私信范围，避免只按粉丝数放行。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">计划与去重<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>三层去重</h4><p>账本先预占再落盘、发完回读核验、文案近似查重三关；网络状态不明时保留预占，宁可漏回也不重复。</p></div>
+        <div class="feature"><h4>模型决策开关</h4><p>发帖、回复、评论、回关、私信五个动作都能交给模型决定，有每日次数上限；模型不可用时自动回落模板。</p></div>
+        <div class="feature"><h4>限速与熔断</h4><p>读、写、社交三类请求各有最小间隔，连续失败就熔断并把退避拉长，另有每小时与每天的预算上限。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">面板与运维<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>网页面板</h4><p>本地起一个面板，带令牌与地址白名单，连续输错会被锁一段时间；能看到调度状态、账本、日志与数据快照。</p></div>
+        <div class="feature"><h4>数据快照与周报</h4><p>每天存一份数据快照，周日中午自动出周报，含粉丝与互动变化，可导出成图片卡片方便直接发出去。</p></div>
+        <div class="feature"><h4>上线包脱敏</h4><p>打包时清空面板令牌与模型密钥，会话可按需带上；冻结、限流、登录失效都写进日志，调度器不会自动重登。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">数据与复盘<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>数据洞察</h4><p>按时段算权重、标出曝光异常，给人设做 A/B，追踪回关归因并统计评论风格，用来调整下一步计划。</p></div>
+        <div class="feature"><h4>周报排行</h4><p>把本周涨粉、互动与评论量按人设和时段排行，直接给出下周该在哪些时间点、用哪套人设多发。</p></div>
+        <div class="feature"><h4>话题与热梗池</h4><p>话题池与热梗池按圈子维护，发帖时自动挑一个贴上，让文案更像本校学生在说话，而不是通用模板。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">素材与人设<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>十四套人设</h4><p>内置多套人设预设，可按场景、轮换、随机或固定分配；每套带人设描述，回帖时一并交给模型参考。</p></div>
+        <div class="feature"><h4>圈子写法学习</h4><p>抓取圈子里已有的帖子与评论，统计句长、语气词和表情用法，生成写作风格提示，供模型写得更像圈内人。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">命令行与任务<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>命令行子命令</h4><p>提供自检、单次运行、循环、生成计划、发帖、回复、回关、评论、统计等子命令，适合放进系统计划任务里定时跑。</p></div>
+        <div class="feature"><h4>自检脚本</h4><p>自带一份不联网的自检脚本，逐项校验签名、账本、文案查重与计划生成，发布前先跑一遍，不写线上状态。</p></div>
+        <div class="feature"><h4>签名与参数</h4><p>请求参数按名字排序拼串再算摘要签名，参数只走地址栏、请求体留空，规避不同客户端对编码处理不一致。</p></div>
+      </div>
     </div>
   </section>
 
@@ -82,28 +160,34 @@
     <h2>技术细节</h2>
     <p class="sub">技术栈、参考项目与引用资源</p>
     <div class="two-col">
-      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">Python</span><span class="tag">WebUI</span><span class="tag">systemd</span><span class="tag">DeepSeek API</span></div>
-        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">读 dex、拿网关错误码当接口文档，边试边写；tid 被服务端忽略、写接口默认 dry 这类坑当天就改成纪律。人只定人设与红线，代码是对话一轮轮长出来的。</p>
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">Node.js 18 及以上（零运行时依赖）</span><span class="tag">原生 http 与 crypto 模块</span><span class="tag">DeepSeek 对话接口</span><span class="tag">可选 sharp 图片处理</span><span class="tag">单文件 HTML 面板</span><span class="tag">命令行子命令 + 计划任务</span></div>
+        <p class="tech-arch">nodejs 目录是唯一维护的实现：入口是命令行脚本，源码按职责拆成签名、读写接口、调度器、账本、文案查重、模型决策与人设等模块，面板是一个自包含的静态页。状态全部落本地文本文件，读改写走原子替换、坏文件改名保留；没有数据库也没有后端服务，循环只是一个每分钟醒一次的调度器。</p>
+        <ul class="tech-notes"><li>签名把参数按名字排序拼接之后再加固定串算摘要，集合类型的参数也参与，顺序错一位就会被平台判成签名失败。</li><li>账本预占之后立刻落盘，只有明确失败才回滚，网络状态不明的时候保留预占，这是不重复回复的最后一道闸门。</li><li>调度器每分钟醒一次，逐个任务看它自己的周期与冷却再决定这次要不要跑，真正动手之前还会再抢一次单实例锁。</li><li>模型只负责给动作和文本，到底发不发由守卫层来决定：复读闸、判重、冷却与预算四道全过才准写进账本记录。</li><li>面板与命令行共用同一套本地存储，靠单实例锁加上原子替换，避免两边同时改状态，坏文件一律改名保留不覆盖。</li></ul>
       </div>
-      <div class="panel"><h3>参考的开源项目</h3><ul><li>本项目为原创实现，未直接复用他人代码。</li></ul></div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://api.deepseek.com" target="_blank" rel="noopener">DeepSeek 开放平台接口</a></li><li><a href="https://hy.sns.sohu.com/" target="_blank" rel="noopener">狐友网页版</a></li><li><a href="https://api.passport.sohu.com" target="_blank" rel="noopener">搜狐通行证接口</a></li><li><a href="https://nodejs.org/zh-cn/download" target="_blank" rel="noopener">Node.js 官方下载</a></li><li><a href="https://api.bilibili.com/x/web-interface/nav" target="_blank" rel="noopener">B 站登录状态接口</a></li></ul></div>
       <div class="panel"><h3>引用的资源与服务</h3><ul><li>DeepSeek 开放平台 API（https://api.deepseek.com，OpenAI 兼容，供文案润色）</li><li>Pillow：周报数据卡片绘制，requirements.txt 里唯一的第三方依赖</li><li>狐友 App 6.23.1 客户端：接口参数从 dex 字符串表与网关 200003 缺参提示反推</li><li>systemd：deploy/ 下的 huyou-ops 与 huyou-webui 两个服务单元加 install.sh</li><li>adb 的 uiautomator dump 与手势事件：楼中楼追问的界面回填通道</li></ul></div>
       
     </div>
   </section>
 
   <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="windows-cleaner.html"><span>← 上一个项目</span><b>WindowsCleaner</b></a>
+    <a class="sib next" href="unipus.html"><span>下一个项目 →</span><b>U校园助手</b></a>
+  </nav>
+
   <section class="qq-band" id="qq">
-  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <a class="qq-shot" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
   <div class="qq-copy">
     <h3>加入 QQ 交流群</h3>
-    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
-    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
   </div>
 </section>
   </div>
 </main>
 <footer class="wrap">
-  <div>© 2026 YG · 项目与文档索引</div>
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
   <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>

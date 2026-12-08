@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>超星学习通协议（只读） · 全平台协议文档库</title>
+<meta name="description" content="超星学习通协议（只读）">
+<meta property="og:title" content="超星学习通协议（只读） · 全平台协议文档库">
+<meta property="og:description" content="超星学习通协议（只读）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">9 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/04-%E5%AD%A6%E4%B9%A0%E9%80%9A.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/04-%E5%AD%A6%E4%B9%A0%E9%80%9A.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>超星学习通协议（只读）</h1>
+<blockquote>验证状态：⚪ 待抓包。以下路径来自项目方案文档，<strong>未在本机复测</strong>；照抄前先自己打一遍。</blockquote>
+<h2>1. 登录</h2>
+<div class="md-table"><table><thead><tr><th>接口</th><th>方法</th><th>参数</th><th>说明</th></tr></thead><tbody><tr><td><code>https://passport2-api.chaoxing.com/v11/loginregister</code></td><td>POST</td><td><code>uname</code>、<code>password</code>、<code>fid</code>、<code>t</code>、<code>refer</code></td><td>老登录接口；可能已换成 DES 版 <code>fanyalogin</code></td></tr><tr><td><code>https://passport2-api.chaoxing.com/api/login</code></td><td>POST</td><td>同上</td><td>备选</td></tr></tbody></table></div>
+<p>密码只在内存中使用，用完即丢；文档不保存凭证。</p>
+<h2>2. 课程</h2>
+<pre><code>GET https://mooc1-api.chaoxing.com/mycourse/backclazzdata?view=json&amp;rss=1
+Cookie: &lt;登录后的 Cookie&gt;</code></pre>
+<p>回包：<code>channelList[]</code>（课程/班级），用于拿 <code>courseId</code>、<code>clazzid</code>、<code>cpi</code>。</p>
+<h2>3. 签到活动（只读）</h2>
+<pre><code>GET https://mobilelearn.chaoxing.com/v2/apis/active/student/activelist
+    ?fid=&lt;fid&gt;&amp;courseId=&lt;courseId&gt;&amp;classId=&lt;clazzid&gt;&amp;_=&lt;时间戳&gt;</code></pre>
+<p>回包：<code>activeList[]</code>，含活动类型（签到/抢答/问卷）、开始时间、状态。</p>
+<p><strong>只查询，不签到</strong>：不实现 <code>preSign</code>、<code>stuSignajax</code> 这类写接口。</p>
+<h2>4. 风险</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>登录接口</td><td>老 <code>loginregister</code> 可能已弃用，报错再切 <code>fanyalogin</code>（DES 加密参数）</td></tr><tr><td>风控</td><td>短时间大量请求会要验证码</td></tr><tr><td>写接口</td><td>一律不做，避免&quot;代签到&quot;风险</td></tr></tbody></table></div></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-7.html">← 上一篇</a>
+    <a href="doc-haut-protocol-9.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

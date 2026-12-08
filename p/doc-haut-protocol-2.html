@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>全平台协议文档（2026-11-08） · 全平台协议文档库</title>
+<meta name="description" content="全平台协议文档（2026-11-08）">
+<meta property="og:title" content="全平台协议文档（2026-11-08） · 全平台协议文档库">
+<meta property="og:description" content="全平台协议文档（2026-11-08）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">3 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/README.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/README.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>全平台协议文档（2026-11-08）</h1>
+<p>本目录汇总目前<strong>实际在跑/在写</strong>的五个平台协议，外加 QQ 机器人侧的插件接口。每份文档都标注了<strong>验证状态</strong>：</p>
+<div class="md-table"><table><thead><tr><th>标记</th><th>含义</th></tr></thead><tbody><tr><td>✅ 已实测</td><td>本机或服务器上真打过接口、拿到过成功回包</td></tr><tr><td>🟡 代码在用</td><td>代码里在用，回包结构按实现记录，但最近没复测</td></tr><tr><td>⚪ 待抓包</td><td>只有路径/参数线索，未验证；照抄有风险</td></tr></tbody></table></div>
+<h2>目录</h2>
+<div class="md-table"><table><thead><tr><th>文件</th><th>平台</th><th>主要内容</th></tr></thead><tbody><tr><td><code>01-狐友.md</code></td><td>搜狐狐友 App（330000）</td><td>签名算法、设备头、登录、圈子/帖子/评论/上传、用户资料、错误码</td></tr><tr><td><code>02-教务系统-强智.md</code></td><td>河南工大教务（jwglxt / CAS）</td><td>CAS 登录、课表、成绩、考试、校历</td></tr><tr><td><code>03-完美校园.md</code></td><td>完美校园（17wanxiao）</td><td>智能水电查询 Servlet（河南工大 customerCode=43）</td></tr><tr><td><code>04-学习通.md</code></td><td>超星学习通</td><td>登录、课程、签到活动（<strong>只读</strong>，不含签到写接口）</td></tr><tr><td><code>05-闪动校园.md</code></td><td>闪动校园 8.6.8</td><td>登录签名/滑块、记录与围栏（<strong>只读</strong>）</td></tr><tr><td><code>06-河工大AI-Dify.md</code></td><td>chat.haut.edu.cn</td><td>Dify 聊天接口（OpenAI 兼容）</td></tr><tr><td><code>07-QQ机器人面板接口.md</code></td><td>huyou-node + AstrBot</td><td>面板 API、插件指令与配置</td></tr><tr><td><code>08-错误码与风控.md</code></td><td>跨平台</td><td>狐友/B站/教务常见状态码与处置</td></tr><tr><td><code>附录-抓包与复现.md</code></td><td>—</td><td>抓包环境、签名复现、常见坑</td></tr></tbody></table></div>
+<h2>边界（先写清楚，免得误会）</h2>
+<ul><li>文档只记录<strong>公开可观察的 HTTP 行为</strong>与<strong>本项目代码里已经实现的调用方式</strong>，不含脱壳、破解、绕过的步骤；</li><li>标 ⚪ 的条目是&quot;线索&quot;不是&quot;结论&quot;，照抄可能 200002/401；</li><li>涉及账号密码的接口，示例里一律用 <code>&lt;学号&gt;</code>、<code>&lt;密码&gt;</code> 占位，文档本身不含任何真实凭证；</li><li>平台随时会改接口，<strong>以本目录日期为准</strong>，过期先复测再改代码。</li></ul></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-1.html">← 上一篇</a>
+    <a href="doc-haut-protocol-3.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

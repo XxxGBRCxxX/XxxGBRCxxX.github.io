@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>学习通：登录打通了 + 真实接口清单 · 全平台协议文档库</title>
+<meta name="description" content="学习通：登录打通了 + 真实接口清单">
+<meta property="og:title" content="学习通：登录打通了 + 真实接口清单 · 全平台协议文档库">
+<meta property="og:description" content="学习通：登录打通了 + 真实接口清单">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">8 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%99%BB%E5%BD%95%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%99%BB%E5%BD%95%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>学习通：登录打通了 + 真实接口清单</h1>
+<blockquote>2026-10-22 用真账号（<code>150**<strong>5824</code>）实测。</strong>全程只看，没签任何到。**</blockquote>
+<hr>
+<h2>一、登录：打通了</h2>
+<h3>1.1 加密方式（从 <code>fanya/login.js</code> 挖的）</h3>
+<pre><code>key = &quot;u2oh6Vu^HWe4_AES&quot;   // 16 字节 → AES-128
+iv  = key 本身              // IV 就是 key，不是另给一个
+mode = CBC, padding = PKCS7
+输出 = base64(ciphertext)</code></pre>
+<h3>1.2 一个坑：密码只加密一次，不是两次</h3>
+<p>前端有两个函数：</p>
+<pre><code>function loginByPhoneAndPwd() {
+    var pwd = $(&quot;#pwd&quot;).val();
+    pwd = encryptByAES(pwd, transferKey);   // ← 局部变量，没写回输入框
+    loginByPhoneAndPwdSubmit();
+}
+function loginByPhoneAndPwdSubmit() {
+    var pwd = $(&quot;#pwd&quot;).val();              // ← 重新取，拿到的是【明文】
+    pwd = encryptByAES(pwd, transferKey);   // 所以真正生效的只有这一次
+    phone = encryptByAES(phone, transferKey);
+}</code></pre>
+<p><strong>看代码会觉得加密了两遍，实际只有一遍。</strong> 我第一次按两遍走，服务端回「用户名或密码错误」——</p>
+<p>因为解出来的不是原密码。</p>
+<h3>1.3 能通的组合</h3>
+<div class="md-table"><table><thead><tr><th>组合</th><th>结果</th></tr></thead><tbody><tr><td><strong>密码 1 次 + 手机号加密</strong></td><td>★ <strong>成功</strong></td></tr><tr><td>密码 1 次 + 手机号明文</td><td>✗ 用户名或密码错误</td></tr><tr><td>全明文</td><td>✗ 用户名或密码错误</td></tr><tr><td>密码 2 次 + 手机号加密</td><td>✗ 用户名或密码错误</td></tr></tbody></table></div>
+<h3>1.4 登录请求</h3>
+<pre><code>POST https://passport2.chaoxing.com/fanyalogin
+Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+X-Requested-With: XMLHttpRequest
+Referer: https://passport2.chaoxing.com/login?fid=&amp;newversion=true&amp;refer=https%3A%2F%2Fi.chaoxing.com
+Cookie: &lt;登录页拿到的 JSESSIONID + route&gt;
+
+fid=-1
+uname=&lt;手机号加密&gt;
+password=&lt;密码加密一次&gt;
+refer=https%3A%2F%2Fi.chaoxing.com
+t=true
+forbidotherlogin=0
+_blank=
+doubleFactorLogin=0
+independentId=0
+independentNameId=0</code></pre>
+<p><strong>成功回包</strong>：<code>{&quot;status&quot;:true,&quot;msg2&quot;:&quot;...&quot;,&quot;url&quot;:&quot;...&quot;}</code></p>
+<p><strong>登录后 cookie</strong>：</p>
+<pre><code>fid=2237                 ← 学校 ID
+_uid=467410769           ← 用户 ID
+UID=467410769
+_d=1792666693713
+vc3=&lt;很长的一串&gt;          ← 这才是登录凭证
+uf=&lt;很长的一串&gt;
+JSESSIONID=...; route=...</code></pre>
+<p><strong>必须带 <code>vc3</code> + <code>_uid</code> + <code>fid</code></strong>，只带 JSESSIONID 不行。</p>
+<hr>
+<h2>二、这个账号是老师，不是学生</h2>
+<p><code>/mycourse/backclazzdata</code> 回的课程列表里，每门课都带 <strong><code>roletype: 3</code></strong> 和 <code>studentcount</code>（120、486、47…）。</p>
+<p><strong>角色代码推测</strong>：</p>
+<div class="md-table"><table><thead><tr><th>roletype</th><th>含义</th><th>依据</th></tr></thead><tbody><tr><td>3</td><td><strong>老师</strong></td><td>有学生数、能发签到</td></tr><tr><td>1 / 2</td><td>学生 / 助教</td><td>未验证</td></tr></tbody></table></div>
+<p><strong>这解释了上一轮那个疑惑</strong>：为什么 <code>/newsign/gotasksign</code> 回的是「发放签到」页面（签到码、签到范围、防作弊设置）——</p>
+<p>因为这个账号本来就能发签到。</p>
+<p><strong>对后续的影响</strong>：要验证「学生怎么查待签活动」，得换一个<strong>学生账号</strong>。老师账号看不到学生视角的接口。</p>
+<hr>
+<h2>三、能打通的接口（都是真 JSON）</h2>
+<h3>3.1 我的课程</h3>
+<pre><code>GET https://mooc1-api.chaoxing.com/mycourse/backclazzdata?fid=&lt;fid&gt;&amp;uid=&lt;uid&gt;
+Cookie: vc3=...; _uid=...; fid=...</code></pre>
+<p><strong>回包</strong>：</p>
+<pre><code>{
+  &quot;result&quot;: 1,
+  &quot;msg&quot;: &quot;获取成功&quot;,
+  &quot;channelList&quot;: [
+    {
+      &quot;cataName&quot;: &quot;课程&quot;,
+      &quot;cpi&quot;: 568085234,
+      &quot;key&quot;: 157650219,
+      &quot;content&quot;: {
+        &quot;name&quot;: &quot;生涯教育-0015&quot;,
+        &quot;id&quot;: 157650219,
+        &quot;chatid&quot;: &quot;328176355049474&quot;,
+        &quot;studentcount&quot;: 120,
+        &quot;roletype&quot;: 3,
+        &quot;beginDate&quot;: &quot;...&quot;,
+        &quot;endDate&quot;: &quot;2028-10-19 09:02&quot;,
+        &quot;course&quot;: { ... },
+        &quot;state&quot;: ...,
+        &quot;bbsid&quot;: ...
+      }
+    }
+  ],
+  &quot;hasMore&quot;: ...,
+  &quot;createcourse&quot;: ...,
+  &quot;teacherEndCourse&quot;: ...
+}</code></pre>
+<p><strong>实测</strong>：16 个 channel、31 门课、33 个 id。</p>
+<p><strong>取字段</strong>：</p>
+<ul><li>班级 id → <code>channelList[].content.id</code></li><li>班群会话 → <code>channelList[].content.chatid</code></li><li>课程名 → <code>channelList[].content.name</code></li><li>角色 → <code>channelList[].content.roletype</code></li></ul>
+<h3>3.2 活动列表</h3>
+<pre><code>GET https://mobilelearn.chaoxing.com/ppt/activeAPI/courseactivelist
+    ?fid=&lt;fid&gt;&amp;uid=&lt;uid&gt;&amp;courseId=&lt;课程&gt;&amp;classId=&lt;班级&gt;&amp;page=1&amp;pageSize=10</code></pre>
+<p><strong>回包</strong>（真 JSON）：</p>
+<pre><code>{
+  &quot;status&quot;: 1,
+  &quot;message&quot;: &quot;success&quot;,
+  &quot;data&quot;: [],
+  &quot;totalCount&quot;: 0,
+  &quot;underWayCount&quot;: 0,
+  &quot;finishCount&quot;: 0,
+  &quot;page&quot;: 1
+}</code></pre>
+<p><strong>这是学生端/老师端共用的活动列表接口</strong>，<code>underWayCount</code> 就是「进行中的签到数」。</p>
+<p><strong>实测时 <code>data</code> 是空的</strong> —— 当时没上课，正常。<code>status: 1</code> 说明接口通了、参数对了。</p>
+<hr>
+<h2>四、打不通的（照实记）</h2>
+<div class="md-table"><table><thead><tr><th>接口</th><th>回包</th><th>判断</th></tr></thead><tbody><tr><td><code>/v2/apis/active/activePanel</code></td><td>500 tengine</td><td>和瞎编路径一样，<strong>不能据此说它存在</strong></td></tr><tr><td><code>/v2/apis/user/info</code></td><td>500 tengine</td><td>同上</td></tr><tr><td><code>/newmobile/getCourses</code></td><td>500 tengine</td><td>同上</td></tr><tr><td><code>/v2/apis/space/courseList</code></td><td>500 tengine</td><td>同上</td></tr></tbody></table></div>
+<p><strong>500 tengine 是一个统一兜底页</strong>，不是「路径存在」的证据 —— 拿瞎编的路径当对照组验过。</p>
+<hr>
+<h2>五、下一步要做的</h2>
+<h3>5.1 换成学生账号验一遍</h3>
+<p>这个账号是老师，看不到学生视角。要验「学生查待签」得换号。</p>
+<h3>5.2 签到的完整流程还没走</h3>
+<p>现在是「能列出活动」，还差：</p>
+<ol><li>活动详情（<code>/ppt/taskAPI/getActiveDataV2?activeId=...</code>？没验）</li><li>提交签到（<code>/newsign/studentSign?rcode=...&amp;uid=...</code>？没验）</li><li><code>enc</code> 参数怎么算（<code>XxtCrypto.enc</code> 已实现，但没对过）</li></ol>
+<p><strong>这三步都得真签一次才知道。</strong></p>
+<h3>5.3 App 那边要改的</h3>
+<p><code>XxtApi.kt</code> 现在用的是老接口 + 猜测的字段。按上面这份实测应该改成：</p>
+<div class="md-table"><table><thead><tr><th>项</th><th>改成</th></tr></thead><tbody><tr><td>登录</td><td><code>POST /fanyalogin</code> + AES 加密（密码 1 次、手机号 1 次）</td></tr><tr><td>课程</td><td><code>GET /mycourse/backclazzdata</code></td></tr><tr><td>活动</td><td><code>GET /ppt/activeAPI/courseactivelist</code></td></tr><tr><td>cookie</td><td>必须带 <code>vc3</code> + <code>_uid</code> + <code>fid</code>，不能只带 JSESSIONID</td></tr></tbody></table></div>
+<hr>
+<h2>六、这条链路的可信度</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>证据</th></tr></thead><tbody><tr><td>登录能成功</td><td>★ <strong>实测拿到 cookie</strong></td></tr><tr><td>加密方式</td><td>从 min.js 里逐行读出来的，且<strong>四种组合试出唯一正确的那种</strong></td></tr><tr><td>课程接口</td><td>★ <strong>实测回真 JSON，16 个 channel</strong></td></tr><tr><td>活动接口</td><td>★ <strong>实测 <code>status:1</code>，只是当时没活动</strong></td></tr><tr><td>签到提交流程</td><td>✗ <strong>完全没验</strong></td></tr></tbody></table></div></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-6.html">← 上一篇</a>
+    <a href="doc-haut-protocol-8.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

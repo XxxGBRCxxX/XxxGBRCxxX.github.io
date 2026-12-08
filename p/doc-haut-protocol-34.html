@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>校园资讯协议 · 全平台协议文档库</title>
+<meta name="description" content="校园资讯协议">
+<meta property="og:title" content="校园资讯协议 · 全平台协议文档库">
+<meta property="og:description" content="校园资讯协议">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">35 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E6%8F%92%E4%BB%B6%E5%8D%8F%E8%AE%AE/05-%E6%A0%A1%E5%9B%AD%E8%B5%84%E8%AE%AF.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E6%8F%92%E4%BB%B6%E5%8D%8F%E8%AE%AE/05-%E6%A0%A1%E5%9B%AD%E8%B5%84%E8%AE%AF.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>校园资讯协议</h1>
+<blockquote>状态：✅ <strong>可用</strong></blockquote>
+<p>天气 + 校园新闻 + 教务处通知。</p>
+<hr>
+<h2>一、天气</h2>
+<h3>1.1 open-meteo（无需 key）</h3>
+<pre><code>https://api.open-meteo.com/v1/forecast
+    ?latitude=&lt;纬度&gt;&amp;longitude=&lt;经度&gt;
+    &amp;current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m
+    &amp;daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max
+    &amp;timezone=Asia%2FShanghai&amp;forecast_days=2</code></pre>
+<p><strong>不需要账号、不需要 key</strong> —— 这是选它的唯一理由。</p>
+<h3>1.2 坐标</h3>
+<div class="md-table"><table><thead><tr><th>校区</th><th>纬度</th><th>经度</th></tr></thead><tbody><tr><td>莲花街（主校区）</td><td>34.83</td><td>113.55</td></tr><tr><td>嵩山路</td><td>34.7205</td><td>113.5*</td></tr></tbody></table></div>
+<p><strong>两个校区各查一次，不合并</strong> —— 降水是局地的，合并成一句等于骗人。</p>
+<h3>1.3 天气码（WMO）</h3>
+<div class="md-table"><table><thead><tr><th>码</th><th>含义</th></tr></thead><tbody><tr><td>0</td><td>晴</td></tr><tr><td>1–3</td><td>晴间多云 / 多云 / 阴</td></tr><tr><td>45, 48</td><td>雾</td></tr><tr><td>51–57</td><td>毛毛雨</td></tr><tr><td>61–67</td><td>雨（小/中/大/冻雨）</td></tr><tr><td>71–77</td><td>雪</td></tr><tr><td>80–82</td><td>阵雨</td></tr><tr><td>85, 86</td><td>阵雪</td></tr><tr><td>95–99</td><td>雷暴</td></tr></tbody></table></div>
+<h3>1.4 失败分类</h3>
+<p><code>WeatherError</code> 带 <code>kind</code>：</p>
+<div class="md-table"><table><thead><tr><th><code>kind</code></th><th>含义</th><th>用户该做什么</th></tr></thead><tbody><tr><td><code>connect</code></td><td>连不上</td><td>过会儿重试</td></tr><tr><td><code>reject</code></td><td>对面拒绝（4xx）</td><td><strong>重试也没用</strong></td></tr><tr><td><code>notjson</code></td><td>回了网页</td><td>可能被 WAF 拦了</td></tr><tr><td><code>parse</code></td><td>字段读不懂</td><td>接口变了</td></tr></tbody></table></div>
+<p><strong>不能说成一句「网络错误」</strong> —— 「连不上」和「对面不认你」对用户是两件事。</p>
+<hr>
+<h2>二、新闻</h2>
+<h3>2.1 源</h3>
+<pre><code>https://www.haut.edu.cn/          学校官网首页
+https://jwc.haut.edu.cn/          教务处</code></pre>
+<p><strong>抓公开列表页，不登录、不带上任何 cookie。</strong></p>
+<h3>2.2 挑链接的规则</h3>
+<pre><code># 标题长度 ≥ 8
+# href 里带 &quot;info/&quot; 或 &quot;.htm&quot;</code></pre>
+<p>学校官网的新闻链接形如：</p>
+<pre><code>/info/1234/5678.htm</code></pre>
+<p><code>.htm</code> 结尾 + 路径里有 <code>info/</code>，这是最稳的特征。</p>
+<h3>2.3 标题里有脏东西</h3>
+<p><strong>官网把日期写在同一个 <code>&lt;a&gt;</code> 里</strong>：</p>
+<pre><code>&lt;a href=&quot;/info/1/2.htm&quot;&gt;学校承办工创赛河南选拔赛启动会&lt;span&gt;2026年10月21日&lt;/span&gt;&lt;/a&gt;</code></pre>
+<p>取 <code>innerText</code> 会把日期也带上。所以要剔：</p>
+<pre><code>_DATE_TAIL = (
+    r&quot;\s*\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?\s*$&quot;,
+    r&quot;\s*\d{4}-\d{2}-\d{2}\s*$&quot;,
+    r&quot;\s*\d{1,2}-\d{1,2}\s*$&quot;,
+    r&quot;\s*\d{4}年\s*$&quot;,
+)</code></pre>
+<p><strong>剔完还剩 ≥6 个字才剔</strong> —— 万一真有个标题叫「2026年10月21日」，</p>
+<p>剔完就空了。</p>
+<h3>2.4 还有零宽字符</h3>
+<p>标题末尾常混 <code>\u200b</code>（零宽空格）、<code>\ufeff</code>（BOM）。</p>
+<p><strong>它们不在 <code>\x00-\x1f</code> 范围里</strong>，所以要单独清：</p>
+<pre><code>for ch in (&quot;\u200b&quot;, &quot;\u200c&quot;, &quot;\u200d&quot;, &quot;\u200e&quot;, &quot;\u200f&quot;, &quot;\u2060&quot;, &quot;\ufeff&quot;):
+    s = s.replace(ch, &quot;&quot;)
+s = s.replace(&quot;\u00a0&quot;, &quot; &quot;).replace(&quot;\u3000&quot;, &quot; &quot;)</code></pre>
+<p>不清的后果：PIL 画出来是 <code>☒</code>（缺字方块）。</p>
+<hr>
+<h2>三、每日推送</h2>
+<h3>3.1 两条消息</h3>
+<p><strong>天气一张图 + 新闻一张图</strong>，不是一条长文字。</p>
+<p>拆开的好处：</p>
+<ul><li>天气挂了新闻照发（各自 <code>try</code>，互不牵连）</li><li>两条都能单独转发</li></ul>
+<h3>3.2 定时</h3>
+<pre><code>async def _daily_loop(self):
+    while True:
+        await asyncio.sleep(20)          # 20 秒看一眼钟
+        if (now.hour, now.minute) != self._push_at:
+            continue
+        if self._pushed_day == today:    # 同一天只推一次
+            continue
+        self._pushed_day = today         # **先记上再推**
+        ...</code></pre>
+<p><strong>先记上再推</strong>：即使推失败，也不在同一分钟里反复重推。</p>
+<h3>3.3 目标</h3>
+<p>配置里手填 <code>daily_push_targets</code>（umo 格式），<strong>或者</strong>用</p>
+<p><code>/推送 这里</code> 让 bot 自己记 —— 存 <code>push_targets.json</code>。</p>
+<p>两者<strong>合并</strong>使用。</p>
+<h3>3.4 节日</h3>
+<p><code>FIXED_DAYS</code>（公历固定节日）+ <code>LUNAR_APPROX</code>（农历节日按实际公历日期列表）。</p>
+<p><strong>农历节日不写公式</strong> —— 春节/端午/中秋的公历日期每年变，硬算会错。</p>
+<p>内置表只放近几年，过期就查不到，<strong>不猜</strong>。</p>
+<hr>
+<h2>四、代码</h2>
+<div class="md-table"><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>astrbot_plugin_haut_campus/main.py</code></td><td>抓取 + 推送循环 + <code>/推送</code> 命令</td></tr><tr><td><code>push_card.py</code></td><td>天气卡 + 新闻卡渲染</td></tr></tbody></table></div>
+<h3>渲染的两个坑</h3>
+<p><strong>① 必须指定 <code>layout_engine=ImageFont.Layout.BASIC</code></strong></p>
+<p>服务器上的 Pillow 编译时带了 Raqm（复杂文字排版引擎），</p>
+<p>中英混排 + 全角标点时 <code>raqm_layout()</code> 会直接失败。</p>
+<pre><code>ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.BASIC)</code></pre>
+<p><strong>② 不能用 <code>draw.textsize()</code></strong></p>
+<p>PIL 10.0 删了这个 API。用 <code>textlength()</code>：</p>
+<pre><code>def _tw(draw, text, font):
+    try:
+        return int(draw.textlength(s, font=font))
+    except Exception:
+        pass
+    try:
+        return int(draw.textbbox((0, 0), s, font=font)[2])
+    except Exception:
+        pass
+    try:
+        return int(draw.textsize(s, font=font)[0])   # 老 PIL
+    except Exception:
+        return 0                                      # 兜底不抛</code></pre>
+<p><strong>兜底最后一层必须返回默认值</strong>，不能是「再调一个可能崩溃的 API」。</p></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-33.html">← 上一篇</a>
+    <a href="doc-haut-protocol-35.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

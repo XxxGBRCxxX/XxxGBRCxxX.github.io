@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>狐友 App 协议（330000） · 全平台协议文档库</title>
+<meta name="description" content="狐友 App 协议（330000）">
+<meta property="og:title" content="狐友 App 协议（330000） · 全平台协议文档库">
+<meta property="og:description" content="狐友 App 协议（330000）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">23 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/01-%E7%8B%90%E5%8F%8B.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/01-%E7%8B%90%E5%8F%8B.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>狐友 App 协议（330000）</h1>
+<blockquote>验证状态：✅ 签名/圈子/评论/上传/用户资料均已实测；⚪ 搜索、举报接口未打通（见 08）。</blockquote>
+<h2>1. 基础</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>App 主域</td><td><code>https://cs-ol.sns.sohu.com</code>（读接口）</td></tr><tr><td>上传域</td><td><code>https://cs-ol.sns.sohu.com</code>（<code>/330000/v5/upload/uploadFromFeed</code>）</td></tr><tr><td>appid</td><td><code>330000</code></td></tr><tr><td>app_key_vs</td><td><code>6.23.1</code></td></tr><tr><td>p-appid</td><td><code>110502</code></td></tr><tr><td>签名盐</td><td><code>1m0960g2530s03t3</code></td></tr></tbody></table></div>
+<h2>2. 签名（读接口）</h2>
+<pre><code>签名集合 = 业务参数 + S-PID(userId) + S-PPID(pas***@sohu.com) + S-CID(cid/gid)
+str = 按 key 升序，逐个 &quot;k=v&quot; 直接拼接（无分隔符）
+sig = md5(str + &quot;1m0960g2530s03t3&quot;)</code></pre>
+<ul><li><strong>参数全部放 query</strong>；POST 的 body 留空（body 不参与签名）；</li><li>每次请求都带 <code>appid</code>、<code>app_key_vs</code>、<code>flyer=毫秒时间戳</code>、<code>log_user_id</code>；</li><li><code>udid</code> <strong>进程内固定</strong>，每次换会被风控当成&quot;串设备&quot;。</li></ul>
+<p>实现参考：<code>10-huyou-deepseek/nodejs/src/sign.js</code>（与 Python 版口径一致）。</p>
+<h2>3. 必备请求头</h2>
+<pre><code>real_ip / rip: 10.0.2.15
+s-avs / s-vs: 6.23.1
+s-cid: &lt;cid&gt;            gid: &lt;gid&gt;
+s-nw: wifi
+user-agent: Dalvik/2.1.0 (Linux; U; Android 12; 24031PN0DC Build/1a71c37.0)
+p-appid: 110502
+s-dv: 24031PN0DC   s-sd: 273   s-vd: Xiaomi
+s-hw: 1092*1920    s-os: 12    s-push: xiaomi
+udid: &lt;固定值&gt;
+token: &lt;登录后 token&gt;   s-pid: &lt;userId&gt;   s-ppid: &lt;pas***@sohu.com&gt;</code></pre>
+<h2>4. 登录</h2>
+<div class="md-table"><table><thead><tr><th>接口</th><th>方法</th><th>关键参数</th><th>说明</th><th>状态</th></tr></thead><tbody><tr><td><code>/user/mobile/login/v20</code></td><td>POST</td><td><code>mobile</code>,<code>password</code>（加密后的串）</td><td>账号密码登录</td><td>🟡</td></tr><tr><td><code>/v8/login/mobile</code></td><td>POST</td><td><code>mobile</code>,<code>code</code></td><td>短信验证码登录</td><td>🟡</td></tr><tr><td><code>/v8/login/sms/send</code></td><td>POST</td><td><code>mobile</code></td><td>发短信验证码</td><td>🟡</td></tr><tr><td><code>/v8/login/qrcode/create</code></td><td>GET</td><td>—</td><td>扫码登录：创建二维码</td><td>🟡</td></tr><tr><td><code>/passportapi/polling/apptkbyhy</code></td><td>GET</td><td><code>qrId</code></td><td>扫码轮询</td><td>🟡</td></tr><tr><td><code>/sapi/login/pwd</code></td><td>POST</td><td><code>account</code>,<code>password</code></td><td>搜狐 passport 密码登录</td><td>🟡</td></tr><tr><td><code>/sapi/mobile/sendcode</code></td><td>POST</td><td><code>mobile</code></td><td>passport 发码</td><td>🟡</td></tr><tr><td><code>/sapi/login/mcode</code></td><td>POST</td><td><code>mobile</code>,<code>code</code></td><td>passport 验证码登录</td><td>🟡</td></tr></tbody></table></div>
+<p>登录成功后需要保存：<code>token</code>、<code>userId</code>、<code>passportId</code>、<code>cid</code>、<code>gid</code>、<code>udid</code>。</p>
+<h2>5. 圈子 / 帖子</h2>
+<div class="md-table"><table><thead><tr><th>接口</th><th>方法</th><th>关键参数</th><th>回包要点</th><th>状态</th></tr></thead><tbody><tr><td><code>/v8/circle/feed/list</code></td><td>GET</td><td><code>circle_id</code>(或 <code>gid</code>)、<code>count</code>、<code>score</code>、<code>listType</code></td><td><code>data.list[].sourceFeed</code>：feedId、userId、userName、content、<code>picFeed.pics[]</code>（tp/bp/rp）、<code>score</code>（<strong>发布时间，毫秒</strong>）、exposureCount、commentCount</td><td>✅</td></tr><tr><td><code>/v7/feeds/show</code></td><td>GET</td><td><code>feed_id</code></td><td>单帖详情（同上字段）</td><td>✅</td></tr><tr><td><code>/330000/v7/feeds/text</code></td><td>POST</td><td><code>content</code>、<code>circle_id</code></td><td>发文字帖</td><td>🟡</td></tr><tr><td><code>/330000/v7/feeds/dynamic</code></td><td>POST</td><td><code>content</code>、<code>dynamic_pic</code></td><td>发图文帖</td><td>🟡</td></tr><tr><td><code>/330000/v6/feeds/delete</code></td><td>POST</td><td><code>feed_id</code></td><td>删自己的帖</td><td>🟡</td></tr><tr><td><code>/330000/v7/up/profile/feed</code></td><td>GET</td><td><code>profile_user_id</code>、<code>page</code></td><td>某人主页帖子列表</td><td>✅</td></tr></tbody></table></div>
+<h2>6. 评论</h2>
+<div class="md-table"><table><thead><tr><th>接口</th><th>方法</th><th>关键参数</th><th>说明</th><th>状态</th></tr></thead><tbody><tr><td><code>/v8/comment/list</code></td><td>GET</td><td><code>feed_id</code>、<code>count</code>、<code>score</code></td><td>评论列表</td><td>✅</td></tr><tr><td><code>/v8/comment/text</code></td><td>POST</td><td><code>feed_id</code>、<code>content</code></td><td>发文字评论</td><td>🟡</td></tr><tr><td><code>/v8/comment/pic</code></td><td>POST</td><td><code>feed_id</code>、<code>file_metas</code></td><td>发图片评论（见下）</td><td>✅</td></tr><tr><td><code>/v8/comment/replylist</code></td><td>GET</td><td><code>comment_id</code></td><td>回复列表</td><td>🟡</td></tr><tr><td><code>/330000/v6/feeds/comment/remove</code></td><td>POST</td><td><code>comment_id</code></td><td>删自己的评论</td><td>🟡</td></tr></tbody></table></div>
+<h2>7. 图片上传（最容易踩坑）</h2>
+<pre><code>POST /330000/v5/upload/uploadFromFeed
+Content-Type: multipart/form-data
+字段：file=@xxx.jpg
+      file_metas={&quot;width&quot;:W,&quot;height&quot;:H,&quot;size&quot;:N}   ← 必须带，否则回 100000 但 data 为空
+      dynamic_pic=[{&quot;p&quot;: &quot;&lt;文件名&gt;&quot;, &quot;w&quot;: W, &quot;h&quot;: H, &quot;f&quot;: &quot;1&quot;}]</code></pre>
+<p>判断成功的标准不是 <code>status==100000</code>，而是 <strong><code>data.keys</code> / <code>data.files</code> 里有值</strong>；只有 <code>data:{}</code> 说明传了个空图（会报 <code>300009 only 1 subschema matches</code>）。</p>
+<h2>8. 用户</h2>
+<div class="md-table"><table><thead><tr><th>接口</th><th>方法</th><th>关键参数</th><th>说明</th><th>状态</th></tr></thead><tbody><tr><td><code>/330000/v8/userapi/user/show</code></td><td>GET</td><td><code>profile_user_id</code></td><td>资料：userId/userName/avatar/avatarHd/description/sourceRegion/tagList/userExTag/registrationTime/visitorCount/followCount/followerCount</td><td>✅</td></tr><tr><td><code>/330000/v6/user_relations/follow/increment</code></td><td>POST</td><td><code>target_user_id</code></td><td>关注</td><td>🟡</td></tr><tr><td><code>/330000/v6/user_relations/create</code></td><td>POST</td><td><code>target_user_id</code></td><td>建立关系（互关）</td><td>🟡</td></tr><tr><td><code>/user/msg/list/v21</code></td><td>GET</td><td><code>page</code>、<code>count</code></td><td>消息列表</td><td>🟡</td></tr></tbody></table></div>
+<h2>9. 搜索 / 举报（未打通）</h2>
+<div class="md-table"><table><thead><tr><th>接口</th><th>结果</th></tr></thead><tbody><tr><td><code>/v8/search/user</code>、<code>/v8/search/all</code></td><td>带 token 签名回 <code>200002</code>（参数名未猜对）</td></tr><tr><td>举报类（<code>/v8/report/*</code>、<code>/v8/feed/report</code> 等）</td><td>一律 <code>200002 Request api not found</code></td></tr></tbody></table></div>
+<p>结论：<strong>按昵称搜索</strong>目前靠&quot;扫自己+圈子作者+评论者&quot;兜底；<strong>举报</strong>没有可用接口，插件里已改为如实提示（不假装成功）。</p>
+<h2>10. 时间与字段坑</h2>
+<ul><li>帖子发布时间在 <strong><code>feed.score</code>（毫秒时间戳）</strong>，<code>feed.at</code> 是空数组；</li><li>图片在 <code>picFeed.pics[]</code>，取 <code>bp</code>（大图）或 <code>tp</code>（缩略）；<strong>头像在 <code>avatar/avatarHd</code>，不要当帖子图</strong>；</li><li>同一条帖子可能在不同页重复出现，按 <code>feedId</code> 去重。</li></ul></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-21.html">← 上一篇</a>
+    <a href="doc-haut-protocol-23.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

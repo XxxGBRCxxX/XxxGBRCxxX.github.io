@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>聚合英语 · YG</title>
-<meta name="description" content="把背单词、查词、跟读、错题回顾和影音书单塞进一个单页 HTML 的英语自学工具。收录 8576 条分级词条，可按词性、学段与使用场景三叠加筛词并实时计数；词表、语法、谚语、作文素材、笔记与 PDF、拍照识别英文、学习报告都在同一页切换。不注册、无后端，词库一次下完就从浏览器缓存里读，目前在个人站点以 PWA 形式运行。">
-<meta property="og:title" content="聚合英语 · YG">
-<meta property="og:description" content="把背单词、查词、跟读、错题回顾和影音书单塞进一个单页 HTML 的英语自学工具。收录 8576 条分级词条，可按词性、学段与使用场景三叠加筛词并实时计数；词表、语法、谚语、作文素材、笔记与 PDF、拍照识别英文、学习报告都在同一页切换。不注册、无后端，词库一次下完就从浏览器缓存里读，目前在个人站点以 PWA 形式运行。">
+<title>聚合英语 · XxxGBRCxxX</title>
+<meta name="description" content="把背单词、查词、跟读、错题、笔记打印与影音书单压进一个单页 HTML 的英语自学工具。六学段共 9791 词，可叠加词性、学段、场景三类筛选；七种题型自由排成每日流程，错题与收藏进 SM-2 间隔重复；另有谚语 810 条、构词法 1911 条、语法 28 讲、作文素材与 A4 笔记打印。拍照识别走浏览器本地 OCR，数据全存 localStorage，不注册也无后端，可装成 PWA 离线使用。">
+<meta property="og:title" content="聚合英语 · XxxGBRCxxX">
+<meta property="og:description" content="把背单词、查词、跟读、错题、笔记打印与影音书单压进一个单页 HTML 的英语自学工具。六学段共 9791 词，可叠加词性、学段、场景三类筛选；七种题型自由排成每日流程，错题与收藏进 SM-2 间隔重复；另有谚语 810 条、构词法 1911 条、语法 28 讲、作文素材与 A4 笔记打印。拍照识别走浏览器本地 OCR，数据全存 localStorage，不注册也无后端，可装成 PWA 离线使用。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
     <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
     <a href="../index.html#qq">交流群</a>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -27,14 +28,17 @@
     <div class="dh-grid">
       <div>
         <h1>聚合英语</h1>
-        <p class="lede">8576 词条的一站式英语自学页，断网也能背</p>
+        <p class="lede">单文件英语自学页，9791 词离线可背</p>
         <div class="meta-list">
           <span class="pill brand">成品应用</span>
+          
           <span class="pill">Web</span><span class="pill">PWA</span>
-          <span class="pill">原生 JavaScript</span><span class="pill">HTML/CSS</span><span class="pill">Tesseract.js</span><span class="pill">Service Worker</span><span class="pill">localStorage</span>
+          <span class="pill">原生 JavaScript</span><span class="pill">HTML/CSS</span><span class="pill">Tesseract.js 5.1.1</span><span class="pill">Service Worker（PWA）</span><span class="pill">localStorage</span><span class="pill">Web Speech API</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/english-aggregator" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/english-aggregator/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          <a class="btn btn-ghost" href="http://www.littlegbrc.cn" target="_blank" rel="noopener">在线用一下 ↗</a>
           <a class="btn btn-ghost" href="#shots">看界面截图</a>
         </div>
       </div>
@@ -45,23 +49,117 @@
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">把背单词、查词、跟读、错题回顾和影音书单塞进一个单页 HTML 的英语自学工具。收录 8576 条分级词条，可按词性、学段与使用场景三叠加筛词并实时计数；词表、语法、谚语、作文素材、笔记与 PDF、拍照识别英文、学习报告都在同一页切换。不注册、无后端，词库一次下完就从浏览器缓存里读，目前在个人站点以 PWA 形式运行。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">把背单词、查词、跟读、错题、笔记打印与影音书单压进一个单页 HTML 的英语自学工具。六学段共 9791 词，可叠加词性、学段、场景三类筛选；七种题型自由排成每日流程，错题与收藏进 SM-2 间隔重复；另有谚语 810 条、构词法 1911 条、语法 28 讲、作文素材与 A4 笔记打印。拍照识别走浏览器本地 OCR，数据全存 localStorage，不注册也无后端，可装成 PWA 离线使用。</p>
       <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：主体功能齐、已上线个人站点，词库与截图材料齐备；不足是跟读依赖浏览器语音识别、影视只做平台跳转不提供播放、拍照识别首次需联网下引擎，跨设备同步也没做。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，逐条对应源码里的实现</p>
-    <div class="feature-grid">
-      <div class="feature"><h4>分级词库与多维筛词</h4><p>8576 条词条按小学、初中、高中、四级、六级、考研分级，可叠加词性、学段、使用场景三类筛选，实时显示命中数量，筛完直接进学习或自测。</p></div>
-      <div class="feature"><h4>词条精读与构词法</h4><p>每个词给音标、词性释义、例句与翻译、近反义词、词根词缀、比较级与动词变形，词根词缀还能拆开对着构词法页面看。</p></div>
-      <div class="feature"><h4>跟读打分与错题本</h4><p>按住发音键跟读，松手交给浏览器语音识别；错题本自动去重并记下错了几次，可以按错误次数抽词重新判分。</p></div>
-      <div class="feature"><h4>影视与书单直达</h4><p>内置 212 部影视与 199 本书条目，点开跳到 B 站、腾讯视频、豆瓣读书等平台的搜索页，页内不做播放也不存片源。</p></div>
-      <div class="feature"><h4>笔记模式与 PDF</h4><p>提供横线、方格、空白三种纸面，可打字可涂写，打印或存成 PDF 走浏览器打印，笔记与词表导出共用这一套版式。</p></div>
-      <div class="feature"><h4>拍照识别英文</h4><p>拍一段英文交给 Tesseract.js 在本地做 OCR，结果分原文与词库纠错两栏，认不准的词能手动补音标词义并收进我的词库。</p></div>
-      <div class="feature"><h4>学习报告与打卡</h4><p>记录每日打卡、学习时长与掌握情况，按天按周出报告；收藏本、学习日程、词库管理与分类管理都收在这一块。</p></div>
-      <div class="feature"><h4>闯关与人格测试</h4><p>学习日程化成正六边形关卡，通关拿铜、银、金三档勋章；另有 ENTI 六维人格测试，答完出雷达图并可导出图片。</p></div>
+    <p class="sub">共 50 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">词库<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>六学段分级词库</h4><p>小学、初中、高中、四级、六级、考研六套词库共 9791 词，每词一条例句；可多选做并集，也能只背一套，切学段后学习、复习与选词器同步跟着换。</p></div>
+        <div class="feature"><h4>词性·学段·场景三筛</h4><p>选词处叠加词性、学习阶段、使用场景三类筛选，筛选条下实时显示当前来源筛出多少词，也能一键重置；搜索框直接打「职场」「饮食」这类中文场景名同样能筛。</p></div>
+        <div class="feature"><h4>词条精读弹窗</h4><p>点任意单词弹出完整词条：音标、词性释义、例句与译文、近义反义、词根词缀、动词变化与单复数；可收藏、加错题本，例句也能单独收藏。</p></div>
+        <div class="feature"><h4>变形词一键回原形</h4><p>动词变化表的过去式与过去分词、比较级表的原级、单复数表的复数都做成可点链接，点开就是该词原形完整词条，不用退回搜索重查一遍。</p></div>
+        <div class="feature"><h4>自建词库导入导出</h4><p>在词库管理里按标准 JSON 导入自编词表，与内置词库并集后一起参与学习与筛词；也能把自建库导出成同格式备份，换设备时带上就能续用。</p></div>
+        <div class="feature"><h4>词典页 A–Z 索引</h4><p>全部词条按首字母 A–Z 分栏，可按全学会、未学、答错、答对状态与常考学段二次筛选，也能按答错次数排序，每页 80 条翻页查词。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">学习<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>七种题型自由组流程</h4><p>朗读认知、中译英、英译中、听音选词、拼写、句子选词、跟读七种题型，在设置里上移下移增删，排成自己的每日流程，默认五步。</p></div>
+        <div class="feature"><h4>每日词量与继续上次</h4><p>首页选 10、20、50、100、全部或自定义词量后开练；中途刷新或关掉浏览器再回来，会接着上次的词、步骤与顺序走，不换词也不从头来。</p></div>
+        <div class="feature"><h4>跟读训练按住判定</h4><p>先自动朗读 0–3 遍示范，按住按钮开始录音、松手才判定，用浏览器语音识别比对发音；没听清会提示按住再说一次，不会没按就自动提交。</p></div>
+        <div class="feature"><h4>倒计时限时作答</h4><p>可给每题加 10、15、20、30、45 秒倒计时，超时按答错记；限时模式下时长再压 25%，用来练反应速度，关掉就回到不催人的节奏。</p></div>
+        <div class="feature"><h4>朗读口音与语速</h4><p>答题、识词页与其它页的自动朗读分别开关，口音切美音或英音，语速五档 0.7–1.5；点任意卡片上的喇叭也能单独朗读该词或例句。</p></div>
+        <div class="feature"><h4>阶段完成状态</h4><p>学习页显示每轮流程走到第几步、哪些模块已完成，设置里可关掉这块提示；配合日程能看到今天还剩多少词没练，避免练一半断掉。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">复习<span>7</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>复习池与到期提醒</h4><p>复习页可从已学词、错题本、收藏本取词，也可随机抽词；按间隔重复算出今天该复习哪些，顶部提示今天到期几条、已学多少。</p></div>
+        <div class="feature"><h4>SM-2 间隔重复</h4><p>每个词记下难度因子、间隔、连对次数与遗忘次数，答对按 1 天、6 天、间隔乘因子递增，答错归零重来，到期时间精确到天。</p></div>
+        <div class="feature"><h4>错题本按模块累计</h4><p>同一个词在不同题型答错会分别累计，条目下列出答错模块胶囊、各错几次与最近一次的答案对比，可只抽错题重练或按错误次数排序。</p></div>
+        <div class="feature"><h4>小短文填词练习</h4><p>内置短篇文段按句拆开逐句填空，填完能全文朗读、点高亮词看详情；练的是词在上下文里的搭配，不是孤立的词义对照。</p></div>
+        <div class="feature"><h4>语法填空考试</h4><p>按语法专题出填空卷，答完立即交卷并逐题回顾对错与讲解，可重考；这一轮成绩会并入学习报告的分模块正确率统计。</p></div>
+        <div class="feature"><h4>完型填空考试</h4><p>从词库例句里挖空生成完型题，四个选项按句子里真实的词形出，含变形形式；交卷后逐题回看原句与正确项。</p></div>
+        <div class="feature"><h4>听写模式</h4><p>听发音写单词，可设朗读英文或中文、念 1 到 3 遍、间隔 0.5–3 秒；结束给分数与正确率，能一键再听写一遍。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">语言<span>8</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>同义反义总览</h4><p>按学段列出 1287 组近义与 1136 组反义词，点任一组展开全组词，组内词可点开详情，适合成组记词和替换表达练习。</p></div>
+        <div class="feature"><h4>谚语库</h4><p>收录 810 条谚语，按 19 个主题与学段分类，可搜索、朗读与收藏；中英对照，用来攒作文开头结尾与口语表达。</p></div>
+        <div class="feature"><h4>不规则动词表</h4><p>414 个不规则动词按学段分组，列原形、过去式、过去分词与中文，任一变形式都能搜；表里变形可点开原形词条看完整释义。</p></div>
+        <div class="feature"><h4>比较级最高级表</h4><p>2075 个形容词与副词的比较级、最高级按学段分表，标出规则变化与特殊变化，支持按原级或变形搜索，写句子时随手查。</p></div>
+        <div class="feature"><h4>单复数专页</h4><p>只收 315 条特殊变化，不含老实加 -s 的词；分不规则、同形、f 变 ves、o 加 es 等八类，可按类型胶囊、学段与搜索筛选。</p></div>
+        <div class="feature"><h4>构词法词根词缀</h4><p>1911 条词根、前缀、后缀分三块折叠展示，按词根匹配出同根词族，并给每条的含义与例词，遇生词能靠拆词猜义。</p></div>
+        <div class="feature"><h4>语法专题 28 讲</h4><p>28 个专题每讲分讲解、例句、例题、练习四页，页内可跳不规则动词表、同义反义与词典，讲解与当堂练习连在一起。</p></div>
+        <div class="feature"><h4>作文素材库</h4><p>465 条好句、196 个句式模板、244 个高级替换词与 13 篇作文模板，按二级分类与搜索筛选，句子能一键剪贴进错题本里。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">笔记与导出<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>笔记模式</h4><p>按学段、错题本或收藏本选词生成 A4 或笔记本页面，选横线、方格、空白纸面，调字号行距与颜色，手机单页、电脑双页翻看并可打印。</p></div>
+        <div class="feature"><h4>单词积木排版</h4><p>笔记里的词做成积木可拖拽排序，手机端点一下弹上移、下移、左移、右移、移出菜单，排版满意后再生成打印页或存成 PDF。</p></div>
+        <div class="feature"><h4>自测表与记忆卡片</h4><p>两种导出：左右两栏自测表与可裁剪记忆卡片，可选方向、范围并集、层级与词数，先预览再生成打印页，打印时另存为 PDF。</p></div>
+        <div class="feature"><h4>分享配置包</h4><p>把偏好、自建词库、错题、收藏、打卡、报告、观后感、日程、学习痕迹九类勾选打包成 ZIP，含说明与两份 JSON，换设备导入即可续上。</p></div>
+        <div class="feature"><h4>全量数据备份</h4><p>设置页一键把整份浏览器本地数据导出成 JSON，也能原样导入还原；另有清空本轮与清空全部两档，导入会覆盖本机现有记录。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">打卡与报告<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>每日打卡与热力图</h4><p>记下每天词数、答题量、正确率与学习时长，月历按 10、30、60 词三档着色，显示连续、最长与累计天数，可生成分享长图。</p></div>
+        <div class="feature"><h4>学习报告评级</h4><p>按准确率权重（默认七成）加速度分算综合分，再分 S 到 D 五档；权重、分档线与每题时长基准都能在设置里自己调。</p></div>
+        <div class="feature"><h4>分模块正确率</h4><p>每轮练习分别记下每个题型答对几题，报告单列各模块正确率卡并点出最强与最弱项，单条记录详情里也能看这一轮的分模块成绩。</p></div>
+        <div class="feature"><h4>学习日程与闯关</h4><p>同一份计划两种看法：日程表排每周目标与休息日、看未来 14 天；闯关模式切成正六边形关卡，按正确率给星、过线解锁下一关。</p></div>
+        <div class="feature"><h4>勋章体系</h4><p>六个勋章家族各分铜、银、金三档，按累计词量、一击必中次数、连续天数等条件点亮，已得与未得可筛选查看，进度用百分比条标。</p></div>
+        <div class="feature"><h4>ENTI 英语人格测试</h4><p>12 道情景题从表达欲、观察力、共情力等六维算分，得出 7 种英语人格之一；结果给雷达图、六维百分比与三条优势三条建议，可导长图。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">娱乐<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>四个单词小游戏</h4><p>Bingo 5×5 抽词连线、老虎机抽 1 到 10 个词、末字母接龙、听音四选一；只作放松，明确不计入学习记录、不进口袋与报告。</p></div>
+        <div class="feature"><h4>影视库与文学库</h4><p>212 部影视与 199 本书按类型、年代、难度分级筛选分页；详情可收藏、写观后感，一键跳对应平台搜索，站内不存片源也不做播放。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">录入<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>文本标注</h4><p>粘贴、拖入文件或语音输入英文，统计词数与段落，给词库内单词加蓝线、库外词标红，未收录词可一键填释义收进自建词库。</p></div>
+        <div class="feature"><h4>拍照识别英文</h4><p>拍照或选图后框选识别范围，用 Tesseract.js 在本机识别，结果分原始与词库纠错两栏对照，可一键送去标注；首次需联网下引擎。</p></div>
+        <div class="feature"><h4>识别记录</h4><p>每次标注与拍照识别都自动留一条带缩略图的记录，最多保留 100 条且只存在本机，可看原始与纠错对照、单条删除或一键清空。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">检索与导航<span>7</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>全站搜索</h4><p>Ctrl 或 Cmd 加 K 打开搜索面板，一次搜单词、谚语、语法、构词、影视、文学、作文素材与页面，按类分组各取前 24 条并直接跳转。</p></div>
+        <div class="feature"><h4>分类管理</h4><p>侧边栏五个分组可改名、增删与排序，功能条目能移进移出分组，改乱了可一键恢复成内置分组，手机主页磁贴跟着重排。</p></div>
+        <div class="feature"><h4>手机小方块主页</h4><p>手机端底部只留主页、我的、设置、词库管理、关于五格，其余功能做成按分组的方形磁贴并带错题与收藏角标，可随时切回经典底栏。</p></div>
+        <div class="feature"><h4>外观与偏好设置</h4><p>八套主题色、夜间与自动夜间时段、四档字号、五种背景、页面缩放、答题反馈朗读、选择题模式与中文近义判分都收在设置里。</p></div>
+        <div class="feature"><h4>PWA 安装与离线</h4><p>带 manifest 与 Service Worker，手机可添加到主屏、电脑可装成独立窗口；首页显示加载进度，装好后离线照常查词做题写笔记。</p></div>
+        <div class="feature"><h4>单词选择器</h4><p>学习、复习、笔记三处共用一套选词器：按来源挑、搜索、单击增删、起点终点框选、随机选 N 个，并实时显示已选数量。</p></div>
+        <div class="feature"><h4>个人面板</h4><p>我的页汇总今日正确率、累计词数、今日评价、近两天日程与打卡摘要，一眼看到今天该练什么、练得怎么样，再进具体页面。</p></div>
+      </div>
     </div>
   </section>
 
@@ -85,28 +183,34 @@
     <h2>技术细节</h2>
     <p class="sub">技术栈、参考项目与引用资源</p>
     <div class="two-col">
-      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">原生 JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Tesseract.js</span><span class="tag">Service Worker</span><span class="tag">localStorage</span></div>
-        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">人定页面结构、内容口径与筛词规则，AI 逐屏写 HTML/CSS/JS，人核对词条数据、跑无头截图走查、改文案；单文件结构让改动可整页预览再回滚。</p>
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">原生 JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Tesseract.js 5.1.1</span><span class="tag">Service Worker（PWA）</span><span class="tag">localStorage</span><span class="tag">Web Speech API</span></div>
+        <p class="tech-arch">全部功能压在一个 1MB 的 index.html 里：样式、界面模板、状态与逻辑依次排开，主脚本挂在 text/plain 容器中由启动器注入执行；词库数据在 vocal.js 与五个 bank_ext 扩展库，读入后合成全站词索引。进度、错题、收藏、笔记、打卡、报告一律存 localStorage，没有账号也没有后端，双击文件或静态托管都能跑；Service Worker 负责离线缓存与安装。</p>
+        <ul class="tech-notes"><li>启动器用 fetch 读自身再 document.write 注入主脚本，所以本地双击也能跑，只是没有加载百分比。</li><li>间隔重复抽成一层独立纯函数：难度因子、间隔与到期时间只按记录推导，判定质量时把答题时长也算进去，另有断言脚本脱离界面验它。</li><li>分享配置包的 ZIP 由自研 zipMake 在浏览器里拼字节并现算 CRC32 表，只做 store 不做压缩，任何解压工具都能读。</li><li>词库支持多选并集：启用多个学段时把各自的词表合并去重成一份索引，老存档里只记单个学段的字段仍按第一项兼容读取。</li><li>拍照识别按需懒加载 CDN 上的引擎与英文模型，认出的词再用内置词库做 OCR 混淆纠正，合法变形与库外词保持原样，图片不出本机。</li><li>界面靠一个 render 总分发函数按视图名渲染，切换页面整体重绘，页内操作只重画当前分块，所以长列表里勾词不会把人甩回顶部。</li></ul>
       </div>
-      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" target="_blank" rel="noopener">Tesseract.js（浏览器端 OCR 引擎，按 CDN 引入）</a></li></ul></div>
-      <div class="panel"><h3>引用的资源与服务</h3><ul><li>Tesseract.js CDN：https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js（首次拍照识别需联网下引擎，约十几 MB，照片本身不上传）</li><li>Web Speech API：跟读用浏览器自带语音识别，不建自建服务，Safari 支持弱于 Chrome/Edge</li><li>manifest.webmanifest + sw.js：整站可安装、可离线，图标 icon-192/icon-512</li><li>平台直达链接：B 站 / 腾讯视频 / 爱奇艺 / 优酷 / 芒果 TV 搜索页，豆瓣读书 / 微信读书 / 京东 / 当当搜索页</li><li>数据存储：localStorage 存词表、笔记、打卡、报告与收藏</li><li>反馈入口：littlegbrc.cn（页面底部与宣传图二维码）</li></ul></div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" target="_blank" rel="noopener">Tesseract.js（浏览器端 OCR，按 CDN 懒加载）</a></li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li><a href="https://search.bilibili.com/all?keyword=" target="_blank" rel="noopener">哔哩哔哩搜索（影视库跳转）</a></li><li><a href="https://v.qq.com/x/search/?q=" target="_blank" rel="noopener">腾讯视频搜索（影视库跳转）</a></li><li><a href="https://so.iqiyi.com/so/q_" target="_blank" rel="noopener">爱奇艺搜索（影视库跳转）</a></li><li><a href="https://so.youku.com/search_video/q_" target="_blank" rel="noopener">优酷搜索（影视库跳转）</a></li><li><a href="https://so.mgtv.com/so?k=" target="_blank" rel="noopener">芒果 TV 搜索（影视库跳转）</a></li><li><a href="https://search.douban.com/movie/subject_search?search_text=" target="_blank" rel="noopener">豆瓣电影搜索（影视库跳转）</a></li><li><a href="https://search.douban.com/book/subject_search?search_text=" target="_blank" rel="noopener">豆瓣读书搜索（文学库跳转）</a></li><li><a href="https://weread.qq.com/web/search/books?keyword=" target="_blank" rel="noopener">微信读书搜索（文学库跳转）</a></li><li><a href="https://search.jd.com/Search?keyword=" target="_blank" rel="noopener">京东图书搜索（文学库跳转）</a></li><li><a href="http://search.dangdang.com/?key=" target="_blank" rel="noopener">当当图书搜索（文学库跳转）</a></li></ul></div>
       
     </div>
   </section>
 
   <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib ghost" href="../index.html"><span>← 回到</span><b>全部项目</b></a>
+    <a class="sib next" href="steamhelper.html"><span>下一个项目 →</span><b>SteamHelper</b></a>
+  </nav>
+
   <section class="qq-band" id="qq">
-  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <a class="qq-shot" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
   <div class="qq-copy">
     <h3>加入 QQ 交流群</h3>
-    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
-    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
   </div>
 </section>
   </div>
 </main>
 <footer class="wrap">
-  <div>© 2026 YG · 项目与文档索引</div>
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
   <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>

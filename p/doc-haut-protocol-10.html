@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>闪动校园协议：能不能提交？—— 实测结论 · 全平台协议文档库</title>
+<meta name="description" content="闪动校园协议：能不能提交？—— 实测结论">
+<meta property="og:title" content="闪动校园协议：能不能提交？—— 实测结论 · 全平台协议文档库">
+<meta property="og:description" content="闪动校园协议：能不能提交？—— 实测结论">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">11 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/06-%E9%97%AA%E5%8A%A8%E6%8F%90%E4%BA%A4%E5%8F%AF%E8%A1%8C%E6%80%A7%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/06-%E9%97%AA%E5%8A%A8%E6%8F%90%E4%BA%A4%E5%8F%AF%E8%A1%8C%E6%80%A7%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>闪动校园协议：能不能提交？—— 实测结论</h1>
+<blockquote>2026-10-22 用真服务器打的，不是推断。<strong>只打了只读接口</strong>，一个提交类的都没碰。</blockquote>
+<hr>
+<h2>一句话结论</h2>
+<p>**协议层能通。签名、路径、参数结构服务器都收，只差 token。</p>
+<p>至于报上去的数据会不会被判定成「不像真跑步」，没验过 —— 那要真 token 跑一次。**</p>
+<hr>
+<h2>实测数据</h2>
+<p>用 <code>2.0.9</code> 的签名（<code>F44B0282BEA83557</code> + <code>01234ABCDEF56789</code>）打四个只读接口：</p>
+<div class="md-table"><table><thead><tr><th>接口</th><th>回包</th><th>判定</th></tr></thead><tbody><tr><td><code>/run/checkSunRunConfig</code></td><td><code>{&quot;code&quot;:1516,&quot;message&quot;:&quot;请登录后操作！&quot;}</code></td><td>请求进去了</td></tr><tr><td><code>/school/filterUsableFence</code></td><td><code>{&quot;code&quot;:1516,&quot;message&quot;:&quot;请登录后操作！&quot;}</code></td><td>同上</td></tr><tr><td><code>/run/plan/selectList</code></td><td><code>{&quot;code&quot;:1516,&quot;message&quot;:&quot;请登录后操作！&quot;}</code></td><td>同上</td></tr><tr><td><code>/run/pageSunRunRecord</code></td><td><code>{&quot;code&quot;:1516,&quot;message&quot;:&quot;请登录后操作！&quot;}</code></td><td>同上</td></tr></tbody></table></div>
+<p><strong>四条全是 <code>1516 / 请登录后操作！</code>，一条「签名错误」都没有。</strong></p>
+<p>这一条回包排除了三种可能：</p>
+<div class="md-table"><table><thead><tr><th>如果…</th><th>会看到什么</th><th>实际</th></tr></thead><tbody><tr><td>签名不对</td><td><code>{&quot;code&quot;:15xx,&quot;message&quot;:&quot;签名验证失败&quot;}</code></td><td>✗ 没有</td></tr><tr><td>路径不对</td><td>HTTP 404，或者 tengine 兜底页</td><td>✗ 没有</td></tr><tr><td>参数结构不对</td><td><code>{&quot;code&quot;:1xxx,&quot;message&quot;:&quot;参数不正确&quot;}</code></td><td>✗ 没有</td></tr><tr><td><strong>只差登录态</strong></td><td><strong><code>{&quot;code&quot;:1516,&quot;message&quot;:&quot;请登录后操作！&quot;}</code></strong></td><td>✓ <strong>正是这个</strong></td></tr></tbody></table></div>
+<p>也就是说：<strong>请求完整地进了业务层</strong>，服务端认了签名、认了路径、认了参数形状，只是走到鉴权那一步被拦下来。</p>
+<hr>
+<h2>所以「能不能提交」分两层</h2>
+<h3>第一层：协议能不能过 —— <strong>能，有实证</strong></h3>
+<p>签名算法（<code>base64(AES-256-CBC(swap8(sha256hex(body))))</code>）、七条路径、公共参数结构，</p>
+<p>全部被真服务器接受。</p>
+<p><strong>这一层不需要再怀疑了。</strong></p>
+<h3>第二层：数据会不会被判成假 —— <strong>不知道，验不了</strong></h3>
+<p><code>finishSunRun_v2</code> 之后，服务端会拿你报的这些东西做合理性判断：</p>
+<div class="md-table"><table><thead><tr><th>报上去的</th><th>服务端可能怎么查</th></tr></thead><tbody><tr><td>轨迹点序列（pois）</td><td>相邻点间距、速度是否突变、是否和校园围栏对得上</td></tr><tr><td>步频（stepList）</td><td>是否在人类范围（大概 120–220 步/分）</td></tr><tr><td>配速（paceList）</td><td>是否和距离/时长自洽</td></tr><tr><td>步幅（strideList）</td><td>步幅 × 步数 ≈ 总距离？</td></tr><tr><td><code>runImgRecord</code></td><td>见下面那条 —— 它不是图，是一个 md5</td></tr></tbody></table></div>
+<p><strong>这些判据是服务端内部的，抓包看不出来。</strong> 只有真提交一次、看它收不收，才知道。</p>
+<hr>
+<h2>一个容易搞错的点：<code>runImgRecord</code> 不是图</h2>
+<p>代码注释里那条公式：</p>
+<pre><code>runImgRecord = md5(runRecordCode + buildVersion + appVersion + key + timestamp)</code></pre>
+<p><strong>它是一个校验串，不是轨迹图。</strong></p>
+<p>这条挺关键 —— 如果按字面理解成「要画一张跑步轨迹图上传」，会去做一堆没用的绘图工作。</p>
+<p>实际要的只是一个 md5，<code>crypto.js</code> 里有现成实现（<code>runImgRecord()</code>）。</p>
+<hr>
+<h2>三条实测记录（此前验过的）</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>结果</th></tr></thead><tbody><tr><td><code>loginCheck</code> + 2.0.9 密钥</td><td><code>200 {&quot;code&quot;:0,&quot;message&quot;:&quot;成功&quot;}</code> ✅</td></tr><tr><td><code>loginCheck</code> + 8.7.7 密钥</td><td>也 <code>200 成功</code> —— <strong>两套密钥并存</strong></td></tr><tr><td><code>loginPassword</code> + 错密码</td><td><code>200 {&quot;code&quot;:1501,&quot;message&quot;:&quot;登陆失败&quot;}</code> ✅ 签名被接受</td></tr><tr><td><code>fieldKey</code> 解密服务端密文</td><td><code>V2v6oSy4PKF+Crmj/+uGcQ==</code> → <code>138**<strong>0000</code> ✅ </strong>双向验证**</td></tr></tbody></table></div>
+<p><code>fieldKey</code> 那条尤其难得：不光我们能签、服务器能验，<strong>它发的密文我们也能解开</strong> —— 这是双向对上。</p>
+<hr>
+<h2>对做功能的指导</h2>
+<div class="md-table"><table><thead><tr><th>能放心做的</th><th>做了也验不了的</th></tr></thead><tbody><tr><td>底图、轨迹绘制、配速/时长显示</td><td>提交后服务器收不收</td></tr><tr><td>三种模式（自动轨迹 / 摇杆 / 手绘）的界面与数据生成</td><td>生成的数据像不像真跑步</td></tr><tr><td>配速、步频、步幅的输入与自洽校验</td><td>反作弊阈值</td></tr><tr><td>数据页（排名、记录列表）的界面</td><td>排名接口的具体字段</td></tr></tbody></table></div>
+<p><strong>建议的推进方式</strong>：界面全做，提交那一步在 UI 上如实标注「协议已验证，数据合理性未验证」，</p>
+<p>别写成「保证成功」。等拿到能跑的 token，先提交一次最保守的（短距离、慢配速、正常步频），</p>
+<p>看服务端收不收，再按回包调。</p></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-9.html">← 上一篇</a>
+    <a href="doc-haut-protocol-11.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

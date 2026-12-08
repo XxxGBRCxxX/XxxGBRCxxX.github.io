@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>学习通签到接口 · 实测纠正 · 全平台协议文档库</title>
+<meta name="description" content="学习通签到接口 · 实测纠正">
+<meta property="og:title" content="学习通签到接口 · 实测纠正 · 全平台协议文档库">
+<meta property="og:description" content="学习通签到接口 · 实测纠正">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">7 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B%E7%BA%A0%E6%AD%A3.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B%E7%BA%A0%E6%AD%A3.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>学习通签到接口 · 实测纠正</h1>
+<blockquote>2026-10-22 打真服务器验的。<strong>这篇是纠正稿</strong> —— 上一篇里有两条判断是错的，这里改过来。</blockquote>
+<hr>
+<h2>两条纠正</h2>
+<h3>纠正一：「回 500 ⇒ 路径存在」这个判断是错的</h3>
+<p>上一版写的是：</p>
+<blockquote><code>studentSign</code> 打空参数回 <code>500 tengine</code> ⇒ <strong>路径存在</strong>（不存在会 404）</blockquote>
+<p><strong>实际做了对照组才发现的</strong>：</p>
+<div class="md-table"><table><thead><tr><th>打的路径</th><th>回包</th></tr></thead><tbody><tr><td><code>/newsign/studentSign</code></td><td>500 tengine</td></tr><tr><td><code>/v2/apis/active/activePanel</code></td><td>500 tengine</td></tr><tr><td><code>/v2/apis/sign/signIn</code></td><td>500 tengine</td></tr><tr><td><strong><code>/newsign/notExistAtAll_xyz</code>（瞎编的）</strong></td><td><strong>500 tengine —— 一模一样</strong></td></tr></tbody></table></div>
+<p><strong>瞎编的路径也回 500。</strong> 所以那个 500 是个<strong>统一兜底页</strong>，不是「路径存在」的信号。</p>
+<blockquote><strong>这条教训要记住</strong>：判断「路径存不存在」必须先打一个确定不存在的当对照。</blockquote>
+<blockquote>两者回一样的东西，说明你看到的那个「错误」根本不是你以为的那个错误。</blockquote>
+<blockquote>（这条在协议文档的 README 里也写过，这次自己又踩了一遍。）</blockquote>
+<h3>纠正二：<code>gotasksign</code> 不是「学生查待签到任务」</h3>
+<p>上一版把它列成了「取待签到任务」，猜它能列出所有待签的签到。</p>
+<p><strong>实际打了一次，它回的是教师端的「发放签到」页面</strong>（HTTP 200 / 169,329 字节）：</p>
+<pre><code>页面标题：签到
+
+可见文字：
+  签到  普通  手势  位置  二维码  签到码  签到码：819756  重设手势  输入4-8位数字
+  要求参与人拍照  自动更新二维码  刷新频率过快，可能多次出现识别二维码不正确
+  二维码更新频率 10秒  允许参与者查看统计
+  指定签到地点  需要参与人开启位置服务  定位  签到范围 100米 300米 500米 1000米 2000米
+  活动时长 30分钟  结束后 分钟 以内签到，自动标记为迟到，之后不允许参与
+  下课签退  签退时间  防作弊工具  验证码  人脸识别  禁止通过微信公众号参与签到
+  定时发放  只允许课堂中学生参与  多班发放</code></pre>
+<p><strong>这是老师发签到用的页面</strong>（能看到签到码、签到范围、防作弊设置），</p>
+<p>不是学生查「我有哪些课要签到」的接口。</p>
+<p>而且它<strong>不需要登录就能渲染出页面骨架</strong>（鉴权多半在提交那一步）。</p>
+<hr>
+<h2>那「查全部签到活动」到底该走哪个？</h2>
+<p>现在只有两条线索，都没验通：</p>
+<div class="md-table"><table><thead><tr><th>候选</th><th>状态</th></tr></thead><tbody><tr><td><code>/v2/apis/active/activePanel?newVersion=1</code></td><td>回 500 兜底页 —— <strong>和瞎编路径一样，不能据此说它存在</strong></td></tr><tr><td><code>/ppt/activeAPI/courseactivelist</code></td><td>只在 dex 里见过字符串，没打过</td></tr></tbody></table></div>
+<p><strong>要定下来得换一种办法</strong>：把手机上的学习通真跑一次签到流程，抓包看学生端点进去时到底打了哪个接口。</p>
+<p>靠静态挖 + 打空参数猜，已经证明会猜错两次了（一次是 500 的含义，一次是 gotasksign 的用途）。</p>
+<hr>
+<h2>7.0.4 换接口这件事，重新表述</h2>
+<p>上一版说「签到接口从 <code>/v2/apis/sign/signIn</code> 换成了 <code>/newsign/studentSign</code>」。</p>
+<ul><li>后半句（<code>studentSign</code> 是新路径）<strong>仍然可能对</strong>，但<strong>我没有证据</strong> —— 它回的 500 和瞎编路径一样。</li><li>前半句（老接口废弃）也<strong>没有证据</strong> —— <code>signIn</code> 同样回 500。</li></ul>
+<p><strong>现在的准确说法是：这两条都没验出来。</strong></p>
+<hr>
+<h2>对 App 的影响（<code>XxtApi.kt</code>）</h2>
+<p>现在代码里的做法是「新接口优先 + 老接口兜底」，这个策略<strong>本身没问题</strong>（两条都试，哪条通了用哪条），</p>
+<p>但注释里那句「新接口确认存在」要改成「两条都还没验出来」。</p>
+<p>界面上那条提示（<code>XxtScreen.kt</code> 第 212-219 行那段）说得比较含糊，回头一起改。</p>
+<hr>
+<h2>下一步怎么做才对</h2>
+<p><strong>唯一靠得住的办法</strong>：拿一个真账号，在手机上完整走一次签到，同时抓包。</p>
+<p>要抓的是这几个问题的答案：</p>
+<ol><li>学生点进「签到」时，第一个请求打的是哪个路径？</li><li><code>rcode</code> / <code>activeId</code> 从哪来 —— 是不是上一步的响应里带的？</li><li>签到提交时带了哪些字段，<code>enc</code> 怎么算的？</li><li>有没有「列出我所有待签活动」的独立接口，还是只能从课程列表里挨个进？</li></ol>
+<p><strong>在那之前，静态挖 + 打空参数这条路我不再往下走了</strong> —— 已经错了两次，再猜第三次的意义不大。</p></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-5.html">← 上一篇</a>
+    <a href="doc-haut-protocol-7.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

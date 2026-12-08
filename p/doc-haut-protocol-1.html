@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>协议文档 · 总入口 · 全平台协议文档库</title>
+<meta name="description" content="协议文档 · 总入口">
+<meta property="og:title" content="协议文档 · 总入口 · 全平台协议文档库">
+<meta property="og:description" content="协议文档 · 总入口">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">2 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/README.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/README.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>协议文档 · 总入口</h1>
+<blockquote>2026-12-08 合并整理。原先散在三个地方（根 <code>协议文档\</code>、<code>交付产物\99-协议文档\</code>、各项目 <code>docs\</code>），</blockquote>
+<blockquote>现在正文统一在这里；旧 zip 已归档删除，需要历史版本从 git / 归档记录里找。</blockquote>
+<blockquote></blockquote>
+<blockquote>四套子文档：本目录散稿（01–10）、<code>全平台\</code>（2026-11-08，8 平台 + 错误码 + 附录）、</blockquote>
+<blockquote><code>插件协议\</code>（QQ 机器人插件侧 5 平台 + 通用约定）、<code>狐友-v2\</code>（狐友 9 篇 + 工具 + 数据 + 表情包）。</blockquote>
+<hr>
+<h2>一、按平台查</h2>
+<div class="md-table"><table><thead><tr><th>平台</th><th>包名 / 域名</th><th>覆盖项目</th><th>验证程度</th><th>读哪份</th></tr></thead><tbody><tr><td>狐友（搜狐）</td><td><code>com.sohu.sohuhy</code> / <code>api.passport.sohu.com</code>、<code>opapi-ol</code></td><td>06 运营、t01 机器人（刷浏览）</td><td>✅ 登录与埋点真账号验过；写接口差同源会话</td><td><code>狐友-v2\</code>（最新）+ 根 <code>09</code>、<code>10</code></td></tr><tr><td>闪动校园</td><td><code>com.huachenjie.shandong_school_pro</code> / 8.7.9</td><td>09 网页跑、04 安卓跑</td><td>✅ 签名双向验证 + 真账号登录成功；卡学期未开始</td><td>根 <code>03</code>、<code>06</code> + <code>全平台\05</code></td></tr><tr><td>学习通（超星）</td><td><code>com.chaoxing.mobile</code> / 7.0.4</td><td>04 签到、t01、<code>tools\04-xuetangx</code>、<code>tools\06-cx-listening-helper</code></td><td>🟡 登录与签到路径确认；字段未验全</td><td>根 <code>02</code>、<code>07</code>、<code>08</code> + <code>全平台\04</code></td></tr><tr><td>完美校园（水电）</td><td>17wanxiao / 河南工大 <code>customerCode=43</code></td><td>t01 机器人、04</td><td>✅ 接口简单、长期在用</td><td>根 <code>04</code> + <code>全平台\03</code> + <code>插件协议\03</code></td></tr><tr><td>河工大教务（强智 / CAS）</td><td><code>jwglxt</code>、<code>cas</code></td><td>04、t01、<code>tools\02-haut-protocol</code></td><td>✅ 长期在用</td><td><code>全平台\02</code> + <code>插件协议\04</code></td></tr><tr><td>河工大 AI（Dify）</td><td><code>chat.haut.edu.cn</code></td><td>04 AI 问答、t01</td><td>🟡 OpenAI 兼容，代码在用</td><td><code>全平台\06</code></td></tr><tr><td>胖乖生活</td><td><code>com.qiekj.user</code> 1.143.1</td><td>t01 机器人</td><td>⚠ 两份口径冲突，见下</td><td><code>插件协议\01</code> + 根 <code>01</code></td></tr><tr><td>校园资讯（天气/新闻）</td><td>open-meteo、官网公开页</td><td>t01</td><td>✅ 公开数据</td><td><code>插件协议\05</code></td></tr><tr><td>QQ 机器人面板</td><td>huyou-node:8899 + AstrBot v4.29.1</td><td>06 面板、t01</td><td>🟡 接口实测、部分待上线验证</td><td><code>全平台\07</code> + <code>交付产物\tools\01-qqbot插件\说明\</code></td></tr><tr><td>腾讯位置服务</td><td><code>apis.map.qq.com</code></td><td>01 明途（导航/底图/POI）</td><td>✅ 签名算法实证；配额受限</td><td>01 项目 <code>docs\agents-log.md</code> 1.82.0 段</td></tr><tr><td>B 站（WBI）</td><td><code>api.bilibili.com</code></td><td>t01 点歌/推送</td><td>🟡 代码在用</td><td><code>全平台\08</code></td></tr></tbody></table></div>
+<h2>二、四套文档怎么用</h2>
+<div class="md-table"><table><thead><tr><th>子目录</th><th>是什么</th><th>什么时候看</th></tr></thead><tbody><tr><td>（根）<code>01</code>–<code>10</code></td><td>早期按平台写的散稿，含大量<strong>实测细节与阴性结论</strong>（如闪动签名、学习通改版、狐友刷浏览）</td><td>查证具体参数、历史结论</td></tr><tr><td><code>全平台\</code></td><td>2026-11-08 的整合版：8 平台 + 错误码 + 抓包附录，结构统一、带验证标记</td><td><strong>先看这份</strong>，找接口全貌</td></tr><tr><td><code>插件协议\</code></td><td>面向 AstrBot 插件的接口约定（含通用约定：鉴权、分页、超时、重试）</td><td>写 / 改机器人插件时</td></tr><tr><td><code>狐友-v2\</code></td><td>狐友单平台深挖：域名矩阵、三套签名、登录链路、接口清单、写接口契约、监控运营、刷浏览、踩坑、未解项</td><td>做狐友相关任何事</td></tr></tbody></table></div>
+<p><strong>优先级</strong>：最新实测 &gt; <code>全平台\</code>（整合版）&gt; <code>插件协议\</code> &gt; 早期散稿。冲突时以后者为准并在文末记一条&quot;已修正&quot;。</p>
+<h3>已知口径冲突（读之前先知道）</h3>
+<ol><li><strong>胖乖生活</strong>：<code>插件协议\01-胖乖生活.md</code> 写「✅ 全部接口对着实机抓包核过」，而根 <code>01-胖乖生活协议.md</code> 写「登录抓到、设备列表接口 URL 未确认」。以根文档的<strong>具体结论</strong>为准（设备列表接口未确认），插件协议那份的&quot;全部核过&quot;偏乐观。</li><li><strong>完美校园</strong>：<code>插件协议\03</code> 写「⚠ 骨架、路径未验」，根 <code>04</code> 写「接口简单、已验证」。以根 <code>04</code> 与 <code>全平台\03</code> 为准（长期在用 = 已验证）。</li><li><strong>学习通签到</strong>：7.0.4 起签到接口由 <code>/v2/apis/sign/signIn</code> 改为 <code>/newsign/studentSign</code>（见根 <code>07</code>）。</li></ol>
+<h2>三、通用约定（跨平台）</h2>
+<ul><li><strong>失败四态</strong>：成功 / 需登录 / 被拒绝（签名·参数·配额·风控）/ 网络失败。文案必须区分，&quot;连不上&quot;和&quot;对面不认你&quot;对用户是两件事。</li><li><strong>签名</strong>：多数平台签名参与的是<strong>未编码原文值</strong>；编码只用于发请求。验签名要用汉字或空格参数做差分。</li><li><strong>回包形态</strong>：先确认真实形态再解析（压缩数组 vs 字符串、单位是分还是元、<code>-1</code> 表示无值）。说不清就说&quot;不知道&quot;，不拿 0 充数。</li><li><strong>配额</strong>：按 key 共享、不按接口分；用完如实说&quot;今天用完了，明天恢复&quot;，可用旧缓存但标 <code>stale</code>。</li><li><strong>占位</strong>：示例里账号密码一律 <code>&lt;学号&gt;</code> / <code>&lt;密码&gt;</code>，文档不含真实凭证。</li><li><strong>验证标记</strong>：✅ 已实测 / 🟡 代码在用未复测 / ⚪ 待抓包。⚪ 的条目照抄有风险。</li></ul>
+<h2>四、目录清单</h2>
+<pre><code>docs\协议文档\
+  README.md                        ← 本文件
+  01-胖乖生活协议.md
+  02-学习通协议.md
+  03-闪动校园协议.md
+  04-完美校园协议.md
+  05-河南工业大学教务图书馆AI协议.md
+  06-闪动提交可行性实测.md
+  07-学习通签到接口实测纠正.md
+  08-学习通登录与接口实测.md
+  09-狐友协议与刷浏览.md
+  10-狐友协议-登录与写接口（v2）.md
+  全平台\
+    01-狐友.md  02-教务系统-强智.md  03-完美校园.md  04-学习通.md
+    05-闪动校园.md  06-河工大AI-Dify.md  07-QQ机器人面板接口.md
+    08-错误码与风控.md  附录-抓包与复现.md  README.md
+  插件协议\
+    01-胖乖生活.md  02-闪动校园.md  03-完美校园.md  04-教务系统.md
+    05-校园资讯.md  06-通用约定.md  README.md
+  狐友-v2\
+    01-总览与域名矩阵.md  02-三套签名体系.md  03-登录链路与护照逆向.md
+    04-接口清单.md  05-写接口契约与实测.md  06-内容监控与运营手册.md
+    07-刷浏览与历史实测.md  08-踩坑与阴性结论.md  09-未解项与待验.md
+    README.md  工具\  数据\  表情包\</code></pre>
+<h2>五、维护规则</h2>
+<ol><li>新增平台 → 在 <code>全平台\</code> 加一篇，并在上表加一行（含验证程度）。</li><li>某条从 ⚪ 变 ✅ / 从 ✅ 变失效 → 改那一篇的标记，并在文末加&quot;YYYY-MM-DD 复测&quot;一行。</li><li>发现两份文档结论相反 → 修旧的那份，并在&quot;已知口径冲突&quot;里记一条。</li><li>接口变更导致代码要改 → 同步改项目里对应实现（如 <code>tools\02-haut-protocol</code>、06 的 <code>core\</code>），别只改文档。</li><li>别把真实 token / 密码 / cookie 写进文档。</li></ol></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-0.html">← 上一篇</a>
+    <a href="doc-haut-protocol-2.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

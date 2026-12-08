@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>iTEST 自动答题 · YG</title>
-<meta name="description" content="iTEST 云平台的自动作答工作台，界面用 .NET 8 + WPF 整个重写：左栏账号与模型、右栏试卷列表、底部操作带与实时日志，配置落 config.yml，API Key 走 DPAPI 加密。底层仍是 Python 引擎——Selenium 驱动 Edge/Chrome 登录、分页抓卷、逐题作答、听力整段转写，WPF 通过 stdio 起子进程与它交换 JSON。失败就说失败，不糊假成功。">
-<meta property="og:title" content="iTEST 自动答题 · YG">
-<meta property="og:description" content="iTEST 云平台的自动作答工作台，界面用 .NET 8 + WPF 整个重写：左栏账号与模型、右栏试卷列表、底部操作带与实时日志，配置落 config.yml，API Key 走 DPAPI 加密。底层仍是 Python 引擎——Selenium 驱动 Edge/Chrome 登录、分页抓卷、逐题作答、听力整段转写，WPF 通过 stdio 起子进程与它交换 JSON。失败就说失败，不糊假成功。">
+<title>iTEST 自动答题 · XxxGBRCxxX</title>
+<meta name="description" content="iTEST Studio 2.0 是 iTEST 云平台的自动作答工具：界面负责学号登录、读卷选卷与交卷，Python 后端用 Selenium 接管浏览器，逐页读题、剥掉答题卡与倒计时后交给大模型，只要一份「题号到答案」的对应关系，填法由程序自己生成；听力先整段录音再转写，每页按答题卡核对，缺题最多补问 4 轮，答案在本地缓存。另附两套旧实现。">
+<meta property="og:title" content="iTEST 自动答题 · XxxGBRCxxX">
+<meta property="og:description" content="iTEST Studio 2.0 是 iTEST 云平台的自动作答工具：界面负责学号登录、读卷选卷与交卷，Python 后端用 Selenium 接管浏览器，逐页读题、剥掉答题卡与倒计时后交给大模型，只要一份「题号到答案」的对应关系，填法由程序自己生成；听力先整段录音再转写，每页按答题卡核对，缺题最多补问 4 轮，答案在本地缓存。另附两套旧实现。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
     <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
     <a href="../index.html#qq">交流群</a>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -27,14 +28,17 @@
     <div class="dh-grid">
       <div>
         <h1>iTEST 自动答题</h1>
-        <p class="lede">.NET 8 + WPF 重写的 iTEST 自动作答工作台</p>
+        <p class="lede">把 iTEST 试卷读下来，逐页让模型填回去</p>
         <div class="meta-list">
           <span class="pill brand">工具 / 插件</span>
+          <span class="pill ver">v2.0.0</span>
           <span class="pill">Windows</span>
-          <span class="pill">Python</span><span class="pill">Tkinter</span><span class="pill">C# WPF</span><span class="pill">.NET</span><span class="pill">Selenium</span><span class="pill">Vosk</span><span class="pill">faster-whisper</span>
+          <span class="pill">.NET 8 / WPF（net8.0-windows）</span><span class="pill">C#</span><span class="pill">Python 3.10+（backend 虚拟环境）</span><span class="pill">Selenium（Edge / Chrome）</span><span class="pill">OpenAI 兼容接口（openai SDK 1.66）</span><span class="pill">faster-whisper / vosk</span><span class="pill">ffmpeg</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/itest-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/itest-helper/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          
           <a class="btn btn-ghost" href="#shots">看界面截图</a>
         </div>
       </div>
@@ -45,23 +49,86 @@
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">iTEST 云平台的自动作答工作台，界面用 .NET 8 + WPF 整个重写：左栏账号与模型、右栏试卷列表、底部操作带与实时日志，配置落 config.yml，API Key 走 DPAPI 加密。底层仍是 Python 引擎——Selenium 驱动 Edge/Chrome 登录、分页抓卷、逐题作答、听力整段转写，WPF 通过 stdio 起子进程与它交换 JSON。失败就说失败，不糊假成功。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">iTEST Studio 2.0 是 iTEST 云平台的自动作答工具：界面负责学号登录、读卷选卷与交卷，Python 后端用 Selenium 接管浏览器，逐页读题、剥掉答题卡与倒计时后交给大模型，只要一份「题号到答案」的对应关系，填法由程序自己生成；听力先整段录音再转写，每页按答题卡核对，缺题最多补问 4 轮，答案在本地缓存。另附两套旧实现。</p>
       <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：GUI 与 Studio 2.0 都能从登录跑到交卷，题型覆盖九类；不足是不支持口语录音、附件上传与拖拽匹配，听力识别率一般，且仓库内没有可引用截图。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，逐条对应源码里的实现</p>
-    <div class="feature-grid">
-      <div class="feature"><h4>登录与读卷</h4><p>走统一认证填账号密码登录，再分页拉取试卷列表，区分模拟练习与正式考试，需要考试码的当场弹框问六位码。</p></div>
-      <div class="feature"><h4>听力整段转写</h4><p>页面内注入 MediaRecorder 录完整段音频，faster-whisper 优先、Vosk 保底，一次转写供整道大题复用。</p></div>
-      <div class="feature"><h4>模型只出答案</h4><p>页面探针先收题号、题型与选项文本，大模型只回题号到答案的映射，CSS 选择器一律由程序生成。</p></div>
-      <div class="feature"><h4>九类题型覆盖</h4><p>单选、多选、填空、阅读简答、翻译、作文、完形、改错与十五选十各有专门写法，多选靠点 label 绕开受控组件。</p></div>
-      <div class="feature"><h4>逐页核对与补答</h4><p>每页填完按答题卡强制核对，缺题跳回补齐，最多四轮；仍有缺口就写诊断文件并停下，不硬提交。</p></div>
-      <div class="feature"><h4>本地答案缓存</h4><p>同一页文本哈希加题号命中本地缓存文件，重复试卷不再重复调用模型，既省额度也省等待时间。</p></div>
-      <div class="feature"><h4>双前端共用后端</h4><p>Tkinter 轻量版与深色 WPF 版 Studio 共用同一套 Python 后端，界面与浏览器操作走标准输入输出的 JSON 行协议。</p></div>
-      <div class="feature"><h4>密钥本机加密</h4><p>API Key 用 Windows DPAPI 加密后存到用户目录，配置文件里不留明文，换机即失效。</p></div>
+    <p class="sub">共 31 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">登录<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>学号密码登录</h4><p>在 SSO 登录页填学号与密码并提交，随后每秒轮询一次是否跳回 iTEST，最多等 25 秒；超时或落回登录页都判失败，日志里写明是哪种。</p></div>
+        <div class="feature"><h4>浏览器与无头模式</h4><p>可选 Edge 或 Chrome，勾「无头模式」时以 1280×900 的 new headless 跑；驱动版本与本机浏览器不匹配会把旧驱动改名并给出官方下载地址。</p></div>
+        <div class="feature"><h4>接口 Key 加密保存</h4><p>模型 Key 用 Windows DPAPI 以当前用户身份加密，落在用户配置目录的 api-key.bin 文件里，换 Windows 用户或换机器都解不开。</p></div>
+        <div class="feature"><h4>模型通道配置</h4><p>可填任意 OpenAI 兼容的 Base URL、模型名与 Key，默认 api.deepseek.com 与 deepseek-chat；Key 空着也能登录，作答前补上。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">读卷<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>读练习与考试列表</h4><p>登录后先读练习页与考试页：练习从 train 页的表格行解析，考试走 exam/list 接口按 10 条一页翻，最多翻 20 页。</p></div>
+        <div class="feature"><h4>列表信息与刷新</h4><p>每份试卷显示类型（练习或考试）、名称、上次得分与是否需要考试码；可随时点「刷新列表」重新拉取，不必重新登录。</p></div>
+        <div class="feature"><h4>进入试卷</h4><p>选中后按类型分流：练习走 doMockTest 带 ppId，考试先取考试校验串再用 judgeEntry 拿入口地址；两处都追加 skipEnvTest 跳过环境检测。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">答题<span>9</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>逐页遍历</h4><p>用各页 pageNumber 之和与 ITest.Answer.curPageNumber 算出总页数，从第 1 页走到第 N 页；翻页先调 gotoPage，失败再点答题卡。</p></div>
+        <div class="feature"><h4>页面探针收题</h4><p>在页面里按 qid 分组读可见区块，取题型 single、multiple、dropdown、write 与题号、选项文字，模型只看这份结构化数据。</p></div>
+        <div class="feature"><h4>文本净化</h4><p>发模型前先剥掉 script、style、答题卡、倒计时与姓名学号区，并删掉 mm:ss 形式的剩余时间，免得模型把倒计时当题干。</p></div>
+        <div class="feature"><h4>模型作答与解析</h4><p>按 JSON 模式请求，temperature 0.2，失败重试 3 次；回包按题号与 qid 对齐，多余键丢弃，缺的题留给核对阶段再问。</p></div>
+        <div class="feature"><h4>本地答案缓存</h4><p>同一页文本取前 4000 字做 SHA1 再拼题号当键，命中就直接复用上次答案；重跑同一份卷不会重复花钱。</p></div>
+        <div class="feature"><h4>选择题填写</h4><p>单选、多选一律点 label 而不是 input（Vue 只认 label 的点击），多选逐个点，点完回读选中态确认没被清掉。</p></div>
+        <div class="feature"><h4>填空与简答</h4><p>填空、阅读简答、翻译、作文按控件类型分别写：输入框与文本域用原生 setter 再派发 input 事件，富文本编辑区直接改 innerText。</p></div>
+        <div class="feature"><h4>完形填空与改错</h4><p>完形填空写 select 并同步隐藏域 selIntVal；改错题既写 value 属性也写当前值，少写一处网站就认定未作答。</p></div>
+        <div class="feature"><h4>15 选 10 题型</h4><p>按 qsubindex 把答案映射成选项字母逐个点选，选项顺序以页面实际渲染顺序为准，不按题面标的字母。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">听力<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>整段录音</h4><p>页面里检测到 audio 或 video 才注入 MediaRecorder 整段录制，时长夹在 4 秒到 15 分钟之间；没有音频的题直接跳过，不空转。</p></div>
+        <div class="feature"><h4>音频转码</h4><p>录到的 webm 或 mp4 交给随包的 ffmpeg 转成 16kHz 单声道 wav，转码失败就报错，不拿空文本冒充听不清。</p></div>
+        <div class="feature"><h4>转写双通道</h4><p>优先 faster-whisper 的 small.en 模型（CPU int8、开 VAD），装不上再回落 model 目录里的 vosk 英文模型，两个都没有就明确报错。</p></div>
+        <div class="feature"><h4>转写结果复用</h4><p>同一段音频只转写一次并按音频键缓存，交给模型的文本截到 4000 字，整卷多题共用一段录音时不重复识别。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">核对与交卷<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>答题卡核对</h4><p>每页填完读答题卡里题号项的勾选类名强制核对，把没勾上的题号收集起来，作为补答依据。</p></div>
+        <div class="feature"><h4>缺题补答</h4><p>缺题时跳回对应页只重问缺的那几道，最多 4 轮；仍有缺口就写 diagnostics 下的未完成 JSON 并停下，不静默交卷。</p></div>
+        <div class="feature"><h4>交卷前等待</h4><p>填完先等设定秒数（默认 8 秒）再动提交按钮，留出人工复核时间；等待时长在设置里改，改成 0 就是立即提交。</p></div>
+        <div class="feature"><h4>手动交卷二次确认</h4><p>点「提交试卷」先弹确认框问是否现在交卷、并提醒交卷后答案就定稿，确认后点提交按钮再点确认层，两步都做完才算发出。</p></div>
+        <div class="feature"><h4>自动交卷开关</h4><p>勾「答题完成后自动交卷」就把等待与提交接在作答流程尾部；默认不勾，避免一场还没核对完的卷子被交掉。</p></div>
+        <div class="feature"><h4>停止与中断</h4><p>「停止」给后端发 stop 与 close，2.5 秒内没退出就杀掉整个后端进程树，界面回到可重新登录的状态。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">界面与配置<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>进度与日志</h4><p>状态行按 goto、read、fill、done 四个阶段更新，进度条跟着走；日志按级别上色只留最近 600 行，可一键清空。</p></div>
+        <div class="feature"><h4>后端进程桥接</h4><p>启动时向上找 backend 虚拟环境里的 python，找不到就用系统 python；配置以临时 JSON 交给后端，子进程 TEMP 统一指到项目内临时目录。</p></div>
+        <div class="feature"><h4>崩溃与诊断</h4><p>后端异常退出会把退出码写进日志并落到用户配置目录的 crash.log；第三方库的 ANSI 颜色码与调试行在显示前被剥掉。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">旧实现对照<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>旧 Tkinter 界面版</h4><p>gui 目录是上一代界面：保存配置、登录并读取试卷、刷新列表、开始答题、单独提交当前试卷、停止，进考试时弹框要六位考试码。</p></div>
+        <div class="feature"><h4>最早的命令行版</h4><p>src 目录是最早的脚本版：改 config.yml 里的账号、模型地址与等待秒数后跑 main.py，功能与新版同源但没有界面与核对。</p></div>
+      </div>
     </div>
   </section>
 
@@ -78,28 +145,34 @@
     <h2>技术细节</h2>
     <p class="sub">技术栈、参考项目与引用资源</p>
     <div class="two-col">
-      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">C# WPF</span><span class="tag">.NET</span><span class="tag">Selenium</span><span class="tag">Vosk</span><span class="tag">faster-whisper</span></div>
-        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">典型的 Vibe Coding 迭代产物：先把上游脚本在本机跑通，再让模型按真实报错一条条加兜底，答题卡核对、答案缓存、日志剥 ANSI 都是踩坑后补的。</p>
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">.NET 8 / WPF（net8.0-windows）</span><span class="tag">C#</span><span class="tag">Python 3.10+（backend 虚拟环境）</span><span class="tag">Selenium（Edge / Chrome）</span><span class="tag">OpenAI 兼容接口（openai SDK 1.66）</span><span class="tag">faster-whisper / vosk</span><span class="tag">ffmpeg</span></div>
+        <p class="tech-arch">studio 是可执行入口：ItestStudio.exe 只做界面与流程编排，backend 的 agent.py 用 stdin/stdout 的 JSON 行协议受理 login、list、enter、run、submit、stop、close，没有服务端；设置与加密过的 Key 落在用户配置目录，答案缓存在后端数据目录，试卷状态留在浏览器会话里。csproj 把脚本与运行时拷进输出目录。</p>
+        <ul class="tech-notes"><li>桥接层一行一条 JSON，事件用 ready、log、progress 推回界面；每条命令自带超时，停止时先发 stop 再杀整个后端进程树。</li><li>模型只负责输出题号到答案的映射，CSS 选择器全部由页面探针生成，避免模型编造 selector 导致点空。</li><li>核对读答题卡题号项的勾选类名，缺题先按页跳回去只重问缺的那几道，最多 4 轮；仍有缺口就写诊断文件并停下，不带着空题去交卷。</li><li>听力只在页面里出现音频元素时录制，整段录完由 ffmpeg 转 16k 单声道，faster-whisper 缺失才回落 vosk。</li><li>驱动版本不匹配时把旧驱动改名并把官方下载地址写进日志；子进程 TEMP 指到项目内，绕开受限账号临时目录写不进去。</li></ul>
       </div>
-      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://github.com/YDHusky/itest" target="_blank" rel="noopener">YDHusky/itest</a></li></ul></div>
-      <div class="panel"><h3>引用的资源与服务</h3><ul><li>iTEST 云平台接口：sso.unipus.cn 统一认证与 itestcloud.unipus.cn 的 exam/list、mock 列表</li><li>Vosk 英文小模型（约 68MB，随包分发）与 FFmpeg（音频转 wav）</li><li>faster-whisper 作为 Vosk 之外的优先转写后端</li><li>Microsoft Edge WebDriver（大版本必须与本机 Edge 一致，否则 session not created）</li><li>上游参考项目 https://github.com/YDHusky/itest，gui 与 studio 均在其流程上重写</li></ul></div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://github.com/YDHusky/itest" target="_blank" rel="noopener">YDHusky/itest（新版算法参照的原始项目）</a></li><li><a href="https://api.deepseek.com/v1" target="_blank" rel="noopener">DeepSeek 开放平台默认 Base URL</a></li><li><a href="https://msedgedriver.microsoft.com/" target="_blank" rel="noopener">Microsoft Edge WebDriver 下载</a></li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li><a href="https://platform.deepseek.com/usage" target="_blank" rel="noopener">DeepSeek 平台用量与 Key 管理</a></li><li><a href="https://mirrors.aliyun.com/pypi/simple" target="_blank" rel="noopener">阿里云 PyPI 镜像（install.bat 使用）</a></li><li><a href="https://itestcloud.unipus.cn" target="_blank" rel="noopener">iTEST 平台入口（Unipus）</a></li></ul></div>
       
     </div>
   </section>
 
   <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="unipus.html"><span>← 上一个项目</span><b>U校园助手</b></a>
+    <a class="sib next" href="xuetangx.html"><span>下一个项目 →</span><b>学堂在线刷课助手</b></a>
+  </nav>
+
   <section class="qq-band" id="qq">
-  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <a class="qq-shot" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
   <div class="qq-copy">
     <h3>加入 QQ 交流群</h3>
-    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
-    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
   </div>
 </section>
   </div>
 </main>
 <footer class="wrap">
-  <div>© 2026 YG · 项目与文档索引</div>
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
   <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>

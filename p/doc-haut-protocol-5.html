@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>学习通协议（com.chaoxing.mobile 7.0.4） · 全平台协议文档库</title>
+<meta name="description" content="学习通协议（com.chaoxing.mobile 7.0.4）">
+<meta property="og:title" content="学习通协议（com.chaoxing.mobile 7.0.4） · 全平台协议文档库">
+<meta property="og:description" content="学习通协议（com.chaoxing.mobile 7.0.4）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">6 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/02-%E5%AD%A6%E4%B9%A0%E9%80%9A%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/02-%E5%AD%A6%E4%B9%A0%E9%80%9A%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>学习通协议（com.chaoxing.mobile 7.0.4）</h1>
+<blockquote>2026-10-22 拆包（单 dex 114.9MB）+ 真服务器探测。</blockquote>
+<blockquote><strong>还没用真账号跑通过签到</strong>，所以字段完整性标了「待补」。</blockquote>
+<hr>
+<h2>一、域名</h2>
+<div class="md-table"><table><thead><tr><th>域名</th><th>用途</th></tr></thead><tbody><tr><td><code>https://mobilelearn.chaoxing.com</code></td><td><strong>签到/活动/任务主域</strong></td></tr><tr><td><code>https://passport2.chaoxing.com</code></td><td>登录</td></tr><tr><td><code>https://passport2-api.chaoxing.com</code></td><td>登录（API 版）</td></tr><tr><td><code>https://learn.chaoxing.com</code></td><td>课程学习</td></tr><tr><td><code>https://mooc1-api.chaoxing.com</code></td><td>MOOC</td></tr><tr><td><code>https://apps.chaoxing.com</code></td><td>应用</td></tr><tr><td><code>https://live.chaoxing.com</code></td><td>直播</td></tr><tr><td><code>https://im.chaoxing.com</code></td><td>消息</td></tr></tbody></table></div>
+<hr>
+<h2>二、签到接口（7.0.4 换过）</h2>
+<h3>2.1 新版（当前版本用）</h3>
+<pre><code>GET https://mobilelearn.chaoxing.com/newsign/studentSign?rcode=%s&amp;uid=%s</code></pre>
+<p><strong>探测结果</strong>：打空参数回 <code>500 tengine</code>。</p>
+<blockquote>⚠️ <strong>2026-10-22 纠正</strong>：这条不能作为「路径存在」的证据 —— 拿瞎编的路径（<code>/newsign/notExistAtAll_xyz</code>）当对照组，</blockquote>
+<blockquote>回的是一模一样的 500。那个 500 是<strong>统一兜底页</strong>。详见 <a href="07-学习通签到接口实测纠正.md" target="_blank" rel="noopener"><code>07-学习通签到接口实测纠正.md</code></a>。</blockquote>
+<p>配套：</p>
+<pre><code>GET /newsign/gotasksign?circleId=%s&amp;uid=%s&amp;tid=%s&amp;appType=%s   ← **这是教师端发签到的页，不是学生查待签**
+GET /sign/produceSignView?
+GET /widget/active/getActiveInfo
+GET /pptSign/gotasksign?courseId=%s&amp;classId=%s&amp;puid=%s&amp;source=1&amp;showSaveBtn=0&amp;hideBeginButton=1&amp;isTeachingCalendar=1</code></pre>
+<h3>2.2 旧版（7.0.4 已废弃）</h3>
+<pre><code>GET https://mobilelearn.chaoxing.com/v2/apis/sign/signIn?activeId=...</code></pre>
+<p><strong>探测结果</strong>：回 <strong>登录页 HTML</strong> ⇒ 已废弃。</p>
+<p>（我原来的实现用的就是这条，7.0.4 上不работ）</p>
+<h3>2.3 参数对照</h3>
+<div class="md-table"><table><thead><tr><th>参数</th><th>新版</th><th>旧版</th><th>说明</th></tr></thead><tbody><tr><td>活动标识</td><td><code>rcode</code></td><td><code>activeId</code></td><td>同一个签到活动</td></tr><tr><td>用户</td><td><code>uid</code></td><td><code>uid</code></td><td></td></tr><tr><td>姓名</td><td><code>name</code></td><td><code>name</code></td><td></td></tr><tr><td>学校</td><td><code>fid</code></td><td><code>fid</code></td><td></td></tr><tr><td>应用类型</td><td><code>appType=15</code></td><td>同</td><td></td></tr><tr><td>定位</td><td><code>latitude</code> / <code>longitude</code> / <code>address</code></td><td>同</td><td>伪造定位就改这三个</td></tr><tr><td>加密</td><td><code>enc</code></td><td><code>enc</code></td><td>见下</td></tr></tbody></table></div>
+<hr>
+<h2>三、活动与课程</h2>
+<pre><code>GET  /v2/apis/active/activePanel?newVersion=1          活动面板
+GET  /v2/apis/active/activePanelForClassSpace?DB_STRATEGY=RANDOM
+GET  /v2/apis/active/group/list
+GET  /v2/apis/active/reNameById
+GET  /newmobile/getCourses                             课程列表
+GET  /ppt/activeAPI/courseactivelist                   课程活动列表
+GET  /ppt/activeAPI/courseactivecount                  活动计数
+GET  /ppt/taskAPI/getActiveDataV2?activeId=%s          活动详情
+GET  /phoneactivehistory/phonetimelist?chatId=%s&amp;from=%d  活动历史</code></pre>
+<p><strong>探测</strong>：<code>activePanel</code> 打空参数回 <code>500</code>（存在），<code>activePanelForClassSpace</code> 回登录页（要 cookie）。</p>
+<hr>
+<h2>四、登录</h2>
+<pre><code>POST https://passport2.chaoxing.com/fanyalogin</code></pre>
+<p><strong>探测结果</strong>：回「您所浏览的页面暂时不能访问」⇒ <strong>加了反爬</strong>，需要合适的 UA + Referer。</p>
+<p>H5 端用的是 <code>loginH5({phone, code})</code> 这类验证码登录，走 <code>passport2</code>。</p>
+<p><strong><code>fanyalogin</code> 的已知参数</strong>（历史资料，7.0.4 未复验）：</p>
+<pre><code>uname    手机号/账号
+password AES/ECB 加密后的密码（key = u2oh6Vu^HWe4_AES）
+fid      -1
+t        true
+forbidotherlogin  0</code></pre>
+<hr>
+<h2>五、待补（需要真账号跑一次）</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>现状</th></tr></thead><tbody><tr><td><code>rcode</code> 从哪来</td><td>推测是活动通知里的 id，<strong>未验证</strong></td></tr><tr><td><code>enc</code> 参数如何算</td><td>已实现（<code>XxtCrypto.enc</code>），但<strong>没跑通</strong></td></tr><tr><td>回包 JSON 结构</td><td>按老接口形状猜的，<strong>待补</strong></td></tr><tr><td>是否需要先 <code>gotasksign</code></td><td>不知道</td></tr></tbody></table></div>
+<hr>
+<h2>六、代码里的实现位置</h2>
+<ul><li><code>app/src/main/java/com/haut/assistant/net/api/XxtApi.kt</code></li><li><code>SIGN_URL_NEW = &quot;.../newsign/studentSign&quot;</code>（新，优先）</li><li><code>SIGN_URL = &quot;.../v2/apis/sign/signIn&quot;</code>（旧，兜底）</li><li><code>hit(url)</code> → <code>(正文, 失败原因)</code>，<strong>认得出「回的是 HTML」这种失败</strong></li><li><code>app/src/main/java/com/haut/assistant/xxt/XxtCrypto.kt</code></li></ul>
+<p><strong>失败提示的设计</strong>：两条接口都失败时，把<strong>各自的原因分别列出来</strong>，而不是一句「签到失败」。</p></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-4.html">← 上一篇</a>
+    <a href="doc-haut-protocol-6.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

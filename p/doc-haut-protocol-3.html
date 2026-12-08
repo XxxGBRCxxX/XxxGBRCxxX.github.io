@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>胖乖生活协议（com.qiekj.user 1.143.1） · 全平台协议文档库</title>
+<meta name="description" content="胖乖生活协议（com.qiekj.user 1.143.1）">
+<meta property="og:title" content="胖乖生活协议（com.qiekj.user 1.143.1） · 全平台协议文档库">
+<meta property="og:description" content="胖乖生活协议（com.qiekj.user 1.143.1）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">4 / 39</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>胖乖生活协议（com.qiekj.user 1.143.1）</h1>
+<blockquote>2026-10-22 整理。分三层：</blockquote>
+<blockquote><strong>① 真流量抓到的</strong>（用户在 Reqable 里导出的完整 curl）—— 最可信</blockquote>
+<blockquote><strong>② 官方 H5 源码里挖到的</strong></blockquote>
+<blockquote><strong>③ 只从 APK 字符串里挖到的</strong></blockquote>
+<blockquote></blockquote>
+<blockquote>三种来源可信度不同，分别标了。<strong>别把 ③ 当 ① 用</strong>。</blockquote>
+<hr>
+<h2>一、域名</h2>
+<div class="md-table"><table><thead><tr><th>域名</th><th>用途</th></tr></thead><tbody><tr><td><code>https://userapi.qiekj.com</code></td><td><strong>业务 API 主域</strong></td></tr><tr><td><code>https://h5user.qiekj.com</code></td><td>H5 用户接口（<code>/integral/homeForApp</code>）</td></tr><tr><td><code>https://status.qiekj.com</code></td><td>健康检查（<code>/userapi</code> 回 <code>0</code>）</td></tr><tr><td><code>https://static.qiekj.com</code></td><td>静态资源（OSS 桶）</td></tr><tr><td><code>https://market.qiekj.com</code></td><td>前置商城 SPA</td></tr><tr><td><code>https://h5.qiekj.com</code></td><td>H5 前端（Vue SPA）</td></tr></tbody></table></div>
+<p>相对路径拼接规则（官方 H5 原话）：</p>
+<pre><code>filterPath(e){ return -1!==e.indexOf(&quot;http&quot;) ? e : &quot;https://userapi.qiekj.com/&quot; + e }</code></pre>
+<hr>
+<h2>二、请求头（真流量，全部确认）</h2>
+<pre><code>POST https://userapi.qiekj.com/&lt;path&gt;
+Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+
+Authorization: &lt;token&gt;           ← token 同时出现在 header 和 form 里
+Version: 1.143.1
+channel: android_app
+phoneBrand: Xiaomi
+deviceId: （空字符串）
+timestamp: 1792654230164         ← 毫秒
+sign: a2d2d72f38ec589b6f7291a1f84111cf8635f4ffe3cf6d9f0b75135067618b31
+User-Agent: QEUser/1.143.1 (com.qiekj.user; build:291; Android 12; userChannel:android_app; version:1.143.1) OkHttp/4.12.0</code></pre>
+<p><strong><code>sign</code> 是 64 位 hex = SHA-256 形态。算法还没破解</strong>（见第九节）。</p>
+<hr>
+<h2>三、响应信封</h2>
+<pre><code>{&quot;code&quot;: 0, &quot;msg&quot;: &quot;成功&quot;, &quot;data&quot;: ..., &quot;t&quot;: 1792653492905}</code></pre>
+<div class="md-table"><table><thead><tr><th>code</th><th>含义</th><th>来源</th></tr></thead><tbody><tr><td>0</td><td>成功</td><td>真流量</td></tr><tr><td>1</td><td>参数不正确</td><td>真流量</td></tr><tr><td>2</td><td>未登录</td><td>真流量</td></tr><tr><td>1001</td><td>短信验证码不正确</td><td>真流量</td></tr></tbody></table></div>
+<hr>
+<h2>四、登录（真流量确认）</h2>
+<pre><code>POST https://userapi.qiekj.com/&lt;前缀&gt;/reg
+
+channel=android_app
+phone=138****0000
+verify=（空）
+code=A0000Y          ← 输入 0000 被抓包记成这个</code></pre>
+<p>响应（验证码错时）：</p>
+<pre><code>{&quot;code&quot;:1001,&quot;msg&quot;:&quot;短信验证码不正确&quot;,&quot;data&quot;:null,&quot;t&quot;:1792653492905}</code></pre>
+<p><strong>token</strong>（登录成功后，32 位 hex）：</p>
+<pre><code>&lt;TOKEN&gt;</code></pre>
+<p><strong>验证码</strong>：4 位数字，输满自动提交。</p>
+<p>输入框 <code>com.qiekj.user:id/et_code</code> 是 <code>NAF=&quot;true&quot;</code> 的自定义控件</p>
+<p>⇒ <strong><code>adb input text</code> 无效，必须 <code>input keyevent</code> 逐位敲</strong>（<code>0=7, 1=8, 5=12, 6=13, 7=14</code>）。</p>
+<hr>
+<h2>五、店铺与设备（真流量，<strong>URL 和参数全部确认</strong>）</h2>
+<h3>5.1 附近店铺 —— <strong>设备地图页用的就是它</strong></h3>
+<pre><code>POST https://userapi.qiekj.com/shop/nearby/list
+
+longitude=&lt;LNG&gt;
+latitude=&lt;LAT&gt;
+reserve=-1                  ← 预约状态筛选
+page=1
+pageSize=10
+type=7                      ← 设备类型（7 = 洗衣）
+token=&lt;token&gt;</code></pre>
+<blockquote><strong>注意</strong>：不是 <code>shop/nearbyList</code>，是 <code>shop/nearby/list</code>。</blockquote>
+<h3>5.2 店铺概要</h3>
+<pre><code>POST https://userapi.qiekj.com/shop/outline
+
+shopId=&lt;SHOP_ID&gt;
+needType=true
+longitude=&lt;LNG&gt;
+latitude=&lt;LAT&gt;
+token=&lt;token&gt;</code></pre>
+<p><strong><code>shopId</code> 是 30 位数字串</strong>（<code>&lt;SHOP_ID&gt;</code>）。</p>
+<h3>5.3 按店铺查设备点 —— <strong>这就是「001 空闲 / 004 空闲」那个列表</strong></h3>
+<pre><code>POST https://userapi.qiekj.com/appointNew/point/listByShopId
+
+shopId=&lt;SHOP_ID&gt;
+machineTypeId=00            ← 设备类型代码
+token=&lt;token&gt;</code></pre>
+<blockquote><strong>注意</strong>：不是 <code>appointNew/pointListByShopId</code>，是 <code>appointNew/point/listByShopId</code>。</blockquote>
+<h3>5.4 附近设备</h3>
+<pre><code>POST https://userapi.qiekj.com/appointNew/near/newMachines
+
+goodsPage=1
+pageSize=20
+shopId=&lt;SHOP_ID&gt;
+machineTypeId=00
+orgId=0
+token=&lt;token&gt;</code></pre>
+<h3>5.5 其他（同批抓到）</h3>
+<pre><code>POST /appointNew/newNearByList     shopId=&lt;shopId&gt; &amp; token
+POST /promotionCenter/ownedByUser  shopId=&lt;shopId&gt; &amp; token
+POST /goods/latestUsed             categoryCode=001 &amp; token   ← 最近使用设备（001=洗衣）
+POST /lease/service/goods/list     token                       ← 租赁商品
+POST /slot/get                     slotKey=&lt;key&gt; &amp; token       ← 广告位</code></pre>
+<h3>5.6 App 端旧接口（打过真服务器，确认存在）</h3>
+<pre><code>POST /goods/water/sync        → {&quot;code&quot;:2,&quot;msg&quot;:&quot;未登录&quot;}
+POST /goods/water/unlock      → {&quot;code&quot;:2,&quot;msg&quot;:&quot;未登录&quot;}
+POST /goods/shower/unlock     → {&quot;code&quot;:2,&quot;msg&quot;:&quot;未登录&quot;}</code></pre>
+<p><code>/goods/</code> <strong>不是拼接的</strong>：15 个 dex 全扫，完整串只有这三条，且 <code>&quot;/goods/&quot;</code> 片段单独不存在。</p>
+<hr>
+<h2>六、H5 端接口（源码里挖到，未单独验证）</h2>
+<pre><code>$post(&quot;machine/detail&quot;, { machineId })                     设备详情
+$get (&quot;machine/function/list&quot;, { machineId })               功能与价格
+$post(&quot;machine/function/listState&quot;, { machineId, msgId })    多口设备状态
+$post(&quot;goods/normal/details&quot;, { goodsId })                  商品详情（带 shopId）
+$post(&quot;machine/sync&quot;, { msgId })                            同步
+$post(&quot;machine/encryption/cmd&quot;, { type, identify })          蓝牙指令
+$post(&quot;common/sms/sendCode&quot;, { phone, template: &quot;reg&quot; })     发验证码</code></pre>
+<hr>
+<h2>七、设备类型</h2>
+<p><strong>七种</strong>（App 截图 + 设备地图页确认）：</p>
+<p><code>洗衣</code> / <code>烘干</code> / <code>淋浴</code> / <code>吹风</code> / <code>充电</code> / <code>饮水</code> / <code>洗鞋</code></p>
+<p><strong>已知的代码值</strong>：</p>
+<div class="md-table"><table><thead><tr><th>代码</th><th>含义</th><th>场合</th></tr></thead><tbody><tr><td><code>type=7</code></td><td>洗衣</td><td><code>shop/nearby/list</code></td></tr><tr><td><code>machineTypeId=00</code></td><td>洗衣（推断）</td><td><code>point/listByShopId</code>、<code>near/newMachines</code></td></tr><tr><td><code>categoryCode=001</code></td><td>洗衣</td><td><code>goods/latestUsed</code></td></tr></tbody></table></div>
+<p><strong>其余六种的代码值没抓到</strong>——只在洗衣页停留过。</p>
+<hr>
+<h2>八、抓包环境（怎么复现）</h2>
+<div class="md-table"><table><thead><tr><th>环节</th><th>做法</th></tr></thead><tbody><tr><td>模拟器</td><td>MuMu 12，<code>MuMuManager.exe control -v 0 launch</code>，adb <code>127.0.0.1:16384</code></td></tr><tr><td>架构</td><td><code>x86_64</code> + <code>libhoudini.so</code>（abilist 含 arm64-v8a）⇒ 能跑 arm64 的 App</td></tr><tr><td>抓包</td><td>电脑端 Reqable 监听 <code>9000</code>，模拟器 <code>settings put global http_proxy &lt;PC_IP&gt;:9000</code></td></tr><tr><td><strong>关键</strong></td><td>胖乖<strong>不读系统代理</strong>，必须用 frida hook <code>ProxySelector.setDefault()</code></td></tr><tr><td>绕过证书</td><td>frida hook <code>SSLContext</code> → TrustAll（<code>/system</code> 只读、无 Magisk）</td></tr><tr><td>frida</td><td>Python 16.5.9 + server 16.5.9（17.x 的 wheel 在本机 <code>_frida</code> 缺失）</td></tr></tbody></table></div>
+<p><strong>登录页操作顺序</strong>（少一步就是「点了没反应」）：</p>
+<pre><code>点「获取短信验证码」→ 弹协议框 → 点「同意并登录」→ ★ 再点一次「获取短信验证码」</code></pre>
+<hr>
+<h2>九、签名 <code>sign</code> 还没破解（如实说）</h2>
+<p><strong>已知</strong>：</p>
+<ul><li>64 位 hex ⇒ 极可能是 <strong>SHA-256</strong></li><li>同一批请求里，参数或时间戳一变，<code>sign</code> 就变</li></ul>
+<p><strong>试过但没中的</strong>（168 种组合）：</p>
+<ul><li>参数按插入序 / 字典序，<code>k=v&amp;...</code> / 只有值 / <code>k+v</code> 直拼 / JSON</li><li>拼 <code>timestamp</code>（前置、后置）</li><li>拼 path、拼完整 URL、拼 UA</li><li>三种摘要（md5 / sha1 / sha256）</li></ul>
+<p><strong>结论</strong>：<strong>还缺一个输入</strong>，最可能是硬编码的 secret。下一步两条路：</p>
+<ol><li><strong>从 APK 里找 secret</strong>：<code>native-lib</code> 里没有，但 <code>libjutils.so</code> / <code>libAPSE_7.0.1.so</code> 还没细看</li><li><strong>动态抓</strong>：frida hook <code>MessageDigest.digest()</code>，把入参打出来——<strong>这条路最直接</strong></li></ol>
+<p><strong>在破解之前</strong>：客户端只能重放抓到的 <code>sign</code>（那串值绑定当时的参数和时间戳，参数一变就失效）。</p>
+<p>所以 App 里那几个接口现在<strong>能发出去，但服务端会因为 sign 不对而拒绝</strong>——这是已知限制，不是 bug。</p>
+<hr>
+<h2>十、代码位置</h2>
+<div class="md-table"><table><thead><tr><th>端</th><th>文件</th></tr></thead><tbody><tr><td>App</td><td><code>app/src/main/java/com/haut/assistant/net/api/PangguaiApi.kt</code></td></tr><tr><td>App UI</td><td><code>app/src/main/java/com/haut/assistant/ui/PangguaiScreen.kt</code></td></tr><tr><td>App 定位</td><td><code>app/src/main/java/com/haut/assistant/util/Locate.kt</code></td></tr><tr><td>qqbot</td><td><code>astrbot_plugin_haut_services/pangguai_client.py</code> + <code>main.py</code>（<code>/胖乖店铺</code>、<code>/胖乖设备</code>）</td></tr></tbody></table></div></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-2.html">← 上一篇</a>
+    <a href="doc-haut-protocol-4.html">下一篇 →</a>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</body></html>

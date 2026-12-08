@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>SteamHelper · YG</title>
-<meta name="description" content="Windows 上免安装的 Steam 辅助工具，C# WPF 写成单文件 exe。它补客户端缺的几块：愿望单折扣与史低、下载测速与下完关机、库封面与挂时长、收藏夹三栏编辑、网络加速写 hosts 与故障修复，另有账号切换和 Ctrl+K 命令面板。当前 9.4.0，安装包压到 118MB，以自机和真机实测为主。">
-<meta property="og:title" content="SteamHelper · YG">
-<meta property="og:description" content="Windows 上免安装的 Steam 辅助工具，C# WPF 写成单文件 exe。它补客户端缺的几块：愿望单折扣与史低、下载测速与下完关机、库封面与挂时长、收藏夹三栏编辑、网络加速写 hosts 与故障修复，另有账号切换和 Ctrl+K 命令面板。当前 9.4.0，安装包压到 118MB，以自机和真机实测为主。">
+<title>SteamHelper · XxxGBRCxxX</title>
+<meta name="description" content="Windows 上免安装的 Steam 辅助工具，C# WPF + .NET 10 打成单文件 exe。补客户端缺的几块：折扣与史低、下载监视与下完自动关机、Hosts 链路修复、DoH 真测真选写 hosts、库扫描与封面、分类收藏三栏编辑、成就进度与本地读写、多游戏挂机、库存总览、性能监视、账号切换与一键修复，另有命令面板。不存账号密码、不代理流量，只在带标记的 hosts 区块内动系统文件。">
+<meta property="og:title" content="SteamHelper · XxxGBRCxxX">
+<meta property="og:description" content="Windows 上免安装的 Steam 辅助工具，C# WPF + .NET 10 打成单文件 exe。补客户端缺的几块：折扣与史低、下载监视与下完自动关机、Hosts 链路修复、DoH 真测真选写 hosts、库扫描与封面、分类收藏三栏编辑、成就进度与本地读写、多游戏挂机、库存总览、性能监视、账号切换与一键修复，另有命令面板。不存账号密码、不代理流量，只在带标记的 hosts 区块内动系统文件。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
     <a href="../index.html#projects">全部项目</a>
+    <a href="../recommend.html">推荐</a>
     <a href="../index.html#qq">交流群</a>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -27,14 +28,17 @@
     <div class="dh-grid">
       <div>
         <h1>SteamHelper</h1>
-        <p class="lede">给 Steam 补下载加速、库管理与修复的免安装小工具</p>
+        <p class="lede">Steam 免安装加速、库管理与修复工具</p>
         <div class="meta-list">
           <span class="pill brand">工具 / 插件</span>
+          <span class="pill ver">v9.7.2</span>
           <span class="pill">Windows</span>
-          <span class="pill">C# WPF</span><span class="pill">.NET 10</span><span class="pill">WebView2</span><span class="pill">单文件发布</span>
+          <span class="pill">C# WPF</span><span class="pill">.NET 10（net10.0-windows）</span><span class="pill">WebView2</span><span class="pill">WebView2 + QRCoder</span><span class="pill">System.Management</span><span class="pill">单文件发布（win-x64）</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/steamhelper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/steamhelper/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          
           <a class="btn btn-ghost" href="#shots">看界面截图</a>
         </div>
       </div>
@@ -73,23 +77,136 @@
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">Windows 上免安装的 Steam 辅助工具，C# WPF 写成单文件 exe。它补客户端缺的几块：愿望单折扣与史低、下载测速与下完关机、库封面与挂时长、收藏夹三栏编辑、网络加速写 hosts 与故障修复，另有账号切换和 Ctrl+K 命令面板。当前 9.4.0，安装包压到 118MB，以自机和真机实测为主。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">Windows 上免安装的 Steam 辅助工具，C# WPF + .NET 10 打成单文件 exe。补客户端缺的几块：折扣与史低、下载监视与下完自动关机、Hosts 链路修复、DoH 真测真选写 hosts、库扫描与封面、分类收藏三栏编辑、成就进度与本地读写、多游戏挂机、库存总览、性能监视、账号切换与一键修复，另有命令面板。不存账号密码、不代理流量，只在带标记的 hosts 区块内动系统文件。</p>
       <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：9.4.0 已能日常用：加速、下载、库、修复与账号切换都跑过实测；不足是无正式单测、只在自家机器验过，真实史低还需接第三方价格库。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，逐条对应源码里的实现</p>
-    <div class="feature-grid">
-      <div class="feature"><h4>折扣与史低</h4><p>读愿望单与特惠列表，按折扣和价格排序，史低只认本机记下的历史新低，挑中可拉起 steam://purchase 直接进结算。</p></div>
-      <div class="feature"><h4>下载监视与自动收尾</h4><p>用网卡计数器算实时速度、峰值与剩余时间，同时盯磁盘写入量；全部下完可自动关机、睡眠或休眠，并留 30 秒倒计时。</p></div>
-      <div class="feature"><h4>库管理与挂时长</h4><p>扫 libraryfolders.vdf 与 appmanifest 拿安装列表，读本地配置补时长与最后运行；可批量挂时长、换封面、生成分享图。</p></div>
-      <div class="feature"><h4>网络加速（真测真选）</h4><p>DoH 三端点并发解析，对候选 IP 做 TCP、TLS、HTTP 首字节三段计时并加权，只把最优结果写进带标记的 hosts 区块。</p></div>
-      <div class="feature"><h4>收藏夹三栏编辑</h4><p>直接改 cloud-storage-namespace-1.json 里的收藏数据，左中右三栏勾选加减，自动整理先出预计结果，改错可一键撤销。</p></div>
-      <div class="feature"><h4>故障修复十连</h4><p>把下不动、连不上、库不见了拆成单步动作：修注册表权限、修 Web Helper、清缓存、重启 Steam、校验文件，每步先确认再动手。</p></div>
-      <div class="feature"><h4>多账号切换</h4><p>改 loginusers.vdf 的 AutoLogin 标记并写后回读校验，失败自动回滚；换号同时清掉缓存与已购清单，避免两个号串数据。</p></div>
-      <div class="feature"><h4>命令面板与外观</h4><p>Ctrl+K 搜游戏和命令，Ctrl+Alt+S/R/C 走快捷键，托盘常驻、通知中心记操作，主题色、透明度和毛玻璃都能调。</p></div>
+    <p class="sub">共 51 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">购买与折扣<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>折扣列表与愿望单</h4><p>读愿望单与商店特惠，按折扣排序并可切「全部折扣、50% 以上、仅史低、无折扣、愿望单」几种视图；点卡片用 steam 协议直接拉起购买窗口，拿不到包就直接开商店页。</p></div>
+        <div class="feature"><h4>本机史低判定</h4><p>每天为每个愿望单条目记一次最终价，最多留 120 个点；史低只跟今天之前的历史比，第一次运行没有历史就不标，避免把当天价当成史低。</p></div>
+        <div class="feature"><h4>降价关注与提醒</h4><p>可以关注单款游戏并设降价阈值，价格达标写进通知中心；关注列表与愿望单分开维护，方便只盯几款真正想买的。</p></div>
+        <div class="feature"><h4>折扣推荐与封面补全</h4><p>按折扣力度与热度生成推荐区块，宽屏下用更大的特惠卡片；封面先读本机缓存，缺的异步从商店 CDN 取，取不到就用手写首字母占位。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">下载<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>下载任务监视</h4><p>列出当前与排队任务，实时给当前速度、峰值、本次已下、剩余量与预计时间；速度用网卡计数器算，磁盘写入另采下载目录体积变化。</p></div>
+        <div class="feature"><h4>Hosts 链路修复</h4><p>拉当前下载节点列表与日志里出现过的跳转域名，对每个 IP 并行探活，只把有死 IP 的域名钉到最快活 IP，全不通的用黑洞地址让客户端快速失败。</p></div>
+        <div class="feature"><h4>下完自动收尾</h4><p>全部下载完成后可选关机、睡眠、休眠或不操作，动手前留 30 秒倒计时可取消；顺手可勾「自动还原 Hosts」，避免改过的解析留在系统里。</p></div>
+        <div class="feature"><h4>一键挂机下载</h4><p>调用系统接口阻止息屏与待机，顺手把屏幕亮度调低；台式机与外接屏不支持调亮度时会如实说明，不假装设置成功。</p></div>
+        <div class="feature"><h4>下载速度记录</h4><p>每次下载把采样点记进本地记录，可回看这一段的速度曲线与峰值；记录可清空，只存本机，不上传任何地方。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">加速与守护<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>DoH 三端点解析</h4><p>阿里、Cloudflare、DNSPod 三个加密 DNS 并发查询，按返回同一 IP 的端点数给可信度，系统 DNS 只做兜底；私网、回环与组播地址一律剔除。</p></div>
+        <div class="feature"><h4>三段计时打分选 IP</h4><p>每组每域名取可信度前六个候选，做 TCP 连接、TLS 握手（用真实域名做 SNI）与 HTTP 首字节三段计时，两轮取小后按权重打分取最优。</p></div>
+        <div class="feature"><h4>分组加速与只测速</h4><p>五个分组共 25 个域名可勾选（Steam 商店、下载、GitHub 网页与 API、raw 与 release、第三方镜像默认关）；「只测速」只看结果不写 hosts。</p></div>
+        <div class="feature"><h4>hosts 写入与还原</h4><p>只动带标记的区块，同一 IP 的多个域名合并成一行注释；应用前自动快照，可一键还原，也能把旧的钉 IP 规则一起纳入计算避免两套规则打架。</p></div>
+        <div class="feature"><h4>校园网守护</h4><p>面向深澜认证的门户：填账号、门户地址、认证服务器、探测周期与重登间隔，掉线自动重登一次，掉线与恢复都记事件并可选通知。</p></div>
+        <div class="feature"><h4>延迟与实时速率</h4><p>侧边栏显示到 Steam API 的握手延迟并定时刷新，加速页另显示整机实时上下行速率，用来判断是本地网络慢还是解析选错了节点。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">库<span>11</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>库扫描与筛选</h4><p>扫库文件夹清单与全部清单文件，补上时长、最后运行、占用大小与入库时间；可按最近运行、时长、入库时间、名称、大小、发行日期排序与筛选搜索。</p></div>
+        <div class="feature"><h4>启动与右键菜单</h4><p>左键选「通过 Steam 启动」或直接启动；右键能打开文件夹、看详情、生成分享图、重命名换封面、加入挂时长、加入收藏、隐藏、清创意工坊与本地存档、卸载。</p></div>
+        <div class="feature"><h4>分享图与二维码</h4><p>按 16:9 或 9:16 生成带封面、时长与二维码的分享图，直接进剪贴板；封面做圆角与内边距，不用另开图片工具处理。</p></div>
+        <div class="feature"><h4>分类与收藏三栏编辑</h4><p>左收藏夹、中已在其中、右不在其中三栏勾选加减，直接改云端收藏存储文件；智能筛选与内置收藏标为只读，保存前备份、可撤销，并要求 Steam 先退出。</p></div>
+        <div class="feature"><h4>收藏夹体检</h4><p>扫出空收藏夹、同名重复与「指向已卸载且商店也查不到」的孤儿条目，只列问题并给一键处理，不自己乱删用户的收藏。</p></div>
+        <div class="feature"><h4>自动整理与标签归并</h4><p>按游玩时长分桶或按社区标签生成分类计划，先出预计结果再应用、可撤销；标签可自定义归并规则，也能导出清单交给 AI 排好再导回。</p></div>
+        <div class="feature"><h4>成就进度与本地读写</h4><p>抓每款游戏的成就解锁数与总数并缓存，可筛「完美通关」；另可借游戏自带的接口在本机读写成就，只改本机记录，服务端解锁不可撤销。</p></div>
+        <div class="feature"><h4>社区标签筛选</h4><p>商店接口不给标签，改成抓商店页里的标签并缓存，工具栏可一键抓取，再按高频标签下拉筛选，比只按类型分更贴近玩家说法。</p></div>
+        <div class="feature"><h4>存储管理与卸载</h4><p>按磁盘分组列出占用与占比，勾选可批量卸载；同时给出每款游戏的占用、最后运行与所在库目录，找「谁把 C 盘吃满了」很直接。</p></div>
+        <div class="feature"><h4>存档备份与回滚</h4><p>把存档目录按游戏打包成 zip，可看历史与回滚；与云冲突检测配对，发现本地比云新时先备份再让用户决定是否覆盖。</p></div>
+        <div class="feature"><h4>假入库条目</h4><p>纯本地条目：手动填 AppID，或从 lua 文件里解析标识建索引并补商店名与封面，可删除、可跳商店页；刻意不显示在库页，也不碰授权校验。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">库存<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>库存总览</h4><p>汇总库占用、平均单款体积、总时长与最近两周新增，区分已装与已购未装，可只重扫本机或含已购清单，一键导出 CSV 留档比对。</p></div>
+        <div class="feature"><h4>完整性检查与变化</h4><p>对本地清单做一次完整性核对，列出异常项；另有库存变化视图，按新增与时长增长排最近变动，换机或大促后想知道多了什么很方便。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">挂机<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>多游戏挂机</h4><p>搜游戏名或 AppID 加入挂机，可同时挂多个并按秒计时；每个在挂条目能结束进程、移除或全部停止，最近挂过的会留在列表里便于再开。</p></div>
+        <div class="feature"><h4>挂机三种模式</h4><p>可设一直挂、挂满 N 小时或挂到累计 M 小时；开始就真的用 steam 协议把游戏跑起来，暂停即结束该目录下的进程，不伪造在线状态。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">性能与系统<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>性能监视</h4><p>一页看 CPU 型号与频率、GPU 与驱动版本、内存占用、各分区余量与读写、网卡实时流量，按固定周期采样后画成进度条与曲线。</p></div>
+        <div class="feature"><h4>游戏窗口工具</h4><p>列出窗口后可按标题或进程名过滤，只留游戏进程；能全屏铺满、去边框、置顶、居中、最小化、结束进程，还能对选中窗口截图存盘。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">统计<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>时长统计与区间</h4><p>按今日、本周、本月、本年或自选区间统计时长，给活跃游戏排行与日均，可切升降序，一键导出成图片分享，数据来自每天一次的时长采样。</p></div>
+        <div class="feature"><h4>本周小结图</h4><p>生成最近七天的周报图：玩了哪些游戏、新增多少小时、解锁多少成就、愿望单有没有到史低，出图后用默认程序打开，省得自己拼图。</p></div>
+        <div class="feature"><h4>账户与估值</h4><p>登录态下同步余额、点数、好友数与成就进度；另可按当前商店价累加库里游戏给账号估值，价格缓存三天，缺价如实留空。</p></div>
+        <div class="feature"><h4>每日采样与周报</h4><p>每天记一次每款游戏的累计分钟，只留最近 45 天；有了采样才能算「本周新增」和最近在玩什么，没采样时界面写清只能估算。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">我的<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>多账号切换</h4><p>列出记住的账号并高亮当前项：退出 Steam、备份账号文件、只改目标账号的自动登录标记，写完回读校验账号数与标记，不通过自动回滚再启动。</p></div>
+        <div class="feature"><h4>账号信息与状态</h4><p>显示昵称、头像、好友码与等级，并按进程路径判断「正在玩某游戏、在线未游戏、未运行」三种状态；好友码可一键复制，位数按账号 ID 而不是长 ID。</p></div>
+        <div class="feature"><h4>常用跳转</h4><p>从我的页直接去市场、愿望单、我的库存、交易报价与激活游戏；激活页在内置浏览器里打开，可把输入框里的激活码直接填进表单提交。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">修复<span>4</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>一键修复 Steam</h4><p>把常见故障拆成单步动作依次执行：修注册表权限、修 Web Helper、清下载与网页缓存、校验文件、重启 Steam，每步都有结果行，失败写原因不吞掉。</p></div>
+        <div class="feature"><h4>连通性四项自检</h4><p>分别测 Steam API、商店、社区与下载 CDN 节点，结果标 ok 或 warn 并给耗时；换网络后提示重新探测，避免拿旧结果判断现状。</p></div>
+        <div class="feature"><h4>自动关错误弹窗</h4><p>定时找标题为「Steam 错误」的窗口并只发关闭消息，等于替用户点叉；不杀进程，所以不会打断正在跑的游戏或下载。</p></div>
+        <div class="feature"><h4>硬重启与兼容启动</h4><p>先普通结束 Steam，结束不掉再提权结束一次；另可生成兼容模式快捷方式启动，用于客户端在某些机器上反复出错的情况。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">日志与诊断<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>日志页与诊断包</h4><p>日志页可自动刷新、自动换行、复制全部，能导出崩溃日志与抓取原文；「导出诊断包」把版本、环境、日志与脱敏设置打成 zip，便于反馈一次说清。</p></div>
+        <div class="feature"><h4>内置逻辑自检</h4><p>把最容易回归的纯逻辑跑一遍：标签归并、时长分桶、AI 返回的 JSON 解析、字节格式化与前缀解析，结果直接显示在日志页，不依赖外部测试框架。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">通用<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>命令面板与热键</h4><p>Ctrl+K 打开面板，输页面名跳页、输游戏名开商店页；Ctrl+Alt+S 显隐窗口、Ctrl+Alt+R 重启 Steam、Ctrl+Alt+C 清下载缓存，注册失败只记日志。</p></div>
+        <div class="feature"><h4>通知中心与托盘</h4><p>修复、下载完成、账号切换、收藏保存等动作都写一条通知，铃铛红点是未读数，可全部已读或清空；另有托盘菜单与自绘淡入淡出的角标提示。</p></div>
+        <div class="feature"><h4>设置与外观</h4><p>主题模式与主题色、背景色、窗口透明度、毛玻璃、开机自启、桌面快捷方式、关闭窗口行为、背景音乐与启动参数都在设置页，改完立刻写配置文件。</p></div>
+        <div class="feature"><h4>首次引导与配置向导</h4><p>首次启动四步引导：主题、API Key、登录抓 Cookie、功能导览；配置向导在内置浏览器里先登录再申请密钥，自动读出并保存，不用手抄一串字符。</p></div>
+        <div class="feature"><h4>换机迁移与清数据</h4><p>迁移包把设置、收藏夹、库目录清单与下载地区打成一个 zip，刻意不含账号与 Cookie；清数据只动本程序目录，并逐项列出会删什么。</p></div>
+        <div class="feature"><h4>命令行参数与卸载</h4><p>支持直达页面、直达挂机页、直接弹某个对话框，以及只在副本上跑的账号切换自检；安装版写卸载项并支持带参数卸载，免安装版可直接删目录。</p></div>
+      </div>
     </div>
   </section>
 
@@ -113,28 +230,34 @@
     <h2>技术细节</h2>
     <p class="sub">技术栈、参考项目与引用资源</p>
     <div class="two-col">
-      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">C# WPF</span><span class="tag">.NET 10</span><span class="tag">WebView2</span><span class="tag">单文件发布</span></div>
-        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">需求、界面取舍与验收由人定，AI 成批写 XAML 与 C#、跑构建并把实测数字记进 README；出错的改动由人定位复核再回滚，每轮留一段失败说明。</p>
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">C# WPF</span><span class="tag">.NET 10（net10.0-windows）</span><span class="tag">WebView2</span><span class="tag">WebView2 + QRCoder</span><span class="tag">System.Management</span><span class="tag">单文件发布（win-x64）</span></div>
+        <p class="tech-arch">127 个源码文件平铺在同一命名空间：以页结尾的类是侧边栏十五个页面，其余按职责拆成服务，如加速探测、hosts 写入、账号切换、收藏读写、统计采样。配置与历史落在用户漫游配置目录下，按功能分 settings、price-history、playtime 等 json。没有后端：请求直接打 Steam 站点与 Web API，提权靠拉起自身完成一次写入后退出。</p>
+        <ul class="tech-notes"><li>写 hosts 与改账号文件都要提权：点按钮时弹一次 UAC，以参数重新拉起自己完成写入后退出，不常驻管理员权限。</li><li>改账号走块级定位，只动自动登录那几行，写完回读校验账号数与目标标记，不通过就还原备份，宁可不换也不留坏文件。</li><li>收藏数据在云端存储那份 JSON 数组里，写入是在原文件上合并，只改名称与增删列表，智能筛选的规则字段原样保留。</li><li>加速的探测链是纯计算层：解析结果、候选打分与剔除规则都不碰界面，界面只负责勾选分组与展示每行三段毫秒。</li><li>速度不读清单文件（Steam 只在状态变化时写盘，常读到 0），改用所有在用网卡的计数器求和，磁盘写入另算。</li><li>首次登录抓 Cookie 用内置浏览器直接读会话，异步等待页面加载，避免同步等浏览器组件把界面卡死。</li></ul>
       </div>
-      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener">Steam Web API（免费申请 Key，用于读等级、好友、已购游戏）</a></li><li><a href="https://store.steampowered.com/" target="_blank" rel="noopener">Steam 商店与社区网页（本程序的数据来源与跳转目标）</a></li></ul></div>
-      <div class="panel"><h3>引用的资源与服务</h3><ul><li>Steam Web API：api.steampowered.com 的 GetOwnedGames / GetSteamLevel / GetFriendList / GetPlayerAchievements / GetRecentlyPlayedGames / IContentServerDirectoryService</li><li>DoH 端点：阿里 https://dns.alidns.com/resolve、Cloudflare https://cloudflare-dns.com/dns-query、DNSPod https://doh.pub/dns-query</li><li>Steam 封面 CDN 的 library_600x900.jpg，取不到则退回本机 librarycache 缓存</li><li>Microsoft Edge WebView2 Runtime：登录、点数商店与账户页在应用内嵌浏览器打开</li><li>DeepSeek API https://api.deepseek.com/v1；火山方舟控制台 https://console.volcengine.com/ark（可选 AI 功能）</li><li>QQ 群入口：https://qm.qq.com/q/4OQIMGYN9K（GroupInvite.JoinUrl）</li></ul></div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://www.nuget.org/packages/QRCoder" target="_blank" rel="noopener">QRCoder（生成分享图与反馈二维码）</a></li><li><a href="https://www.nuget.org/packages/Microsoft.Web.WebView2" target="_blank" rel="noopener">Microsoft.Web.WebView2（内置浏览器与页面渲染）</a></li><li><a href="https://www.nuget.org/packages/System.Management" target="_blank" rel="noopener">System.Management（读硬件与系统信息）</a></li><li><a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener">Steam Web API 密钥申请</a></li><li><a href="https://store.steampowered.com/" target="_blank" rel="noopener">Steam 商店（折扣、封面与详情数据来源）</a></li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li><a href="https://dns.alidns.com/resolve" target="_blank" rel="noopener">阿里 DoH 解析</a></li><li><a href="https://cloudflare-dns.com/dns-query" target="_blank" rel="noopener">Cloudflare DoH 解析</a></li><li><a href="https://doh.pub/dns-query" target="_blank" rel="noopener">DNSPod DoH 解析</a></li><li><a href="https://store.steampowered.com/points/shop/" target="_blank" rel="noopener">Steam 点数商店（登录态页面）</a></li><li><a href="https://store.steampowered.com/login/" target="_blank" rel="noopener">Steam 网页登录（抓会话 Cookie）</a></li><li><a href="https://store.steampowered.com/mobile" target="_blank" rel="noopener">Steam 手机应用页（扫码与令牌引导）</a></li><li><a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek 开放平台（可选 AI 接口）</a></li><li><a href="https://console.volcengine.com/ark" target="_blank" rel="noopener">火山方舟控制台（可选 AI 接口）</a></li><li><a href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener">QQ 群入口</a></li></ul></div>
       
     </div>
   </section>
 
   <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="english.html"><span>← 上一个项目</span><b>聚合英语</b></a>
+    <a class="sib next" href="haut-assistant.html"><span>下一个项目 →</span><b>工大小助手</b></a>
+  </nav>
+
   <section class="qq-band" id="qq">
-  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <a class="qq-shot" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
   <div class="qq-copy">
     <h3>加入 QQ 交流群</h3>
-    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
-    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/4OQIMGYN9K" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
   </div>
 </section>
   </div>
 </main>
 <footer class="wrap">
-  <div>© 2026 YG · 项目与文档索引</div>
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
   <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
