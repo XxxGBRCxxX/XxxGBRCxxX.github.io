@@ -72,7 +72,7 @@ try{
           <span>66,377,252 字节 / 63.30 MB</span>
         </div>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://cdn.gh-proxy.com/https://github.com/XxxGBRCxxX/windows-cleaner/raw/main/dist/WindowsCleaner-0.9.9-win64.exe" data-base="https://github.com/XxxGBRCxxX/windows-cleaner/raw/main/dist/WindowsCleaner-0.9.9-win64.exe" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/windows-cleaner/raw/main/dist/WindowsCleaner-0.9.9-win64.exe" data-base="https://github.com/XxxGBRCxxX/windows-cleaner/raw/main/dist/WindowsCleaner-0.9.9-win64.exe" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
@@ -86,7 +86,7 @@ try{
       </div>
       <div class="dl-side">
         <img class="dl-qr" src="../assets/qr/windows-cleaner.png" alt="扫码下载 WindowsCleaner" loading="lazy">
-        <div class="dl-nodes"><button type="button" class="dl-node is-on" data-prefix="https://cdn.gh-proxy.com/"><b>cdn.gh-proxy.com</b><span>CDN 主线 · 最稳</span></button><button type="button" class="dl-node" data-prefix="https://edgeone.gh-proxy.com/"><b>edgeone.gh-proxy.com</b><span>EdgeOne 亚太加速</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.com/"><b>gh-proxy.com</b><span>多线备用</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.org/"><b>gh-proxy.org</b><span>备用节点</span></button><button type="button" class="dl-node" data-prefix="https://ghfast.top/"><b>ghfast.top</b><span>国内备用</span></button><button type="button" class="dl-node" data-prefix="https://ghproxy.net/"><b>ghproxy.net</b><span>海外中转</span></button><button type="button" class="dl-node" data-prefix="https://hub.gitmirror.com/"><b>hub.gitmirror.com</b><span>国内镜像</span></button><button type="button" class="dl-node" data-prefix="https://gh.llkk.cc/"><b>gh.llkk.cc</b><span>社区节点</span></button><button type="button" class="dl-node" data-prefix="https://gh.moeyy.xyz/"><b>gh.moeyy.xyz</b><span>轻量备用</span></button><button type="button" class="dl-node" data-prefix=""><b>github.com</b><span>GitHub 官方直连</span></button></div>
+        <div class="dl-nodes"><button type="button" class="dl-node is-on" data-prefix="https://gh-proxy.com/"><b>gh-proxy.com</b><span>中转直出 · 国内首选</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.org/"><b>gh-proxy.org</b><span>中转直出 · 备用</span></button><button type="button" class="dl-node" data-prefix="https://cdn.gh-proxy.com/"><b>cdn.gh-proxy.com</b><span>CDN · 会 302 回 GitHub</span></button><button type="button" class="dl-node" data-prefix="https://edgeone.gh-proxy.com/"><b>edgeone.gh-proxy.com</b><span>EdgeOne · 会 302</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.net/"><b>gh-proxy.net</b><span>轻量中转</span></button><button type="button" class="dl-node" data-prefix=""><b>github.com</b><span>GitHub 官方直连</span></button></div>
       </div>
     </div>
   </section>
@@ -333,27 +333,32 @@ try{
   if (test) test.addEventListener('click', function(){
     test.disabled = true; test.textContent = '测速中…';
     var left = nodes.length, best = null, bestMs = Infinity;
+    function allDone(){
+      test.disabled = false; test.textContent = '⚡ 测速';
+      if (best) { best.click(); if (hint) hint.textContent = '已切到最快的 ' + best.querySelector('b').textContent + '（首字节 ≈' + bestMs + 'ms）。'; }
+      else if (hint) hint.textContent = '这几条都没响应：把链接复制到浏览器手动试，或换个网络再测。';
+    }
     nodes.forEach(function(n){
-      var p = n.getAttribute('data-prefix') || '';
-      var t0 = performance.now();
-      var done = function(ok){
-        var ms = Math.round(performance.now() - t0);
-        var tag = n.querySelector('i');
-        if (!tag) { tag = document.createElement('i'); n.appendChild(tag); }
-        tag.textContent = ok ? ms + 'ms' : '超时';
-        tag.className = ok ? 'ok' : 'bad';
-        if (ok && ms < bestMs) { bestMs = ms; best = n; }
-        if (--left === 0) {
-          test.disabled = false; test.textContent = '⚡ 测速';
-          if (best) { best.click(); if (hint) hint.textContent = '已切到最快的 ' + best.querySelector('b').textContent + '（' + bestMs + 'ms）。'; }
-          else if (hint) hint.textContent = '这几条都没响应，试试复制链接到浏览器里手动开。';
-        }
-      };
+      var prefix = n.getAttribute('data-prefix') || '';
+      var url = prefix + base;
+      var tag = n.querySelector('i');
+      if (!tag) { tag = document.createElement('i'); n.appendChild(tag); }
+      tag.textContent = '测试中'; tag.className = '';
+      var t0 = performance.now(), settled = false;
       var ctl = new AbortController();
-      var timer = setTimeout(function(){ ctl.abort(); done(false); }, 6000);
-      fetch((p || '') + base, { method: 'HEAD', mode: 'no-cors', signal: ctl.signal })
-        .then(function(){ clearTimeout(timer); done(true); })
-        .catch(function(){ clearTimeout(timer); done(false); });
+      function settle(ok, why){
+        if (settled) return; settled = true; clearTimeout(timer);
+        var ms = Math.round(performance.now() - t0);
+        if (ok) {
+          tag.textContent = '≈' + ms + 'ms'; tag.className = 'ok';
+          if (ms < bestMs) { bestMs = ms; best = n; }
+        } else { tag.textContent = why || '无响应'; tag.className = 'bad'; }
+        if (--left === 0) allDone();
+      }
+      var timer = setTimeout(function(){ try { ctl.abort(); } catch (e) {} settle(false, '超时'); }, 8000);
+      fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
+        .then(function(){ settle(true); try { ctl.abort(); } catch (e) {} })
+        .catch(function(){ settle(false, '无响应'); });
     });
   });
   if (/MicroMessenger|QQ\//i.test(navigator.userAgent)) {
