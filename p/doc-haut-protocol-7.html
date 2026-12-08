@@ -18,6 +18,7 @@
   <nav class="topnav">
     <a href="../index.html#projects">全部项目</a>
     <a href="../recommend.html">推荐</a>
+    <a href="../software.html">软件</a>
     <a href="../index.html#qq">交流群</a>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -42,12 +43,12 @@ mode = CBC, padding = PKCS7
 <p>前端有两个函数：</p>
 <pre><code>function loginByPhoneAndPwd() {
     var pwd = $(&quot;#pwd&quot;).val();
-    pwd = encryptByAES(pwd, transferKey);   // ← 局部变量，没写回输入框
+    pwd = ***, transferKey);   // ← 局部变量，没写回输入框
     loginByPhoneAndPwdSubmit();
 }
 function loginByPhoneAndPwdSubmit() {
     var pwd = $(&quot;#pwd&quot;).val();              // ← 重新取，拿到的是【明文】
-    pwd = encryptByAES(pwd, transferKey);   // 所以真正生效的只有这一次
+    pwd = ***, transferKey);   // 所以真正生效的只有这一次
     phone = encryptByAES(phone, transferKey);
 }</code></pre>
 <p><strong>看代码会觉得加密了两遍，实际只有一遍。</strong> 我第一次按两遍走，服务端回「用户名或密码错误」——</p>
@@ -59,11 +60,11 @@ function loginByPhoneAndPwdSubmit() {
 Content-Type: application/x-www-form-urlencoded; charset=UTF-8
 X-Requested-With: XMLHttpRequest
 Referer: https://passport2.chaoxing.com/login?fid=&amp;newversion=true&amp;refer=https%3A%2F%2Fi.chaoxing.com
-Cookie: &lt;登录页拿到的 JSESSIONID + route&gt;
+Cookie: ***
 
 fid=-1
 uname=&lt;手机号加密&gt;
-password=&lt;密码加密一次&gt;
+password=***
 refer=https%3A%2F%2Fi.chaoxing.com
 t=true
 forbidotherlogin=0
@@ -93,7 +94,7 @@ JSESSIONID=...; route=...</code></pre>
 <h2>三、能打通的接口（都是真 JSON）</h2>
 <h3>3.1 我的课程</h3>
 <pre><code>GET https://mooc1-api.chaoxing.com/mycourse/backclazzdata?fid=&lt;fid&gt;&amp;uid=&lt;uid&gt;
-Cookie: vc3=...; _uid=...; fid=...</code></pre>
+Cookie: ***</code></pre>
 <p><strong>回包</strong>：</p>
 <pre><code>{
   &quot;result&quot;: 1,

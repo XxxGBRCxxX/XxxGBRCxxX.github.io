@@ -18,6 +18,7 @@
   <nav class="topnav">
     <a href="../index.html#projects">全部项目</a>
     <a href="../recommend.html">推荐</a>
+    <a href="../software.html">软件</a>
     <a href="../index.html#qq">交流群</a>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -38,7 +39,7 @@
 <pre><code>https://mapp.haut.edu.cn/cas/login</code></pre>
 <h3>0.2 密码编码</h3>
 <p><strong>这不是加密，是 Base64 加前缀</strong>：</p>
-<pre><code>password = &quot;{gilight}_&quot; + base64( utf8(明文密码) )</code></pre>
+<pre><code>password = &quot;***&quot; + base64( utf8(明文密码) )</code></pre>
 <p>例：密码 <code>abc123</code> → <code>{gilight}_YWJjMTIz</code></p>
 <h3>0.3 登录流程</h3>
 <pre><code>1. GET  https://mapp.haut.edu.cn/cas/login?service=&lt;目标系统回调&gt;
@@ -46,7 +47,7 @@
 
 2. POST &lt;form 的 action&gt;
    username   = 学号
-   password   = {gilight}_ + base64(密码)
+   password   = *** + base64(密码)
    execution  = 上一步页面里的值（拿不到就用默认 &quot;e1s1&quot;）
    _eventId   = submit
    lt         = 上一步页面里的值（有就带）
