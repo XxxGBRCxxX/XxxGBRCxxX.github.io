@@ -158,6 +158,15 @@ s = s.replace(&quot;\u00a0&quot;, &quot; &quot;).replace(&quot;\u3000&quot;, &qu
 </footer>
 <script>
 (function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
   var root = document.documentElement;
   var btn = document.getElementById('themeBtn');
   function isLight(){ return root.getAttribute('data-theme') === 'light'; }
