@@ -11,6 +11,8 @@
   --brand-2: #9d6bff;
   --brand-3: #3ddc97;
   --warn: #ffb547;
+  --accent: #5b8cff;
+  --accent-2: #9d6bff;
   --radius: 16px;
   --radius-lg: 24px;
   --max: 1240px;
@@ -1008,4 +1010,11 @@ footer a:hover { color: var(--text); }
   .mc-in{padding:9px 0;gap:8px}
   .mc-copy span{display:none}
   .mc-btn{margin-left:0;font-size:12.5px;padding:6px 12px}
+}
+
+/* 导航文字：宽屏显示全称，窄屏显示简称 */
+.lbl-s{display:none}
+@media(max-width:640px){
+  .lbl{display:none}
+  .lbl-s{display:inline}
 }

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>工大 QQ 机器人 · XxxGBRCxxX</title>
+<meta name="description" content="河南工业大学圈子的答疑与校园机器人，形态是一组 AstrBot 插件（Python）而不是独立服务：一套分级权限被四个插件共用，课表只回「现在上什么 / 下一节」，教务走 CAS 私聊登录后出课表图与成绩，校园 AI 用 SSE 流式对话，另配插件体检与群统计。命令总表从源码生成，打包脚本一次出 11 个单包 + 合集。">
+<meta property="og:title" content="工大 QQ 机器人 · XxxGBRCxxX">
+<meta property="og:description" content="河南工业大学圈子的答疑与校园机器人，形态是一组 AstrBot 插件（Python）而不是独立服务：一套分级权限被四个插件共用，课表只回「现在上什么 / 下一节」，教务走 CAS 私聊登录后出课表图与成绩，校园 AI 用 SSE 流式对话，另配插件体检与群统计。命令总表从源码生成，打包脚本一次出 11 个单包 + 合集。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>工大 QQ 机器人</h1>
+        <p class="lede">AstrBot 插件组：11 个插件、156 条命令</p>
+        <div class="meta-list">
+          <span class="pill brand">工具 / 插件</span>
+          
+          <span class="pill">Windows</span><span class="pill">Linux</span>
+          <span class="pill">Python</span><span class="pill">AstrBot</span><span class="pill">OneBot v11</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/astrbot-haut-qqbot" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/astrbot-haut-qqbot/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      <div class="cover-frame"><img src="../assets/shots/qqbot/01.png" alt="工大 QQ 机器人 封面"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">河南工业大学圈子的答疑与校园机器人，形态是一组 AstrBot 插件（Python）而不是独立服务：一套分级权限被四个插件共用，课表只回「现在上什么 / 下一节」，教务走 CAS 私聊登录后出课表图与成绩，校园 AI 用 SSE 流式对话，另配插件体检与群统计。命令总表从源码生成，打包脚本一次出 11 个单包 + 合集。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：11 个插件在自建 AstrBot + NapCat 上跑过；离线自检 40 项、命令总表 156 条与源码一致。没验到：真群高并发下的限流表现、Dify 通道在长会话下的断流恢复。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 8 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">主要功能<span>8</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>一套权限，四个插件共用</h4><p>/权限 初始化 把自己设成 owner；owner › 群管理员 › 可信 › 普通 › 黑名单 五级。权限文件只有一份，bot_perm、group_guard、plugin_doctor、haut_campus 一起生效。</p></div>
+        <div class="feature"><h4>课表只答「现在上什么」</h4><p>整张课表多行粘贴即可导入，支持增删清空；问「现在上什么 / 下一节」直接给一节，不把整周念一遍。</p></div>
+        <div class="feature"><h4>教务：CAS 登录后出课表图</h4><p>私聊登录拿会话，课表图本地渲染；周次、成绩、考试、校历、上课提醒各有命令，成绩按学期列。</p></div>
+        <div class="feature"><h4>校园 AI 走 SSE 流式</h4><p>chat.haut.edu.cn / Dify 两条通道，CAS 登录态、流式增量回包，会话可续，支持带文件提问。</p></div>
+        <div class="feature"><h4>群守卫只提醒不禁言</h4><p>短时间刷屏或复读先提醒（每人有冷却），管理员登记「词 → 回复」；不删消息、不读私聊、不落聊天正文。</p></div>
+        <div class="feature"><h4>插件体检与命令总表</h4><p>/插件体检 查命令重名、依赖缺失、metadata 与体积异常；/全部指令 列出所有插件命令并标重名。总表由 tools/gen-commands.py 从源码生成，过期会被 --check 拦下。</p></div>
+        <div class="feature"><h4>生活服务聚合</h4><p>完美校园查水电、闪动账号绑定与状态、图书馆与校园新闻、天气，一个插件里按子命令分派。</p></div>
+        <div class="feature"><h4>离线自检与单包交付</h4><p>tools/selftest_offline.py 40 项不装 AstrBot、不联网也能跑；pack-plugins.py 出 11 个单包（根下直接是 main.py）+ 合集，附 MANIFEST 的字节数与 SHA256。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="shot"><img src="../assets/shots/qqbot/01.png" alt="工大 QQ 机器人 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/qqbot/02.png" alt="工大 QQ 机器人 界面截图 2" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/qqbot/03.png" alt="工大 QQ 机器人 界面截图 3" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">Python</span><span class="tag">AstrBot</span><span class="tag">OneBot v11</span></div>
+        <p class="tech-arch">需求来自真在群里跑的问题：谁在刷屏、这节课上什么、成绩出了没。AI 成批写插件骨架与命令实现，人负责定权限模型、卡住「不许禁言不许删消息」这类边界，并逐条在群里试；认不出的回包一律照抄原文，不用「网络不好」糊过去。</p>
+        
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://github.com/AstrBotDevs/AstrBot" target="_blank" rel="noopener">AstrBot（多平台聊天机器人框架，插件宿主）</a></li><li><a href="https://github.com/NapNeko/NapCatQQ" target="_blank" rel="noopener">NapCatQQ（OneBot v11 实现，接 QQ）</a></li><li><a href="https://github.com/botuniverse/onebot-11" target="_blank" rel="noopener">OneBot v11 标准</a></li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>AstrBot 插件协议：@filter.command 装饰器 + Star 基类，命令名即触发词</li><li>学校 AI：chat.haut.edu.cn（CAS 登录 + SSE 流式）与 Dify 兼容接口</li><li>教务系统：jwgl.haut.edu.cn（CAS 登录后取课表 / 成绩 / 考试）</li><li>完美校园水电与闪动校园接口见「全平台协议文档库」项目</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="mc-modpack.html"><span>← 上一个项目</span><b>XPlus 26.1.2 服务端整合包</b></a>
+    <a class="sib next ghost" href="../index.html"><span>已经最后一个 →</span><b>看看全部</b></a>
+  </nav>
+
+  <section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+</body></html>
