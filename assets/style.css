@@ -794,7 +794,9 @@ footer a:hover { color: var(--text); }
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .wrap { width: calc(100% - 28px); }
-  .topnav a:not(.gh-btn) { display: none; }
+  .topnav a:not(.gh-btn):not(.m-keep) { display: none; }
+  .topnav a.m-keep { padding: 7px 10px; font-size: 13px; }
+  .gh-btn { padding: 7px 12px; font-size: 13px; }
   .topbar-in { height: 58px; }
   .controls { top: 58px; padding: 12px 0; }
   .searchbox input { height: 44px; }
