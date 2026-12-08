@@ -62,6 +62,34 @@ try{
       <div class="cover-frame"><img src="../assets/shots/qqbot/01.png" alt="工大 QQ 机器人 封面"></div>
     </div>
   </section>
+<section class="section" id="download">
+    <h2>下载</h2>
+    <p class="sub">成品包放在仓库的 dist/ 目录里，下面几条线下载的是同一个文件</p>
+    <div class="dl-box">
+      <div class="dl-main">
+        <div class="dl-lead">
+          <strong>haut-qqbot-26.1.2.zip</strong>
+          <span>12,627,461 字节 / 12.0 MB</span>
+        </div>
+        <div class="dl-actions">
+          <a id="dlGo" class="btn btn-primary" href="https://cdn.gh-proxy.com/https://github.com/XxxGBRCxxX/astrbot-haut-qqbot/raw/main/dist/haut-qqbot-26.1.2.zip" data-base="https://github.com/XxxGBRCxxX/astrbot-haut-qqbot/raw/main/dist/haut-qqbot-26.1.2.zip" rel="noopener">下载当前线路</a>
+          <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
+          <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
+        </div>
+        <p class="dl-hint" id="dlHint">默认走 CDN 主线；点了别的线路会记住，下次直接用它。</p>
+        
+        <ul class="dl-foot">
+          <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
+          <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
+          <li>打不开 GitHub 时选 <b>cdn.gh-proxy.com</b> 或 <b>ghfast.top</b>；两者都慢再点「测速」。</li>
+        </ul>
+      </div>
+      <div class="dl-side">
+        <img class="dl-qr" src="../assets/qr/qqbot.png" alt="扫码下载 工大 QQ 机器人" loading="lazy">
+        <div class="dl-nodes"><button type="button" class="dl-node is-on" data-prefix="https://cdn.gh-proxy.com/"><b>cdn.gh-proxy.com</b><span>CDN 主线 · 最稳</span></button><button type="button" class="dl-node" data-prefix="https://edgeone.gh-proxy.com/"><b>edgeone.gh-proxy.com</b><span>EdgeOne 亚太加速</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.com/"><b>gh-proxy.com</b><span>多线备用</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.org/"><b>gh-proxy.org</b><span>备用节点</span></button><button type="button" class="dl-node" data-prefix="https://ghfast.top/"><b>ghfast.top</b><span>国内备用</span></button><button type="button" class="dl-node" data-prefix=""><b>github.com</b><span>GitHub 官方直连</span></button></div>
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <h2>项目简介</h2>
@@ -188,6 +216,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var go = document.getElementById('dlGo');
+  if (!go) return;
+  var base = go.getAttribute('data-base') || '';
+  var nodes = [].slice.call(document.querySelectorAll('.dl-node'));
+  var hint = document.getElementById('dlHint');
+  var KEY = 'yg-dl-mirror';
+  function apply(prefix, name){
+    go.href = (prefix || '') + base;
+    nodes.forEach(function(n){ n.classList.toggle('is-on', (n.getAttribute('data-prefix') || '') === prefix); });
+    if (hint && name) hint.textContent = '当前线路：' + name + '。换线路不会改变文件，只是换入口。';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null) {
+    var hit = nodes.filter(function(n){ return (n.getAttribute('data-prefix') || '') === saved; })[0];
+    if (hit) apply(saved, hit.querySelector('b').textContent);
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var p = n.getAttribute('data-prefix') || '';
+      apply(p, n.querySelector('b').textContent);
+      try { localStorage.setItem(KEY, p); } catch (e) {}
+    });
+  });
+  var copy = document.getElementById('dlCopy');
+  if (copy) copy.addEventListener('click', function(){
+    var url = go.href;
+    var done = function(){ var t = copy.textContent; copy.textContent = '已复制'; setTimeout(function(){ copy.textContent = t; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('复制这个链接：', url); });
+    else window.prompt('复制这个链接：', url);
+  });
+  var test = document.getElementById('dlTest');
+  if (test) test.addEventListener('click', function(){
+    test.disabled = true; test.textContent = '测速中…';
+    var left = nodes.length, best = null, bestMs = Infinity;
+    nodes.forEach(function(n){
+      var p = n.getAttribute('data-prefix') || '';
+      var t0 = performance.now();
+      var done = function(ok){
+        var ms = Math.round(performance.now() - t0);
+        var tag = n.querySelector('i');
+        if (!tag) { tag = document.createElement('i'); n.appendChild(tag); }
+        tag.textContent = ok ? ms + 'ms' : '超时';
+        tag.className = ok ? 'ok' : 'bad';
+        if (ok && ms < bestMs) { bestMs = ms; best = n; }
+        if (--left === 0) {
+          test.disabled = false; test.textContent = '⚡ 测速';
+          if (best) { best.click(); if (hint) hint.textContent = '已切到最快的 ' + best.querySelector('b').textContent + '（' + bestMs + 'ms）。'; }
+          else if (hint) hint.textContent = '这几条都没响应，试试复制链接到浏览器里手动开。';
+        }
+      };
+      var ctl = new AbortController();
+      var timer = setTimeout(function(){ ctl.abort(); done(false); }, 6000);
+      fetch((p || '') + base, { method: 'HEAD', mode: 'no-cors', signal: ctl.signal })
+        .then(function(){ clearTimeout(timer); done(true); })
+        .catch(function(){ clearTimeout(timer); done(false); });
+    });
+  });
+  if (/MicroMessenger|QQ\//i.test(navigator.userAgent)) {
+    var t = document.querySelector('.dl-hint');
+    if (t) t.textContent = '你在微信 / QQ 里打开的：这两个内置浏览器会拦 .apk 下载，点右上角「···」→ 在浏览器中打开，或先复制链接。';
+  }
 })();
 </script>
 </body></html>
