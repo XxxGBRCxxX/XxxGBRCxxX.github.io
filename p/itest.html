@@ -68,8 +68,8 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>ItestStudio-2.0.0-win-x64.zip</strong>
-          <span>84,420,309 字节 / 80.5 MB</span>
+          <strong>ItestStudio-2.0.2-win-x64.zip</strong>
+          <span>84,426,783 字节 / 80.5 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v2.0.0</span>
@@ -77,12 +77,12 @@ try{
         </div>
         <p class="dl-note">解压后双击 ItestStudio.exe（或 启动.bat）。第一次启动会自己装运行环境：没 Python 就自动下载安装，再建虚拟环境装依赖，进度写在日志里；机器上要有 .NET 8 桌面运行时。也可以先跑 install.bat 只装环境。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.0.0-win-x64.zip" data-base="https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.0.0-win-x64.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.0.2-win-x64.zip" data-base="https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.0.2-win-x64.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>55378862accd6ab26a1d4758e0ac18cdd447256354ec156bb4a95af4013c9ea4</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>549436754cd6b50e4bc5a48f300bf3a72855ef8fbf76df814b14415a2cf745c5</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -100,6 +100,12 @@ try{
     <h2>更新日志</h2>
     <p class="sub">每一版改了什么，都是真跑过才写上来</p>
     <ul class="log"><li class="log-row">
+        <div class="log-head">
+          <span class="log-ver">2.0.2 · 修复版</span>
+          <span class="log-date">2026-12-08</span>
+        </div>
+        <ul class="log-items"><li>装环境不再死循环：依赖清单砍到 7 个真需要的包，删掉没人 import 的 SpeechRecognition（Python 3.13 上它会拖进 standard-aifc→standard-chunk，装到第 52 个包必挂）、pydub、pyyaml</li><li>不再卡在 PEP 517 隔离构建：先装 setuptools/wheel，再用 --no-build-isolation 装依赖，只有源码包的 srt 也几秒编完；本机实测 198 秒装完 45 个包（原来十几分钟不动）</li><li>每个源 20 分钟超时、真错误当场上屏；失败记到 setup-fail.txt，10 分钟内不再自动重装，点「装依赖」可以强制再来一次</li><li>配置保存不再崩：整段 try、先写临时文件再换名；密码用 DPAPI 存 password.bin，settings.json 里不留明文</li><li>新增「保存配置」按钮，关窗也会自动保存；支持 ITEST_HOME 指定配置目录</li><li>界面自报版本改成从程序集读，2.0.2 不再和发布号对不上</li></ul>
+      </li><li class="log-row">
         <div class="log-head">
           <span class="log-ver">2.0.0 · 修复版</span>
           <span class="log-date">2026-12-08</span>
