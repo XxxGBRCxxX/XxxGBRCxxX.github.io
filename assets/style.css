@@ -1,4 +1,6 @@
+/* ===== 主题令牌：默认深色；html[data-theme="light"] 切到浅色 ===== */
 :root {
+  color-scheme: dark;
   --bg: #0b0d12;
   --bg-soft: #11141c;
   --card: #151926;
@@ -13,26 +15,37 @@
   --warn: #ffb547;
   --accent: #5b8cff;
   --accent-2: #9d6bff;
+  --on-accent: #08122b;
   --radius: 16px;
   --radius-lg: 24px;
   --max: 1240px;
   --shadow: 0 18px 50px rgba(0, 0, 0, .45);
   --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  /* 兼容别名：早期样式里引用过但没有定义的变量 */
+  --fg: var(--text);
+  --fg-2: var(--muted);
+  --panel: var(--card-2);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f6f7fb;
-    --bg-soft: #ffffff;
-    --card: #ffffff;
-    --card-2: #f2f4fa;
-    --line: #e3e7f0;
-    --text: #14182a;
-    --muted: #5b6478;
-    --dim: #8b93a6;
-    --shadow: 0 18px 44px rgba(20, 24, 42, .1);
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --bg-soft: #ffffff;
+  --card: #ffffff;
+  --card-2: #eef1f8;
+  --line: #dde2ee;
+  --text: #101527;
+  --muted: #4d5668;
+  --dim: #6f7889;
+  --brand: #2a5fd6;
+  --brand-2: #7440d2;
+  --brand-3: #0b8a58;
+  --warn: #9a5b00;
+  --accent: #2a5fd6;
+  --accent-2: #7440d2;
+  --on-accent: #ffffff;
+  --shadow: 0 16px 40px rgba(20, 24, 42, .10);
 }
 
 * { box-sizing: border-box; }
@@ -112,6 +125,8 @@ img { max-width: 100%; display: block; }
 }
 
 .topnav a:hover { color: var(--text); background: var(--card-2); }
+.topnav a.on { color: var(--text); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line); }
+.topnav a.gh-btn, .topnav a.gh-btn:hover { color: #fff; }
 
 .gh-btn {
   padding: 8px 16px;
@@ -977,7 +992,7 @@ footer a:hover { color: var(--text); }
 .sw-chips{display:flex;gap:8px;flex-wrap:wrap}
 .sw-chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;transition:.18s}
 .sw-chip:hover{color:var(--fg);border-color:var(--dim)}
-.sw-chip.on{background:var(--accent);border-color:var(--accent);color:#08122b;font-weight:600}
+.sw-chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .sw-search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--fg);padding:10px 14px;font-size:14px;outline:none}
 .sw-search:focus{border-color:var(--accent)}
 .sw-count{color:var(--dim);font-size:13px;margin:0 0 18px}
@@ -1004,7 +1019,7 @@ footer a:hover { color: var(--text); }
 .mc-copy{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
 .mc-copy b{font-size:14.5px}
 .mc-copy span{color:var(--muted);font-size:13px}
-.mc-btn{margin-left:auto;font-size:13px;padding:7px 14px;border-radius:9px;background:var(--brand);color:#08122b;font-weight:600;text-decoration:none;white-space:nowrap}
+.mc-btn{margin-left:auto;font-size:13px;padding:7px 14px;border-radius:9px;background:var(--brand);color:var(--on-accent);font-weight:600;text-decoration:none;white-space:nowrap}
 .mc-btn:hover{filter:brightness(1.08)}
 @media(max-width:640px){
   .mc-in{padding:9px 0;gap:8px}
@@ -1019,3 +1034,50 @@ footer a:hover { color: var(--text); }
   .lbl-s{display:inline}
 }
 .refs-note{margin:0;color:var(--fg-2);line-height:1.85}
+
+/* ---------- 主题切换按钮 ---------- */
+.theme-btn {
+  display: inline-grid; place-items: center;
+  width: 34px; height: 34px; flex: 0 0 auto;
+  border-radius: 10px; border: 1px solid var(--line);
+  background: var(--card); color: var(--muted);
+  cursor: pointer; font-size: 15px; line-height: 1; padding: 0;
+  transition: .18s;
+}
+.theme-btn:hover { color: var(--text); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+.theme-btn .i-sun { display: none; }
+:root[data-theme="light"] .theme-btn .i-sun { display: inline; }
+:root[data-theme="light"] .theme-btn .i-moon { display: none; }
+
+/* 浅色主题的几处必要的明暗修正 */
+:root[data-theme="light"] .topbar { background: color-mix(in srgb, var(--bg) 86%, transparent); }
+:root[data-theme="light"] .controls { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+:root[data-theme="light"] .mc-band { background: linear-gradient(90deg, rgba(42, 95, 214, .10), rgba(11, 138, 88, .09) 55%, transparent); }
+:root[data-theme="light"] .mc-live { border-color: rgba(11, 138, 88, .45); }
+:root[data-theme="light"] .mc-live .dot { box-shadow: 0 0 0 3px rgba(11, 138, 88, .16); }
+:root[data-theme="light"] .mc-btn { color: #fff; }
+:root[data-theme="light"] .tag, :root[data-theme="light"] .pill { background: var(--card-2); }
+
+/* ---------- 移动端导航收紧（原先把主题按钮与 GitHub 挤出屏幕） ---------- */
+.gh-mini { display: none; }
+@media (max-width: 640px) {
+  .topbar-in { gap: 8px; }
+  .topnav { gap: 2px; }
+  .topnav a.m-keep { padding: 6px 8px; font-size: 12.5px; }
+  .topnav a.gh-btn { padding: 6px 9px; }
+  .gh-full { display: none; }
+  .gh-mini { display: inline; font-size: 12px; letter-spacing: .02em; }
+  .theme-btn { width: 30px; height: 30px; font-size: 13px; }
+  html, body { overflow-x: hidden; }
+  .hero h1 { font-size: clamp(28px, 8.4vw, 40px); }
+  .hero p { font-size: 15px; }
+}
+
+@media (max-width: 640px) {
+  .logo-sub { display: none; }
+  .topnav a.m-keep { padding: 6px 7px; font-size: 12px; }
+  .topnav a.gh-btn { padding: 6px 8px; }
+  .gh-mini { font-size: 11px; }
+  .theme-btn { width: 28px; height: 28px; }
+  .topbar-in { gap: 6px; }
+}
