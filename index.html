@@ -47,7 +47,7 @@ try{
     <div class="stats">
       <div class="stat"><b>12</b><span>个项目</span></div>
       <div class="stat"><b>12</b><span>个仓库</span></div>
-      <div class="stat"><b>4,332</b><span>个项目文件</span></div>
+      <div class="stat"><b>4,333</b><span>个项目文件</span></div>
       <div class="stat stat-views"><b id="viewsToday">—</b><span>今日浏览 · 累计 <img class="hits" src="https://hits.sh/xxxgbrcxxx.github.io.svg?label=%E6%80%BB%E8%A7%88&color=5b8cff" alt="累计浏览量" loading="lazy"></span></div>
     </div>
   </div></section>
@@ -105,7 +105,7 @@ try{
     </a>
 <a class="card" href="p/windows-cleaner.html" data-cat="app"
       data-key="windowscleaner 不搞一键清理，只把弹窗背后的程序挖出来 windowscleaner 是给不懂电脑的人做的 windows 弹窗溯源与清理工具：按快捷键点住烦人的弹窗，它直接告诉你这是哪个程序、谁把它拉起来的。它不做一键清理，扫描只读不删，任何改动都要先备份、逐条确认，破坏性步骤还要求逐字输入确认短语。除溯源外还有进程管理器、互拉关系分析、卸载引导、复活链检查与受控重置，并把技术词统一翻成人话，托盘常驻、支持命令行自检。 c# / .net 8 wpf（net8.0-windows） .net framework 4.8 启动器 命名管道进程间通信 win32 p/invoke powershell 构建脚本 windows 抓取弹窗并定位程序 按 ctrl+alt+p 后把鼠标移到弹窗上，程序按坐标取窗口句柄，回传进程、路径、签名、启动参数与进程来源链。 进程来源链 从弹窗所属进程逐级向上列出父进程，直到资源管理器或系统服务，说明这次弹窗是谁启动、启动时带了什么参数。 关联持久化项 用弹窗程序路径去和上一次扫描结果比对，列出可能把它拉起来的启动项、计划任务与服务，并提示先做一次深度扫描。 快速扫描与深度扫描 快速扫描看常见自启位置，深度扫描再加上隐藏计划任务、wmi 订阅、服务与浏览器通知来源；扫描只读，不删任何东西。 风险分级与筛选 每条结果给出高危、中危、低危与证据来源，可按全部、只看高危、高危加中危三档筛选，展开能看这一条的完整说明。 计划任务处置 对单条计划任务可禁用、启用、修改启动命令或删除，改前先备份任务定义，破坏性动作一律交给提权进程一条一条执行。 导出扫描报告 把当前结果导出成可读报告，含路径、签名、持久化位置与判定理由，方便转给懂电脑的人复核，不用口头描述。 进程列表与自动刷新 每两秒刷新一次，列出进程号、cpu 占用、内存、磁盘读写与连接数，可隐藏系统进程、只看常见进程。 结束前准入判定 结束前先判定：系统序号靠前的关键进程、安全软件、windows 目录内的程序一律拒绝并说明原因，自己是允许但会警告。 打开位置与卸载入口 选中进程可打开所在文件夹；确认这只是关掉这一次、不删文件之后才强制结束，也能直接跳去卸载引导处理这个软件。 互拉关系分析 静态分析同目录兄弟进程、组内父子关系与共享的命名互斥体和事件，找出互相拉起的看门狗组合，只报告不自动处置。 观察十五秒 选中一组后观察十五秒，记录期间谁启动了谁，用实际事件纠正静态分析的误判，再决定要不要把整组一起关。 同时关闭一组 先把整组挂起再统一终止，五秒后复查有没有复活，并提醒关闭进程不等于卸载，启动项、任务与服务都还在。 卸载引导 列出已安装程序与卸载方式，有自带卸载程序就调它；没有也不直接删目录，先查服务与驱动、熔断、停服务、改名目录。 生成清理方案 按步骤生成清理方案，每一步写明要做什么、是否需要管理员，破坏性步骤执行前先导出注册表或做备份。 复活链检查 输入目标路径与关键词，逐条检查启动项、计划任务、服务、驱动与 wmi 订阅，回答删掉之后会不会又被拉回来。 导出复活链报告 把逐条结论导出成报告，含证据、能不能安全删除、不删会怎么样，方便事后核对或交给别人继续处理。 受控系统重置 条件都满足才解锁，先只生成备份清单（工具不替你复制文件），再引导进系统重置界面，绝不代替你格式化。 重启进入恢复环境 先要有备份清单，再逐字输入确认短语，才允许把机器送进 windows 恢复环境，属于实在没办法时的最后手段。 操作日志 扫描结果、用户确认、执行的动作与备份路径一行一条记在本机，可一键打开日志目录，日志只写本地不上传。 通俗语言模式 默认开启，把判定理由和提示翻成人话，但文件路径、服务名这类技术标识保持原样，免得和系统里对不上。 日夜主题 跟随系统、日间、夜间三档，夜间只压暗底色，红黄绿三档风险色保持可辨，标题栏颜色也一起跟着改。 术语与进程对照表 设置页内置术语对照与常用进程对照，遇到看不懂的词或进程名可以现场查，不用再去搜索引擎里翻。 默认应用一览 只读展示当前默认应用与各类文件的默认打开方式，需要修改时引导到系统设置，避免和系统抢着写同一处配置。 浏览器初始页体检 读 chrome、edge、firefox 等浏览器的启动页与主页设置，列出被改过的项，可先备份再改回空白页。 启动器与自动提权 启动器先看有没有装运行时，缺了就打开官方下载页；主程序默认请求管理员权限，取消也能以标准用户运行。 加入群聊 首次启动弹一次群二维码，可复制群号或直接点链接进群，之后随时能在设置里重新打开这个窗口。 命令行自检 支持自检与后台扫描参数，可在没有界面的机器上验签名、进程、wmi 与命令行，也支持托盘常驻与热键。 windows 清理 溯源">
-      <div class="card-cover-wrap"><div class="card-cover"><img src="assets/shots/windows-cleaner/01.png" alt="WindowsCleaner 预览" loading="lazy"></div><button class="card-dl" type="button" data-full="https://github.com/XxxGBRCxxX/windows-cleaner/releases/latest/download/WindowsCleaner-0.9.9-%E5%8D%95%E6%96%87%E4%BB%B6.exe" title="走当前线路直接下载">↓ 下载</button></div>
+      <div class="card-cover-wrap"><div class="card-cover"><img src="assets/shots/windows-cleaner/01.png" alt="WindowsCleaner 预览" loading="lazy"></div><button class="card-dl" type="button" data-full="https://github.com/XxxGBRCxxX/windows-cleaner/raw/main/dist/WindowsCleaner-0.9.9-win64.zip" title="走当前线路直接下载">↓ 下载</button></div>
       <div class="card-body">
         <div class="card-head"><span class="card-title">WindowsCleaner</span><span class="card-tag">成品应用</span></div>
         <div class="card-desc">不搞一键清理，只把弹窗背后的程序挖出来</div>
