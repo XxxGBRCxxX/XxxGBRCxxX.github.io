@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>学堂在线刷课助手 · YG</title>
+<meta name="description" content="面向学堂在线（xuetangx.com）与雨课堂 SPOC 课程的自动完成工具，覆盖视频、图文、讨论、作业与考试五类任务点。通过 CDP 接管已登录的 Chrome，从地址与 Vue 读出课程、课堂与签名，心跳注入把视频进度推完，图文与讨论走页面事件，作业与考试按答案表批量提交，另有本地面板一键起停。">
+<meta property="og:title" content="学堂在线刷课助手 · YG">
+<meta property="og:description" content="面向学堂在线（xuetangx.com）与雨课堂 SPOC 课程的自动完成工具，覆盖视频、图文、讨论、作业与考试五类任务点。通过 CDP 接管已登录的 Chrome，从地址与 Vue 读出课程、课堂与签名，心跳注入把视频进度推完，图文与讨论走页面事件，作业与考试按答案表批量提交，另有本地面板一键起停。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>学堂在线刷课助手</h1>
+        <p class="lede">学堂在线 SPOC 全题型自动完成，心跳到交卷一条链</p>
+        <div class="meta-list">
+          <span class="pill brand">工具 / 插件</span>
+          <span class="pill">Web</span><span class="pill">Windows</span>
+          <span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">Chrome CDP</span><span class="pill">ThreadingHTTPServer</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/xuetangx-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      <div class="cover-frame"><img src="../assets/shots/xuetangx/01.png" alt="学堂在线刷课助手 封面"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">面向学堂在线（xuetangx.com）与雨课堂 SPOC 课程的自动完成工具，覆盖视频、图文、讨论、作业与考试五类任务点。通过 CDP 接管已登录的 Chrome，从地址与 Vue 读出课程、课堂与签名，心跳注入把视频进度推完，图文与讨论走页面事件，作业与考试按答案表批量提交，另有本地面板一键起停。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：视频、图文、讨论与作业链路已在本机实测跑通，WebUI 与多账号可用；不足是考试码要人工填、心跳依赖服务端字段，且 docs 处无截图。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 8 项，逐条对应源码里的实现</p>
+    <div class="feature-grid">
+      <div class="feature"><h4>视频心跳注入</h4><p>按 play、心跳、ended 的序列把播放位置线性推完，伪装一倍速，不必真实播放，也不留播放器窗口。</p></div>
+      <div class="feature"><h4>并发刷视频</h4><p>默认三个标签页并行，单只间隔不低于 2.2 秒；并发数在面板上可填，命令行另有串行版本兜底。</p></div>
+      <div class="feature"><h4>图文标记看完</h4><p>从 Vue 层把完成状态置真，还原被禁用的按钮再补一套 mousedown、mouseup、click 事件才算点上。</p></div>
+      <div class="feature"><h4>讨论区自动发帖</h4><p>取第一条评论写进输入框并派发 input 事件，回车发送；文案可替换，不刷重复内容。</p></div>
+      <div class="feature"><h4>作业与考试作答</h4><p>抓题、按答案表批量作答、单题作答与期末考试交卷各自成脚本，作业支持 playwright 与 opencli 双后端。</p></div>
+      <div class="feature"><h4>课程结构自动解析</h4><p>从地址与 Vue 读课程、课堂、签名与视频清单，不绑定账号、地址与端口，换一门课只改配置。</p></div>
+      <div class="feature"><h4>本地 WebUI 面板</h4><p>四秒轮询：总进度、三张任务卡片、任务点明细与日志尾巴；按钮区可起停任务并附一套 curl 能用的接口。</p></div>
+      <div class="feature"><h4>多账号配置目录</h4><p>每个账号一个 Chrome 配置目录，list、add、use 一条命令切换，面板顶部下拉框也能换号。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="shot"><img src="../assets/shots/xuetangx/01.png" alt="学堂在线刷课助手 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/xuetangx/02.png" alt="学堂在线刷课助手 界面截图 2" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/xuetangx/03.png" alt="学堂在线刷课助手 界面截图 3" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/xuetangx/04.png" alt="学堂在线刷课助手 界面截图 4" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/xuetangx/05.png" alt="学堂在线刷课助手 界面截图 5" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/xuetangx/06.png" alt="学堂在线刷课助手 界面截图 6" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">Chrome CDP</span><span class="tag">ThreadingHTTPServer</span></div>
+        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">整份工具是边跑边让模型补出来的：先手写心跳脚本验证进度真的动，再把报错与页面结构喂给模型逐条兜底，最后攒成一份可复用的 Skill。</p>
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li>本项目为原创实现，未直接复用他人代码。</li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>学堂在线接口：/video-log/heartbeat/ 心跳、kg_learn_chapter 课程结构与课时页面路由</li><li>OpenCLI 浏览器扩展：作业读题走 opencli browser，由脚本通过 CDP 装入 Chrome</li><li>Playwright（Python）与 Chrome DevTools Protocol，调试端口 9220 至 9230</li><li>作者在 SKILL.md 署名仓库 https://github.com/panglihaoshuai/xuetangx-complete</li><li>截图说明：docs 与 dist 目录下没有图片，shots 取自项目内 .tmp 自测留存与 OpenCLI 扩展商店图</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <section class="qq-band" id="qq">
+  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
+    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 YG · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+</body></html>

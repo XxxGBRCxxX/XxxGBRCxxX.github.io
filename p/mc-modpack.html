@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>XPlus 26.1.2 服务端整合包 · YG</title>
+<meta name="description" content="围绕 Minecraft 26.1.2 / Fabric 0.19.3 的一套构建流程：从 Modrinth 递归抓模组、装 Java 25 与客户端、生成计分板与 16 个轮播榜、造 1024 条梗成就数据包，并把 BACAP 与 Advancements+ 两个成就包整包汉化，最后打成开箱即用的服务端 zip。">
+<meta property="og:title" content="XPlus 26.1.2 服务端整合包 · YG">
+<meta property="og:description" content="围绕 Minecraft 26.1.2 / Fabric 0.19.3 的一套构建流程：从 Modrinth 递归抓模组、装 Java 25 与客户端、生成计分板与 16 个轮播榜、造 1024 条梗成就数据包，并把 BACAP 与 Advancements+ 两个成就包整包汉化，最后打成开箱即用的服务端 zip。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>XPlus 26.1.2 服务端整合包</h1>
+        <p class="lede">MC 26.1.2 服务端整合、成就汉化与梗成就构建</p>
+        <div class="meta-list">
+          <span class="pill brand">工具 / 插件</span>
+          <span class="pill">Windows</span><span class="pill">Linux</span>
+          <span class="pill">Python</span><span class="pill">Java</span><span class="pill">mcfunction</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/mc-modpack" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">围绕 Minecraft 26.1.2 / Fabric 0.19.3 的一套构建流程：从 Modrinth 递归抓模组、装 Java 25 与客户端、生成计分板与 16 个轮播榜、造 1024 条梗成就数据包，并把 BACAP 与 Advancements+ 两个成就包整包汉化，最后打成开箱即用的服务端 zip。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v23 已出可上传的服务端 zip（56 个 jar、BlueMap 配置、两个中文成就包与梗成就）；汉化为机翻加校订，仍有少量条目留英文；梗成就未逐条回归。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 8 项，逐条对应源码里的实现</p>
+    <div class="feature-grid">
+      <div class="feature"><h4>模组依赖递归抓取</h4><p>用 Modrinth v2 按 26.1.2 + fabric 过滤，release 优先，顺依赖往下走三层把前置补齐。</p></div>
+      <div class="feature"><h4>客户端一键装机</h4><p>install_client.py 把 26.1.2 + Fabric 0.19.3 + XPlus 装进 PCL 目录，资源并发下载并校验 sha1。</p></div>
+      <div class="feature"><h4>计分板与排行榜生成</h4><p>gen_board.py 扫 jar 与成就包拿全部 id，切 20 批 tick 轮询，侧边栏每 10 秒换一个榜共 16 个。</p></div>
+      <div class="feature"><h4>1024 条梗成就</h4><p>gen_memes.py 把网络梗与 MC 日常配成具体动作，生成 7 个页签、1024 条无前置链成就。</p></div>
+      <div class="feature"><h4>成就包整包汉化</h4><p>translate_adv.py 抽出标题与描述批量机翻后回写：BACAP 改 1218 个文件、A+ 译完 921 条。</p></div>
+      <div class="feature"><h4>服务端资源包汉化</h4><p>把只有英文 lang 的模组翻成 zh_cn.json 打进资源包，服务端侧就能显示中文。</p></div>
+      <div class="feature"><h4>cbot 假人模组</h4><p>自写 Fabric 假人：/cbot spawn 每人 5 个，可 tp、持续右键或攻击，统一打标签不计榜。</p></div>
+      <div class="feature"><h4>开箱即用分发包</h4><p>dist_v23 与 v23 zip 里 56 个 jar、预生成 config、两个中文成就包与上传说明一并打齐。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="empty" style="grid-column:1/-1"><b>该项目是命令行 / 协议类工具</b>没有图形界面可截，功能与用法见上方说明与仓库 README</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">mcfunction</span></div>
+        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">是边玩边攒出来的：模组一个个试、汉化一批批机翻再校，遇到「进度重复定义」「注册表被踢」这类坑就写进说明文件，脚本全是一次性用途但都有注释。</p>
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li>本项目为原创实现，未直接复用他人代码。</li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>Modrinth API v2：https://api.modrinth.com/v2/（模组检索、版本与依赖解析）</li><li>Mojang piston-meta 与 resources.download.minecraft.net（Java 25、库与资源下载）</li><li>MyMemory 翻译接口：https://api.mymemory.translated.net/get（批量汉化，实测会撞 429）</li><li>BlazeandCave 成就包（BACAP）及其官方语言包 BACAP Language Pack</li><li>Advancements+ 数据包（自带 576 个成就，官方无中文语言包）</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <section class="qq-band" id="qq">
+  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
+    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 YG · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+</body></html>

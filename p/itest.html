@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>iTEST 自动答题 · YG</title>
+<meta name="description" content="iTEST 云平台的自动作答工作台，界面用 .NET 8 + WPF 整个重写：左栏账号与模型、右栏试卷列表、底部操作带与实时日志，配置落 config.yml，API Key 走 DPAPI 加密。底层仍是 Python 引擎——Selenium 驱动 Edge/Chrome 登录、分页抓卷、逐题作答、听力整段转写，WPF 通过 stdio 起子进程与它交换 JSON。失败就说失败，不糊假成功。">
+<meta property="og:title" content="iTEST 自动答题 · YG">
+<meta property="og:description" content="iTEST 云平台的自动作答工作台，界面用 .NET 8 + WPF 整个重写：左栏账号与模型、右栏试卷列表、底部操作带与实时日志，配置落 config.yml，API Key 走 DPAPI 加密。底层仍是 Python 引擎——Selenium 驱动 Edge/Chrome 登录、分页抓卷、逐题作答、听力整段转写，WPF 通过 stdio 起子进程与它交换 JSON。失败就说失败，不糊假成功。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>iTEST 自动答题</h1>
+        <p class="lede">.NET 8 + WPF 重写的 iTEST 自动作答工作台</p>
+        <div class="meta-list">
+          <span class="pill brand">工具 / 插件</span>
+          <span class="pill">Windows</span>
+          <span class="pill">Python</span><span class="pill">Tkinter</span><span class="pill">C# WPF</span><span class="pill">.NET</span><span class="pill">Selenium</span><span class="pill">Vosk</span><span class="pill">faster-whisper</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/itest-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      <div class="cover-frame"><img src="../assets/shots/itest/01.png" alt="iTEST 自动答题 封面"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">iTEST 云平台的自动作答工作台，界面用 .NET 8 + WPF 整个重写：左栏账号与模型、右栏试卷列表、底部操作带与实时日志，配置落 config.yml，API Key 走 DPAPI 加密。底层仍是 Python 引擎——Selenium 驱动 Edge/Chrome 登录、分页抓卷、逐题作答、听力整段转写，WPF 通过 stdio 起子进程与它交换 JSON。失败就说失败，不糊假成功。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：GUI 与 Studio 2.0 都能从登录跑到交卷，题型覆盖九类；不足是不支持口语录音、附件上传与拖拽匹配，听力识别率一般，且仓库内没有可引用截图。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 8 项，逐条对应源码里的实现</p>
+    <div class="feature-grid">
+      <div class="feature"><h4>登录与读卷</h4><p>走统一认证填账号密码登录，再分页拉取试卷列表，区分模拟练习与正式考试，需要考试码的当场弹框问六位码。</p></div>
+      <div class="feature"><h4>听力整段转写</h4><p>页面内注入 MediaRecorder 录完整段音频，faster-whisper 优先、Vosk 保底，一次转写供整道大题复用。</p></div>
+      <div class="feature"><h4>模型只出答案</h4><p>页面探针先收题号、题型与选项文本，大模型只回题号到答案的映射，CSS 选择器一律由程序生成。</p></div>
+      <div class="feature"><h4>九类题型覆盖</h4><p>单选、多选、填空、阅读简答、翻译、作文、完形、改错与十五选十各有专门写法，多选靠点 label 绕开受控组件。</p></div>
+      <div class="feature"><h4>逐页核对与补答</h4><p>每页填完按答题卡强制核对，缺题跳回补齐，最多四轮；仍有缺口就写诊断文件并停下，不硬提交。</p></div>
+      <div class="feature"><h4>本地答案缓存</h4><p>同一页文本哈希加题号命中本地缓存文件，重复试卷不再重复调用模型，既省额度也省等待时间。</p></div>
+      <div class="feature"><h4>双前端共用后端</h4><p>Tkinter 轻量版与深色 WPF 版 Studio 共用同一套 Python 后端，界面与浏览器操作走标准输入输出的 JSON 行协议。</p></div>
+      <div class="feature"><h4>密钥本机加密</h4><p>API Key 用 Windows DPAPI 加密后存到用户目录，配置文件里不留明文，换机即失效。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="shot"><img src="../assets/shots/itest/01.png" alt="iTEST 自动答题 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/itest/02.png" alt="iTEST 自动答题 界面截图 2" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">C# WPF</span><span class="tag">.NET</span><span class="tag">Selenium</span><span class="tag">Vosk</span><span class="tag">faster-whisper</span></div>
+        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">典型的 Vibe Coding 迭代产物：先把上游脚本在本机跑通，再让模型按真实报错一条条加兜底，答题卡核对、答案缓存、日志剥 ANSI 都是踩坑后补的。</p>
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://github.com/YDHusky/itest" target="_blank" rel="noopener">YDHusky/itest</a></li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>iTEST 云平台接口：sso.unipus.cn 统一认证与 itestcloud.unipus.cn 的 exam/list、mock 列表</li><li>Vosk 英文小模型（约 68MB，随包分发）与 FFmpeg（音频转 wav）</li><li>faster-whisper 作为 Vosk 之外的优先转写后端</li><li>Microsoft Edge WebDriver（大版本必须与本机 Edge 一致，否则 session not created）</li><li>上游参考项目 https://github.com/YDHusky/itest，gui 与 studio 均在其流程上重写</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <section class="qq-band" id="qq">
+  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
+    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 YG · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+</body></html>

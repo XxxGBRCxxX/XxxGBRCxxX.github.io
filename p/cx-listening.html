@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>学习通英语听力助手 · YG</title>
+<meta name="description" content="针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从 iframe 与网络请求里嗅探听力音频，调用 ASR 转写成文字，再交给 AI 逐题给出答案，面板里点一下即可应用到页面；还支持看原文、翻中文、把播放器就地换成文字。当前版本 v1.3.0。">
+<meta property="og:title" content="学习通英语听力助手 · YG">
+<meta property="og:description" content="针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从 iframe 与网络请求里嗅探听力音频，调用 ASR 转写成文字，再交给 AI 逐题给出答案，面板里点一下即可应用到页面；还支持看原文、翻中文、把播放器就地换成文字。当前版本 v1.3.0。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>学习通英语听力助手</h1>
+        <p class="lede">嗅探听力音频，ASR 转写后让 AI 逐题给答案</p>
+        <div class="meta-list">
+          <span class="pill brand">工具 / 插件</span>
+          <span class="pill">Chrome</span><span class="pill">Edge</span>
+          <span class="pill">JavaScript</span><span class="pill">Chrome MV3</span><span class="pill">Python</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/cx-listening-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      <div class="cover-frame"><img src="../assets/shots/cx-listening/01.png" alt="学习通英语听力助手 封面"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从 iframe 与网络请求里嗅探听力音频，调用 ASR 转写成文字，再交给 AI 逐题给出答案，面板里点一下即可应用到页面；还支持看原文、翻中文、把播放器就地换成文字。当前版本 v1.3.0。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.3.0 全链路可用；只适配 exam-ans 页面，改版要手改 OPT_GROUP_SELS；自定义 radio 有 isTrusted 校验时只能手点。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 8 项，逐条对应源码里的实现</p>
+    <div class="feature-grid">
+      <div class="feature"><h4>音频三层嗅探</h4><p>主世界钩住媒体元素的 src 与 fetch/XHR，再扫 DOM 的 audio/source，最后用 webRequest 观察媒体请求。</p></div>
+      <div class="feature"><h4>题目提取三策略</h4><p>以选项组为锚点：class 命中、只剩一个字母 A–H 的徽标叶子节点、以及剥掉 A. 前缀的老式页面。</p></div>
+      <div class="feature"><h4>iframe 音频归属</h4><p>超星音频是带 filename 与 objectid 的 iframe，靠同源直读、objectid 匹配、/ananas/status 三层取真链。</p></div>
+      <div class="feature"><h4>转写清洗与缓存</h4><p>去掉「字幕由…提供」「[音乐]」这类幻觉尾巴并折叠复读；清洗后按音频 URL 缓存，上限 300 条。</p></div>
+      <div class="feature"><h4>三个答题后端</h4><p>DeepSeek 官方 API、任意 OpenAI 兼容端点，以及免 key 的网页版——后台开标签页代填代读。</p></div>
+      <div class="feature"><h4>答案解析与补答</h4><p>兼容 1:A、第1题：A、**1:A** 等写法，多选去重；AI 漏答的题只带缺的那几道再问一次。</p></div>
+      <div class="feature"><h4>一键应用到页面</h4><p>点卡片里的选项即选中打勾，「全部应用」逐题自动点；按显示顺序点，间隔 240~700ms 随机。</p></div>
+      <div class="feature"><h4>原文可见与替换播放器</h4><p>答案卡片、音频条目、原文页都能看转写；播放器旁一键隐藏 iframe、原地显示原文并可中英切换。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="shot"><img src="../assets/shots/cx-listening/01.png" alt="学习通英语听力助手 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/cx-listening/02.png" alt="学习通英语听力助手 界面截图 2" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/cx-listening/03.png" alt="学习通英语听力助手 界面截图 3" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/cx-listening/04.png" alt="学习通英语听力助手 界面截图 4" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/cx-listening/05.png" alt="学习通英语听力助手 界面截图 5" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/cx-listening/06.png" alt="学习通英语听力助手 界面截图 6" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Chrome MV3</span><span class="tag">Python</span></div>
+        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">是拿着保存下来的真实考试页一轮轮改出来的：先把 DOM 结构和音频地址摸清再动笔，页面一改版就先补一条诊断命令，整个仓库没有一行是从模板抄来的。</p>
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li>本项目为原创实现，未直接复用他人代码。</li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>硅基流动 SenseVoice：https://api.siliconflow.cn/v1，模型 FunAudioLLM/SenseVoiceSmall（免费额度）</li><li>OpenAI Whisper：https://api.openai.com/v1，模型 whisper-1</li><li>Groq Whisper：https://api.groq.com/openai/v1，模型 whisper-large-v3</li><li>阿里云百炼 qwen3-asr-flash（中文听力识别）</li><li>DeepSeek API：https://api.deepseek.com，模型 deepseek-chat</li><li>Chrome 扩展 API：storage / webRequest / tabs / scripting / downloads</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <section class="qq-band" id="qq">
+  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
+    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 YG · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+</body></html>

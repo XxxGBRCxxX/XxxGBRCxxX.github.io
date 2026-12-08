@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>WindowsCleaner · YG</title>
+<meta name="description" content="面向 Windows 10/11 的常驻小工具：点住任意弹窗，就能查出进程、签名身份、启动参数与关联持久化项；持久化扫描覆盖启动项、计划任务、WMI 订阅、服务驱动与浏览器通知。处置全部要用户勾选，删服务先导出注册表，目录只改名不删，终止进程先挂起再统一结束并复查复活。现为 0.9.4。">
+<meta property="og:title" content="WindowsCleaner · YG">
+<meta property="og:description" content="面向 Windows 10/11 的常驻小工具：点住任意弹窗，就能查出进程、签名身份、启动参数与关联持久化项；持久化扫描覆盖启动项、计划任务、WMI 订阅、服务驱动与浏览器通知。处置全部要用户勾选，删服务先导出注册表，目录只改名不删，终止进程先挂起再统一结束并复查复活。现为 0.9.4。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>WindowsCleaner</h1>
+        <p class="lede">先查清弹窗是谁弹的，再逐项确认、可回退地清掉它</p>
+        <div class="meta-list">
+          <span class="pill brand">成品应用</span>
+          <span class="pill">Windows</span>
+          <span class="pill">C#</span><span class="pill">.NET 8</span><span class="pill">WPF</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/windows-cleaner" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      <div class="cover-frame"><img src="../assets/shots/windows-cleaner/01.png" alt="WindowsCleaner 封面"></div>
+    </div>
+  </section>
+<section class="section" id="download">
+    <h2>下载</h2>
+    <p class="sub">成品挂在 GitHub Release，不进 Git 历史；下面几条线是同一个文件的镜像</p>
+    <div class="dl-box">
+      <div class="dl-main">
+        <div class="dl-lead">
+          <strong>WindowsCleaner-0.9.9-单文件.exe</strong>
+          <span>66,377,252 字节 / 63.3 MB</span>
+        </div>
+        <div class="dl-actions">
+          <a id="dlGo" class="btn btn-primary" href="https://cdn.gh-proxy.com/https://github.com/XxxGBRCxxX/windows-cleaner/releases/latest/download/WindowsCleaner-0.9.9-%E5%8D%95%E6%96%87%E4%BB%B6.exe" data-base="https://github.com/XxxGBRCxxX/windows-cleaner/releases/latest/download/WindowsCleaner-0.9.9-%E5%8D%95%E6%96%87%E4%BB%B6.exe" rel="noopener">下载当前线路</a>
+          <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
+          <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
+        </div>
+        <p class="dl-hint" id="dlHint">默认走 CDN 主线；点了别的线路会记住，下次直接用它。</p>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>b9b09e4719dac4aabc85d20609070f1d7b3fc0d757035ca987c950040a58a43b</code></details>
+        <ul class="dl-foot">
+          <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
+          <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
+          <li>打不开 GitHub 时选 <b>cdn.gh-proxy.com</b> 或 <b>ghfast.top</b>；两者都慢再点「测速」。</li>
+        </ul>
+      </div>
+      <div class="dl-side">
+        <img class="dl-qr" src="../assets/qr/windows-cleaner.png" alt="扫码下载 WindowsCleaner" loading="lazy">
+        <div class="dl-nodes"><button type="button" class="dl-node is-on" data-prefix="https://cdn.gh-proxy.com/"><b>cdn.gh-proxy.com</b><span>CDN 主线 · 最稳</span></button><button type="button" class="dl-node" data-prefix="https://edgeone.gh-proxy.com/"><b>edgeone.gh-proxy.com</b><span>EdgeOne 亚太加速</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.com/"><b>gh-proxy.com</b><span>多线备用</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.org/"><b>gh-proxy.org</b><span>备用节点</span></button><button type="button" class="dl-node" data-prefix="https://ghfast.top/"><b>ghfast.top</b><span>国内备用</span></button><button type="button" class="dl-node" data-prefix=""><b>github.com</b><span>GitHub 官方直连</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">面向 Windows 10/11 的常驻小工具：点住任意弹窗，就能查出进程、签名身份、启动参数与关联持久化项；持久化扫描覆盖启动项、计划任务、WMI 订阅、服务驱动与浏览器通知。处置全部要用户勾选，删服务先导出注册表，目录只改名不删，终止进程先挂起再统一结束并复查复活。现为 0.9.4。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：0.9.4：编译 0 错误、单测全过，真机溯源 232 与 91 毫秒；不足是 UAC 提权链路、计划任务现场枚举与互拉同关未真跑。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 8 项，逐条对应源码里的实现</p>
+    <div class="feature-grid">
+      <div class="feature"><h4>弹窗溯源</h4><p>快捷键进入靶标模式，自身先最小化，点住任意窗口即返回进程名、路径、父进程链、签名者与窗口类，并区分浏览器通知通道与系统组件。</p></div>
+      <div class="feature"><h4>持久化扫描</h4><p>快扫查启动项、启动文件夹、计划任务与服务；深扫再加 WMI 订阅、TaskCache 隐藏项与浏览器通知来源，可按风险筛选并导出报告。</p></div>
+      <div class="feature"><h4>进程管理器</h4><p>两秒刷新一轮的进程表，显示 CPU、工作集、读写字节与 TCP/UDP 连接数；可打开所在文件夹、按路径反查装卸载、勾选后强制结束。</p></div>
+      <div class="feature"><h4>进程关系与互拉同时关闭</h4><p>静态分析同目录兄弟、组内父子与共享命名对象，可选 15 秒动态观测；互拉的一组先全部挂起、确认挂住后才统一终止，再 5 秒复查。</p></div>
+      <div class="feature"><h4>卸载引导</h4><p>有卸载程序就直接调用；没有则走熔断流程：查服务与驱动、停服务、导出 .reg 备份后删服务、pnputil 卸驱动，最后把目录改名而不是删除。</p></div>
+      <div class="feature"><h4>复活链检查</h4><p>卸载或关闭之后，逐条列出还有什么会把它拉回来（计划任务、服务、启动项、WMI、进程），并说明删了安不安全、不删会怎样。</p></div>
+      <div class="feature"><h4>受控重置</h4><p>三个条件同时满足才解锁；生成备份清单只算大小、不复制文件，强制输入「我已备份」，只把用户送到 Windows 恢复界面，工具本身不格式化。</p></div>
+      <div class="feature"><h4>默认应用与浏览器初始页</h4><p>读出当前默认浏览器、邮件、音乐、图片、PDF 各是哪个程序；检查各浏览器启动方式与主页是否被改，可备份后改回空白页。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="shot"><img src="../assets/shots/windows-cleaner/01.png" alt="WindowsCleaner 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/windows-cleaner/02.png" alt="WindowsCleaner 界面截图 2" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/windows-cleaner/03.png" alt="WindowsCleaner 界面截图 3" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/windows-cleaner/04.png" alt="WindowsCleaner 界面截图 4" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/windows-cleaner/05.png" alt="WindowsCleaner 界面截图 5" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/windows-cleaner/06.png" alt="WindowsCleaner 界面截图 6" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/windows-cleaner/07.png" alt="WindowsCleaner 界面截图 7" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">WPF</span></div>
+        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">代码由 AI 按任务书 M1–M5 分段写出，人只定边界：不做一键清理、每个动作可回退、说不清就说不清。踩过的坑都写回 README。</p>
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li>本项目为原创实现，未直接复用他人代码。</li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>微软 .NET 8 桌面运行时：启动器检测缺失并引导到官方下载页，自包含单文件会把运行时打进 exe</li><li>WPF / net8.0-windows 与 .NET Framework 4.8 启动器（Win10 1903+ 自带，免安装）</li><li>Windows 未文档化 API NtSuspendProcess，以及 GetExtendedTcpTable / GetProcessIoCounters 等系统调用</li><li>系统自带命令 schtasks、pnputil、reg export 与 Windows 恢复环境入口 shutdown /r /o</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <section class="qq-band" id="qq">
+  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
+    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 YG · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var go = document.getElementById('dlGo');
+  if (!go) return;
+  var base = go.getAttribute('data-base') || '';
+  var nodes = [].slice.call(document.querySelectorAll('.dl-node'));
+  var hint = document.getElementById('dlHint');
+  var KEY = 'yg-dl-mirror';
+  function apply(prefix, name){
+    go.href = (prefix || '') + base;
+    nodes.forEach(function(n){ n.classList.toggle('is-on', (n.getAttribute('data-prefix') || '') === prefix); });
+    if (hint && name) hint.textContent = '当前线路：' + name + '。换线路不会改变文件，只是换入口。';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null) {
+    var hit = nodes.filter(function(n){ return (n.getAttribute('data-prefix') || '') === saved; })[0];
+    if (hit) apply(saved, hit.querySelector('b').textContent);
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var p = n.getAttribute('data-prefix') || '';
+      apply(p, n.querySelector('b').textContent);
+      try { localStorage.setItem(KEY, p); } catch (e) {}
+    });
+  });
+  var copy = document.getElementById('dlCopy');
+  if (copy) copy.addEventListener('click', function(){
+    var url = go.href;
+    var done = function(){ var t = copy.textContent; copy.textContent = '已复制'; setTimeout(function(){ copy.textContent = t; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('复制这个链接：', url); });
+    else window.prompt('复制这个链接：', url);
+  });
+  var test = document.getElementById('dlTest');
+  if (test) test.addEventListener('click', function(){
+    test.disabled = true; test.textContent = '测速中…';
+    var left = nodes.length, best = null, bestMs = Infinity;
+    nodes.forEach(function(n){
+      var p = n.getAttribute('data-prefix') || '';
+      var t0 = performance.now();
+      var done = function(ok){
+        var ms = Math.round(performance.now() - t0);
+        var tag = n.querySelector('i');
+        if (!tag) { tag = document.createElement('i'); n.appendChild(tag); }
+        tag.textContent = ok ? ms + 'ms' : '超时';
+        tag.className = ok ? 'ok' : 'bad';
+        if (ok && ms < bestMs) { bestMs = ms; best = n; }
+        if (--left === 0) {
+          test.disabled = false; test.textContent = '⚡ 测速';
+          if (best) { best.click(); if (hint) hint.textContent = '已切到最快的 ' + best.querySelector('b').textContent + '（' + bestMs + 'ms）。'; }
+          else if (hint) hint.textContent = '这几条都没响应，试试复制链接到浏览器里手动开。';
+        }
+      };
+      var ctl = new AbortController();
+      var timer = setTimeout(function(){ ctl.abort(); done(false); }, 6000);
+      fetch((p || '') + base, { method: 'HEAD', mode: 'no-cors', signal: ctl.signal })
+        .then(function(){ clearTimeout(timer); done(true); })
+        .catch(function(){ clearTimeout(timer); done(false); });
+    });
+  });
+  if (/MicroMessenger|QQ\//i.test(navigator.userAgent)) {
+    var t = document.querySelector('.dl-hint');
+    if (t) t.textContent = '你在微信 / QQ 里打开的：这两个内置浏览器会拦 .apk 下载，点右上角「···」→ 在浏览器中打开，或先复制链接。';
+  }
+})();
+</script>
+</body></html>

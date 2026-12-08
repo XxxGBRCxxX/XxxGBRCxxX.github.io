@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>YG · 项目集</title>
+<meta name="description" content="自己写、自己用的项目集：Android 无障碍助手、Windows 工具、刷课与自动化脚本、校园协议实现，以及 Minecraft 整合包。全部开源，代码与踩坑记录一起放出来。">
+<meta property="og:title" content="YG · 项目集">
+<meta property="og:description" content="自己写、自己用的项目集：Android 无障碍助手、Windows 工具、刷课与自动化脚本、校园协议实现，以及 Minecraft 整合包。全部开源，代码与踩坑记录一起放出来。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="index.html#projects">全部项目</a>
+    <a href="index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap hero-in">
+    <span class="eyebrow"><span class="dot"></span>持续更新 · 11 个项目全部开源</span>
+    <h1 class="title">写给自己用的<span class="grad">小工具</span>，<br>也顺手开源出来。</h1>
+    <p class="lede">自己写、自己用的项目集：Android 无障碍助手、Windows 工具、刷课与自动化脚本、校园协议实现，以及 Minecraft 整合包。全部开源，代码与踩坑记录一起放出来。</p>
+    <div class="stats">
+      <div class="stat"><b>11</b><span>个项目</span></div>
+      <div class="stat"><b>11</b><span>个仓库</span></div>
+      <div class="stat"><b>58</b><span>张界面截图</span></div>
+      <div class="stat"><b>2023</b><span>开始折腾</span></div>
+    </div>
+  </div></section>
+
+  <section class="controls" id="projects"><div class="wrap controls-in">
+    <div class="searchbox">
+      <span class="search-icon">⌕</span>
+      <input id="q" type="search" placeholder="搜索项目名、功能、技术栈…" autocomplete="off" spellcheck="false">
+      <span class="kbd">/</span>
+    </div>
+    <div class="chips"><button class="chip on" data-cat="all">全部 <span style="color:var(--dim)">11</span></button><button class="chip" data-cat="app">成品应用 <span style="color:var(--dim)">4</span></button><button class="chip" data-cat="tool">工具 / 插件 <span style="color:var(--dim)">7</span></button></div>
+    <span class="count-hint" id="hint">共 11 个</span>
+  </div></section>
+
+  <div class="wrap">
+    <div class="grid" id="grid">
+<a class="card" href="p/english.html" data-cat="app"
+      data-key="聚合英语 8576 词条的一站式英语自学页，断网也能背 把背单词、查词、跟读、错题回顾和影音书单塞进一个单页 html 的英语自学工具。收录 8576 条分级词条，可按词性、学段与使用场景三叠加筛词并实时计数；词表、语法、谚语、作文素材、笔记与 pdf、拍照识别英文、学习报告都在同一页切换。不注册、无后端，词库一次下完就从浏览器缓存里读，目前在个人站点以 pwa 形式运行。 原生 javascript html/css tesseract.js service worker localstorage web pwa 分级词库与多维筛词 词条精读与构词法 跟读打分与错题本 影视与书单直达 笔记模式与 pdf 拍照识别英文 学习报告与打卡 闯关与人格测试 英语 词典 记忆">
+      <div class="card-cover"><img src="assets/shots/english/01.png" alt="聚合英语 预览" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">聚合英语</span><span class="card-tag">成品应用</span></div>
+        <div class="card-desc">8576 词条的一站式英语自学页，断网也能背</div>
+        <div class="card-foot">
+          <span class="pill">Web</span><span class="pill">PWA</span>
+          <span class="pill brand">原生 JavaScript</span><span class="pill brand">HTML/CSS</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/steamhelper.html" data-cat="tool"
+      data-key="steamhelper 给 steam 补下载加速、库管理与修复的免安装小工具 windows 上免安装的 steam 辅助工具，c# wpf 写成单文件 exe。它补客户端缺的几块：愿望单折扣与史低、下载测速与下完关机、库封面与挂时长、收藏夹三栏编辑、网络加速写 hosts 与故障修复，另有账号切换和 ctrl+k 命令面板。当前 9.4.0，安装包压到 118mb，以自机和真机实测为主。 c# wpf .net 10 webview2 单文件发布 windows 折扣与史低 下载监视与自动收尾 库管理与挂时长 网络加速（真测真选） 收藏夹三栏编辑 故障修复十连 多账号切换 命令面板与外观 steam 成就 挂机">
+      <div class="card-cover"><img src="assets/shots/steamhelper/01.png" alt="SteamHelper 预览" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">SteamHelper</span><span class="card-tag">工具 / 插件</span></div>
+        <div class="card-desc">给 Steam 补下载加速、库管理与修复的免安装小工具</div>
+        <div class="card-foot">
+          <span class="pill">Windows</span>
+          <span class="pill brand">C# WPF</span><span class="pill brand">.NET 10</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/haut-assistant.html" data-cat="app"
+      data-key="工大小助手 河工大学生的教务与校园生活助手，还带一个会动手的 ai 面向河南工业大学学生的第三方教务与校园助手，kotlin + compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、抢课、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 ai」，用一句话调本地工具查教务、管文件、建定时任务。纯本地执行、无中转服务器，当前 alpha 9.31。 kotlin jetpack compose room okhttp jsoup android 教务登录与多账号 课表与课前提醒 成绩与绩点 抢课引擎 图书馆借阅与座位 工大 ai 对话 ai 代操作手机 导出与桌面小组件 校园 教务 android">
+      <div class="card-cover"><img src="assets/shots/haut-assistant/01.png" alt="工大小助手 预览" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">工大小助手</span><span class="card-tag">成品应用</span></div>
+        <div class="card-desc">河工大学生的教务与校园生活助手，还带一个会动手的 AI</div>
+        <div class="card-foot">
+          <span class="pill">Android</span>
+          <span class="pill brand">Kotlin</span><span class="pill brand">Jetpack Compose</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/windows-cleaner.html" data-cat="app"
+      data-key="windowscleaner 先查清弹窗是谁弹的，再逐项确认、可回退地清掉它 面向 windows 10/11 的常驻小工具：点住任意弹窗，就能查出进程、签名身份、启动参数与关联持久化项；持久化扫描覆盖启动项、计划任务、wmi 订阅、服务驱动与浏览器通知。处置全部要用户勾选，删服务先导出注册表，目录只改名不删，终止进程先挂起再统一结束并复查复活。现为 0.9.4。 c# .net 8 wpf windows 弹窗溯源 持久化扫描 进程管理器 进程关系与互拉同时关闭 卸载引导 复活链检查 受控重置 默认应用与浏览器初始页 windows 清理 溯源">
+      <div class="card-cover"><img src="assets/shots/windows-cleaner/01.png" alt="WindowsCleaner 预览" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">WindowsCleaner</span><span class="card-tag">成品应用</span></div>
+        <div class="card-desc">先查清弹窗是谁弹的，再逐项确认、可回退地清掉它</div>
+        <div class="card-foot">
+          <span class="pill">Windows</span>
+          <span class="pill brand">C#</span><span class="pill brand">.NET 8</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/huyou-deepseek.html" data-cat="app"
+      data-key="狐友 × deepseek 运营 把人设养号做成一整套定时扫描与看板 围绕校园社区狐友的账号运营系统：按「鲸鱼娘」人设每天 6–8 帖，自动回自己帖下的评论、回关新粉、去圈子里评别人的帖、回私信，周日发带卡片的周报。读写走自行推导的签名协议，scheduler 到点调度，限速与熔断兜住风控；webui.py 是只监听本机的面板。自检 99 项全过，现已归档保留。 python webui systemd deepseek api windows linux 每日发帖计划 定时调度 评论回复与去重 主动社交 限速与熔断 统计与周报卡片 本地面板 模型润色 ai 运营 自动化">
+      <div class="card-cover"><img src="assets/shots/huyou-deepseek/01.png" alt="狐友 × DeepSeek 运营 预览" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">狐友 × DeepSeek 运营</span><span class="card-tag">成品应用</span></div>
+        <div class="card-desc">把人设养号做成一整套定时扫描与看板</div>
+        <div class="card-foot">
+          <span class="pill">Windows</span><span class="pill">Linux</span>
+          <span class="pill brand">Python</span><span class="pill brand">WebUI</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/unipus.html" data-cat="tool"
+      data-key="u校园助手 u校园自动学习：官方答案接口加自研算法层 面向 u校园（unipus/uai）网课的自动学习工具，在上游 unipusai-helper 基础上重写一层纯 python 算法。拉 edge 登录后扫描全部单元，按勾选课时逐条处理：客观题走官方答案接口并按页对齐，主观题跳过；另配目标正确率、听力重排、阅读选词与题库复用，算法层缺失即退回上游逻辑；仓库内 `release/` 附可直接运行的 win64 包（98.5 mb，解压即用）。 python pyside6 selenium pyinstaller web windows 官方答案接口对齐 目标正确率控制 听力题按字幕重排 阅读填空中文选词 提交即判分反推 题库跨单元复用 课时调度分配 一键扫描与勾选 u校园 刷课 ai">
+      <div class="card-cover"><img src="assets/shots/unipus/01.png" alt="U校园助手 预览" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">U校园助手</span><span class="card-tag">工具 / 插件</span></div>
+        <div class="card-desc">U校园自动学习：官方答案接口加自研算法层</div>
+        <div class="card-foot">
+          <span class="pill">Web</span><span class="pill">Windows</span>
+          <span class="pill brand">Python</span><span class="pill brand">PySide6</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/itest.html" data-cat="tool"
+      data-key="itest 自动答题 .net 8 + wpf 重写的 itest 自动作答工作台 itest 云平台的自动作答工作台，界面用 .net 8 + wpf 整个重写：左栏账号与模型、右栏试卷列表、底部操作带与实时日志，配置落 config.yml，api key 走 dpapi 加密。底层仍是 python 引擎——selenium 驱动 edge/chrome 登录、分页抓卷、逐题作答、听力整段转写，wpf 通过 stdio 起子进程与它交换 json。失败就说失败，不糊假成功。 python tkinter c# wpf .net selenium vosk faster-whisper windows 登录与读卷 听力整段转写 模型只出答案 九类题型覆盖 逐页核对与补答 本地答案缓存 双前端共用后端 密钥本机加密 itest 自动答题">
+      <div class="card-cover"><img src="assets/shots/itest/01.png" alt="iTEST 自动答题 预览" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">iTEST 自动答题</span><span class="card-tag">工具 / 插件</span></div>
+        <div class="card-desc">.NET 8 + WPF 重写的 iTEST 自动作答工作台</div>
+        <div class="card-foot">
+          <span class="pill">Windows</span>
+          <span class="pill brand">Python</span><span class="pill brand">Tkinter</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/xuetangx.html" data-cat="tool"
+      data-key="学堂在线刷课助手 学堂在线 spoc 全题型自动完成，心跳到交卷一条链 面向学堂在线（xuetangx.com）与雨课堂 spoc 课程的自动完成工具，覆盖视频、图文、讨论、作业与考试五类任务点。通过 cdp 接管已登录的 chrome，从地址与 vue 读出课程、课堂与签名，心跳注入把视频进度推完，图文与讨论走页面事件，作业与考试按答案表批量提交，另有本地面板一键起停。 python playwright chrome cdp threadinghttpserver web windows 视频心跳注入 并发刷视频 图文标记看完 讨论区自动发帖 作业与考试作答 课程结构自动解析 本地 webui 面板 多账号配置目录 学堂在线 刷课">
+      <div class="card-cover"><img src="assets/shots/xuetangx/01.png" alt="学堂在线刷课助手 预览" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">学堂在线刷课助手</span><span class="card-tag">工具 / 插件</span></div>
+        <div class="card-desc">学堂在线 SPOC 全题型自动完成，心跳到交卷一条链</div>
+        <div class="card-foot">
+          <span class="pill">Web</span><span class="pill">Windows</span>
+          <span class="pill brand">Python</span><span class="pill brand">Playwright</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/cx-listening.html" data-cat="tool"
+      data-key="学习通英语听力助手 嗅探听力音频，asr 转写后让 ai 逐题给答案 针对超星学习通 exam-ans 听力考试页的 mv3 浏览器扩展：从 iframe 与网络请求里嗅探听力音频，调用 asr 转写成文字，再交给 ai 逐题给出答案，面板里点一下即可应用到页面；还支持看原文、翻中文、把播放器就地换成文字。当前版本 v1.3.0。 javascript chrome mv3 python chrome edge 音频三层嗅探 题目提取三策略 iframe 音频归属 转写清洗与缓存 三个答题后端 答案解析与补答 一键应用到页面 原文可见与替换播放器 学习通 听力 asr">
+      <div class="card-cover"><img src="assets/shots/cx-listening/01.png" alt="学习通英语听力助手 预览" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">学习通英语听力助手</span><span class="card-tag">工具 / 插件</span></div>
+        <div class="card-desc">嗅探听力音频，ASR 转写后让 AI 逐题给答案</div>
+        <div class="card-foot">
+          <span class="pill">Chrome</span><span class="pill">Edge</span>
+          <span class="pill brand">JavaScript</span><span class="pill brand">Chrome MV3</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/haut-protocol.html" data-cat="tool"
+      data-key="全平台协议文档库 校园平台协议的自写实现 + 全平台协议分析 把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 python 包：统一四种结果状态、可关代理的 http 层、请求追踪与自写 aes，再包一层零依赖 rest 服务给 app 和 qq bot 调，配 100 条单测钉住常量与加密。 python javascript node.js windows linux 四个平台的协议客户端 只用标准库的 http 层 四种结果状态 自写纯 python aes 签名与构造器复刻 零依赖 rest 服务 请求追踪与打码 100 条单测 协议 逆向 python">
+      <div class="card-cover ph"><b>HAUT</b><small>全平台协议文档库</small></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">全平台协议文档库</span><span class="card-tag">工具 / 插件</span></div>
+        <div class="card-desc">校园平台协议的自写实现 + 全平台协议分析</div>
+        <div class="card-foot">
+          <span class="pill">Windows</span><span class="pill">Linux</span>
+          <span class="pill brand">Python</span><span class="pill brand">JavaScript</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/mc-modpack.html" data-cat="tool"
+      data-key="xplus 26.1.2 服务端整合包 mc 26.1.2 服务端整合、成就汉化与梗成就构建 围绕 minecraft 26.1.2 / fabric 0.19.3 的一套构建流程：从 modrinth 递归抓模组、装 java 25 与客户端、生成计分板与 16 个轮播榜、造 1024 条梗成就数据包，并把 bacap 与 advancements+ 两个成就包整包汉化，最后打成开箱即用的服务端 zip。 python java mcfunction windows linux 模组依赖递归抓取 客户端一键装机 计分板与排行榜生成 1024 条梗成就 成就包整包汉化 服务端资源包汉化 cbot 假人模组 开箱即用分发包 minecraft 整合包 汉化">
+      <div class="card-cover ph"><b>XP</b><small>XPlus 26.1.2 服务端整合包</small></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">XPlus 26.1.2 服务端整合包</span><span class="card-tag">工具 / 插件</span></div>
+        <div class="card-desc">MC 26.1.2 服务端整合、成就汉化与梗成就构建</div>
+        <div class="card-foot">
+          <span class="pill">Windows</span><span class="pill">Linux</span>
+          <span class="pill brand">Python</span><span class="pill brand">Java</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+      <div class="empty" id="empty" hidden><b>没有匹配的项目</b>换个关键词，或点「全部」看所有项目</div>
+    </div>
+    <section class="qq-band" id="qq">
+  <img src="assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
+    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 YG · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  var q=document.getElementById('q'), grid=document.getElementById('grid'),
+      cards=[].slice.call(grid.querySelectorAll('.card')),
+      chips=[].slice.call(document.querySelectorAll('.chip')),
+      hint=document.getElementById('hint'), empty=document.getElementById('empty'),
+      cat='all';
+  function apply(){
+    var kw=(q.value||'').trim().toLowerCase(), n=0;
+    cards.forEach(function(c){
+      var okCat = cat==='all' || c.dataset.cat===cat;
+      var okKw = !kw || c.dataset.key.indexOf(kw)>=0;
+      var show = okCat && okKw;
+      c.style.display = show ? '' : 'none';
+      if(show) n++;
+    });
+    empty.hidden = n>0;
+    hint.textContent = '共 ' + n + ' 个';
+  }
+  q.addEventListener('input', apply);
+  chips.forEach(function(b){ b.addEventListener('click', function(){
+    chips.forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); cat=b.dataset.cat; apply();
+  });});
+  document.addEventListener('keydown', function(e){
+    if(e.key==='/' && document.activeElement!==q){ e.preventDefault(); q.focus(); }
+    if(e.key==='Escape'){ q.value=''; apply(); }
+  });
+  apply();
+})();
+</script>
+</body></html>

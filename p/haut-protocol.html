@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>全平台协议文档库 · YG</title>
+<meta name="description" content="把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调，配 100 条单测钉住常量与加密。">
+<meta property="og:title" content="全平台协议文档库 · YG">
+<meta property="og:description" content="把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调，配 100 条单测钉住常量与加密。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>全平台协议文档库</h1>
+        <p class="lede">校园平台协议的自写实现 + 全平台协议分析</p>
+        <div class="meta-list">
+          <span class="pill brand">工具 / 插件</span>
+          <span class="pill">Windows</span><span class="pill">Linux</span>
+          <span class="pill">Python</span><span class="pill">JavaScript</span><span class="pill">Node.js</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-protocol" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调，配 100 条单测钉住常量与加密。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：四平台均有单测；胖乖发码、登录、店铺实测通，开锁只确认路径；闪动与学习通只给签名与构造器，提交类未做；境外 IP 还需国内中转。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 8 项，逐条对应源码里的实现</p>
+    <div class="feature-grid">
+      <div class="feature"><h4>四个平台的协议客户端</h4><p>胖乖生活、学习通、闪动校园、完美校园各一个模块，覆盖发码登录、签到加密、签名与水电查询。</p></div>
+      <div class="feature"><h4>只用标准库的 HTTP 层</h4><p>core/http.py 基于 urllib 自建，默认 NO_PROXY——代理会让请求从机房 IP 出去，正好撞 WAF 名单。</p></div>
+      <div class="feature"><h4>四种结果状态</h4><p>Ok / NeedLogin / Rejected / Failed 分开：额度用完与连不上对用户是两件事；认不出就照抄原文。</p></div>
+      <div class="feature"><h4>自写纯 Python AES</h4><p>标准库没有 AES，为守住「不用 pip install」自己实现 FIPS-197：ECB/CBC、PKCS#7、NIST 向量。</p></div>
+      <div class="feature"><h4>签名与构造器复刻</h4><p>闪动 sign = AES-256-CBC + swap8、学习通 AES-128-ECB；builder 返回字符串，防重序列化弄坏签名。</p></div>
+      <div class="feature"><h4>零依赖 REST 服务</h4><p>api_server.py 用 http.server 包出健康探针与胖乖五个端点，除探针外都要 X-API-Key。</p></div>
+      <div class="feature"><h4>请求追踪与打码</h4><p>core/trace.py 记下每次出网的 URL、头、body 与耗时，token 只留前后 4 位、手机号打码。</p></div>
+      <div class="feature"><h4>100 条单测</h4><p>test_core 39 条、shandong 19、wanxiao 18、xxt 14、aes 10，钉住常量与加解密固定向量。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="empty" style="grid-column:1/-1"><b>该项目是命令行 / 协议类工具</b>没有图形界面可截，功能与用法见上方说明与仓库 README</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Node.js</span></div>
+        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">先抓包再写代码：每条路径、每个参数名都对着实机流量核过，验不出来的地方在 docstring 里明写「没验」，宁可留白也不猜——这也是它被抽成独立包的原因。</p>
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li>本项目为原创实现，未直接复用他人代码。</li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>胖乖生活接口：https://userapi.qiekj.com（发码 /common/sms/sendCode、登录 /user/reg）</li><li>学习通：https://passport2.chaoxing.com 与 https://mobilelearn.chaoxing.com（登录、活动列表、签到）</li><li>闪动校园：https://api.huachenjie.com（登录四步与阳光跑规则）</li><li>完美校园：https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEServlet</li><li>文档来源：docs/协议文档/ 下 10 篇实测记录</li></ul></div>
+      <div class="panel" style="grid-column:1/-1"><h3>包含的协议与文档</h3><ul><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">胖乖生活协议（com.qiekj.user 1.143.1）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/02-%E5%AD%A6%E4%B9%A0%E9%80%9A%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">学习通协议（com.chaoxing.mobile 7.0.4）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/03-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">闪动校园协议（com.huachenjie.shandong_school_pro / 8.7.9 与 2.0.9）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">完美校园协议（水电查询）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/05-%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6%E6%95%99%E5%8A%A1%E5%9B%BE%E4%B9%A6%E9%A6%86AI%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">河南工业大学 教务 / 图书馆 / AI 系统协议</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/06-%E9%97%AA%E5%8A%A8%E6%8F%90%E4%BA%A4%E5%8F%AF%E8%A1%8C%E6%80%A7%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">闪动校园协议：能不能提交？—— 实测结论</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B%E7%BA%A0%E6%AD%A3.md" target="_blank" rel="noopener">学习通签到接口 · 实测纠正</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%99%BB%E5%BD%95%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">学习通：登录打通了 + 真实接口清单</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/09-%E7%8B%90%E5%8F%8B%E5%8D%8F%E8%AE%AE%E4%B8%8E%E5%88%B7%E6%B5%8F%E8%A7%88.md" target="_blank" rel="noopener">狐友（com.sohu.sohuhy）协议分析 → 刷浏览量实现</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/10-%E7%8B%90%E5%8F%8B%E5%8D%8F%E8%AE%AE-%E7%99%BB%E5%BD%95%E4%B8%8E%E5%86%99%E6%8E%A5%E5%8F%A3%EF%BC%88v2%EF%BC%89.md" target="_blank" rel="noopener">狐友协议 v2 追加：登录链路与写接口（2026-10-25）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/01-%E7%8B%90%E5%8F%8B.md" target="_blank" rel="noopener">全平台 · 狐友 App 协议（330000）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/02-%E6%95%99%E5%8A%A1%E7%B3%BB%E7%BB%9F-%E5%BC%BA%E6%99%BA.md" target="_blank" rel="noopener">全平台 · 河南工大教务系统协议（强智 jwglxt + CAS）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/03-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">全平台 · 完美校园 · 智能水电协议</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/04-%E5%AD%A6%E4%B9%A0%E9%80%9A.md" target="_blank" rel="noopener">全平台 · 超星学习通协议（只读）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/05-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">全平台 · 闪动校园协议（8.6.8）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/06-%E6%B2%B3%E5%B7%A5%E5%A4%A7AI-Dify.md" target="_blank" rel="noopener">全平台 · 河工大 AI（chat.haut.edu.cn / Dify）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/07-QQ%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%9D%A2%E6%9D%BF%E6%8E%A5%E5%8F%A3.md" target="_blank" rel="noopener">全平台 · huyou-node 面板 &amp; AstrBot 插件接口</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/08-%E9%94%99%E8%AF%AF%E7%A0%81%E4%B8%8E%E9%A3%8E%E6%8E%A7.md" target="_blank" rel="noopener">全平台 · 错误码与风控（跨平台）</a></li><li><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/%E9%99%84%E5%BD%95-%E6%8A%93%E5%8C%85%E4%B8%8E%E5%A4%8D%E7%8E%B0.md" target="_blank" rel="noopener">全平台 · 附录：抓包与复现</a></li></ul></div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <section class="qq-band" id="qq">
+  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
+    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 YG · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>聚合英语 · YG</title>
+<meta name="description" content="把背单词、查词、跟读、错题回顾和影音书单塞进一个单页 HTML 的英语自学工具。收录 8576 条分级词条，可按词性、学段与使用场景三叠加筛词并实时计数；词表、语法、谚语、作文素材、笔记与 PDF、拍照识别英文、学习报告都在同一页切换。不注册、无后端，词库一次下完就从浏览器缓存里读，目前在个人站点以 PWA 形式运行。">
+<meta property="og:title" content="聚合英语 · YG">
+<meta property="og:description" content="把背单词、查词、跟读、错题回顾和影音书单塞进一个单页 HTML 的英语自学工具。收录 8576 条分级词条，可按词性、学段与使用场景三叠加筛词并实时计数；词表、语法、谚语、作文素材、笔记与 PDF、拍照识别英文、学习报告都在同一页切换。不注册、无后端，词库一次下完就从浏览器缓存里读，目前在个人站点以 PWA 形式运行。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>YG<span style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a href="../index.html#projects">全部项目</a>
+    <a href="../index.html#qq">交流群</a>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>聚合英语</h1>
+        <p class="lede">8576 词条的一站式英语自学页，断网也能背</p>
+        <div class="meta-list">
+          <span class="pill brand">成品应用</span>
+          <span class="pill">Web</span><span class="pill">PWA</span>
+          <span class="pill">原生 JavaScript</span><span class="pill">HTML/CSS</span><span class="pill">Tesseract.js</span><span class="pill">Service Worker</span><span class="pill">localStorage</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/english-aggregator" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      <div class="cover-frame"><img src="../assets/shots/english/01.png" alt="聚合英语 封面"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">把背单词、查词、跟读、错题回顾和影音书单塞进一个单页 HTML 的英语自学工具。收录 8576 条分级词条，可按词性、学段与使用场景三叠加筛词并实时计数；词表、语法、谚语、作文素材、笔记与 PDF、拍照识别英文、学习报告都在同一页切换。不注册、无后端，词库一次下完就从浏览器缓存里读，目前在个人站点以 PWA 形式运行。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：主体功能齐、已上线个人站点，词库与截图材料齐备；不足是跟读依赖浏览器语音识别、影视只做平台跳转不提供播放、拍照识别首次需联网下引擎，跨设备同步也没做。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 8 项，逐条对应源码里的实现</p>
+    <div class="feature-grid">
+      <div class="feature"><h4>分级词库与多维筛词</h4><p>8576 条词条按小学、初中、高中、四级、六级、考研分级，可叠加词性、学段、使用场景三类筛选，实时显示命中数量，筛完直接进学习或自测。</p></div>
+      <div class="feature"><h4>词条精读与构词法</h4><p>每个词给音标、词性释义、例句与翻译、近反义词、词根词缀、比较级与动词变形，词根词缀还能拆开对着构词法页面看。</p></div>
+      <div class="feature"><h4>跟读打分与错题本</h4><p>按住发音键跟读，松手交给浏览器语音识别；错题本自动去重并记下错了几次，可以按错误次数抽词重新判分。</p></div>
+      <div class="feature"><h4>影视与书单直达</h4><p>内置 212 部影视与 199 本书条目，点开跳到 B 站、腾讯视频、豆瓣读书等平台的搜索页，页内不做播放也不存片源。</p></div>
+      <div class="feature"><h4>笔记模式与 PDF</h4><p>提供横线、方格、空白三种纸面，可打字可涂写，打印或存成 PDF 走浏览器打印，笔记与词表导出共用这一套版式。</p></div>
+      <div class="feature"><h4>拍照识别英文</h4><p>拍一段英文交给 Tesseract.js 在本地做 OCR，结果分原文与词库纠错两栏，认不准的词能手动补音标词义并收进我的词库。</p></div>
+      <div class="feature"><h4>学习报告与打卡</h4><p>记录每日打卡、学习时长与掌握情况，按天按周出报告；收藏本、学习日程、词库管理与分类管理都收在这一块。</p></div>
+      <div class="feature"><h4>闯关与人格测试</h4><p>学习日程化成正六边形关卡，通关拿铜、银、金三档勋章；另有 ENTI 六维人格测试，答完出雷达图并可导出图片。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="shot"><img src="../assets/shots/english/01.png" alt="聚合英语 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/02.png" alt="聚合英语 界面截图 2" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/03.png" alt="聚合英语 界面截图 3" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/04.png" alt="聚合英语 界面截图 4" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/05.png" alt="聚合英语 界面截图 5" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/06.png" alt="聚合英语 界面截图 6" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/07.png" alt="聚合英语 界面截图 7" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/08.png" alt="聚合英语 界面截图 8" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/09.png" alt="聚合英语 界面截图 9" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel"><h3>技术栈</h3><div class="tag-row"><span class="tag">原生 JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Tesseract.js</span><span class="tag">Service Worker</span><span class="tag">localStorage</span></div>
+        <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">人定页面结构、内容口径与筛词规则，AI 逐屏写 HTML/CSS/JS，人核对词条数据、跑无头截图走查、改文案；单文件结构让改动可整页预览再回滚。</p>
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" target="_blank" rel="noopener">Tesseract.js（浏览器端 OCR 引擎，按 CDN 引入）</a></li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>Tesseract.js CDN：https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js（首次拍照识别需联网下引擎，约十几 MB，照片本身不上传）</li><li>Web Speech API：跟读用浏览器自带语音识别，不建自建服务，Safari 支持弱于 Chrome/Edge</li><li>manifest.webmanifest + sw.js：整站可安装、可离线，图标 icon-192/icon-512</li><li>平台直达链接：B 站 / 腾讯视频 / 爱奇艺 / 优酷 / 芒果 TV 搜索页，豆瓣读书 / 微信读书 / 京东 / 当当搜索页</li><li>数据存储：localStorage 存词表、笔记、打卡、报告与收藏</li><li>反馈入口：littlegbrc.cn（页面底部与宣传图二维码）</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <section class="qq-band" id="qq">
+  <img src="../assets/qq-group.png" alt="QQ 群二维码" loading="lazy">
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；二维码与群号一致，扫码或搜索群号都能进。</p>
+    <div class="qq-num" data-copy="1131347924"><span>1131347924</span><span class="copy-tip">点击复制</span></div>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 YG · 项目与文档索引</div>
+  <div>所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+</body></html>
