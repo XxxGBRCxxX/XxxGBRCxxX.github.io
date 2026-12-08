@@ -71,6 +71,11 @@ try{
           <strong>ItestStudio-2.0.0-win-x64.zip</strong>
           <span>84,420,309 字节 / 80.5 MB</span>
         </div>
+        <div class="dl-meta">
+          <span class="pill ver">v2.0.0</span>
+          <span class="dl-updated">更新于 2026-12-08</span>
+        </div>
+        <p class="dl-note">解压后双击 ItestStudio.exe（或 启动.bat）。第一次启动会自己装运行环境：没 Python 就自动下载安装，再建虚拟环境装依赖，进度写在日志里；机器上要有 .NET 8 桌面运行时。也可以先跑 install.bat 只装环境。</p>
         <div class="dl-actions">
           <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.0.0-win-x64.zip" data-base="https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.0.0-win-x64.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
@@ -89,6 +94,24 @@ try{
         <div class="dl-nodes"><button type="button" class="dl-node is-on" data-prefix="https://gh-proxy.com/"><b>gh-proxy.com</b><span>中转直出 · 国内首选</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.org/"><b>gh-proxy.org</b><span>中转直出 · 备用</span></button><button type="button" class="dl-node" data-prefix="https://cdn.gh-proxy.com/"><b>cdn.gh-proxy.com</b><span>CDN · 会 302 回 GitHub</span></button><button type="button" class="dl-node" data-prefix="https://edgeone.gh-proxy.com/"><b>edgeone.gh-proxy.com</b><span>EdgeOne · 会 302</span></button><button type="button" class="dl-node" data-prefix=""><b>github.com</b><span>GitHub 官方直连</span></button></div>
       </div>
     </div>
+  </section>
+
+<section class="section" id="changes">
+    <h2>更新日志</h2>
+    <p class="sub">每一版改了什么，都是真跑过才写上来</p>
+    <ul class="log"><li class="log-row">
+        <div class="log-head">
+          <span class="log-ver">2.0.0 · 修复版</span>
+          <span class="log-date">2026-12-08</span>
+        </div>
+        <ul class="log-items"><li>启动时自己装运行环境：没有 Python 就静默装官方 3.12（装当前用户、勾 PATH），再建 backend 目录下的 .venv 装齐依赖，阿里云源装不动自动换清华、再换 pypi，日志里能看到装到第几个包</li><li>修好依赖探测：以前 importlib.util 没导入，一探就抛异常，于是装了也说没装；现在真去 import 关键包，缺哪个报哪个</li><li>install.bat 收成一行 ItestStudio.exe --setup，装完提示「以后启动会自动检查」</li><li>机器上缺 .NET 8 桌面运行时时给可点的下载指引，不再直接闪退</li><li>界面与引擎同一套 exe：WPF 走 JSON 行协议起 Python 子进程，界面挂了还能命令行跑</li></ul>
+      </li><li class="log-row">
+        <div class="log-head">
+          <span class="log-ver">2.0.0</span>
+          <span class="log-date">2026-12-06</span>
+        </div>
+        <ul class="log-items"><li>界面用 .NET 8 + WPF 整个重写：左栏账号与模型、右栏试卷列表、底部操作带与实时日志</li><li>九类题型各有写法，多选靠点 label 绕开受控组件；每页按答题卡强制核对，缺题跳回补齐</li><li>听力录完整段再转写，faster-whisper 优先、Vosk 保底，一次转写供整道大题复用</li><li>同一页文本哈希加题号命中本地缓存，重复试卷不再重复调模型</li><li>API Key 用 Windows DPAPI 加密后存用户目录，配置文件里不留明文</li></ul>
+      </li></ul>
   </section>
 
   <section class="section">

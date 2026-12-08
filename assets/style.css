@@ -1094,3 +1094,20 @@ footer a:hover { color: var(--text); }
 @media (min-width: 1800px) {
   :root { --max: 1560px; }
 }
+
+/* ---------- 下载卡：版本 / 更新日期 / 说明 ---------- */
+.dl-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; }
+.dl-updated { color: var(--dim); font-size: 12.5px; }
+.dl-updated::before { content: "·"; margin-right: 8px; color: var(--brand); }
+.dl-note { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--brand) 7%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); color: var(--muted); font-size: 13px; line-height: 1.65; }
+.card-updated { margin-left: auto; margin-right: 8px; color: var(--dim); font-size: 11.5px; letter-spacing: .2px; }
+
+/* ---------- 更新日志 ---------- */
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.log-row { padding: 16px 18px; border-radius: 12px; background: var(--panel, rgba(255,255,255,.03)); border: 1px solid var(--line, rgba(255,255,255,.08)); }
+.log-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.log-ver { font-weight: 700; font-size: 14.5px; color: var(--fg); letter-spacing: -.2px; }
+.log-date { color: var(--dim); font-size: 12px; }
+.log-items { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.log-items li { color: var(--muted); font-size: 13px; line-height: 1.65; }
+.card-ver { margin-left: auto; margin-right: 8px; padding: 2px 8px; border-radius: 999px; font-size: 11px; letter-spacing: .2px; color: var(--brand); background: color-mix(in srgb, var(--brand) 12%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent); }
