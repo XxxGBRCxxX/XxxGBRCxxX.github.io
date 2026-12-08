@@ -1018,3 +1018,4 @@ footer a:hover { color: var(--text); }
   .lbl{display:none}
   .lbl-s{display:inline}
 }
+.refs-note{margin:0;color:var(--fg-2);line-height:1.85}

@@ -203,7 +203,7 @@
         <p class="tech-arch">解决方案分界面、核心、后台、提权、安装与启动器六个工程：WPF 界面只管展示和确认，扫描在后台进程里做，管理员操作由短命的提权进程一次执行一条，三者用命名管道通信。数据落在本机应用数据目录（可用环境变量改），单文件 exe 由一条构建脚本完成编译、自检与发布。</p>
         <ul class="tech-notes"><li>抓取弹窗不让用户去点窗口：按坐标取句柄之后还要再核对进程号与窗口类名，避免把自家窗口当成要分析的目标。</li><li>所有破坏性动作都交给提权进程单条执行，界面进程不碰系统，请求文件带完整性校验，防止中途被换成别的操作。</li><li>扫描只读，白名单把系统关键服务与受保护目录挡在外面，微软签名的对象一律降级处理，不靠进程名字去猜好坏。</li><li>单测用工程自带的运行器跑，不依赖测试框架；构建脚本一次完成编译、自检与单文件发布，避免手工打包漏文件。</li><li>风险颜色不走主题色变量，夜间模式下仍保持红黄绿三档可辨，避免暗色主题把告警色吃掉，让高危看起来和正常一样。</li></ul>
       </div>
-      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0" target="_blank" rel="noopener">.NET 8 官方下载页</a></li></ul></div>
+      <div class="panel"><h3>参考的开源项目</h3><p class="refs-note">本项目为原创实现：清理规则、别名表与服务溯源逻辑由作者按 Windows 官方文档与实机验证逐条整理，未直接引用第三方开源项目。参考的系统资料（.NET 下载、清理技术文档）列在下方「引用的资源与接口」。</p><ul><li><a href="https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0" target="_blank" rel="noopener">.NET 8 官方下载页</a></li></ul></div>
       <div class="panel"><h3>引用的资源与服务</h3><ul><li>微软 .NET 8 桌面运行时：启动器检测缺失并引导到官方下载页，自包含单文件会把运行时打进 exe</li><li>WPF / net8.0-windows 与 .NET Framework 4.8 启动器（Win10 1903+ 自带，免安装）</li><li>Windows 未文档化 API NtSuspendProcess，以及 GetExtendedTcpTable / GetProcessIoCounters 等系统调用</li><li>系统自带命令 schtasks、pnputil、reg export 与 Windows 恢复环境入口 shutdown /r /o</li></ul></div>
       
     </div>
