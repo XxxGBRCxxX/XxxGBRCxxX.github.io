@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>超星题目导出器 · XxxGBRCxxX</title>
+<meta name="description" content="针对超星学习通考试、作业、课堂自测三类页面的 MV3 浏览器扩展：按行形态统一解析题干、选项、我的答案、正确答案、答案解析与得分，导出成 Word(.docx)、PDF（浏览器打印）或 Markdown，同时把页面里的听力音频与视频按 objectid 解析直链后单独放进 media/ 目录，连同 data.json 一起打成一个压缩包。不接 AI，纯离线解析；只读取不写入，不发请求改答案、不点提交。">
+<meta property="og:title" content="超星题目导出器 · XxxGBRCxxX">
+<meta property="og:description" content="针对超星学习通考试、作业、课堂自测三类页面的 MV3 浏览器扩展：按行形态统一解析题干、选项、我的答案、正确答案、答案解析与得分，导出成 Word(.docx)、PDF（浏览器打印）或 Markdown，同时把页面里的听力音频与视频按 objectid 解析直链后单独放进 media/ 目录，连同 data.json 一起打成一个压缩包。不接 AI，纯离线解析；只读取不写入，不发请求改答案、不点提交。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>超星题目导出器</h1>
+        <p class="lede">把超星考试、作业、自测的题目导成 Word/PDF，音视频单独打包</p>
+        <div class="meta-list">
+          <span class="pill brand">工具 / 插件</span>
+          <span class="pill ver">v1.0.0</span>
+          <span class="pill">Chrome</span><span class="pill">Edge</span>
+          <span class="pill">JavaScript</span><span class="pill">Chrome MV3</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/chaoxing-exporter" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/chaoxing-exporter/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      <div class="cover-frame"><img src="../assets/shots/cxz-exporter/01.png" alt="超星题目导出器 封面"></div>
+    </div>
+  </section>
+<section class="section" id="download">
+    <h2>下载</h2>
+    <p class="sub">成品包放在仓库的 dist/ 目录里，下面几条线下载的是同一个文件</p>
+    <div class="dl-box">
+      <div class="dl-main">
+        <div class="dl-lead">
+          <strong>chaoxing-exporter-1.0.0.zip</strong>
+          <span>24,789 字节 / 0.0 MB</span>
+        </div>
+        <div class="dl-meta">
+          <span class="pill ver">v1.0.0</span>
+          <span class="dl-updated">更新于 2026-12-09</span>
+        </div>
+        <p class="dl-note">解压后 manifest.json 就在最外层：edge://extensions → 开发人员模式 → 加载解压缩的扩展 → 选这个文件夹。</p>
+        <div class="dl-actions">
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.0.0.zip" data-base="https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.0.0.zip" rel="noopener">下载当前线路</a>
+          <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
+          <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
+        </div>
+        <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>388cb74d230e36458ed014f7077486cf505ddcae5ba1d99dfe7fa3aa3dcbf56e</code></details>
+        <ul class="dl-foot">
+          <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
+          <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
+          <li>打不开 GitHub 时选 <b>gh-proxy.com</b> 或 <b>gh-proxy.org</b>（这两条是服务器直出，不跳回 GitHub）；带 CDN 的两条会 302 回 GitHub，能用直连时才快。</li>
+        </ul>
+      </div>
+      <div class="dl-side">
+        <img class="dl-qr" src="../assets/qr/cxz-exporter.png" alt="扫码下载 超星题目导出器" loading="lazy">
+        <div class="dl-nodes"><button type="button" class="dl-node is-on" data-prefix="https://gh-proxy.com/"><b>gh-proxy.com</b><span>中转直出 · 国内首选</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.org/"><b>gh-proxy.org</b><span>中转直出 · 备用</span></button><button type="button" class="dl-node" data-prefix="https://cdn.gh-proxy.com/"><b>cdn.gh-proxy.com</b><span>CDN · 会 302 回 GitHub</span></button><button type="button" class="dl-node" data-prefix="https://edgeone.gh-proxy.com/"><b>edgeone.gh-proxy.com</b><span>EdgeOne · 会 302</span></button><button type="button" class="dl-node" data-prefix=""><b>github.com</b><span>GitHub 官方直连</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通考试、作业、课堂自测三类页面的 MV3 浏览器扩展：按行形态统一解析题干、选项、我的答案、正确答案、答案解析与得分，导出成 Word(.docx)、PDF（浏览器打印）或 Markdown，同时把页面里的听力音频与视频按 objectid 解析直链后单独放进 media/ 目录，连同 data.json 一起打成一个压缩包。不接 AI，纯离线解析；只读取不写入，不发请求改答案、不点提交。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.0.0 三类页面解析与三种格式导出均已离线验证；真实页面仍在改版，选项不是 A. 正文 也不是 A 独占一行时需要补一条行规则。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 20 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">安装与入口<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>加载与首次使用</h4><p>Edge 或 Chrome 111+ 进扩展页开开发人员模式，加载含 manifest.json 的目录；打开超星页面后右下角自动出现面板，也可点工具栏图标或按 Alt+E 唤出。</p></div>
+        <div class="feature"><h4>两个界面</h4><p>工具栏弹窗显示当前页识别到多少题、一键显示面板、自动显示开关；导出面板负责勾选项、选格式、点导出，职责不重叠。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">页面解析<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>按行形态解析而不是按 class</h4><p>作业页、考试详情页、章节自测页的 DOM class 各不相同，但 innerText 的行形态高度一致：题干若干行 → A. 正文 → 我的答案/正确答案/答案解析。所以 class 只用来找容器，内容全部按行归类。</p></div>
+        <div class="feature"><h4>容器查找与去重</h4><p>依次尝试七个容器选择器，第一个能命中至少一个的胜出；嵌套在同一选择器里的只留最外层，避免一道题被算两遍。</p></div>
+        <div class="feature"><h4>选项的三种写法</h4><p>A. 正文 同行、A 与正文之间两个以上空格、以及 A 独占一行正文在下一行——超星用 span 套 div 渲染选项时 innerText 就会这样断行。</p></div>
+        <div class="feature"><h4>题干清洗</h4><p>去掉题干尾部的 (20.0分)、剥掉（单选题）与【单选题】标记、跳过 AI讲解/纠错/收藏/已答 这类按钮文字，题型字段只留「单选题」本身。</p></div>
+        <div class="feature"><h4>自动分节</h4><p>按题型分组并自动编号成「一、单选题（共 2 题）」，题型按单选、多选、判断、填空、简答的固定顺序排，未知题型排最后。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">导出<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>四个可选项按数据走</h4><p>我的答案、正确答案、答案解析、得分各自独立统计有多少题带这个字段；某页一题都没有时该勾选框直接置灰、勾不上，不会导出一片空白。</p></div>
+        <div class="feature"><h4>Word 文档</h4><p>自己拼最小 OOXML：只生成 Content_Types.xml、_rels/.rels 与 word/document.xml 三个部件，标题加粗、选项缩进、答案按对错着色，Word 与 WPS 都能直接打开。</p></div>
+        <div class="feature"><h4>PDF</h4><p>不假装生成 PDF：输出排好版的 html 并自动在新标签页打开，按 Ctrl+P 选「另存为 PDF」——浏览器自带导出比任何前端 PDF 库都稳，中文字体也不会掉。</p></div>
+        <div class="feature"><h4>Markdown</h4><p>一行一个选项、答案与解析用同级列表项，纯文本方便丢进笔记软件或再喂给别的工具。</p></div>
+        <div class="feature"><h4>三种格式共用同一份模型</h4><p>文档块只构建一次，Word、HTML、Markdown 三个渲染器各自消费，不会出现「Word 里有答案、PDF 里没有」这种不一致。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">媒体<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>objectid 换直链</h4><p>页面里的音频是带 filename 与 data(objectid) 的 iframe，导出时拿 objectid 去 /ananas/status 换 http 字段；先试当前站点，失败再退回 mooc1.chaoxing.com。</p></div>
+        <div class="feature"><h4>并发抓取与失败清单</h4><p>后台按并发 3 取字节，单个失败不影响其它文件；失败的逐条写进 media/抓取失败.txt，附上「HTTP 404」「取不到直链」这类具体原因。</p></div>
+        <div class="feature"><h4>页面直链兜底</h4><p>audio/video 的 src 直接用；再兜一层从题干文本里扫 xxx.mp3 这类文件名，页面用特殊播放器时也不会一个媒体都拿不到。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">打包<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>自带 ZIP 写入器</h4><p>STORE 不压缩 + 自算 CRC32，本地头、中央目录、EOCD 全部手写；文件名走 UTF-8 通用标志位，中文名不乱码。媒体本身已压缩，再 deflate 只是白烧 CPU。</p></div>
+        <div class="feature"><h4>压缩包结构</h4><p>以「标题-题目导出-日期-时间」命名，内含文档、原文.md、data.json 与 media/ 目录；data.json 带来源 URL 与导出时间，方便二次处理。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">实现细节<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>面板与页面隔离</h4><p>面板挂在 Shadow DOM 里，超星的全局样式与字号继承改不动它；宿主铺满视口但 pointer-events:none，面板自己开 auto，页面按钮照常能点。</p></div>
+        <div class="feature"><h4>跨域媒体在后台取</h4><p>CDN 是跨域的，页面里 fetch 会被 CORS 拦；service worker 有 host_permissions，所以取字节这一步放在后台。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">边界<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>只读不写</h4><p>只读取题干与已显示的答案，不发请求改答案、不点提交；答题中的页面拿不到「我的答案」，也不会去猜一个。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="shot"><img src="../assets/shots/cxz-exporter/01.png" alt="超星题目导出器 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/cxz-exporter/02.png" alt="超星题目导出器 界面截图 2" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Chrome MV3</span></div>
+        <p class="tech-arch">和听力插件同一套做法：先把真实页面结构摸清楚再动笔，解析规则按「行」写而不是按 class 写，所以三种页面共用一份代码；打包与文档格式全部自己实现，不引任何第三方库。</p>
+        
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><p class="refs-note">本项目为原创实现，未直接复用他人代码。</p></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>Edge 扩展开发文档：https://learn.microsoft.com/microsoft-edge/extensions-chromium/</li><li>Chrome MV3 迁移：https://developer.chrome.com/docs/extensions/develop/migrate</li><li>OOXML 最小 docx 结构：Content_Types.xml + _rels/.rels + word/document.xml</li><li>ZIP 格式：PKZIP Appnote（本地头 0x04034b50 / 中央目录 0x02014b50 / EOCD 0x06054b50）</li><li>超星媒体直链：/ananas/status/&lt;objectid&gt; 返回的 http 字段</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="cx-listening.html"><span>← 上一个项目</span><b>学习通英语听力助手</b></a>
+    <a class="sib next" href="haut-protocol.html"><span>下一个项目 →</span><b>全平台协议文档库</b></a>
+  </nav>
+
+  <section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+  </div>
+</main>
+<footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+</script>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var go = document.getElementById('dlGo');
+  if (!go) return;
+  var base = go.getAttribute('data-base') || '';
+  var nodes = [].slice.call(document.querySelectorAll('.dl-node'));
+  var hint = document.getElementById('dlHint');
+  var KEY = 'yg-dl-mirror';
+  function apply(prefix, name){
+    go.href = (prefix || '') + base;
+    nodes.forEach(function(n){ n.classList.toggle('is-on', (n.getAttribute('data-prefix') || '') === prefix); });
+    if (hint && name) hint.textContent = '当前线路：' + name + '。换线路不会改变文件，只是换入口。';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null) {
+    var hit = nodes.filter(function(n){ return (n.getAttribute('data-prefix') || '') === saved; })[0];
+    if (hit) apply(saved, hit.querySelector('b').textContent);
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var p = n.getAttribute('data-prefix') || '';
+      apply(p, n.querySelector('b').textContent);
+      try { localStorage.setItem(KEY, p); } catch (e) {}
+    });
+  });
+  var copy = document.getElementById('dlCopy');
+  if (copy) copy.addEventListener('click', function(){
+    var url = go.href;
+    var done = function(){ var t = copy.textContent; copy.textContent = '已复制'; setTimeout(function(){ copy.textContent = t; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('复制这个链接：', url); });
+    else window.prompt('复制这个链接：', url);
+  });
+  var test = document.getElementById('dlTest');
+  if (test) test.addEventListener('click', function(){
+    test.disabled = true; test.textContent = '测速中…';
+    var left = nodes.length, best = null, bestMs = Infinity;
+    function allDone(){
+      test.disabled = false; test.textContent = '⚡ 测速';
+      if (best) { best.click(); if (hint) hint.textContent = '已切到最快的 ' + best.querySelector('b').textContent + '（首字节 ≈' + bestMs + 'ms）。'; }
+      else if (hint) hint.textContent = '这几条都没响应：把链接复制到浏览器手动试，或换个网络再测。';
+    }
+    nodes.forEach(function(n){
+      var prefix = n.getAttribute('data-prefix') || '';
+      var url = prefix + base;
+      var tag = n.querySelector('i');
+      if (!tag) { tag = document.createElement('i'); n.appendChild(tag); }
+      tag.textContent = '测试中'; tag.className = '';
+      var t0 = performance.now(), settled = false;
+      var ctl = new AbortController();
+      function settle(ok, why){
+        if (settled) return; settled = true; clearTimeout(timer);
+        var ms = Math.round(performance.now() - t0);
+        if (ok) {
+          tag.textContent = '≈' + ms + 'ms'; tag.className = 'ok';
+          if (ms < bestMs) { bestMs = ms; best = n; }
+        } else { tag.textContent = why || '无响应'; tag.className = 'bad'; }
+        if (--left === 0) allDone();
+      }
+      var timer = setTimeout(function(){ try { ctl.abort(); } catch (e) {} settle(false, '超时'); }, 8000);
+      fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
+        .then(function(){ settle(true); try { ctl.abort(); } catch (e) {} })
+        .catch(function(){ settle(false, '无响应'); });
+    });
+  });
+  if (/MicroMessenger|QQ\//i.test(navigator.userAgent)) {
+    var t = document.querySelector('.dl-hint');
+    if (t) t.textContent = '你在微信 / QQ 里打开的：这两个内置浏览器会拦 .apk 下载，点右上角「···」→ 在浏览器中打开，或先复制链接。';
+  }
+})();
+</script>
+</body></html>
