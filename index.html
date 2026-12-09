@@ -47,11 +47,12 @@ try{
     <div class="stats">
       <div class="stat"><b>13</b><span>个项目</span></div>
       <div class="stat"><b>13</b><span>个仓库</span></div>
-      <div class="stat"><b>4,354</b><span>个项目文件</span></div>
+      <div class="stat"><b>4,334</b><span>个项目文件</span></div>
       <div class="stat stat-views"><b id="viewsToday">—</b><span>今日浏览 · 累计 <img class="hits" src="https://hits.sh/xxxgbrcxxx.github.io.svg?label=%E6%80%BB%E8%A7%88&color=5b8cff" alt="累计浏览量" loading="lazy"></span></div>
     </div>
   </div></section>
 
+  <div class="list-zone">
   <section class="controls" id="projects"><div class="wrap controls-in">
     <div class="searchbox">
       <span class="search-icon">⌕</span>
@@ -205,11 +206,11 @@ try{
       </div>
     </a>
 <a class="card" href="p/haut-protocol.html" data-cat="tool"
-      data-key="全平台协议文档库 九个平台的接口协议库：抓包、签名、字段与错误码 九个平台的接口协议收成一份库：狐友三套签名、学习通 aes 登录、闪动跑步提交、完美校园水电费、胖乖洗衣机开锁、强智教务与校园 ai、qq 机器人面板，外加跨平台抓包与错误码约定。每份文档固定五章加三个附录（技术实现 / 经验与踩坑 / 阴性结论与待验），字段名、路径、参数顺序与签名规则原样保留，账号凭证一律占位符。 python 3.8+ javascript node.js urllib（标准库） 自写 aes（fips-197） windows linux 九个平台，一平台一篇 只保留最新版，旧拆分稿归档；同平台多份实测合并，冲突处标注采信依据。 固定五章 + 三附录 概览、域名与约定、鉴权与签名、接口清单、错误码与风控；技术实现、经验、阴性结论各一附录。 签名规则可复现 拼接顺序、分隔符、参与字段、盐的位置逐条列出并附片段；只对凭证打码，不动算法。 如实标状态 已打通 / 部分验证两级口径，未验项集中在附录 c，不把推测写成结论。 阴性结论单列 「曾经以为、实测不是」的路径、参数、错误码成因逐条留档，避免重复试错。 纯网络层 只写请求构造、鉴权、字段与错误码；人物设定、运营话术、素材清单不在范围内。 零依赖可复现 请求骨架用 curl / node 原生模块，不依赖特定抓包工具即可照文档打通。 随项目同步更新 平台改版时按同一模板重写对应一篇，站点与仓库同时更新。 协议 逆向 python">
+      data-key="全平台协议文档库 校园平台协议的自写实现与文档库 把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 python 包：统一四种结果状态、可关代理的 http 层、请求追踪与自写 aes，再包一层零依赖 rest 服务给 app 和 qq bot 调；旁边还整理了一份 38 篇的协议文档库，覆盖十个平台的接口、错误码与抓包复现。 python 3.8+ javascript node.js urllib（标准库） 自写 aes（fips-197） windows linux 胖乖生活客户端 表单体提交、okhttp/3.14.9 的 ua、验证码走 verify 参数；发码、登录、附近店铺、店铺设备与最近设备五条链路，路径都对着实机流量核过。 闪动校园签名 sign 用 aes-256-cbc 再 swap8，种子串补零到 32 字节；字段加密与滑块 pointjson 用另外两把密钥，混用的表现是 1604 密码不正确。 闪动登录与只读查询 四步登录、会话校验、阳光跑规则与记录列表真发请求；请求体构造离线可预览，提交跑步记录明确不做，留给别处编排。 完美校园水电查询 不登录只要学号，customercode 必须小写 43；回包三层嵌套，判成功要看 body 里有没有房间，外层 code_ 为 0 不代表查到东西。 学习通加密构件 登录密码与签到 enc 共用一把 aes-128-ecb 密钥，pkcs#7 填充后输出小写 hex；七字段顺序固定，差一个字节就是签到失败。 学习通活动解析 活动列表回包解析与签到类型判定，与 app 端 xxtsignlist.issign 同一口径；只给构造与解析，不代点签到、也不带账号。 标准库 http 层 基于 urllib 自建，默认 proxymode.none，环境里的 http_proxy 一律不读；传输失败统一抛 httperror，把状态码与回包正文一起带出来。 四态结果类型 ok、needlogin、rejected、failed 四个类，用 isinstance 判而不是看 ok 字段；成功给 unwrap，其余把 message 与原文一起带出来。 错误归类 hint 按关键词给下一步建议，规则从具体排到宽泛；每条都附服务器原话，认不出就整句照抄，不编一句网络不好糊弄过去。 请求追踪 在内存里按环形记录每次出网的 url、头、body、耗时与回包；token 只留前后四位、手机号打码，条数封顶且不落盘。 纯 python aes 自实现 fips-197：128/192/256 位密钥、ecb 与 cbc、pkcs#7 填充；单测钉着 nist sp 800-38a 官方向量，改一行实现就会红。 零依赖 rest 服务 http.server 包出健康探针与胖乖五个端点，除探针外都要 x-api-key；四种结果分别映射 200、400、401、502，冷却回 429。 国内中转（python） relay_server、relay_v2、relay_win 三份：国内机器把 /proxy/ 后的原路径原样转发并带回回包，分别适配 linux 与 windows 常驻。 node 中转 relay.js 零 npm 依赖，只用内置 http、https、crypto；起因是服务器上的 python 3.8 不认 dataclass(slots=true)。 100 条单测 test_core 39 条、shandong 19、wanxiao 18、xxt 14、aes 10，共 100 条；常量、错误归类、参数校验与加解密固定向量都钉住。 原始请求探针 raw_probe.py 完全绕开 haut_protocol，直接用 urllib 打一条请求，把每个头与 body 逐字节摊开，用来证明请求不是自己发明的一套。 离线可跑 haut_offline=1 只跑不联网的用例；联网那几条验的是业务层能过 waf，而不是被兜底页挡住，两种结果分开看。 四套子文档 docs 下 38 篇：按平台写的散稿 01 到 10、全平台整合版八平台加错误码与附录、面向机器人插件的插件协议、狐友单平台深挖的 v2 十篇。 验证标记 每篇标已实测、代码在用未复测、待抓包三档；待抓包的条目只是线索不是结论，照抄有风险，这个区分写在每份文档开头。 平台索引与口径冲突 总入口按平台列包名、域名、覆盖项目与验证程度，并登记三处已知口径冲突，读之前先知道哪一份更可信、该以谁为准。 跨平台错误码 狐友、b 站、教务的常见状态码与处置方式收在一篇，配风控说明，避免把对面拒绝当成连不上、让用户白重试一晚上。 抓包附录 charles 与 mitmproxy 的抓包环境、android 7 以上证书要装进系统信任区或用可调试包、签名怎么复现、以及踩过的常见坑。 协议 逆向 python">
       <div class="card-cover-wrap"><div class="card-cover ph"><b>HAUT</b><small>全平台协议文档库</small></div></div>
       <div class="card-body">
         <div class="card-head"><span class="card-title">全平台协议文档库</span><span class="card-tag">工具 / 插件</span></div>
-        <div class="card-desc">九个平台的接口协议库：抓包、签名、字段与错误码</div>
+        <div class="card-desc">校园平台协议的自写实现与文档库</div>
         <div class="card-foot">
           <span class="pill">Windows</span><span class="pill">Linux</span>
           <span class="pill brand">Python 3.8+</span><span class="pill brand">JavaScript</span>
@@ -248,7 +249,33 @@ try{
     </a>
       <div class="empty" id="empty" hidden><b>没有匹配的项目</b>换个关键词，或点「全部」看所有项目</div>
     </div>
-    <section class="qq-band" id="qq">
+  </div>
+  </div>
+  <div class="wrap">
+    <section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+<section class="qq-band" id="qq">
   <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
   <div class="qq-copy">
     <h3>加入 QQ 交流群</h3>
@@ -260,7 +287,7 @@ try{
 </main>
 <footer class="wrap">
   <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
-  <div><a href="recommend.html">推荐</a> · <a href="software.html">软件清单</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+  <div><a href="recommend.html">推荐</a> · <a href="software.html">软件清单</a> · <a href="index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <script>
 (function(){

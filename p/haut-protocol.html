@@ -15,9 +15,9 @@ try{
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
 <title>全平台协议文档库 · XxxGBRCxxX</title>
-<meta name="description" content="九个平台的接口协议收成一份库：狐友三套签名、学习通 AES 登录、闪动跑步提交、完美校园水电费、胖乖洗衣机开锁、强智教务与校园 AI、QQ 机器人面板，外加跨平台抓包与错误码约定。每份文档固定五章加三个附录（技术实现 / 经验与踩坑 / 阴性结论与待验），字段名、路径、参数顺序与签名规则原样保留，账号凭证一律占位符。">
+<meta name="description" content="把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边还整理了一份 38 篇的协议文档库，覆盖十个平台的接口、错误码与抓包复现。">
 <meta property="og:title" content="全平台协议文档库 · XxxGBRCxxX">
-<meta property="og:description" content="九个平台的接口协议收成一份库：狐友三套签名、学习通 AES 登录、闪动跑步提交、完美校园水电费、胖乖洗衣机开锁、强智教务与校园 AI、QQ 机器人面板，外加跨平台抓包与错误码约定。每份文档固定五章加三个附录（技术实现 / 经验与踩坑 / 阴性结论与待验），字段名、路径、参数顺序与签名规则原样保留，账号凭证一律占位符。">
+<meta property="og:description" content="把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边还整理了一份 38 篇的协议文档库，覆盖十个平台的接口、错误码与抓包复现。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -45,7 +45,7 @@ try{
     <div class="dh-grid">
       <div>
         <h1>全平台协议文档库</h1>
-        <p class="lede">九个平台的接口协议库：抓包、签名、字段与错误码</p>
+        <p class="lede">校园平台协议的自写实现与文档库</p>
         <div class="meta-list">
           <span class="pill brand">工具 / 插件</span>
           
@@ -66,26 +66,64 @@ try{
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">九个平台的接口协议收成一份库：狐友三套签名、学习通 AES 登录、闪动跑步提交、完美校园水电费、胖乖洗衣机开锁、强智教务与校园 AI、QQ 机器人面板，外加跨平台抓包与错误码约定。每份文档固定五章加三个附录（技术实现 / 经验与踩坑 / 阴性结论与待验），字段名、路径、参数顺序与签名规则原样保留，账号凭证一律占位符。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边还整理了一份 38 篇的协议文档库，覆盖十个平台的接口、错误码与抓包复现。</p>
       <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：四平台均有单测；胖乖发码、登录、店铺实测通，开锁只确认路径；闪动与学习通只给签名与构造器，提交类未做；境外 IP 还需国内中转。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 22 项，按模块分组，逐条对应源码里的实现</p>
     
     <div class="feat-group">
-      <h3 class="feat-group-h">主要功能<span>8</span></h3>
+      <h3 class="feat-group-h">协议实现<span>6</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>九个平台，一平台一篇</h4><p>只保留最新版，旧拆分稿归档；同平台多份实测合并，冲突处标注采信依据。</p></div>
-        <div class="feature"><h4>固定五章 + 三附录</h4><p>概览、域名与约定、鉴权与签名、接口清单、错误码与风控；技术实现、经验、阴性结论各一附录。</p></div>
-        <div class="feature"><h4>签名规则可复现</h4><p>拼接顺序、分隔符、参与字段、盐的位置逐条列出并附片段；只对凭证打码，不动算法。</p></div>
-        <div class="feature"><h4>如实标状态</h4><p>已打通 / 部分验证两级口径，未验项集中在附录 C，不把推测写成结论。</p></div>
-        <div class="feature"><h4>阴性结论单列</h4><p>「曾经以为、实测不是」的路径、参数、错误码成因逐条留档，避免重复试错。</p></div>
-        <div class="feature"><h4>纯网络层</h4><p>只写请求构造、鉴权、字段与错误码；人物设定、运营话术、素材清单不在范围内。</p></div>
-        <div class="feature"><h4>零依赖可复现</h4><p>请求骨架用 curl / Node 原生模块，不依赖特定抓包工具即可照文档打通。</p></div>
-        <div class="feature"><h4>随项目同步更新</h4><p>平台改版时按同一模板重写对应一篇，站点与仓库同时更新。</p></div>
+        <div class="feature"><h4>胖乖生活客户端</h4><p>表单体提交、okhttp/3.14.9 的 UA、验证码走 verify 参数；发码、登录、附近店铺、店铺设备与最近设备五条链路，路径都对着实机流量核过。</p></div>
+        <div class="feature"><h4>闪动校园签名</h4><p>sign 用 AES-256-CBC 再 swap8，种子串补零到 32 字节；字段加密与滑块 pointJson 用另外两把密钥，混用的表现是 1604 密码不正确。</p></div>
+        <div class="feature"><h4>闪动登录与只读查询</h4><p>四步登录、会话校验、阳光跑规则与记录列表真发请求；请求体构造离线可预览，提交跑步记录明确不做，留给别处编排。</p></div>
+        <div class="feature"><h4>完美校园水电查询</h4><p>不登录只要学号，customercode 必须小写 43；回包三层嵌套，判成功要看 body 里有没有房间，外层 code_ 为 0 不代表查到东西。</p></div>
+        <div class="feature"><h4>学习通加密构件</h4><p>登录密码与签到 enc 共用一把 AES-128-ECB 密钥，PKCS#7 填充后输出小写 hex；七字段顺序固定，差一个字节就是签到失败。</p></div>
+        <div class="feature"><h4>学习通活动解析</h4><p>活动列表回包解析与签到类型判定，与 App 端 XxtSignList.isSign 同一口径；只给构造与解析，不代点签到、也不带账号。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">核心层<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>标准库 HTTP 层</h4><p>基于 urllib 自建，默认 ProxyMode.NONE，环境里的 HTTP_PROXY 一律不读；传输失败统一抛 HttpError，把状态码与回包正文一起带出来。</p></div>
+        <div class="feature"><h4>四态结果类型</h4><p>Ok、NeedLogin、Rejected、Failed 四个类，用 isinstance 判而不是看 ok 字段；成功给 unwrap，其余把 message 与原文一起带出来。</p></div>
+        <div class="feature"><h4>错误归类</h4><p>Hint 按关键词给下一步建议，规则从具体排到宽泛；每条都附服务器原话，认不出就整句照抄，不编一句网络不好糊弄过去。</p></div>
+        <div class="feature"><h4>请求追踪</h4><p>在内存里按环形记录每次出网的 URL、头、body、耗时与回包；token 只留前后四位、手机号打码，条数封顶且不落盘。</p></div>
+        <div class="feature"><h4>纯 Python AES</h4><p>自实现 FIPS-197：128/192/256 位密钥、ECB 与 CBC、PKCS#7 填充；单测钉着 NIST SP 800-38A 官方向量，改一行实现就会红。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">服务与中转<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>零依赖 REST 服务</h4><p>http.server 包出健康探针与胖乖五个端点，除探针外都要 X-API-Key；四种结果分别映射 200、400、401、502，冷却回 429。</p></div>
+        <div class="feature"><h4>国内中转（Python）</h4><p>relay_server、relay_v2、relay_win 三份：国内机器把 /proxy/ 后的原路径原样转发并带回回包，分别适配 Linux 与 Windows 常驻。</p></div>
+        <div class="feature"><h4>Node 中转</h4><p>relay.js 零 npm 依赖，只用内置 http、https、crypto；起因是服务器上的 Python 3.8 不认 dataclass(slots=True)。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">测试与验证<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>100 条单测</h4><p>test_core 39 条、shandong 19、wanxiao 18、xxt 14、aes 10，共 100 条；常量、错误归类、参数校验与加解密固定向量都钉住。</p></div>
+        <div class="feature"><h4>原始请求探针</h4><p>raw_probe.py 完全绕开 haut_protocol，直接用 urllib 打一条请求，把每个头与 body 逐字节摊开，用来证明请求不是自己发明的一套。</p></div>
+        <div class="feature"><h4>离线可跑</h4><p>HAUT_OFFLINE=1 只跑不联网的用例；联网那几条验的是业务层能过 WAF，而不是被兜底页挡住，两种结果分开看。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">协议文档库<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>四套子文档</h4><p>docs 下 38 篇：按平台写的散稿 01 到 10、全平台整合版八平台加错误码与附录、面向机器人插件的插件协议、狐友单平台深挖的 v2 十篇。</p></div>
+        <div class="feature"><h4>验证标记</h4><p>每篇标已实测、代码在用未复测、待抓包三档；待抓包的条目只是线索不是结论，照抄有风险，这个区分写在每份文档开头。</p></div>
+        <div class="feature"><h4>平台索引与口径冲突</h4><p>总入口按平台列包名、域名、覆盖项目与验证程度，并登记三处已知口径冲突，读之前先知道哪一份更可信、该以谁为准。</p></div>
+        <div class="feature"><h4>跨平台错误码</h4><p>狐友、B 站、教务的常见状态码与处置方式收在一篇，配风控说明，避免把对面拒绝当成连不上、让用户白重试一晚上。</p></div>
+        <div class="feature"><h4>抓包附录</h4><p>Charles 与 mitmproxy 的抓包环境、Android 7 以上证书要装进系统信任区或用可调试包、签名怎么复现、以及踩过的常见坑。</p></div>
       </div>
     </div>
   </section>
@@ -146,6 +184,29 @@ try{
     <a class="sib next" href="mc-modpack.html"><span>下一个项目 →</span><b>XPlus 26.1.2 服务端整合包</b></a>
   </nav>
 
+  <section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
   <section class="qq-band" id="qq">
   <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
   <div class="qq-copy">
@@ -158,7 +219,7 @@ try{
 </main>
 <footer class="wrap">
   <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
-  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <script>
 (function(){
