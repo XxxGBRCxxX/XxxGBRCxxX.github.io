@@ -68,8 +68,8 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>chaoxing-exporter-1.1.0.zip</strong>
-          <span>163,469 字节 / 0.2 MB</span>
+          <strong>chaoxing-exporter-1.2.0.zip</strong>
+          <span>195,936 字节 / 0.2 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v1.0.1</span>
@@ -77,12 +77,12 @@ try{
         </div>
         <p class="dl-note">解压后 manifest.json 就在最外层：edge://extensions → 开发人员模式 → 加载解压缩的扩展 → 选这个文件夹。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.1.0.zip" data-base="https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.1.0.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.2.0.zip" data-base="https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.2.0.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>4d4744015e6dbe17210d6759dea8e24a3cf3f43e4dacffc6e571a511e0e1bfd2</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>8f43b3751d00d6b6a9eeed7d0ff098c0634b5d255fa2c58ed74c883d441d5a3c</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -100,81 +100,25 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通考试、作业、课堂自测三类页面的 MV3 浏览器扩展：按行形态统一解析题干、选项、我的答案、正确答案、答案解析与得分，导出成 Word(.docx)、PDF（浏览器打印）或 Markdown，同时把页面里的听力音频与视频按 objectid 解析直链后单独放进 media/ 目录，连同 data.json 一起打成一个压缩包。不接 AI，纯离线解析；只读取不写入，不发请求改答案、不点提交。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.1.0：多份材料拼接导出、卷子版式、PDF 走扩展打印页。本版以 23 条单元断言 + 生成件结构核对（docx 段落、制表位、两种答案色）验证；队列与打印流程尚未在登录态页面上复跑，如实标注。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.2.0 队列内可排序/删除，合并或分开导出；对勾题直接算正确答案；题图抓成字节嵌进 docx（200px→1905000 EMU，超宽压到 6 英寸），原图另存 media/fig-N。单测 38 条（t1 23 + t2 15）全过；仍未在登录态页面上跑过完整导出。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 22 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 8 项，按模块分组，逐条对应源码里的实现</p>
     
     <div class="feat-group">
-      <h3 class="feat-group-h">导出与版式<span>2</span></h3>
+      <h3 class="feat-group-h">主要功能<span>8</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>多份材料拼成一份</h4><p>每份材料点一次「加入队列」，最后在任意一页点导出：队列全部 + 当前页拼成一份，题号全局重编，标题自动变成「期中考试等5项」。考试、作业、课堂自测可混着来。</p></div>
-        <div class="feature"><h4>卷子版式</h4><p>题号与题干同一行；分节标题已写「选择题」时题号后不再重复题型；短选项（≤14 字）并两列；正确答案绿 #137333、我的答案蓝 #1A73E8、错题题号前打 ※。三个标记开关各自独立，全关就是干净原卷。</p></div>
-      </div>
-    </div>
-  
-    <div class="feat-group">
-      <h3 class="feat-group-h">安装与入口<span>2</span></h3>
-      <div class="feature-grid">
-        <div class="feature"><h4>加载与首次使用</h4><p>Edge 或 Chrome 111+ 进扩展页开开发人员模式，加载含 manifest.json 的目录；打开超星页面后右下角自动出现面板，也可点工具栏图标或按 Alt+E 唤出。</p></div>
-        <div class="feature"><h4>两个界面</h4><p>工具栏弹窗显示当前页识别到多少题、一键显示面板、自动显示开关；导出面板负责勾选项、选格式、点导出，职责不重叠。</p></div>
-      </div>
-    </div>
-  
-    <div class="feat-group">
-      <h3 class="feat-group-h">页面解析<span>5</span></h3>
-      <div class="feature-grid">
-        <div class="feature"><h4>按行形态解析而不是按 class</h4><p>作业页、考试详情页、章节自测页的 DOM class 各不相同，但 innerText 的行形态高度一致：题干若干行 → A. 正文 → 我的答案/正确答案/答案解析。所以 class 只用来找容器，内容全部按行归类。</p></div>
-        <div class="feature"><h4>容器查找与去重</h4><p>依次尝试七个容器选择器，第一个能命中至少一个的胜出；嵌套在同一选择器里的只留最外层，避免一道题被算两遍。</p></div>
-        <div class="feature"><h4>选项的三种写法</h4><p>A. 正文 同行、A 与正文之间两个以上空格、以及 A 独占一行正文在下一行——超星用 span 套 div 渲染选项时 innerText 就会这样断行。</p></div>
-        <div class="feature"><h4>题干清洗</h4><p>去掉题干尾部的 (20.0分)、剥掉（单选题）与【单选题】标记、跳过 AI讲解/纠错/收藏/已答 这类按钮文字，题型字段只留「单选题」本身。</p></div>
-        <div class="feature"><h4>自动分节</h4><p>按题型分组并自动编号成「一、单选题（共 2 题）」，题型按单选、多选、判断、填空、简答的固定顺序排，未知题型排最后。</p></div>
-      </div>
-    </div>
-  
-    <div class="feat-group">
-      <h3 class="feat-group-h">导出<span>5</span></h3>
-      <div class="feature-grid">
-        <div class="feature"><h4>四个可选项按数据走</h4><p>我的答案、正确答案、答案解析、得分各自独立统计有多少题带这个字段；某页一题都没有时该勾选框直接置灰、勾不上，不会导出一片空白。</p></div>
-        <div class="feature"><h4>Word 文档</h4><p>自己拼最小 OOXML：只生成 Content_Types.xml、_rels/.rels 与 word/document.xml 三个部件，标题加粗、选项缩进、答案按对错着色，Word 与 WPS 都能直接打开。</p></div>
-        <div class="feature"><h4>PDF</h4><p>不假装生成 PDF：输出排好版的 html 并自动在新标签页打开，按 Ctrl+P 选「另存为 PDF」——浏览器自带导出比任何前端 PDF 库都稳，中文字体也不会掉。</p></div>
-        <div class="feature"><h4>Markdown</h4><p>一行一个选项、答案与解析用同级列表项，纯文本方便丢进笔记软件或再喂给别的工具。</p></div>
-        <div class="feature"><h4>三种格式共用同一份模型</h4><p>文档块只构建一次，Word、HTML、Markdown 三个渲染器各自消费，不会出现「Word 里有答案、PDF 里没有」这种不一致。</p></div>
-      </div>
-    </div>
-  
-    <div class="feat-group">
-      <h3 class="feat-group-h">媒体<span>3</span></h3>
-      <div class="feature-grid">
-        <div class="feature"><h4>objectid 换直链</h4><p>页面里的音频是带 filename 与 data(objectid) 的 iframe，导出时拿 objectid 去 /ananas/status 换 http 字段；先试当前站点，失败再退回 mooc1.chaoxing.com。</p></div>
-        <div class="feature"><h4>并发抓取与失败清单</h4><p>后台按并发 3 取字节，单个失败不影响其它文件；失败的逐条写进 media/抓取失败.txt，附上「HTTP 404」「取不到直链」这类具体原因。</p></div>
-        <div class="feature"><h4>页面直链兜底</h4><p>audio/video 的 src 直接用；再兜一层从题干文本里扫 xxx.mp3 这类文件名，页面用特殊播放器时也不会一个媒体都拿不到。</p></div>
-      </div>
-    </div>
-  
-    <div class="feat-group">
-      <h3 class="feat-group-h">打包<span>2</span></h3>
-      <div class="feature-grid">
-        <div class="feature"><h4>自带 ZIP 写入器</h4><p>STORE 不压缩 + 自算 CRC32，本地头、中央目录、EOCD 全部手写；文件名走 UTF-8 通用标志位，中文名不乱码。媒体本身已压缩，再 deflate 只是白烧 CPU。</p></div>
-        <div class="feature"><h4>压缩包结构</h4><p>以「标题-题目导出-日期-时间」命名，内含文档、原文.md、data.json 与 media/ 目录；data.json 带来源 URL 与导出时间，方便二次处理。</p></div>
-      </div>
-    </div>
-  
-    <div class="feat-group">
-      <h3 class="feat-group-h">实现细节<span>2</span></h3>
-      <div class="feature-grid">
-        <div class="feature"><h4>面板与页面隔离</h4><p>面板挂在 Shadow DOM 里，超星的全局样式与字号继承改不动它；宿主铺满视口但 pointer-events:none，面板自己开 auto，页面按钮照常能点。</p></div>
-        <div class="feature"><h4>跨域媒体在后台取</h4><p>CDN 是跨域的，页面里 fetch 会被 CORS 拦；service worker 有 host_permissions，所以取字节这一步放在后台。</p></div>
-      </div>
-    </div>
-  
-    <div class="feat-group">
-      <h3 class="feat-group-h">边界<span>1</span></h3>
-      <div class="feature-grid">
-        <div class="feature"><h4>只读不写</h4><p>只读取题干与已显示的答案，不发请求改答案、不点提交；答题中的页面拿不到「我的答案」，也不会去猜一个。</p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
       </div>
     </div>
   </section>
