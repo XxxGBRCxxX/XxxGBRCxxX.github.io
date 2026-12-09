@@ -48,7 +48,7 @@ try{
         <p class="lede">把超星考试、作业、自测的题目导成 Word/PDF，音视频单独打包</p>
         <div class="meta-list">
           <span class="pill brand">工具 / 插件</span>
-          <span class="pill ver">v1.0.0</span>
+          <span class="pill ver">v1.0.1</span>
           <span class="pill">Chrome</span><span class="pill">Edge</span>
           <span class="pill">JavaScript</span><span class="pill">Chrome MV3</span>
         </div>
@@ -72,7 +72,7 @@ try{
           <span>27,139 字节 / 0.0 MB</span>
         </div>
         <div class="dl-meta">
-          <span class="pill ver">v1.0.0</span>
+          <span class="pill ver">v1.0.1</span>
           <span class="dl-updated">更新于 2026-12-09</span>
         </div>
         <p class="dl-note">解压后 manifest.json 就在最外层：edge://extensions → 开发人员模式 → 加载解压缩的扩展 → 选这个文件夹。</p>
@@ -100,7 +100,7 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通考试、作业、课堂自测三类页面的 MV3 浏览器扩展：按行形态统一解析题干、选项、我的答案、正确答案、答案解析与得分，导出成 Word(.docx)、PDF（浏览器打印）或 Markdown，同时把页面里的听力音频与视频按 objectid 解析直链后单独放进 media/ 目录，连同 data.json 一起打成一个压缩包。不接 AI，纯离线解析；只读取不写入，不发请求改答案、不点提交。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.0.0 三类页面解析与三种格式导出均已离线验证；真实页面仍在改版，选项不是 A. 正文 也不是 A 独占一行时需要补一条行规则。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.0.1 已拿真实账号页面校准：答题结果页 6 题、作业页 1 题逐项核对通过，导出流水线跑通（zip 17,653 字节 / docx 64 段 / CRC 与 XML 全部通过）；容器解析另加结构兜底，超星再改 class 名也不至于整页 0 题。考试详情页暂无真实样本，未验。</p>
     </div>
   </section>
 
