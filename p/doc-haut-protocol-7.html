@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>学习通：登录打通了 + 真实接口清单 · 全平台协议文档库</title>
-<meta name="description" content="学习通：登录打通了 + 真实接口清单">
-<meta property="og:title" content="学习通：登录打通了 + 真实接口清单 · 全平台协议文档库">
-<meta property="og:description" content="学习通：登录打通了 + 真实接口清单">
+<title>07 QQ 机器人与校园资讯（面板接口 · 插件路由） · 全平台协议文档库</title>
+<meta name="description" content="07 QQ 机器人与校园资讯（面板接口 · 插件路由）">
+<meta property="og:title" content="07 QQ 机器人与校园资讯（面板接口 · 插件路由） · 全平台协议文档库">
+<meta property="og:description" content="07 QQ 机器人与校园资讯（面板接口 · 插件路由）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -26,7 +26,7 @@ try{
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
-    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
@@ -42,138 +42,112 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">8 / 39</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%99%BB%E5%BD%95%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%99%BB%E5%BD%95%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">8 / 9</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-QQ%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E6%A0%A1%E5%9B%AD%E8%B5%84%E8%AE%AF.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-QQ%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E6%A0%A1%E5%9B%AD%E8%B5%84%E8%AE%AF.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
-  <article class="md-body"><h1>学习通：登录打通了 + 真实接口清单</h1>
-<blockquote>2026-10-22 用真账号（<code>150**<strong>5824</code>）实测。</strong>全程只看，没签任何到。**</blockquote>
-<hr>
-<h2>一、登录：打通了</h2>
-<h3>1.1 加密方式（从 <code>fanya/login.js</code> 挖的）</h3>
-<pre><code>key = &quot;u2oh6Vu^HWe4_AES&quot;   // 16 字节 → AES-128
-iv  = key 本身              // IV 就是 key，不是另给一个
-mode = CBC, padding = PKCS7
-输出 = base64(ciphertext)</code></pre>
-<h3>1.2 一个坑：密码只加密一次，不是两次</h3>
-<p>前端有两个函数：</p>
-<pre><code>function loginByPhoneAndPwd() {
-    var pwd = $(&quot;#pwd&quot;).val();
-    pwd = ***, transferKey);   // ← 局部变量，没写回输入框
-    loginByPhoneAndPwdSubmit();
-}
-function loginByPhoneAndPwdSubmit() {
-    var pwd = $(&quot;#pwd&quot;).val();              // ← 重新取，拿到的是【明文】
-    pwd = ***, transferKey);   // 所以真正生效的只有这一次
-    phone = encryptByAES(phone, transferKey);
-}</code></pre>
-<p><strong>看代码会觉得加密了两遍，实际只有一遍。</strong> 我第一次按两遍走，服务端回「用户名或密码错误」——</p>
-<p>因为解出来的不是原密码。</p>
-<h3>1.3 能通的组合</h3>
-<div class="md-table"><table><thead><tr><th>组合</th><th>结果</th></tr></thead><tbody><tr><td><strong>密码 1 次 + 手机号加密</strong></td><td>★ <strong>成功</strong></td></tr><tr><td>密码 1 次 + 手机号明文</td><td>✗ 用户名或密码错误</td></tr><tr><td>全明文</td><td>✗ 用户名或密码错误</td></tr><tr><td>密码 2 次 + 手机号加密</td><td>✗ 用户名或密码错误</td></tr></tbody></table></div>
-<h3>1.4 登录请求</h3>
-<pre><code>POST https://passport2.chaoxing.com/fanyalogin
-Content-Type: application/x-www-form-urlencoded; charset=UTF-8
-X-Requested-With: XMLHttpRequest
-Referer: https://passport2.chaoxing.com/login?fid=&amp;newversion=true&amp;refer=https%3A%2F%2Fi.chaoxing.com
-Cookie: ***
-
-fid=-1
-uname=&lt;手机号加密&gt;
-password=***
-refer=https%3A%2F%2Fi.chaoxing.com
-t=true
-forbidotherlogin=0
-_blank=
-doubleFactorLogin=0
-independentId=0
-independentNameId=0</code></pre>
-<p><strong>成功回包</strong>：<code>{&quot;status&quot;:true,&quot;msg2&quot;:&quot;...&quot;,&quot;url&quot;:&quot;...&quot;}</code></p>
-<p><strong>登录后 cookie</strong>：</p>
-<pre><code>fid=2237                 ← 学校 ID
-_uid=467410769           ← 用户 ID
-UID=467410769
-_d=1792666693713
-vc3=&lt;很长的一串&gt;          ← 这才是登录凭证
-uf=&lt;很长的一串&gt;
-JSESSIONID=...; route=...</code></pre>
-<p><strong>必须带 <code>vc3</code> + <code>_uid</code> + <code>fid</code></strong>，只带 JSESSIONID 不行。</p>
-<hr>
-<h2>二、这个账号是老师，不是学生</h2>
-<p><code>/mycourse/backclazzdata</code> 回的课程列表里，每门课都带 <strong><code>roletype: 3</code></strong> 和 <code>studentcount</code>（120、486、47…）。</p>
-<p><strong>角色代码推测</strong>：</p>
-<div class="md-table"><table><thead><tr><th>roletype</th><th>含义</th><th>依据</th></tr></thead><tbody><tr><td>3</td><td><strong>老师</strong></td><td>有学生数、能发签到</td></tr><tr><td>1 / 2</td><td>学生 / 助教</td><td>未验证</td></tr></tbody></table></div>
-<p><strong>这解释了上一轮那个疑惑</strong>：为什么 <code>/newsign/gotasksign</code> 回的是「发放签到」页面（签到码、签到范围、防作弊设置）——</p>
-<p>因为这个账号本来就能发签到。</p>
-<p><strong>对后续的影响</strong>：要验证「学生怎么查待签活动」，得换一个<strong>学生账号</strong>。老师账号看不到学生视角的接口。</p>
-<hr>
-<h2>三、能打通的接口（都是真 JSON）</h2>
-<h3>3.1 我的课程</h3>
-<pre><code>GET https://mooc1-api.chaoxing.com/mycourse/backclazzdata?fid=&lt;fid&gt;&amp;uid=&lt;uid&gt;
-Cookie: ***</code></pre>
-<p><strong>回包</strong>：</p>
+  <article class="md-body"><h1>QQ 机器人面板与校园资讯 协议（最新版）</h1>
+<blockquote>客户端：AstrBot + <code>astrbot_plugin_huyou_daily</code> / <code>huyou_info</code> / <code>haut_campus</code> / <code>group_stats</code> ｜ 面板：<code>huyou-node</code> ｜ 抓包/验证时间：2026-10-22（代码核对 2026-12-09）｜ 状态：面板已验证，校园资讯部分验证</blockquote>
+<h2>一、平台概览</h2>
+<div class="md-table"><table><thead><tr><th>组件</th><th>形态</th><th>作用</th></tr></thead><tbody><tr><td><code>huyou-node</code> 面板</td><td>Node 服务，默认端口 8899</td><td>抓狐友数据、出周报、出图，对内暴露 HTTP API</td></tr><tr><td><code>huyou_daily</code></td><td>AstrBot 插件</td><td>热门 / 周报 / 定时播报</td></tr><tr><td><code>huyou_info</code></td><td>AstrBot 插件</td><td>按 ID / 昵称 / 链接查人</td></tr><tr><td><code>haut_campus</code></td><td>AstrBot 插件</td><td>天气 + 校园新闻每日推送、<code>/推送</code> 记目标</td></tr><tr><td><code>group_stats</code></td><td>AstrBot 插件</td><td>群统计，本地 SQLite，不走网络</td></tr></tbody></table></div>
+<p><strong>面板是被调用方</strong>（插件 → 面板 HTTP），<strong>校园资讯是被抓取方</strong>（插件 → 官网 / open-meteo）。两者都从 AstrBot 发起、结果都渲染成图发到群里，但没有任何共同鉴权。</p>
+<h2>二、域名与基础约定</h2>
+<h3>2.1 面板</h3>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>BASE</td><td><code>http://{ip}:8899</code></td></tr><tr><td>传输</td><td>明文 HTTP（不做 TLS，靠安全组与 <code>allow_ips</code> 收口）</td></tr><tr><td>请求</td><td>绝大多数 GET；登录与会话是 POST</td></tr><tr><td>回包</td><td>裸 JSON，<strong>没有统一 <code>{code, data}</code> 信封</strong></td></tr><tr><td>图片接口</td><td>直接回二进制，<code>Content-Type: image/png</code></td></tr><tr><td>路径</td><td>统一前缀 <code>/api/</code>；图片类带 <code>.png</code> 后缀</td></tr></tbody></table></div>
+<h3>2.2 校园资讯源</h3>
+<div class="md-table"><table><thead><tr><th>源</th><th>地址</th><th>鉴权</th></tr></thead><tbody><tr><td>天气</td><td><code>https://api.open-meteo.com/v1/forecast</code></td><td>无 key、无账号</td></tr><tr><td>学校官网</td><td><code>https://www.haut.edu.cn/</code></td><td>无，只抓公开列表页</td></tr><tr><td>教务处</td><td><code>https://jwc.haut.edu.cn/</code></td><td>无，只抓公开列表页</td></tr></tbody></table></div>
+<p>抓新闻<strong>不登录、不带任何 cookie</strong>：带 cookie 反而像异常会话。</p>
+<h2>三、鉴权与签名</h2>
+<h3>3.1 面板令牌</h3>
+<pre><code>GET http://{ip}:8899/api/state?token={token}</code></pre>
+<ul><li>令牌走 <strong>query 参数 <code>token</code></strong>，不是请求头；</li><li><code>security.token</code> 由面板配置给，插件侧把它填进 <code>token</code>；</li><li><code>DISABLE_AUTH=1</code> 关鉴权，<strong>只允许本机调试</strong>；</li><li><code>security.allow_ips</code> 启用时，AstrBot 机器的出口 IP 必须在表里；</li><li>两台机器部署时安全组放行 8899，来源只填 AstrBot 的 IP。</li></ul>
+<p><code>/api/ping</code> 是唯一<strong>免令牌</strong>路由。别拿需要令牌的接口当健康检查 —— 令牌错和面板挂了在插件侧长得一样。</p>
+<h3>3.2 校园资讯</h3>
+<p>open-meteo 与两个官网列表页都无凭据、无签名。唯一要守的是频率：官网列表页是给人看的，别轮询。</p>
+<h3>3.3 AstrBot 侧配置</h3>
 <pre><code>{
-  &quot;result&quot;: 1,
-  &quot;msg&quot;: &quot;获取成功&quot;,
-  &quot;channelList&quot;: [
-    {
-      &quot;cataName&quot;: &quot;课程&quot;,
-      &quot;cpi&quot;: 568085234,
-      &quot;key&quot;: 157650219,
-      &quot;content&quot;: {
-        &quot;name&quot;: &quot;生涯教育-0015&quot;,
-        &quot;id&quot;: 157650219,
-        &quot;chatid&quot;: &quot;328176355049474&quot;,
-        &quot;studentcount&quot;: 120,
-        &quot;roletype&quot;: 3,
-        &quot;beginDate&quot;: &quot;...&quot;,
-        &quot;endDate&quot;: &quot;2028-10-19 09:02&quot;,
-        &quot;course&quot;: { ... },
-        &quot;state&quot;: ...,
-        &quot;bbsid&quot;: ...
-      }
-    }
-  ],
-  &quot;hasMore&quot;: ...,
-  &quot;createcourse&quot;: ...,
-  &quot;teacherEndCourse&quot;: ...
+  &quot;base_url&quot;: &quot;http://{ip}:8899&quot;,
+  &quot;token&quot;: &quot;{token}&quot;,
+  &quot;push_umo&quot;: &quot;aiocqhttp:GroupMessage:{群号}&quot;,
+  &quot;push_hour&quot;: 8
 }</code></pre>
-<p><strong>实测</strong>：16 个 channel、31 门课、33 个 id。</p>
-<p><strong>取字段</strong>：</p>
-<ul><li>班级 id → <code>channelList[].content.id</code></li><li>班群会话 → <code>channelList[].content.chatid</code></li><li>课程名 → <code>channelList[].content.name</code></li><li>角色 → <code>channelList[].content.roletype</code></li></ul>
-<h3>3.2 活动列表</h3>
-<pre><code>GET https://mobilelearn.chaoxing.com/ppt/activeAPI/courseactivelist
-    ?fid=&lt;fid&gt;&amp;uid=&lt;uid&gt;&amp;courseId=&lt;课程&gt;&amp;classId=&lt;班级&gt;&amp;page=1&amp;pageSize=10</code></pre>
-<p><strong>回包</strong>（真 JSON）：</p>
-<pre><code>{
-  &quot;status&quot;: 1,
-  &quot;message&quot;: &quot;success&quot;,
-  &quot;data&quot;: [],
-  &quot;totalCount&quot;: 0,
-  &quot;underWayCount&quot;: 0,
-  &quot;finishCount&quot;: 0,
-  &quot;page&quot;: 1
-}</code></pre>
-<p><strong>这是学生端/老师端共用的活动列表接口</strong>，<code>underWayCount</code> 就是「进行中的签到数」。</p>
-<p><strong>实测时 <code>data</code> 是空的</strong> —— 当时没上课，正常。<code>status: 1</code> 说明接口通了、参数对了。</p>
-<hr>
-<h2>四、打不通的（照实记）</h2>
-<div class="md-table"><table><thead><tr><th>接口</th><th>回包</th><th>判断</th></tr></thead><tbody><tr><td><code>/v2/apis/active/activePanel</code></td><td>500 tengine</td><td>和瞎编路径一样，<strong>不能据此说它存在</strong></td></tr><tr><td><code>/v2/apis/user/info</code></td><td>500 tengine</td><td>同上</td></tr><tr><td><code>/newmobile/getCourses</code></td><td>500 tengine</td><td>同上</td></tr><tr><td><code>/v2/apis/space/courseList</code></td><td>500 tengine</td><td>同上</td></tr></tbody></table></div>
-<p><strong>500 tengine 是一个统一兜底页</strong>，不是「路径存在」的证据 —— 拿瞎编的路径当对照组验过。</p>
-<hr>
-<h2>五、下一步要做的</h2>
-<h3>5.1 换成学生账号验一遍</h3>
-<p>这个账号是老师，看不到学生视角。要验「学生查待签」得换号。</p>
-<h3>5.2 签到的完整流程还没走</h3>
-<p>现在是「能列出活动」，还差：</p>
-<ol><li>活动详情（<code>/ppt/taskAPI/getActiveDataV2?activeId=...</code>？没验）</li><li>提交签到（<code>/newsign/studentSign?rcode=...&amp;uid=...</code>？没验）</li><li><code>enc</code> 参数怎么算（<code>XxtCrypto.enc</code> 已实现，但没对过）</li></ol>
-<p><strong>这三步都得真签一次才知道。</strong></p>
-<h3>5.3 App 那边要改的</h3>
-<p><code>XxtApi.kt</code> 现在用的是老接口 + 猜测的字段。按上面这份实测应该改成：</p>
-<div class="md-table"><table><thead><tr><th>项</th><th>改成</th></tr></thead><tbody><tr><td>登录</td><td><code>POST /fanyalogin</code> + AES 加密（密码 1 次、手机号 1 次）</td></tr><tr><td>课程</td><td><code>GET /mycourse/backclazzdata</code></td></tr><tr><td>活动</td><td><code>GET /ppt/activeAPI/courseactivelist</code></td></tr><tr><td>cookie</td><td>必须带 <code>vc3</code> + <code>_uid</code> + <code>fid</code>，不能只带 JSESSIONID</td></tr></tbody></table></div>
-<hr>
-<h2>六、这条链路的可信度</h2>
-<div class="md-table"><table><thead><tr><th>项</th><th>证据</th></tr></thead><tbody><tr><td>登录能成功</td><td>★ <strong>实测拿到 cookie</strong></td></tr><tr><td>加密方式</td><td>从 min.js 里逐行读出来的，且<strong>四种组合试出唯一正确的那种</strong></td></tr><tr><td>课程接口</td><td>★ <strong>实测回真 JSON，16 个 channel</strong></td></tr><tr><td>活动接口</td><td>★ <strong>实测 <code>status:1</code>，只是当时没活动</strong></td></tr><tr><td>签到提交流程</td><td>✗ <strong>完全没验</strong></td></tr></tbody></table></div></article>
+<p><code>base_url</code> 是<strong>面板地址</strong>，不是狐友 token。<code>push_umo</code> 是推送目标，格式 <code>平台:消息类型:会话号</code>；群聊写 <code>GroupMessage</code>。</p>
+<h2>四、接口清单</h2>
+<h3>4.1 面板路由</h3>
+<div class="md-table"><table><thead><tr><th>路由</th><th>方法</th><th>说明</th></tr></thead><tbody><tr><td><code>/api/ping</code></td><td>GET</td><td>连通性探针，<strong>免令牌</strong></td></tr><tr><td><code>/api/state</code></td><td>GET</td><td>面板总状态</td></tr><tr><td><code>/api/account/summary</code></td><td>GET</td><td>当前账号摘要</td></tr><tr><td><code>/api/hot/today</code></td><td>GET</td><td>热门前 10</td></tr><tr><td><code>/api/hot/item?feedId=</code></td><td>GET</td><td>单帖详情</td></tr><tr><td><code>/api/user/info?uid=</code></td><td>GET</td><td>用户资料，不带 uid 即自己</td></tr><tr><td><code>/api/user/find?name=</code></td><td>GET</td><td>按昵称找人</td></tr><tr><td><code>/api/user/search?kw=</code></td><td>GET</td><td>先试狐友搜索，失败退回本地扫描</td></tr><tr><td><code>/api/user/avatar?uid=</code></td><td>GET</td><td>头像二进制</td></tr><tr><td><code>/api/weekly/preview</code></td><td>GET</td><td>周报正文，<code>refresh=1</code> 强制刷新</td></tr><tr><td><code>/api/weekly/card.png</code></td><td>GET</td><td>周报图片</td></tr><tr><td><code>/api/stickers/pick.png</code></td><td>GET</td><td>挑一张表情包</td></tr><tr><td><code>/api/memes</code></td><td>GET</td><td>表情包池</td></tr><tr><td><code>/api/stats</code>、<code>/api/stats/week</code></td><td>GET</td><td>统计</td></tr><tr><td><code>/api/logs</code>、<code>/api/logs/days</code></td><td>GET</td><td>日志与日志目录</td></tr><tr><td><code>/api/session</code></td><td>GET / POST</td><td>登录态（读 / 写）</td></tr><tr><td><code>/api/login/...</code></td><td>POST</td><td>扫码 / 密码登录（面板页面用）</td></tr></tbody></table></div>
+<h4>4.1.1 探针回包</h4>
+<pre><code>{&quot;ok&quot;: true, &quot;app&quot;: &quot;huyou-node&quot;, &quot;host&quot;: &quot;{host}&quot;, &quot;port&quot;: 8899, &quot;uptime_sec&quot;: 3600}</code></pre>
+<p><code>ok</code> 是布尔，不是状态码；<code>uptime_sec</code> 归零说明面板刚重启（刚重启时候别打重接口）。</p>
+<h4>4.1.2 热门列表</h4>
+<p><code>/api/hot/today</code> 回 <code>items[]</code>：</p>
+<div class="md-table"><table><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody><tr><td><code>feedId</code></td><td>帖子 ID，详情接口用它</td></tr><tr><td><code>author</code></td><td>作者昵称</td></tr><tr><td><code>content</code></td><td>正文</td></tr><tr><td><code>exposure</code></td><td>曝光 / 浏览数</td></tr><tr><td><code>comments</code></td><td>评论数</td></tr><tr><td><code>time</code></td><td>时间，<strong>毫秒</strong>时间戳</td></tr><tr><td><code>images[]</code></td><td>图片 URL 数组</td></tr></tbody></table></div>
+<p><code>time</code> 按秒解析会得到 1970 年。</p>
+<h4>4.1.3 单帖 / 用户 / 周报</h4>
+<ul><li><code>/api/hot/item?feedId=</code> 回正文、作者、<code>time</code>、图片、浏览数、评论前 5；</li><li><code>/api/user/avatar?uid=</code> 回图片字节，<strong>不要当 JSON 解析</strong>，落盘后再交渲染层；</li><li><code>/api/weekly/preview</code> 回 <code>header</code> 与 <code>account</code> 两段，<code>refresh=1</code> 绕缓存重生成（慢，页面按钮才用）；</li><li><code>/api/weekly/card.png</code> 是同一份内容的图，带 <code>header</code> 样式。</li></ul>
+<h3>4.2 插件 → 面板的调用契约</h3>
+<div class="md-table"><table><thead><tr><th>插件</th><th>指令</th><th>面板路由</th><th>配置项</th></tr></thead><tbody><tr><td><code>huyou_daily</code></td><td><code>/狐友热门</code>、<code>/狐友热门 N</code></td><td><code>/api/hot/today</code>（N 条在插件侧截断）</td><td><code>base_url</code>、<code>token</code></td></tr><tr><td><code>huyou_daily</code></td><td><code>/狐友周报</code></td><td><code>/api/weekly/preview</code> + <code>/api/weekly/card.png</code></td><td>同上</td></tr><tr><td><code>huyou_daily</code></td><td>`/狐友播报 开\</td><td>关`</td><td><code>/api/state</code> 探活 + 本地开关</td><td><code>push_umo</code>、<code>push_hour</code></td></tr><tr><td><code>huyou_daily</code></td><td><code>/狐友状态</code></td><td><code>/api/state</code>、<code>/api/account/summary</code></td><td>同上</td></tr><tr><td><code>huyou_daily</code></td><td><code>/表情包</code></td><td><code>/api/stickers/pick.png</code></td><td>同上</td></tr><tr><td><code>huyou_info</code></td><td>`/狐友查信息 &lt;ID\</td><td>昵称\</td><td>h5链接&gt;`</td><td><code>/api/user/find</code> → <code>/api/user/info</code> → <code>/api/user/avatar</code></td><td><code>base_url</code>、<code>token</code></td></tr><tr><td><code>huyou_info</code></td><td><code>&lt;ID&gt; 头像</code></td><td><code>/api/user/avatar</code></td><td>同上</td></tr><tr><td><code>haut_campus</code></td><td><code>/HAUT</code>、<code>/HAUT 插件</code>、<code>/复读</code></td><td>无（本地）</td><td>—</td></tr><tr><td><code>haut_campus</code></td><td><code>/群聊数据</code>、<code>/群搜索</code></td><td>经 <code>group_stats</code>（本地 SQLite）</td><td>—</td></tr><tr><td><code>group_stats</code></td><td><code>/群统计</code>、<code>/活跃榜</code>、`/群聊数据 [day\</td><td>week\</td><td>month\</td><td>all]`</td><td>无（本地 SQLite）</td><td>—</td></tr></tbody></table></div>
+<p>契约五条：</p>
+<ol><li><strong>一律 query 传参</strong>，无 JSON body（登录除外）；<code>feedId</code>、<code>uid</code>、<code>name</code>、<code>kw</code> 都在 query；</li><li><strong>每次请求都带令牌</strong>，不靠 cookie 维持会话；</li><li>插件只做展示裁剪与排版，<strong>不二次过滤</strong> —— 面板已排序；</li><li>图片类回二进制，插件直接转发或落盘再读；</li><li>面板启动后 <code>uptime_sec</code> 归零，插件据此判断是否刚重启。</li></ol>
+<h3>4.3 校园资讯抓取</h3>
+<h4>4.3.1 天气</h4>
+<pre><code>GET https://api.open-meteo.com/v1/forecast
+  ?latitude={纬度}&amp;longitude={经度}
+  &amp;current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m
+  &amp;daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max
+  &amp;timezone=Asia%2FShanghai&amp;forecast_days=2</code></pre>
+<p>选它只因为<strong>不要账号、不要 key</strong>。</p>
+<div class="md-table"><table><thead><tr><th>校区</th><th>纬度</th><th>经度</th></tr></thead><tbody><tr><td>莲花街（主校区）</td><td>34.83</td><td>113.55</td></tr><tr><td>嵩山路</td><td>34.7205</td><td>113.5</td></tr></tbody></table></div>
+<p><strong>两个校区各查一次，不合并</strong>：降水是局地的，合并成一句等于骗人。</p>
+<p>字段：<code>current</code> 下温度 / 湿度 / 降水 / <code>weather_code</code> / 风速；<code>daily.*</code> 是数组，下标 0 今天、1 明天。</p>
+<h4>4.3.2 WMO 天气码</h4>
+<div class="md-table"><table><thead><tr><th>码</th><th>含义</th></tr></thead><tbody><tr><td>0 / 1–3</td><td>晴；晴间多云、多云、阴</td></tr><tr><td>45、48 / 51–57</td><td>雾；毛毛雨</td></tr><tr><td>61–67 / 71–77 / 80–82 / 85、86</td><td>雨；雪；阵雨；阵雪</td></tr><tr><td>95–99</td><td>雷暴</td></tr></tbody></table></div>
+<p>认不出的码不要硬编一句话，回「天气码 {code}」比编错强。</p>
+<h4>4.3.3 新闻</h4>
+<p>两个列表页抓 <code>&lt;a&gt;</code>：标题长度 ≥ 8；<code>href</code> 含 <code>info/</code> 或以 <code>.htm</code> 结尾。官网新闻形如 <code>/info/1234/5678.htm</code> —— <code>.htm</code> + 路径含 <code>info/</code> 是最稳特征；教务处页面结构略异，规则同上但要容忍相对路径。</p>
+<p>归一成四字段：<code>title</code>（<code>&lt;a&gt;</code> 文本，去日期尾巴与零宽字符）、<code>url</code>（相对补绝对）、<code>date</code>（<code>&lt;a&gt;</code> 里的 <code>&lt;span&gt;</code>，取不到留空）、<code>source</code>（学校官网 / 教务处）。</p>
+<h2>五、错误码与风控</h2>
+<div class="md-table"><table><thead><tr><th>现象</th><th>含义</th><th>处置</th></tr></thead><tbody><tr><td>连接被拒 / 超时</td><td>面板没起、端口没放行</td><td>先打 <code>/api/ping</code></td></tr><tr><td>401 / 403</td><td>令牌错，或来源 IP 不在 <code>allow_ips</code></td><td>核对 <code>token</code> 与白名单</td></tr><tr><td>404</td><td>路由拼错（前缀 <code>/api/</code>，图片带 <code>.png</code>）</td><td>对照 4.1 表</td></tr><tr><td>200 但 <code>ok:false</code></td><td>面板活着、上游（狐友）挂了</td><td>看 <code>/api/logs</code></td></tr></tbody></table></div>
+<p>面板自身无业务码表，鉴权与路由错都靠 HTTP 状态码；真实业务错误来自狐友上游（<code>100000</code> 成功、<code>200002</code> 参数错、<code>200003</code> 签名不合法、<code>300009</code> schema 不匹配、<code>40110</code> 设备被风控），完整码表见 08 号文档。</p>
+<p>校园资讯的 <code>WeatherError</code> 带 <code>kind</code> 四态：<code>connect</code> 连不上（可重试）、<code>reject</code> 对面拒绝 4xx（重试无用）、<code>notjson</code> 回了网页（多半 WAF）、<code>parse</code> 字段读不懂（接口变了）。<strong>不能说成一句「网络错误」</strong>。</p>
+<p>风控面：面板对狐友是单账号单会话，插件别并发打 <code>/api/hot/today</code>；官网列表页按小时级抓；open-meteo 免费额度按 IP，两校区两次足够。</p>
+<h2>附录 A · 技术实现</h2>
+<h3>A.1 标题去日期尾巴</h3>
+<pre><code>&lt;a href=&quot;/info/1/2.htm&quot;&gt;学校承办工创赛河南选拔赛启动会&lt;span&gt;2026年10月21日&lt;/span&gt;&lt;/a&gt;</code></pre>
+<p>取 <code>innerText</code> 会把日期带上，按尾巴剔：</p>
+<pre><code>_DATE_TAIL = (
+    r&quot;\s*\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?\s*$&quot;,
+    r&quot;\s*\d{4}-\d{2}-\d{2}\s*$&quot;,
+    r&quot;\s*\d{1,2}-\d{1,2}\s*$&quot;,
+    r&quot;\s*\d{4}年\s*$&quot;,
+)</code></pre>
+<p><strong>剔完仍 ≥6 个字才剔</strong>：万一真有个标题叫「2026年10月21日」，剔完就空了。</p>
+<h3>A.2 零宽字符</h3>
+<p>标题末尾常混 <code>\u200b</code>（零宽空格）、<code>\ufeff</code>（BOM），不在 <code>\x00-\x1f</code> 里，要单独清：</p>
+<pre><code>for ch in (&quot;\u200b&quot;, &quot;\u200c&quot;, &quot;\u200d&quot;, &quot;\u200e&quot;, &quot;\u200f&quot;, &quot;\u2060&quot;, &quot;\ufeff&quot;):
+    s = s.replace(ch, &quot;&quot;)
+s = s.replace(&quot;\u00a0&quot;, &quot; &quot;).replace(&quot;\u3000&quot;, &quot; &quot;)</code></pre>
+<p>不清的后果：PIL 画出来是 <code>☒</code>（缺字方块）。</p>
+<h3>A.3 图片渲染</h3>
+<pre><code>ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.BASIC)</code></pre>
+<p>服务器上的 Pillow 编译时带了 Raqm，中英混排 + 全角标点时 <code>raqm_layout()</code> 直接失败，必须指定 <code>BASIC</code>。</p>
+<p>宽度测量不能用 <code>draw.textsize()</code>（PIL 10.0 已删），按 <code>textlength</code> → <code>textbbox</code> → <code>textsize</code> 三级兜底，<strong>最后一层返回默认值</strong>，不再调可能崩的 API。</p>
+<h3>A.4 定时推送</h3>
+<pre><code>while True:
+    await asyncio.sleep(20)              # 20 秒看一眼钟
+    if (now.hour, now.minute) != self._push_at: continue
+    if self._pushed_day == today: continue   # 同一天只推一次
+    self._pushed_day = today             # 先记上再推</code></pre>
+<p><strong>先记上再推</strong>：推失败也不在同一分钟里反复重推。天气图与新闻图拆两条消息、各自 <code>try</code>：天气挂了新闻照发，两条也都能单独转发。</p>
+<h3>A.5 复现</h3>
+<pre><code>curl -s &quot;http://{ip}:8899/api/ping&quot;
+curl -s &quot;http://{ip}:8899/api/hot/today?token={token}&quot; | jq '.items[] | {feedId, time, exposure}'
+curl -s &quot;https://api.open-meteo.com/v1/forecast?latitude=***&amp;longitude=***\
+&amp;current=temperature_2m,weather_code&amp;timezone=Asia%2FShanghai&amp;forecast_days=2&quot;</code></pre>
+<h2>附录 B · 经验</h2>
+<ol><li><strong>免令牌探针要单独留</strong>。所有接口挂鉴权时，令牌过期与面板宕机在插件侧一样，排障全靠猜。</li><li><strong><code>base_url</code> 是面板地址，不是狐友 token</strong>。两者都叫「地址 / 令牌」，配错一次 401 到怀疑人生。</li><li><strong>图片接口别套 JSON 解析</strong>。<code>.png</code> 回字节，<code>json.loads</code> 只会抛异常。</li><li><strong>两条消息而不是一条长文</strong>。拆开才有「天气挂了新闻照发」。</li><li><strong>农历节日不写公式</strong>。春节 / 端午 / 中秋的公历日期每年变，硬算会错；内置表只放近几年，过期查不到就<strong>不猜</strong>。</li><li><strong>推送目标两处合并</strong>：配置里手填 <code>daily_push_targets</code>，加上 <code>/推送 这里</code> 让 bot 自己记进 <code>push_targets.json</code>。</li></ol>
+<h2>附录 C · 阴性结论与待验</h2>
+<div class="md-table"><table><thead><tr><th>曾经以为</th><th>实测</th></tr></thead><tbody><tr><td>面板可用 <code>Authorization</code> 头鉴权</td><td>文档与实现只有 query <code>token</code></td></tr><tr><td>面板回包有统一 <code>{code,data}</code> 信封</td><td>裸 JSON，鉴权错靠 HTTP 状态码</td></tr><tr><td><code>/api/ping</code> 也要令牌</td><td>免令牌，专门给健康检查</td></tr><tr><td>天气与新闻合成一条推送</td><td>拆两条，各自失败互不牵连</td></tr><tr><td>标题取 <code>innerText</code> 就够</td><td>日期与零宽字符都在里面，必须清</td></tr></tbody></table></div>
+<p>待验：面板是否也认 <code>Authorization</code> 头（插件只用 query，没试过头）；<code>/api/hot/today</code> 有无分页参数（当前只取前 10）；教务处列表页的分页规则（只抓了首页）。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-6.html">← 上一篇</a>
     <a href="doc-haut-protocol-8.html">下一篇 →</a>

@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>胖乖生活协议（com.qiekj.user 1.143.1） · 全平台协议文档库</title>
-<meta name="description" content="胖乖生活协议（com.qiekj.user 1.143.1）">
-<meta property="og:title" content="胖乖生活协议（com.qiekj.user 1.143.1） · 全平台协议文档库">
-<meta property="og:description" content="胖乖生活协议（com.qiekj.user 1.143.1）">
+<title>03 闪动校园协议（登录 · 跑步提交 · 两层结论） · 全平台协议文档库</title>
+<meta name="description" content="03 闪动校园协议（登录 · 跑步提交 · 两层结论）">
+<meta property="og:title" content="03 闪动校园协议（登录 · 跑步提交 · 两层结论） · 全平台协议文档库">
+<meta property="og:description" content="03 闪动校园协议（登录 · 跑步提交 · 两层结论）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -26,7 +26,7 @@ try{
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
-    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
@@ -42,138 +42,142 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">4 / 39</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">4 / 9</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/03-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/03-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
-  <article class="md-body"><h1>胖乖生活协议（com.qiekj.user 1.143.1）</h1>
-<blockquote>2026-10-22 整理。分三层：</blockquote>
-<blockquote><strong>① 真流量抓到的</strong>（用户在 Reqable 里导出的完整 curl）—— 最可信</blockquote>
-<blockquote><strong>② 官方 H5 源码里挖到的</strong></blockquote>
-<blockquote><strong>③ 只从 APK 字符串里挖到的</strong></blockquote>
-<blockquote></blockquote>
-<blockquote>三种来源可信度不同，分别标了。<strong>别把 ③ 当 ① 用</strong>。</blockquote>
-<hr>
-<h2>一、域名</h2>
-<div class="md-table"><table><thead><tr><th>域名</th><th>用途</th></tr></thead><tbody><tr><td><code>https://userapi.qiekj.com</code></td><td><strong>业务 API 主域</strong></td></tr><tr><td><code>https://h5user.qiekj.com</code></td><td>H5 用户接口（<code>/integral/homeForApp</code>）</td></tr><tr><td><code>https://status.qiekj.com</code></td><td>健康检查（<code>/userapi</code> 回 <code>0</code>）</td></tr><tr><td><code>https://static.qiekj.com</code></td><td>静态资源（OSS 桶）</td></tr><tr><td><code>https://market.qiekj.com</code></td><td>前置商城 SPA</td></tr><tr><td><code>https://h5.qiekj.com</code></td><td>H5 前端（Vue SPA）</td></tr></tbody></table></div>
-<p>相对路径拼接规则（官方 H5 原话）：</p>
-<pre><code>filterPath(e){ return -1!==e.indexOf(&quot;http&quot;) ? e : &quot;https://userapi.qiekj.com/&quot; + e }</code></pre>
-<hr>
-<h2>二、请求头（真流量，全部确认）</h2>
-<pre><code>POST https://userapi.qiekj.com/&lt;path&gt;
-Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+  <article class="md-body"><h1>闪动校园 协议（最新版）</h1>
+<blockquote>客户端：<code>com.huachenjie.shandong_school_pro</code> 8.7.9（协议基线）/ 2.0.9（本机 APK） ｜ 抓包/验证时间：2026-10-22 ~ 2026-10-23 ｜ 状态：部分验证</blockquote>
+<p>登录链、签名、字段加密、只读接口为真服务器实测；写入类七步与防作弊判定为结构对齐 + 上游实现推断，逐条标「未验」。</p>
+<h2>一、平台概览</h2>
+<p>学校采购的阳光跑打卡平台，学生按学期跑量考核。客户端 Flutter + 网易易盾加固，<code>classes.dex</code> 头部 <code>string_ids=1004 / class_defs=30 / data_size≈50 KB</code>、全文件无第二个合法 <code>dex\n035</code> ⇒ 壳 + 追加加密数据，业务逻辑静态拿不到。协议只能靠真机抓包重放 + 上游开源实现对齐。</p>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>包名</td><td><code>com.huachenjie.shandong_school_pro</code></td></tr><tr><td>版本口径 A</td><td><code>appVersion 8.7.9</code> / <code>buildVersion 26101910</code>（协议基线，登录已打通）</td></tr><tr><td>版本口径 B</td><td><code>appVersion 2.0.9</code> / <code>buildVersion 26101018</code>（本机 APK，同一代协议）</td></tr><tr><td>加固</td><td>网易易盾 <code>libNetHTProtect.so</code>：通信保护 + native <code>getToken()</code></td></tr><tr><td>业务闭环</td><td>登录 → 查学期规则 → 起跑 → 分片上传轨迹/步频/配速/步幅 → 人脸抽检 → 结算</td></tr></tbody></table></div>
+<p>两套版本号打的是<strong>同一个 API</strong>，只改公共参数里的 <code>appVersion</code> / <code>buildVersion</code>。</p>
+<h2>二、域名与基础约定</h2>
+<div class="md-table"><table><thead><tr><th>用途</th><th>地址</th></tr></thead><tbody><tr><td>API</td><td><code>https://api.huachenjie.com/run-front</code></td></tr><tr><td>CDN（验证码图、头像）</td><td><code>http://oss-cdn.huachenjie.com</code>（<strong>http</strong>，不是 https）</td></tr><tr><td>对象存储（人脸图）</td><td><code>https://sd-campus-badge.oss-cn-hangzhou.aliyuncs.com</code></td></tr><tr><td>人脸比对（阿里云）</td><td><code>https://facebody.cn-shanghai.aliyuncs.com</code>（<code>CompareFace</code>，<code>2019-12-30</code>）</td></tr><tr><td>设备风控（阿里）</td><td><code>umini.shujupie.com</code>（<code>AliAgainstId</code>，抓包里是 CONNECT 隧道）</td></tr></tbody></table></div>
+<p>固定值：</p>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th><th>备注</th></tr></thead><tbody><tr><td><code>appCode</code></td><td><code>SD001</code></td><td>恒</td></tr><tr><td><code>platform</code></td><td><code>2</code></td><td>Android</td></tr><tr><td><code>channel</code></td><td><code>xiaomi</code></td><td>抓包里是 <code>other</code>，实测 <code>xiaomi</code> 更稳</td></tr><tr><td><code>Content-Type</code></td><td><code>application/json; charset=utf-8</code></td><td></td></tr><tr><td><code>Accept-Encoding</code></td><td><code>gzip</code></td><td>服务端真会 gzip，不解包拿到的是二进制</td></tr><tr><td>UA</td><td><code>ShanDong/&lt;appVersion&gt; (&lt;品牌小写&gt;;Android &lt;版本&gt;)</code></td><td>例 <code>ShanDong/8.7.9 (xiaomi;Android 14)</code></td></tr></tbody></table></div>
+<p>两种请求形态：</p>
+<ol><li><strong>JSON 体</strong>（多数接口）：公共参数放 body，按第三节算 <code>sign</code>。</li><li><strong>表单式</strong>（<code>run/checkSunRunConfig</code> 一类）：请求头补 <code>app: run-front</code>、<code>api</code>/<code>v</code> = 端点路径前两段、<code>pv: 2</code>、<code>e: 1</code>、<code>k: ''</code>。</li></ol>
+<p><code>modelName</code> 客户端发的是「品牌 机型」，空格分隔。</p>
+<h2>三、鉴权与签名</h2>
+<h3>3.1 请求头 <code>sign</code></h3>
+<pre><code>sign = base64( AES-256-CBC( pkcs7( swap8( sha256hex( body ) ) ) ) )</code></pre>
+<ul><li><code>body</code> 是<strong>原始请求体字符串</strong>，紧凑 JSON（Gson 输出，无空格无换行）。key 顺序或空格差一个字节，sign 就错。</li><li><code>swap8(hex)</code>：64 位十六进制串前 8 位挪到末尾 → <code>hex[56:] + hex[8:56] + hex[:8]</code>。</li><li>IV 固定 <code>01234ABCDEF56789</code>；key 为 32 字节，种子串右补 <code>\0</code> 补齐。</li><li>GET 不带 sign。</li><li>服务端<strong>并存多档密钥</strong>：2.0.9 档、8.7.7 档、8.7.9 档实测都被接受（见附录 B.6）。8.7.9 档按 <code>environment</code> 取值：</li></ul>
+<pre><code>environmentSignSeed(env):
+    env&amp;^2 == 9 → &quot;Z3MDTC9JATA1SSYB&quot;
+    else        → &quot;09L8MJRMJKXW8TPF&quot;
 
-Authorization: &lt;token&gt;           ← token 同时出现在 header 和 form 里
-Version: 1.143.1
-channel: android_app
-phoneBrand: Xiaomi
-deviceId: （空字符串）
-timestamp: 1792654230164         ← 毫秒
-sign: a2d2d72f38ec589b6f7291a1f84111cf8635f4ffe3cf6d9f0b75135067618b31
-User-Agent: QEUser/1.143.1 (com.qiekj.user; build:291; Android 12; userChannel:android_app; version:1.143.1) OkHttp/4.12.0</code></pre>
-<p><strong><code>sign</code> 是 64 位 hex = SHA-256 形态。算法还没破解</strong>（见第九节）。</p>
-<hr>
-<h2>三、响应信封</h2>
-<pre><code>{&quot;code&quot;: 0, &quot;msg&quot;: &quot;成功&quot;, &quot;data&quot;: ..., &quot;t&quot;: 1792653492905}</code></pre>
-<div class="md-table"><table><thead><tr><th>code</th><th>含义</th><th>来源</th></tr></thead><tbody><tr><td>0</td><td>成功</td><td>真流量</td></tr><tr><td>1</td><td>参数不正确</td><td>真流量</td></tr><tr><td>2</td><td>未登录</td><td>真流量</td></tr><tr><td>1001</td><td>短信验证码不正确</td><td>真流量</td></tr></tbody></table></div>
-<hr>
-<h2>四、登录（真流量确认）</h2>
-<pre><code>POST https://userapi.qiekj.com/&lt;前缀&gt;/reg
+environmentRunSecret(env):
+    env == 1 || env == 10 → &quot;STnuKS6lwrCo4OSSJup7sEMZ5SZYMNcq&quot;
+    env&amp;^2 == 9           → &quot;9dLCADYy64tKQXoHYTGfrs4VlY0Yg4sI&quot;
+    else                  → &quot;QCxhZB6oagpOaQ2jitHucZd8bX34ZEVp&quot;</code></pre>
+<p>默认 <code>environment = 9</code> ⇒ <code>Z3MDTC9JATA1SSYB</code>。</p>
+<h3>3.2 字段加密</h3>
+<div class="md-table"><table><thead><tr><th>用途</th><th>算法</th><th>key</th><th>IV</th></tr></thead><tbody><tr><td>敏感字段 <code>password</code> / <code>phone</code> / <code>schoolName</code> / <code>userName</code> / <code>studentNumber</code></td><td>AES-256-CBC + PKCS7 + base64</td><td><code>F44B0282BEA83557</code>（补 <code>\0</code> 至 32）</td><td><code>01234ABCDEF56789</code></td></tr><tr><td>滑块坐标</td><td>AES-128-<strong>ECB</strong> + base64</td><td><code>Ukp3hmSe7BmMcgbE</code></td><td>无</td></tr></tbody></table></div>
+<p><strong>双向</strong>：同一套 key 能解服务端下发的 <code>phone</code>、<code>schoolName</code>、<code>studentNumber</code>，实测解出正确值 —— 是加密不是哈希。占位符约定：<code>{cipher}</code> = 字段加密后的密文，<code>{lat}</code> / <code>{lng}</code> = 坐标值。</p>
+<h3>3.3 滑块</h3>
+<p>明文 <code>{&quot;x&quot;:&lt;n&gt;,&quot;y&quot;:15}</code>，<code>n = trunc(rawX - 6.5) + 16.5</code>（先减、再取整、再加，<strong>顺序不能换</strong>）；数字按浮点序列化（<code>15</code> 要写成 <code>15.0</code>），整体 AES-128-ECB 后 base64 得 <code>pointJson</code>。</p>
+<h3>3.4 公共参数（body 前 9 个，顺序固定）</h3>
+<pre><code>{&quot;modelName&quot;:&quot;Xiaomi 14&quot;,&quot;appVersion&quot;:&quot;8.7.9&quot;,&quot;buildVersion&quot;:&quot;26101910&quot;,
+ &quot;channel&quot;:&quot;xiaomi&quot;,&quot;appCode&quot;:&quot;SD001&quot;,&quot;deviceId&quot;:&quot;{deviceId}&quot;,
+ &quot;systemVersion&quot;:&quot;14&quot;,&quot;platform&quot;:&quot;2&quot;,&quot;timestamp&quot;:&quot;{毫秒时间戳字符串}&quot;}</code></pre>
+<p>顺序：<code>modelName, appVersion, buildVersion, channel, appCode, deviceId, systemVersion, platform, timestamp</code>，业务字段一律排在其后。<code>timestamp</code> 是<strong>字符串</strong>，不是数字。</p>
+<p><code>captcha/get</code> 与 <code>captcha/check</code> 例外：<strong>不带公共参数、不带 sign</strong>，只带 UA / Origin / Referer。</p>
+<h3>3.5 双凭证</h3>
+<p>登录成功同时下发两个凭证，后续请求<strong>两个都要带</strong>：</p>
+<div class="md-table"><table><thead><tr><th>头</th><th>值</th></tr></thead><tbody><tr><td><code>Authorization</code></td><td>JWT <code>token</code></td></tr><tr><td><code>satoken</code></td><td>会话 <code>{session}</code></td></tr></tbody></table></div>
+<p>缺任一个按 <code>1516 请登录后操作！</code> 处理。</p>
+<h2>四、接口清单</h2>
+<h3>4.1 认证（<code>/auth</code>、<code>/account</code>）</h3>
+<div class="md-table"><table><thead><tr><th>接口</th><th>作用</th><th>状态</th></tr></thead><tbody><tr><td><code>POST /auth/loginCheck</code></td><td>账号存在性前置检查，顺带下发 <code>phone</code> 密文与 <code>passwordType</code></td><td>已验证</td></tr><tr><td><code>POST /auth/loginPassword</code></td><td>密码登录</td><td>已验证</td></tr><tr><td><code>POST /account/getAuthCode</code></td><td>短信验证码</td><td>未验证</td></tr><tr><td><code>POST /account/login_v3</code></td><td>短信登录</td><td>未验证（<code>1510</code> 设备验签）</td></tr></tbody></table></div>
+<p><code>loginCheck</code> 请求/回包：</p>
+<pre><code>POST /run-front/auth/loginCheck
+{&quot;modelName&quot;:…,&quot;loginName&quot;:&quot;{手机号}&quot;, …9 个公共参数在前}
 
-channel=android_app
-phone=138****0000
-verify=（空）
-code=A0000Y          ← 输入 0000 被抓包记成这个</code></pre>
-<p>响应（验证码错时）：</p>
-<pre><code>{&quot;code&quot;:1001,&quot;msg&quot;:&quot;短信验证码不正确&quot;,&quot;data&quot;:null,&quot;t&quot;:1792653492905}</code></pre>
-<p><strong>token</strong>（登录成功后，32 位 hex）：</p>
-<pre><code>&lt;TOKEN&gt;</code></pre>
-<p><strong>验证码</strong>：4 位数字，输满自动提交。</p>
-<p>输入框 <code>com.qiekj.user:id/et_code</code> 是 <code>NAF=&quot;true&quot;</code> 的自定义控件</p>
-<p>⇒ <strong><code>adb input text</code> 无效，必须 <code>input keyevent</code> 逐位敲</strong>（<code>0=7, 1=8, 5=12, 6=13, 7=14</code>）。</p>
-<hr>
-<h2>五、店铺与设备（真流量，<strong>URL 和参数全部确认</strong>）</h2>
-<h3>5.1 附近店铺 —— <strong>设备地图页用的就是它</strong></h3>
-<pre><code>POST https://userapi.qiekj.com/shop/nearby/list
+{&quot;code&quot;:0,&quot;message&quot;:&quot;成功&quot;,&quot;data&quot;:{&quot;phone&quot;:&quot;{cipher}&quot;,&quot;passwordType&quot;:1}}</code></pre>
+<p><code>passwordType: 1</code> = 密码登录可用。这一步入参只有 <code>loginName</code>，可当「账号是否存在」的探测点。</p>
+<p><code>loginPassword</code> 请求：</p>
+<pre><code>POST /run-front/auth/loginPassword
+{&quot;loginName&quot;:&quot;{手机号}&quot;,&quot;password&quot;:&quot;{password}&quot;,&quot;captchaPoint&quot;:&quot;{第 4.2 步的 pointJson}&quot;}
 
-longitude=&lt;LNG&gt;
-latitude=&lt;LAT&gt;
-reserve=-1                  ← 预约状态筛选
-page=1
-pageSize=10
-type=7                      ← 设备类型（7 = 洗衣）
-token=&lt;token&gt;</code></pre>
-<blockquote><strong>注意</strong>：不是 <code>shop/nearbyList</code>，是 <code>shop/nearby/list</code>。</blockquote>
-<h3>5.2 店铺概要</h3>
-<pre><code>POST https://userapi.qiekj.com/shop/outline
-
-shopId=&lt;SHOP_ID&gt;
-needType=true
-longitude=&lt;LNG&gt;
-latitude=&lt;LAT&gt;
-token=&lt;token&gt;</code></pre>
-<p><strong><code>shopId</code> 是 30 位数字串</strong>（<code>&lt;SHOP_ID&gt;</code>）。</p>
-<h3>5.3 按店铺查设备点 —— <strong>这就是「001 空闲 / 004 空闲」那个列表</strong></h3>
-<pre><code>POST https://userapi.qiekj.com/appointNew/point/listByShopId
-
-shopId=&lt;SHOP_ID&gt;
-machineTypeId=00            ← 设备类型代码
-token=&lt;token&gt;</code></pre>
-<blockquote><strong>注意</strong>：不是 <code>appointNew/pointListByShopId</code>，是 <code>appointNew/point/listByShopId</code>。</blockquote>
-<h3>5.4 附近设备</h3>
-<pre><code>POST https://userapi.qiekj.com/appointNew/near/newMachines
-
-goodsPage=1
-pageSize=20
-shopId=&lt;SHOP_ID&gt;
-machineTypeId=00
-orgId=0
-token=&lt;token&gt;</code></pre>
-<h3>5.5 其他（同批抓到）</h3>
-<pre><code>POST /appointNew/newNearByList     shopId=&lt;shopId&gt; &amp; token
-POST /promotionCenter/ownedByUser  shopId=&lt;shopId&gt; &amp; token
-POST /goods/latestUsed             categoryCode=001 &amp; token   ← 最近使用设备（001=洗衣）
-POST /lease/service/goods/list     token                       ← 租赁商品
-POST /slot/get                     slotKey=&lt;key&gt; &amp; token       ← 广告位</code></pre>
-<h3>5.6 App 端旧接口（打过真服务器，确认存在）</h3>
-<pre><code>POST /goods/water/sync        → {&quot;code&quot;:2,&quot;msg&quot;:&quot;未登录&quot;}
-POST /goods/water/unlock      → {&quot;code&quot;:2,&quot;msg&quot;:&quot;未登录&quot;}
-POST /goods/shower/unlock     → {&quot;code&quot;:2,&quot;msg&quot;:&quot;未登录&quot;}</code></pre>
-<p><code>/goods/</code> <strong>不是拼接的</strong>：15 个 dex 全扫，完整串只有这三条，且 <code>&quot;/goods/&quot;</code> 片段单独不存在。</p>
-<hr>
-<h2>六、H5 端接口（源码里挖到，未单独验证）</h2>
-<pre><code>$post(&quot;machine/detail&quot;, { machineId })                     设备详情
-$get (&quot;machine/function/list&quot;, { machineId })               功能与价格
-$post(&quot;machine/function/listState&quot;, { machineId, msgId })    多口设备状态
-$post(&quot;goods/normal/details&quot;, { goodsId })                  商品详情（带 shopId）
-$post(&quot;machine/sync&quot;, { msgId })                            同步
-$post(&quot;machine/encryption/cmd&quot;, { type, identify })          蓝牙指令
-$post(&quot;common/sms/sendCode&quot;, { phone, template: &quot;reg&quot; })     发验证码</code></pre>
-<hr>
-<h2>七、设备类型</h2>
-<p><strong>七种</strong>（App 截图 + 设备地图页确认）：</p>
-<p><code>洗衣</code> / <code>烘干</code> / <code>淋浴</code> / <code>吹风</code> / <code>充电</code> / <code>饮水</code> / <code>洗鞋</code></p>
-<p><strong>已知的代码值</strong>：</p>
-<div class="md-table"><table><thead><tr><th>代码</th><th>含义</th><th>场合</th></tr></thead><tbody><tr><td><code>type=7</code></td><td>洗衣</td><td><code>shop/nearby/list</code></td></tr><tr><td><code>machineTypeId=00</code></td><td>洗衣（推断）</td><td><code>point/listByShopId</code>、<code>near/newMachines</code></td></tr><tr><td><code>categoryCode=001</code></td><td>洗衣</td><td><code>goods/latestUsed</code></td></tr></tbody></table></div>
-<p><strong>其余六种的代码值没抓到</strong>——只在洗衣页停留过。</p>
-<hr>
-<h2>八、抓包环境（怎么复现）</h2>
-<div class="md-table"><table><thead><tr><th>环节</th><th>做法</th></tr></thead><tbody><tr><td>模拟器</td><td>MuMu 12，<code>MuMuManager.exe control -v 0 launch</code>，adb <code>127.0.0.1:16384</code></td></tr><tr><td>架构</td><td><code>x86_64</code> + <code>libhoudini.so</code>（abilist 含 arm64-v8a）⇒ 能跑 arm64 的 App</td></tr><tr><td>抓包</td><td>电脑端 Reqable 监听 <code>9000</code>，模拟器 <code>settings put global http_proxy &lt;PC_IP&gt;:9000</code></td></tr><tr><td><strong>关键</strong></td><td>胖乖<strong>不读系统代理</strong>，必须用 frida hook <code>ProxySelector.setDefault()</code></td></tr><tr><td>绕过证书</td><td>frida hook <code>SSLContext</code> → TrustAll（<code>/system</code> 只读、无 Magisk）</td></tr><tr><td>frida</td><td>Python 16.5.9 + server 16.5.9（17.x 的 wheel 在本机 <code>_frida</code> 缺失）</td></tr></tbody></table></div>
-<p><strong>登录页操作顺序</strong>（少一步就是「点了没反应」）：</p>
-<pre><code>点「获取短信验证码」→ 弹协议框 → 点「同意并登录」→ ★ 再点一次「获取短信验证码」</code></pre>
-<hr>
-<h2>九、签名 <code>sign</code> 还没破解（如实说）</h2>
-<p><strong>已知</strong>：</p>
-<ul><li>64 位 hex ⇒ 极可能是 <strong>SHA-256</strong></li><li>同一批请求里，参数或时间戳一变，<code>sign</code> 就变</li></ul>
-<p><strong>试过但没中的</strong>（168 种组合）：</p>
-<ul><li>参数按插入序 / 字典序，<code>k=v&amp;...</code> / 只有值 / <code>k+v</code> 直拼 / JSON</li><li>拼 <code>timestamp</code>（前置、后置）</li><li>拼 path、拼完整 URL、拼 UA</li><li>三种摘要（md5 / sha1 / sha256）</li></ul>
-<p><strong>结论</strong>：<strong>还缺一个输入</strong>，最可能是硬编码的 secret。下一步两条路：</p>
-<ol><li><strong>从 APK 里找 secret</strong>：<code>native-lib</code> 里没有，但 <code>libjutils.so</code> / <code>libAPSE_7.0.1.so</code> 还没细看</li><li><strong>动态抓</strong>：frida hook <code>MessageDigest.digest()</code>，把入参打出来——<strong>这条路最直接</strong></li></ol>
-<p><strong>在破解之前</strong>：客户端只能重放抓到的 <code>sign</code>（那串值绑定当时的参数和时间戳，参数一变就失效）。</p>
-<p>所以 App 里那几个接口现在<strong>能发出去，但服务端会因为 sign 不对而拒绝</strong>——这是已知限制，不是 bug。</p>
-<hr>
-<h2>十、代码位置</h2>
-<div class="md-table"><table><thead><tr><th>端</th><th>文件</th></tr></thead><tbody><tr><td>App</td><td><code>app/src/main/java/com/haut/assistant/net/api/PangguaiApi.kt</code></td></tr><tr><td>App UI</td><td><code>app/src/main/java/com/haut/assistant/ui/PangguaiScreen.kt</code></td></tr><tr><td>App 定位</td><td><code>app/src/main/java/com/haut/assistant/util/Locate.kt</code></td></tr><tr><td>qqbot</td><td><code>astrbot_plugin_haut_services/pangguai_client.py</code> + <code>main.py</code>（<code>/胖乖店铺</code>、<code>/胖乖设备</code>）</td></tr></tbody></table></div></article>
+{&quot;code&quot;:0,&quot;data&quot;:{&quot;token&quot;:&quot;{token}&quot;,&quot;satoken&quot;:&quot;{session}&quot;}}</code></pre>
+<h3>4.2 验证码（<code>/captcha</code>）</h3>
+<div class="md-table"><table><thead><tr><th>接口</th><th>入参</th><th>回包</th></tr></thead><tbody><tr><td><code>POST /captcha/get</code></td><td><code>{&quot;captchaType&quot;:&quot;blockPuzzle&quot;}</code></td><td><code>token</code> + 两张图（base64 或 url）</td></tr><tr><td><code>POST /captcha/check</code></td><td><code>{&quot;captchaType&quot;,&quot;pointJson&quot;,&quot;token&quot;}</code></td><td><code>data.result = true</code></td></tr></tbody></table></div>
+<p>出题与提交之间<strong>至少隔 1.4 秒</strong>，更快回 <code>1006 手速太快</code>。</p>
+<h3>4.3 账号与学校</h3>
+<div class="md-table"><table><thead><tr><th>接口</th><th>作用</th><th>回包要点</th></tr></thead><tbody><tr><td><code>POST /account/queryCommonUserInfo</code></td><td>当前用户信息</td><td><code>schoolCode</code>、<code>schoolName</code>（密文）、<code>userName</code>（密文）、<code>studentNumber</code>（密文）、<code>{uid}</code></td></tr><tr><td><code>POST /school/filterUsableFence</code></td><td>可用电子围栏</td><td>围栏点位列表</td></tr><tr><td><code>POST /api/sign/todayStatus</code></td><td>今日签到状态</td><td><code>todaySigned</code></td></tr></tbody></table></div>
+<h3>4.4 阳光跑（只读）</h3>
+<div class="md-table"><table><thead><tr><th>接口</th><th>入参</th><th>回包要点</th><th>状态</th></tr></thead><tbody><tr><td><code>POST /run/querySunRunAbstractInfoV2</code></td><td>公共参数</td><td><code>data.schoolDemandRule</code>（学期规则）</td><td>学期未开始时空 <code>data</code></td></tr><tr><td><code>POST /run/checkSunRunConfig</code></td><td>表单式：<code>schoolCode/subSchoolCode/targetDistance/activityCode/runPlanCode/fenceCode/sportType</code></td><td><code>faceAuth</code>、<code>runScene</code>、<code>faceCheckConfigList[]</code></td><td>学期未开始回 <code>2021</code></td></tr><tr><td><code>POST /run/plan/selectList</code></td><td>公共参数</td><td><code>list[]</code> 跑步计划</td><td>已验证（空列表）</td></tr><tr><td><code>POST /run/queryUnFinishRun</code></td><td>公共参数</td><td>未闭合跑步</td><td>已验证（无）</td></tr><tr><td><code>POST /run/pageSunRunRecord</code></td><td>分页参数</td><td>历史记录</td><td>已验证（进到鉴权层）</td></tr></tbody></table></div>
+<p>规则字段<strong>只认 <code>run/querySunRunAbstractInfoV2</code> 的 <code>data.schoolDemandRule</code></strong>，不要拿 <code>checkSunRunConfig</code> 当规则源（学期未开始时它只回 <code>2021</code>）。</p>
+<h3>4.5 跑步七步（写入）</h3>
+<pre><code>POST /run/startSunRun_v2        → runRecordCode / activeId
+POST /run/uploadRunRecord       → pois[]：lat/{lat}, lng/{lng}, stability, accuracy, collectTime
+POST /run/uploadStepsRecord     → stepList[]
+POST /run/uploadPaceRecord      → paceList[]
+POST /run/uploadStrideRecord    → strideList[]
+POST /run/finishSunRun_v2       → faceCheckRecordList / runImgRecord
+（有 2070 时先 POST /run/resume，参数形状未验）</code></pre>
+<ul><li>结算必交 <code>pois</code>、<code>stepList</code>、<code>paceList</code>。</li><li><code>runImgRecord</code> 是<strong>校验串不是图</strong>：<code>md5(runRecordCode + buildVersion + appVersion + 2V8BQ8MYXWU10Y9Z + timestamp)</code>。按字面理解成「上传轨迹图」会白做一堆绘图工作。</li><li><code>finishSunRun_v2</code> 顶层<strong>没有</strong> <code>runFaceImg</code> 字段，人脸记录只走 <code>faceCheckRecordList</code>。</li></ul>
+<h3>4.6 人脸（L5）</h3>
+<pre><code>1) POST /face/getUserFaceImg                 → faceImg(底图 URL)、similarityValue、faceAuth、
+                                               faceEnabled、faceModelType
+2) POST /aliyun/oss/getToken {tokenType:&quot;&quot;}  → STS：AccessKeyID / Secret / SecurityToken /
+                                               Directory / Domain
+   PUT  https://sd-campus-badge.oss-cn-hangzhou.aliyuncs.com/&lt;dir&gt;/face/run/&lt;md5&gt;.&lt;ext&gt;
+        Authorization: OSS &lt;AK&gt;:base64(hmac-sha1(stringToSign))
+3) POST /aliyun/oss/getToken {tokenType:&quot;1&quot;} → 换凭据调阿里云
+   POST facebody.cn-shanghai.aliyuncs.com  Action=CompareFace  Version=2019-12-30
+        ImageURLA=本次图 URL  ImageURLB=底图 URL  → Data.Confidence
+4) confidence ≥ similarityValue 才算过（缺省 50，该账号实测 75）</code></pre>
+<ul><li>比对在阿里云侧，两边都是 URL；<code>faceModelType=2</code> 的账号走本地 MNN 模型（未实现），其它走云比对。</li><li><code>faceEnabled=0</code> = 该账号当前不启用；<code>faceAuth</code> 才是跑步时是否强制。</li><li><strong>查不查、查几次</strong>来自 <code>run/checkSunRunConfig</code>：<code>faceAuth=true</code> 且 <code>runScene ∈ {0,20}</code>（阳光跑）才进 <code>faceCheckRecordList</code>；<code>faceCheckConfigList[]</code> 每项给 <code>lowerLimit/upperLimit</code>（跑到第几米弹一次）。</li></ul>
+<p><code>finishSunRun_v2</code> 每条人脸记录（驼峰，照 <code>FaceCheckRecord</code> 结构体）：</p>
+<pre><code>checkIndex / randomDistance / popTime / checkDistance / checkLng / checkLat /
+runFaceImg / runFaceUpload / confidence / hasChecked / faceRequestId / finishFaceCheck</code></pre>
+<p><code>popTime</code>、<code>checkDistance</code>、<code>checkLng</code> / <code>checkLat</code>（值 <code>{lng}</code> / <code>{lat}</code>）<strong>不能省</strong> —— 服务端拿它们跟轨迹对时间与位置。</p>
+<h2>五、错误码与风控</h2>
+<h3>5.1 回包码</h3>
+<div class="md-table"><table><thead><tr><th>码</th><th>消息</th><th>真实含义</th><th>处置</th></tr></thead><tbody><tr><td><code>0</code></td><td>成功</td><td></td><td></td></tr><tr><td><code>1002</code></td><td>参数校验没过</td><td>字段或 sign 不匹配</td><td>核对 body 与签名原文</td></tr><tr><td><code>1004</code></td><td>通用兜底</td><td>服务端未分类异常</td><td>看服务端日志口径，勿重试</td></tr><tr><td><code>1006</code></td><td>您的手速太快了</td><td>频率风控</td><td>等 1~2 分钟，连试只会更久</td></tr><tr><td><code>1101</code></td><td>—</td><td>滑块没过</td><td>重取一张</td></tr><tr><td><code>1501</code></td><td>登陆失败</td><td>凭证不匹配（签名已被接受）</td><td>核对账号密码</td></tr><tr><td><code>1503</code></td><td>会话失效</td><td>token 过期</td><td>重新登录</td></tr><tr><td><code>1510</code></td><td>设备验签失败</td><td>需设备级签名，纯 HTTP 复刻不出</td><td>走 App 内链路</td></tr><tr><td><code>1516</code></td><td>请登录后操作！</td><td>只差会话</td><td>补 <code>Authorization</code> + <code>satoken</code></td></tr><tr><td><code>1532</code></td><td>—</td><td>设备当日封禁</td><td>次日再来</td></tr><tr><td><code>1537</code></td><td>—</td><td>本学期设备封禁 / 指纹拉黑</td><td>该设备本学期不可用</td></tr><tr><td><code>1600</code></td><td>—</td><td>要滑块</td><td>走 <code>/captcha</code> 流程</td></tr><tr><td><code>1603</code></td><td>密码错误次数过多</td><td>账号被临时锁</td><td>等 15~30 分钟，别继续试</td></tr><tr><td><code>1604</code></td><td>密码不正确</td><td>这一次密码不对</td><td>核对密码（见附录 C.2）</td></tr><tr><td><code>1605</code></td><td>—</td><td>没有这个号</td><td>核对账号</td></tr><tr><td><code>2021</code></td><td>学期阳光跑还没开始</td><td>活动未下发</td><td>有活动才有规则</td></tr><tr><td><code>2030</code></td><td>当日次数达上限</td><td>配额</td><td>次日清零</td></tr><tr><td><code>2070</code></td><td>有未完成的跑步</td><td>会话未闭合</td><td>先 <code>run/resume</code> → 上传 → <code>finish</code></td></tr></tbody></table></div>
+<p><code>1603</code> 与 <code>1604</code> 必须分清：前者是「试太多次被锁」，后者是「这一次密码错」。连着试会先吃 <code>1006</code>，再吃 <code>1603</code>。调试登录<strong>不要循环重试</strong>。</p>
+<h3>5.2 五层封禁</h3>
+<div class="md-table"><table><thead><tr><th>层</th><th>机制</th><th>可观测信号</th></tr></thead><tbody><tr><td><strong>L1 设备</strong></td><td>设备指纹 + 阿里 <code>AliAgainstId</code> 打分（硬件、传感器列表与噪声特征）</td><td><code>1532</code> / <code>1537</code></td></tr><tr><td><strong>L2 会话</strong></td><td>双凭证 <code>token</code>(JWT) + <code>satoken</code></td><td><code>1503</code> / <code>1516</code></td></tr><tr><td><strong>L3 反作弊</strong></td><td>易盾 <code>libNetHTProtect.so</code> native <code>getToken()</code> + 请求签名 + <code>runImgRecord</code></td><td>请求被拒但无业务码</td></tr><tr><td><strong>L4 业务规则</strong></td><td><code>schoolDemandRule</code> 硬指标 + 数据自洽</td><td>结算回业务码或不回成功</td></tr><tr><td><strong>L5 人脸</strong></td><td>底图 <code>face/user/</code>，本次图 <code>face/run/</code>，阿里云比相似度（阈值 50~75）</td><td><code>faceCheckRecordList</code> 校验失败</td></tr></tbody></table></div>
+<p>L1 换 <code>deviceId</code> 只能绕「设备数超限」，模拟器/异常传感器特征绕不过；L3 的 native token 静态算不出来，只能同机同会话内重放。</p>
+<h3>5.3 提交可行性：两层结论（2026-10-22 实测）</h3>
+<p><strong>只打了只读接口，一个提交类的都没碰。</strong> 用 2.0.9 档密钥打四个只读接口，四条回包完全一致：</p>
+<div class="md-table"><table><thead><tr><th>接口</th><th>回包</th></tr></thead><tbody><tr><td><code>/run/checkSunRunConfig</code></td><td><code>{&quot;code&quot;:1516,&quot;message&quot;:&quot;请登录后操作！&quot;}</code></td></tr><tr><td><code>/school/filterUsableFence</code></td><td><code>{&quot;code&quot;:1516,&quot;message&quot;:&quot;请登录后操作！&quot;}</code></td></tr><tr><td><code>/run/plan/selectList</code></td><td><code>{&quot;code&quot;:1516,&quot;message&quot;:&quot;请登录后操作！&quot;}</code></td></tr><tr><td><code>/run/pageSunRunRecord</code></td><td><code>{&quot;code&quot;:1516,&quot;message&quot;:&quot;请登录后操作！&quot;}</code></td></tr></tbody></table></div>
+<p><strong>一条「签名错误」都没有。</strong> 这条回包同时排除了三种可能：</p>
+<div class="md-table"><table><thead><tr><th>如果…</th><th>会看到什么</th><th>实际</th></tr></thead><tbody><tr><td>签名不对</td><td><code>{&quot;code&quot;:15xx,&quot;message&quot;:&quot;签名验证失败&quot;}</code></td><td>没有</td></tr><tr><td>路径不对</td><td>HTTP 404 或 tengine 兜底页</td><td>没有</td></tr><tr><td>参数结构不对</td><td><code>{&quot;code&quot;:1xxx,&quot;message&quot;:&quot;参数不正确&quot;}</code></td><td>没有</td></tr><tr><td><strong>只差登录态</strong></td><td><strong><code>1516 请登录后操作！</code></strong></td><td><strong>正是这个</strong></td></tr></tbody></table></div>
+<p>⇒ <strong>第一层：协议能不能过 —— 能，有实证。</strong> 签名算法（<code>base64(AES-256-CBC(swap8(sha256hex(body))))</code>）、七条路径、公共参数结构，全部被真服务器接受。这一层不需要再怀疑。</p>
+<p>⇒ <strong>第二层：报上去的数据会不会被判成「不像真跑步」—— 不知道，验不了。</strong> 判据在服务端内部，抓包看不见，只有真提交一次、看它收不收才知道。</p>
+<p>推进口径固定为：<strong>「协议已验证，数据合理性未验证」</strong>，不写成「保证成功」。拿到能跑的 token 后，先提交一次最保守的（短距离、慢配速、正常步频），按回包再调。</p>
+<h3>5.4 数据来源边界（结论与判据）</h3>
+<p>协议层<strong>不携带「传感器来源证明」字段</strong> —— 没有任何一个字段声明「本值由加速度计/计步器产生」，服务端也拿不到原始传感器流。所以不存在「某字段必须由真实传感器产生」的协议约束，真正的约束只落在三类服务端判据上：</p>
+<div class="md-table"><table><thead><tr><th>判据</th><th>依据</th><th>能不能靠构造数据满足</th></tr></thead><tbody><tr><td>L1 设备打分</td><td>硬件与传感器指纹、<code>AliAgainstId</code></td><td>否 —— 环境特征不是请求参数</td></tr><tr><td>L4 数据自洽</td><td>距离/配速/步频/步幅互推、相邻点速度、围栏与时间窗</td><td>是，但必须四个数互相自洽</td></tr><tr><td>L5 人脸时空对齐</td><td>相似度 ≥ 阈值，且 <code>popTime</code>/<code>checkDistance</code>/<code>checkLat,lng</code> 与轨迹对得上</td><td>否 —— 要么有同人底图，要么过不了</td></tr></tbody></table></div>
+<p>逐参数边界：</p>
+<div class="md-table"><table><thead><tr><th>参数</th><th>协议是否证明来源</th><th>服务端可见判据</th><th>结论</th></tr></thead><tbody><tr><td><code>pois[].lat</code> / <code>lng</code></td><td>否</td><td>相邻点间距与速度无突变、落在围栏内、与 <code>collectTime</code> 单调</td><td>数值可构造，须自洽</td></tr><tr><td><code>pois[].stability</code> / <code>accuracy</code></td><td>否</td><td>未见显式校验</td><td>与轨迹精度口径一致即可</td></tr><tr><td><code>stepList</code> 步频</td><td>否</td><td>落在 <code>min/maxCadence</code>，与配速互推</td><td>区间内且自洽</td></tr><tr><td><code>paceList</code> 配速</td><td>否</td><td>落在 <code>maxPace</code>~<code>minPace</code>，与距离/时长自洽</td><td>区间内且自洽</td></tr><tr><td><code>strideList</code> 步幅</td><td>否</td><td><code>stride = 60000 / (pace × cadence)</code>，超限段数 ≤ <code>segmentStrideExceptionNum</code></td><td>由前两者反推即自洽</td></tr><tr><td><code>runImgRecord</code></td><td>—</td><td>是 md5 校验串，非图像</td><td>按公式算，与图像无关</td></tr><tr><td><code>runFaceImg</code></td><td>是（须当期取证）</td><td>与底图相似度 + 时空对齐</td><td>构造不出来</td></tr><tr><td><code>deviceId</code></td><td>是（设备侧生成）</td><td>每学期绑定台数、当日变更计数</td><td>可固定复用，不可频繁换</td></tr></tbody></table></div>
+<p><code>stride</code> 反推公式是四条曲线的<strong>唯一自洽锚点</strong>：先定距离与配速，步频落区间，步幅由公式得出，四个数就不会互相打架。这是判据，不是技巧。</p>
+<h3>5.5 设备指纹与配额</h3>
+<ul><li><code>deviceId</code> 是 16 位十六进制；<strong>每学期只允许绑 3 台设备</strong>，换新 id 消耗一次设备计数并在同日触发 <code>1532</code>；同一 id 重复登录是允许的。</li><li>跑步次数按日计（<code>2030</code>），次日清零；学期规则有 <code>activeStartDate</code> / <code>activeEndDate</code> 与 <code>timeFragment</code> 时间窗，窗口外提交按不合规处理。</li></ul>
+<h2>附录 A · 技术实现</h2>
+<h3>A.1 签名复现（最小片段）</h3>
+<pre><code>raw   = 紧凑 JSON 原文（公共参数在前，业务字段在后）
+h     = sha256_hex(raw)                      // 64 位十六进制
+sw    = h[56:] + h[8:56] + h[:8]             // swap8
+key   = seed + &quot;\0&quot; * (32 - len(seed))       // seed 见 3.1
+ct    = AES-256-CBC(key, iv=&quot;01234ABCDEF56789&quot;, pkcs7(sw))
+sign  = base64(ct)</code></pre>
+<p>校验口径：同一 body 连续算两次必须得到同一 sign；改一个空格 sign 必须变。</p>
+<h3>A.2 抓包</h3>
+<ul><li>系统证书即可解明文：<code>libNetHTProtect.so</code> <strong>没有</strong>对 HTTP body 做额外加密（抓包里 body 是可读 JSON）。</li><li>阿里风控走 CONNECT 隧道到 <code>umini.shujupie.com</code>，与业务域名分开看。</li><li>服务端回 <code>gzip</code>，抓包工具要开解压，否则看到的是压缩字节。</li></ul>
+<h3>A.3 逆向结论（2.0.9 APK）</h3>
+<p><code>classes.dex</code> 78 MB，但头部只有 30 个类、<code>data_size≈50 KB</code> ⇒ 壳 + 追加加密数据；jadx 只解出 <code>com.netease.nis.wrapper.*</code>（易盾加载器）。能拿到的只有未加密字符串区的常量与端点。</p>
+<p>动态 dump 需要 App 能跑，而模拟器上被 L3 秒杀、真机需 root ⇒ <strong>协议分析走「上游开源实现 + 真机抓包重放」，不走脱壳</strong>。</p>
+<h3>A.4 工具</h3>
+<div class="md-table"><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>lib/crypto.js</code></td><td>sign / 字段加密 / 滑块加密，含 8.7.9 档</td></tr><tr><td><code>lib/client.js</code></td><td>请求封装，<code>post(..., {form:true})</code> 自动补 <code>app/api/v/pv/e/k</code></td></tr><tr><td><code>lib/login-auto.js</code></td><td>登录整链（先解滑块 → 带 <code>captchaPoint</code>），会话落盘</td></tr><tr><td><code>lib/codes.js</code></td><td>回包码表 + <code>invalidType 63/70</code></td></tr><tr><td><code>lib/rules.js</code></td><td>L4 规则解析（新字段 + 旧名兼容）、校验、中间 70% 采样</td></tr><tr><td><code>lib/face.js</code></td><td>OSS STS 上传 + 阿里云 <code>CompareFace</code></td></tr><tr><td><code>lib/curl.js</code> / <code>tools/replay-curl.js</code></td><td>真机 cURL 解析 / 原样重放（<code>--fresh</code> 重算 sign、<code>--set</code> 改 body）</td></tr><tr><td><code>tools/session-probe.js</code></td><td>用会话打只读接口（用户信息 / 人脸 / 计划 / 签到 / 规则）</td></tr></tbody></table></div>
+<h2>附录 B · 经验与踩坑</h2>
+<ol><li><strong>登录顺序不能反</strong>：先解滑块、随请求带 <code>captchaPoint</code>，再发 <code>loginPassword</code>。先试密码等 <code>1600</code> 再补滑块，服务端一律回 <code>1604</code>（看起来像密码错，其实是流程错）。</li><li><strong>滑块节奏</strong>：出题到提交至少 1.4 秒；更快直接 <code>1006</code>。<code>1600</code> 之后不要连试，会叠加成 <code>1603</code>。</li><li><strong>「密码不正确」有时是真密码错</strong>：<code>loginCheck</code> 能通 + <code>password</code> 密文与抓包逐字节相同 + 仍回 <code>1604</code> ⇒ 客户端实现是对的，密码本身不对。别改代码。</li><li><strong><code>deviceId</code> 固定复用</strong>：一个账号一个 id 存起来，换 id = 烧设备名额。</li><li><strong><code>captcha/get</code> / <code>captcha/check</code> 不带公共参数与 sign</strong>，只带 UA / Origin / Referer；给它们套签名反而失败。</li><li><strong>两套密钥并存</strong>：<code>loginCheck</code> 用 2.0.9 档返回 <code>200 code 0</code>，用 8.7.7 档也返回 <code>200 code 0</code>；8.7.9 档登录用 <code>Z3MDTC9JATA1SSYB</code>。不要假设「只有一把 key」。</li><li><strong>字段 key 与 sign key 是两件事</strong>：2.0.9 的 <code>F44B0282BEA83557</code> 同时用作字段 key 与该档 sign key，但 8.7.9 档 sign 用 <code>Z3MDTC9JATA1SSYB</code>；把两档的 key 交叉使用会让整条链一致性地失败，且失败点常常伪装成业务错误码。</li><li><strong>紧凑 JSON</strong>：<code>json.dumps(..., separators=(&quot;,&quot;, &quot;:&quot;))</code>，带空格即刻签名失败。</li><li><strong>规则要看对接口</strong>：<code>checkSunRunConfig</code> 在学期未开始时只回 <code>2021</code>，规则从 <code>querySunRunAbstractInfoV2.schoolDemandRule</code> 取。</li><li><strong><code>maxPace</code> 是最快、<code>minPace</code> 是最慢</strong>，名字与语义相反；<code>segmentStrideAvg</code> 上游单位是<strong>厘米</strong>，要 /100。</li><li><strong>中间 70% 采样</strong>：距离/配速/步频都取区间中间 70%，步幅由 <code>60000/(pace×cadence)</code> 反推，四个数才互相自洽。</li><li><strong><code>2070</code> 先收尾</strong>：有未闭合跑步时，新起跑会被拒，必须 <code>resume</code> → 上传 → <code>finish</code>；人脸按 <code>faceCheckConfigList[].lowerLimit/upperLimit</code> 弹，不是每公里都弹。</li></ol>
+<h2>附录 C · 阴性结论与待验</h2>
+<div class="md-table"><table><thead><tr><th>#</th><th>结论</th></tr></thead><tbody><tr><td>C.1</td><td><strong>提交可行性</strong>：协议层能通（四条只读接口全回 <code>1516</code>，无一例签名错误，说明签名/路径/参数形状都被接受）；数据合理性<strong>未验</strong> —— 只打过只读接口，没有真 token 跑过一次带数据的提交，服务端内部判据抓包看不见。口径固定为「协议已验证，数据合理性未验证」。</td></tr><tr><td>C.2</td><td>曾经以为长期 <code>1604</code> 是「sign key 与字段 key 混用」，实测是<strong>没带 <code>captchaPoint</code></strong>：先解滑块再登录，同一套密码一次过。</td></tr><tr><td>C.3</td><td>曾经以为 <code>runImgRecord</code> 是要上传的轨迹图，实测是 <code>md5</code> 校验串，与绘图无关。</td></tr><tr><td>C.4</td><td>曾经以为跑步写入七步要真活动才能验；实测只读部分（计划/未闭合/记录/规则/围栏）已用真 token 验通，写入七步仍未在真活动上跑过。</td></tr><tr><td>C.5</td><td>短信链 <code>account/getAuthCode</code> → <code>account/login_v3</code> 未通：2.0.9 需要设备级签名，回 <code>1510</code>，纯 HTTP 复刻不出来。</td></tr><tr><td>C.6</td><td>易盾 native <code>getToken()</code> 静态算不出，只能同机同会话重放；模拟器动态 dump 被 L3 秒杀，没有拿到业务逻辑。</td></tr><tr><td>C.7</td><td><code>faceModelType=2</code> 的本地 MNN 模型路径未实现。</td></tr><tr><td>C.8</td><td>未验：七步上传的字段级差异（<code>resume</code> 参数形状、<code>stepList</code>/<code>paceList</code>/<code>strideList</code> 元素结构）、带人脸的 <code>finishSunRun_v2</code> 提交（驼峰字段名与服务端是否额外查「原图重放」）、排名接口的具体字段。</td></tr><tr><td>C.9</td><td>未验：<code>run/querySunRunAbstractInfoV2</code> 在活动进行中返回的完整规则（实测时学期未开始，<code>data</code> 为空）。</td></tr></tbody></table></div></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-2.html">← 上一篇</a>
     <a href="doc-haut-protocol-4.html">下一篇 →</a>

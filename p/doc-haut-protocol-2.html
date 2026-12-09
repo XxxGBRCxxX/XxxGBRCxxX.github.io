@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>全平台协议文档（2026-11-08） · 全平台协议文档库</title>
-<meta name="description" content="全平台协议文档（2026-11-08）">
-<meta property="og:title" content="全平台协议文档（2026-11-08） · 全平台协议文档库">
-<meta property="og:description" content="全平台协议文档（2026-11-08）">
+<title>02 学习通协议（7.0.4 · AES 登录 · 课程章节 · 签到路径） · 全平台协议文档库</title>
+<meta name="description" content="02 学习通协议（7.0.4 · AES 登录 · 课程章节 · 签到路径）">
+<meta property="og:title" content="02 学习通协议（7.0.4 · AES 登录 · 课程章节 · 签到路径） · 全平台协议文档库">
+<meta property="og:description" content="02 学习通协议（7.0.4 · AES 登录 · 课程章节 · 签到路径）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -26,7 +26,7 @@ try{
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
-    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
@@ -42,17 +42,143 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">3 / 39</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/README.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/README.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">3 / 9</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/02-%E5%AD%A6%E4%B9%A0%E9%80%9A.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/02-%E5%AD%A6%E4%B9%A0%E9%80%9A.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
-  <article class="md-body"><h1>全平台协议文档（2026-11-08）</h1>
-<p>本目录汇总目前<strong>实际在跑/在写</strong>的五个平台协议，外加 QQ 机器人侧的插件接口。每份文档都标注了<strong>验证状态</strong>：</p>
-<div class="md-table"><table><thead><tr><th>标记</th><th>含义</th></tr></thead><tbody><tr><td>✅ 已实测</td><td>本机或服务器上真打过接口、拿到过成功回包</td></tr><tr><td>🟡 代码在用</td><td>代码里在用，回包结构按实现记录，但最近没复测</td></tr><tr><td>⚪ 待抓包</td><td>只有路径/参数线索，未验证；照抄有风险</td></tr></tbody></table></div>
-<h2>目录</h2>
-<div class="md-table"><table><thead><tr><th>文件</th><th>平台</th><th>主要内容</th></tr></thead><tbody><tr><td><code>01-狐友.md</code></td><td>搜狐狐友 App（330000）</td><td>签名算法、设备头、登录、圈子/帖子/评论/上传、用户资料、错误码</td></tr><tr><td><code>02-教务系统-强智.md</code></td><td>河南工大教务（jwglxt / CAS）</td><td>CAS 登录、课表、成绩、考试、校历</td></tr><tr><td><code>03-完美校园.md</code></td><td>完美校园（17wanxiao）</td><td>智能水电查询 Servlet（河南工大 customerCode=43）</td></tr><tr><td><code>04-学习通.md</code></td><td>超星学习通</td><td>登录、课程、签到活动（<strong>只读</strong>，不含签到写接口）</td></tr><tr><td><code>05-闪动校园.md</code></td><td>闪动校园 8.6.8</td><td>登录签名/滑块、记录与围栏（<strong>只读</strong>）</td></tr><tr><td><code>06-河工大AI-Dify.md</code></td><td>chat.haut.edu.cn</td><td>Dify 聊天接口（OpenAI 兼容）</td></tr><tr><td><code>07-QQ机器人面板接口.md</code></td><td>huyou-node + AstrBot</td><td>面板 API、插件指令与配置</td></tr><tr><td><code>08-错误码与风控.md</code></td><td>跨平台</td><td>狐友/B站/教务常见状态码与处置</td></tr><tr><td><code>附录-抓包与复现.md</code></td><td>—</td><td>抓包环境、签名复现、常见坑</td></tr></tbody></table></div>
-<h2>边界（先写清楚，免得误会）</h2>
-<ul><li>文档只记录<strong>公开可观察的 HTTP 行为</strong>与<strong>本项目代码里已经实现的调用方式</strong>，不含脱壳、破解、绕过的步骤；</li><li>标 ⚪ 的条目是&quot;线索&quot;不是&quot;结论&quot;，照抄可能 200002/401；</li><li>涉及账号密码的接口，示例里一律用 <code>&lt;学号&gt;</code>、<code>&lt;密码&gt;</code> 占位，文档本身不含任何真实凭证；</li><li>平台随时会改接口，<strong>以本目录日期为准</strong>，过期先复测再改代码。</li></ul></article>
+  <article class="md-body"><h1>超星学习通 协议（最新版）</h1>
+<blockquote>客户端：<code>com.chaoxing.mobile</code> 7.0.4（单 dex 114.9 MB） ｜ 抓包/验证时间：2026-10-22 ｜ 状态：部分验证</blockquote>
+<p>已验证：登录能拿到会话 cookie、课程列表回真 JSON、活动列表 <code>status:1</code>。未验证：签到提交、<code>enc</code> 算法、章节/任务点/作业/考试、学生视角的全部接口。</p>
+<p>实测账号是<strong>教师</strong>身份（<code>roletype: 3</code>），教师号看不到学生端入口 —— 这是本文最大的缺口，见附录 C。</p>
+<hr>
+<h2>一、平台概览</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>包名 / 版本</td><td><code>com.chaoxing.mobile</code> 7.0.4；原生壳 + H5 混合，签到/活动/课程列表都是 H5 背后的 JSON 接口</td></tr><tr><td>鉴权</td><td>登录换 cookie，之后每个请求只认 <code>vc3</code> + <code>_uid</code> + <code>fid</code> 三件套</td></tr><tr><td>学校</td><td>河南工业大学（登录下发的 <code>fid</code> 是 4 位数字，同校一致，非个人标识）</td></tr><tr><td>已打通链路</td><td>登录 → <code>backclazzdata</code> 取 <code>courseId</code>/<code>classId</code> → <code>courseactivelist</code> 取活动</td></tr><tr><td>断链位置</td><td>活动 → 签到提交：<code>rcode</code>/<code>activeId</code> 来源与 <code>enc</code> 算法都没验出来</td></tr><tr><td>实测规模</td><td>16 个 <code>channel</code>、31 门课、33 个 id（同一门课按班级重复出现）</td></tr></tbody></table></div>
+<hr>
+<h2>二、域名与基础约定</h2>
+<div class="md-table"><table><thead><tr><th>域名</th><th>用途</th><th>验证</th></tr></thead><tbody><tr><td><code>https://passport2.chaoxing.com</code></td><td>登录（表单页 + <code>fanyalogin</code>）</td><td>✅</td></tr><tr><td><code>https://passport2-api.chaoxing.com</code></td><td>登录（API 版 / 老接口）</td><td>⚪ 未验证</td></tr><tr><td><code>https://mobilelearn.chaoxing.com</code></td><td>活动、签到、任务</td><td>✅ 部分</td></tr><tr><td><code>https://mooc1-api.chaoxing.com</code></td><td>课程、章节、MOOC</td><td>✅ 仅课程列表</td></tr><tr><td><code>https://learn.chaoxing.com</code></td><td>课程学习（H5 页面）</td><td>⚪</td></tr><tr><td><code>https://apps.chaoxing.com</code>（及 <code>live</code> / <code>im</code> 同构域名）</td><td>应用 / 直播 / 消息</td><td>⚪</td></tr></tbody></table></div>
+<p>公共约定：</p>
+<ul><li>全部 HTTPS，无自定义签名头，鉴权只在 cookie 里。</li><li>防缓存参数 <code>_=&lt;毫秒&gt;</code>（H5 常见，非必需）；分页统一 <code>page</code>（从 1 起）+ <code>pageSize</code>。</li><li>同一路径在不同端（学生端 / 教师端 / H5）回不同页面或不同 JSON —— 判接口前先确认自己以什么身份打的。</li><li><strong><code>500 tengine</code> 是统一兜底页，不是&quot;路径存在&quot;的证据</strong>，判存在必须先打一个瞎编路径做对照（附录 B.2）。</li></ul>
+<hr>
+<h2>三、鉴权与签名</h2>
+<h3>3.1 登录加密（AES-128-CBC）</h3>
+<p>从 H5 端 <code>fanya/login.js</code>（min 化后仍可读）挖出，<strong>四种组合实测出唯一正确的一种</strong>：</p>
+<pre><code>key  = &quot;u2oh6Vu^HWe4_AES&quot;   // 16 字节 → AES-128
+iv   = key 本身              // IV 不另给，就是 key
+mode = CBC, padding = PKCS7, 输出 = base64(ciphertext)</code></pre>
+<h3>3.2 加密次数：密码 1 次、手机号 1 次</h3>
+<p>前端两个函数，看代码像加密两遍，实际只生效一遍：</p>
+<pre><code>function loginByPhoneAndPwd() {
+    var pwd = ***&quot;#pwd&quot;).val(), transferKey);  // 局部变量，没写回输入框
+    loginByPhoneAndPwdSubmit();
+}
+function loginByPhoneAndPwdSubmit() {
+    var pwd = ***&quot;#pwd&quot;).val(), transferKey);   // 重新取到明文，只有这次发出去
+    phone = encryptByAES(phone, transferKey);
+}</code></pre>
+<div class="md-table"><table><thead><tr><th>组合</th><th>结果</th></tr></thead><tbody><tr><td>密码 1 次 + 手机号加密</td><td>✅ 成功</td></tr><tr><td>密码 1 次 + 手机号明文</td><td>✗ 用户名或密码错误</td></tr><tr><td>全明文</td><td>✗ 用户名或密码错误</td></tr><tr><td>密码 2 次 + 手机号加密</td><td>✗ 用户名或密码错误</td></tr></tbody></table></div>
+<h3>3.3 会话凭证</h3>
+<p>登录成功后服务端下发 cookie，<strong>必须带 <code>vc3</code> + <code>_uid</code> + <code>fid</code></strong>，只带 <code>JSESSIONID</code> 一律回登录页。</p>
+<div class="md-table"><table><thead><tr><th>cookie</th><th>含义</th></tr></thead><tbody><tr><td><code>fid</code></td><td>学校 ID（4 位数字，同校固定）</td></tr><tr><td><code>_uid</code> / <code>UID</code></td><td>用户 ID，两者同值 → 打码 <code>{uid}</code></td></tr><tr><td><code>_d</code></td><td>时间戳</td></tr><tr><td><code>vc3</code></td><td><strong>登录凭证本体</strong>，很长 → <code>{cookie}</code></td></tr><tr><td><code>uf</code></td><td>附属凭证 → <code>{cookie}</code></td></tr><tr><td><code>JSESSIONID</code> / <code>route</code></td><td>会话与路由，登录页阶段就要拿</td></tr></tbody></table></div>
+<h3>3.4 签名的 <code>enc</code> 参数</h3>
+<p>签到提交带 <code>enc</code>，实现里叫 <code>XxtCrypto.enc</code>。<strong>算法未验证</strong>：没跑通过一次真签到，也没对照过服务端校验。已知的只有&quot;它是签到请求的签名字段&quot;这一条。</p>
+<hr>
+<h2>四、接口清单</h2>
+<h3>4.1 登录</h3>
+<p><code>POST https://passport2.chaoxing.com/fanyalogin</code> — 账号密码登录，回 JSON。</p>
+<p>请求头（缺 <code>Referer</code> 会被反爬挡成「您所浏览的页面暂时不能访问」）：</p>
+<pre><code>Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+X-Requested-With: XMLHttpRequest
+Referer: https://passport2.chaoxing.com/login?fid=&amp;newversion=true&amp;refer=https%3A%2F%2Fi.chaoxing.com
+Cookie: ***</code></pre>
+<p>表单字段（顺序即实际发送顺序）：</p>
+<div class="md-table"><table><thead><tr><th>#</th><th>字段</th><th>值</th></tr></thead><tbody><tr><td>1</td><td><code>fid</code></td><td><code>-1</code>（未选学校，由账号反查）</td></tr><tr><td>2</td><td><code>uname</code></td><td>手机号密文</td></tr><tr><td>3</td><td><code>password</code></td><td>密码密文（只加密一次）</td></tr><tr><td>4</td><td><code>refer</code></td><td><code>https://i.chaoxing.com</code>（发送时编码为 <code>https%3A%2F%2Fi.chaoxing.com</code>）</td></tr><tr><td>5</td><td><code>t</code></td><td><code>true</code></td></tr><tr><td>6</td><td><code>forbidotherlogin</code></td><td><code>0</code></td></tr><tr><td>7</td><td><code>_blank</code></td><td>空串</td></tr><tr><td>8</td><td><code>doubleFactorLogin</code></td><td><code>0</code></td></tr><tr><td>9</td><td><code>independentId</code></td><td><code>0</code></td></tr><tr><td>10</td><td><code>independentNameId</code></td><td><code>0</code></td></tr></tbody></table></div>
+<p>成功回包 <code>{&quot;status&quot;: true, &quot;msg2&quot;: &quot;...&quot;, &quot;url&quot;: &quot;...&quot;}</code>，随后从 <code>Set-Cookie</code> 取 3.3 那一组。</p>
+<p>备选路径（<strong>均未验证</strong>，仅旧资料出现）：<code>POST https://passport2-api.chaoxing.com/v11/loginregister</code>（<code>uname</code>/<code>password</code>/<code>fid</code>/<code>t</code>/<code>refer</code>）、<code>POST https://passport2-api.chaoxing.com/api/login</code>。H5 端另有 <code>loginH5({phone, code})</code> 验证码登录，走 <code>passport2</code>，未验证。</p>
+<h3>4.2 课程与章节</h3>
+<p><code>GET https://mooc1-api.chaoxing.com/mycourse/backclazzdata?fid={fid}&amp;uid={uid}</code> — 我的课程/班级，真 JSON。</p>
+<p>参数顺序 <code>fid</code> → <code>uid</code>。旧资料还见 <code>?view=json&amp;rss=1</code>（未验证，实测不需要）。</p>
+<pre><code>{&quot;result&quot;: 1, &quot;msg&quot;: &quot;获取成功&quot;,
+ &quot;channelList&quot;: [{&quot;cataName&quot;: &quot;课程&quot;, &quot;cpi&quot;: {cpi}, &quot;key&quot;: {courseId},
+   &quot;content&quot;: {&quot;name&quot;: &quot;{课程名}&quot;, &quot;id&quot;: {classId}, &quot;chatid&quot;: &quot;{chatid}&quot;,
+               &quot;studentcount&quot;: 120, &quot;roletype&quot;: 3, &quot;beginDate&quot;: &quot;...&quot;,
+               &quot;endDate&quot;: &quot;...&quot;, &quot;course&quot;: {...}, &quot;state&quot;: 1, &quot;bbsid&quot;: 0}}],
+ &quot;hasMore&quot;: false, &quot;createcourse&quot;: 0, &quot;teacherEndCourse&quot;: 0}</code></pre>
+<div class="md-table"><table><thead><tr><th>用途</th><th>路径</th></tr></thead><tbody><tr><td>班级 id（后续所有接口的 <code>classId</code>）</td><td><code>channelList[].content.id</code></td></tr><tr><td>课程 id（<code>courseId</code> 等）</td><td><code>channelList[].key</code> / <code>channelList[].cpi</code>，以及 <code>content.course</code></td></tr><tr><td>班群会话 id</td><td><code>channelList[].content.chatid</code></td></tr><tr><td>课程名 / 角色 / 人数</td><td><code>content.name</code> / <code>content.roletype</code> / <code>content.studentcount</code></td></tr></tbody></table></div>
+<p><code>roletype</code> 对照：<code>3</code> = 教师（实测，有 <code>studentcount</code>、能发签到）；<code>1</code> / <code>2</code> = 学生 / 助教（<strong>未验证</strong>，推测）。</p>
+<p><strong>章节接口：未验证。</strong> 两份实测稿都没打到章节，dex 里只剩 <code>/ppt/taskAPI/*</code>、<code>/ppt/activeAPI/*</code> 两组活动类路径。H5 端惯用 <code>GET /mycourse/studentstudy?courseId={courseId}&amp;clazzid={classId}&amp;chapterId={chapterId}</code> 取章节/任务点，<strong>本次未打，参数顺序未核对</strong>。</p>
+<h3>4.3 活动与签到</h3>
+<p><code>GET https://mobilelearn.chaoxing.com/ppt/activeAPI/courseactivelist</code> — 课程活动列表，学生端教师端共用。</p>
+<p>参数顺序：<code>fid</code> → <code>uid</code> → <code>courseId</code> → <code>classId</code> → <code>page</code> → <code>pageSize</code>。</p>
+<pre><code>GET /ppt/activeAPI/courseactivelist?fid={fid}&amp;uid={uid}&amp;courseId={courseId}&amp;classId={classId}&amp;page=1&amp;pageSize=10
+Cookie: ***</code></pre>
+<p>回包（实测；当时没上课所以 <code>data</code> 为空，<code>status:1</code> 说明参数对了）：</p>
+<pre><code>{&quot;status&quot;: 1, &quot;message&quot;: &quot;success&quot;, &quot;data&quot;: [], &quot;totalCount&quot;: 0,
+ &quot;underWayCount&quot;: 0, &quot;finishCount&quot;: 0, &quot;page&quot;: 1}</code></pre>
+<p><code>data[]</code> 每项一个活动，<code>underWayCount</code> 即&quot;进行中的签到数&quot;。<code>data</code> 内字段结构<strong>未验证</strong>（拿到的是空数组）。</p>
+<p>活动/签到路径一张表（除注明外全部<strong>未验证</strong>）：</p>
+<div class="md-table"><table><thead><tr><th>路径</th><th>作用</th><th>证据</th></tr></thead><tbody><tr><td><code>GET /newsign/gotasksign?circleId={circleId}&amp;uid={uid}&amp;tid={tid}&amp;appType={appType}</code></td><td><strong>教师端&quot;发放签到&quot;页面</strong>，不是学生查待签</td><td>✅ HTTP 200 / 169,329 字节，页面含签到码、签到范围、防作弊设置</td></tr><tr><td><code>GET /newsign/studentSign?rcode={rcode}&amp;uid={uid}</code></td><td>签到提交（新版路径）</td><td>⚪ 回 <code>500 tengine</code>，与瞎编路径一致，不能证明存在</td></tr><tr><td><code>GET /v2/apis/sign/signIn?activeId={activeId}</code></td><td>签到提交（旧版路径）</td><td>⚪ 回登录页 HTML / <code>500</code>，&quot;已废弃&quot;没有证据</td></tr><tr><td><code>GET /v2/apis/active/activePanel?newVersion=1</code></td><td>活动面板</td><td>⚪ 回 500 兜底页</td></tr><tr><td><code>GET /v2/apis/active/activePanelForClassSpace?DB_STRATEGY=RANDOM</code></td><td>班级空间活动面板</td><td>⚪ 回登录页（缺 cookie）</td></tr><tr><td><code>GET /v2/apis/active/student/activelist?fid={fid}&amp;courseId={courseId}&amp;classId={classId}&amp;_={ts}</code></td><td>学生侧活动列表（<code>activeList[]</code>）</td><td>⚪ 仅见旧资料，没打过</td></tr><tr><td><code>GET /ppt/activeAPI/courseactivecount</code></td><td>活动计数</td><td>⚪ dex 字符串</td></tr><tr><td><code>GET /ppt/taskAPI/getActiveDataV2?activeId={activeId}</code></td><td>活动详情</td><td>⚪ dex 字符串</td></tr><tr><td><code>GET /pptSign/gotasksign?courseId={courseId}&amp;classId={classId}&amp;puid={puid}&amp;source=1&amp;showSaveBtn=0&amp;hideBeginButton=1&amp;isTeachingCalendar=1</code></td><td>签到页（H5 渲染入口）</td><td>⚪ dex 字符串</td></tr><tr><td><code>GET /sign/produceSignView?</code></td><td>生成签到视图</td><td>⚪ dex 字符串</td></tr><tr><td><code>GET /widget/active/getActiveInfo</code></td><td>当前活动信息</td><td>⚪ dex 字符串</td></tr><tr><td><code>GET /phoneactivehistory/phonetimelist?chatId={chatid}&amp;from={ts}</code></td><td>活动历史</td><td>⚪ dex 字符串</td></tr></tbody></table></div>
+<p>签到参数对照（两套命名）：</p>
+<div class="md-table"><table><thead><tr><th>语义</th><th>新版（<code>studentSign</code>）</th><th>旧版（<code>signIn</code>）</th><th>说明</th></tr></thead><tbody><tr><td>活动标识</td><td><code>rcode</code></td><td><code>activeId</code></td><td>同一个签到活动；来源<strong>未验证</strong>（推测为活动列表/通知里的 id）</td></tr><tr><td>用户</td><td><code>uid</code></td><td><code>uid</code></td><td>同 <code>_uid</code></td></tr><tr><td>姓名</td><td><code>name</code></td><td><code>name</code></td><td>URL 编码</td></tr><tr><td>学校</td><td><code>fid</code></td><td><code>fid</code></td><td>同 cookie</td></tr><tr><td>应用类型</td><td><code>appType=15</code></td><td>同</td><td><code>15</code> 来自旧资料，未复验</td></tr><tr><td>定位</td><td><code>latitude</code> / <code>longitude</code> / <code>address</code></td><td>同</td><td>位置签到才带，三个一起改</td></tr><tr><td>签名</td><td><code>enc</code></td><td><code>enc</code></td><td>算法未验证</td></tr></tbody></table></div>
+<p>签到回包结构：<strong>未知</strong>。按老接口形状猜是 <code>{&quot;status&quot;:true,...}</code>，没有实测样本，解析别写死。</p>
+<h3>4.4 任务点、作业与考试</h3>
+<p>这一组<strong>全部未验证</strong>，只有 dex 字符串与页面文案两条线索：</p>
+<div class="md-table"><table><thead><tr><th>路径</th><th>推测作用</th><th>依据</th></tr></thead><tbody><tr><td><code>GET /ppt/taskAPI/getActiveDataV2?activeId={activeId}</code></td><td>活动 / 任务点详情</td><td>dex 字符串</td></tr><tr><td><code>GET /ppt/activeAPI/courseactivecount</code></td><td>活动计数（进行中 / 已完成）</td><td>dex 字符串</td></tr><tr><td><code>GET /pptSign/gotasksign?...</code></td><td>教师端签到 / 任务页</td><td>dex 字符串</td></tr><tr><td>作业 / 考试</td><td>—</td><td><strong>无任何证据</strong>：dex 未取到 <code>/work</code>、<code>/exam</code> 一类路径，教师号也没有学生作业列表入口</td></tr></tbody></table></div>
+<hr>
+<h2>五、错误码与风控</h2>
+<h3>5.1 回包形态</h3>
+<p>三套并存，别按一套写解析：</p>
+<div class="md-table"><table><thead><tr><th>形态</th><th>出现位置</th></tr></thead><tbody><tr><td><code>{&quot;status&quot;: true, &quot;msg2&quot;: &quot;...&quot;, &quot;url&quot;: &quot;...&quot;}</code></td><td><code>fanyalogin</code></td></tr><tr><td><code>{&quot;result&quot;: 1, &quot;msg&quot;: &quot;获取成功&quot;, ...}</code></td><td><code>backclazzdata</code></td></tr><tr><td><code>{&quot;status&quot;: 1, &quot;message&quot;: &quot;success&quot;, ...}</code></td><td><code>courseactivelist</code></td></tr></tbody></table></div>
+<p>成功判据：<code>status === true</code> / <code>status === 1</code> / <code>result === 1</code>，三者互不通用。</p>
+<h3>5.2 已知失败态</h3>
+<div class="md-table"><table><thead><tr><th>现象</th><th>含义</th></tr></thead><tbody><tr><td><code>500 tengine</code>（HTML）</td><td>统一兜底页。<strong>任何路径打空参数都是它</strong>，包括不存在的路径</td></tr><tr><td>回登录页 HTML</td><td>缺 cookie（<code>vc3</code>/<code>_uid</code>/<code>fid</code> 少一个），不是路径错</td></tr><tr><td><code>用户名或密码错误</code></td><td>加密组合错（见 3.2），不是账号问题</td></tr><tr><td><code>您所浏览的页面暂时不能访问</code></td><td><code>fanyalogin</code> 缺 UA / <code>Referer</code>，被反爬挡</td></tr><tr><td><code>status: 0</code> / <code>result: 0</code></td><td>参数不合法，<code>message</code>/<code>msg</code> 带原因；样本不足</td></tr></tbody></table></div>
+<h3>5.3 风控</h3>
+<ul><li>登录：反爬靠 UA + <code>Referer</code>，不带就回上面那句&quot;暂时不能访问&quot;；实测 10 次内没遇到验证码。</li><li>业务接口：短时间大量请求会要验证码 —— <strong>旧资料说法，本次未复现</strong>。</li><li>教师端 <code>gotasksign</code> 页面<strong>不登录也能渲染骨架</strong>，鉴权多半在提交那一步 → &quot;能渲染 ≠ 有权限&quot;；签到页自带防作弊项（人脸识别、验证码、拍照、定位范围 100/300/500/1000/2000 米），服务端会校验，只改 <code>latitude</code>/<code>longitude</code> 过不去。</li></ul>
+<hr>
+<h2>附录 A · 技术实现</h2>
+<h3>A.1 加密片段</h3>
+<pre><code>const c = require('crypto');
+const K = Buffer.from('u2oh6Vu^HWe4_AES', 'utf8'); // 16 字节
+function enc(s) {
+  const ci = c.createCipheriv('aes-128-cbc', K, K);  // key 与 iv 同一个
+  return Buffer.concat([ci.update(s, 'utf8'), ci.final()]).toString('base64');
+}
+// 密码：enc(明文) 一次；手机号：enc(明文) 一次</code></pre>
+<h3>A.2 登录复现</h3>
+<pre><code>curl -s 'https://passport2.chaoxing.com/fanyalogin' \
+  -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' \
+  -H 'X-Requested-With: XMLHttpRequest' \
+  -H 'Referer: https://passport2.chaoxing.com/login?fid=&amp;newversion=true&amp;refer=https%3A%2F%2Fi.chaoxing.com' \
+  -b 'JSESSIONID={session}; route={route}' \
+  --data 'fid=-1' --data-urlencode 'uname={手机号密文}' --data-urlencode 'password={密码密文}' \
+  --data-urlencode 'refer=https://i.chaoxing.com' \
+  --data 't=true&amp;forbidotherlogin=0&amp;_blank=&amp;doubleFactorLogin=0&amp;independentId=0&amp;independentNameId=0'</code></pre>
+<p><code>JSESSIONID</code>/<code>route</code> 先 <code>GET https://passport2.chaoxing.com/login?fid=&amp;newversion=true&amp;refer=https%3A%2F%2Fi.chaoxing.com</code>，从 <code>Set-Cookie</code> 取。</p>
+<h3>A.3 课程列表复现</h3>
+<pre><code>curl -s 'https://mooc1-api.chaoxing.com/mycourse/backclazzdata?fid={fid}&amp;uid={uid}' \
+  -b 'vc3={cookie}; _uid={uid}; fid={fid}'</code></pre>
+<h3>A.4 抓包与逆向路径</h3>
+<ul><li>APK 是<strong>单 dex 114.9 MB</strong>：<code>unzip</code> 取 <code>classes.dex</code>，<code>strings</code> 捞路径；签到相关字符串全在 <code>mobilelearn</code> 那一组。</li><li>登录加密在 H5 侧：读 <code>fanya/login.js</code>（min 化）里 <code>encryptByAES</code> 的 <code>key</code>/<code>iv</code>/<code>mode</code>，比逆向 dex 快。</li><li>判路径是否存在：<strong>先打一个确定不存在的路径</strong>（如 <code>/newsign/notExistAtAll_xyz</code>）当对照组。</li><li>页面型接口看字节数 + 标题就能定性：169,329 字节 + 标题「签到」→ 教师端发签到页。</li></ul>
+<h3>A.5 实现位置（项目内相对路径）</h3>
+<ul><li><code>app/src/main/java/com/haut/assistant/net/api/XxtApi.kt</code> —— 接口常量与 <code>hit(url)</code>（返回 <code>(正文, 失败原因)</code>，认得出&quot;回的是 HTML&quot;）；两条签到路径都失败时分别列原因，不合并成&quot;签到失败&quot;</li><li><code>app/src/main/java/com/haut/assistant/xxt/XxtCrypto.kt</code> —— <code>enc()</code>，实现了但没跑通</li></ul>
+<hr>
+<h2>附录 B · 经验与踩坑</h2>
+<h3>B.1 密码&quot;看起来加密两遍&quot;是最容易踩的坑</h3>
+<p><code>loginByPhoneAndPwd</code> 那次加密写进了局部变量，没写回 <code>#pwd</code>；提交函数又 <code>$(&quot;#pwd&quot;).val()</code> 重新取值，拿到明文再加密一次。按两遍实现，服务端解出来不是原密码，回&quot;用户名或密码错误&quot;——报错文案会把人往&quot;账号/密码错&quot;上带，四种组合全试一遍才定位到。</p>
+<h3>B.2 <code>500</code> 不等于路径存在</h3>
+<p>上一版把&quot;打空参数回 500&quot;当路径存在的证据；打了瞎编路径 <code>/newsign/notExistAtAll_xyz</code>，回一模一样的 <code>500 tengine</code>。推论：<code>studentSign</code>、<code>signIn</code>、<code>activePanel</code>、<code>user/info</code>、<code>newmobile/getCourses</code>、<code>space/courseList</code> 全部落进同一类噪音，一条都不能据此定性为&quot;存在&quot;或&quot;已废弃&quot;。</p>
+<h3>B.3 教师号验证不了学生端</h3>
+<p><code>/newsign/gotasksign</code> 回的是&quot;发放签到&quot;页（签到码、范围、防作弊设置），当时以为是&quot;学生查待签&quot;——实际因为这个号 <code>roletype: 3</code> 本来就能发签到。换学生号之前，学生视角的结论写不出来。</p>
+<h3>B.4 cookie 三件套缺一不可</h3>
+<p>只带 <code>JSESSIONID</code> + <code>route</code> 打业务接口，回登录页 HTML，看着像&quot;接口不存在&quot;。必须先完成 <code>fanyalogin</code> 并带上 <code>vc3</code> + <code>_uid</code> + <code>fid</code>。</p>
+<h3>B.5 建议的验证顺序</h3>
+<ol><li>登录页取 <code>JSESSIONID</code>/<code>route</code> → <code>fanyalogin</code> 取 cookie 三件套</li><li><code>backclazzdata</code> 取 <code>courseId</code>/<code>classId</code>（已验证，先确认链路通）</li><li><code>courseactivelist</code> 取 <code>data[]</code>（已验证，挑上课时段打才能拿到非空样本）</li><li>用 <code>data[].id</code> 打 <code>getActiveDataV2</code> 确认活动详情结构</li><li>学生号走一次真签到并抓包，一次回答四件事：首个请求打哪个路径、<code>rcode</code>/<code>activeId</code> 从哪来、提交字段与 <code>enc</code> 算法、有没有&quot;列出全部待签&quot;的独立接口</li></ol>
+<p>前 4 步靠静态挖 + 打空参数已经错了两次（一次是 500 的含义，一次是 <code>gotasksign</code> 的用途），第 5 步别再猜。</p>
+<hr>
+<h2>附录 C · 阴性结论与待验</h2>
+<h3>C.1 曾经以为 → 实测是</h3>
+<ul><li>签到接口「7.0.4 起由 <code>/v2/apis/sign/signIn</code> 改为 <code>/newsign/studentSign</code>」→ 两条都回 <code>500 tengine</code> 兜底页，<strong>新旧都没验出来</strong>，谁替代谁没有证据。</li><li><code>gotasksign</code> 是「学生查待签到任务」→ 实测是<strong>教师端发放签到页</strong>。</li><li>「空参数回 500 ⇒ 路径存在」→ 瞎编路径同样回 500，判据作废。</li><li>密码是 <strong>AES/ECB</strong> 加密 → 实测是 <strong>AES-128-CBC，IV 就是 key</strong>，PKCS7，base64。</li><li><code>backclazzdata</code> 需要 <code>?view=json&amp;rss=1</code> → 实测只带 <code>fid</code>/<code>uid</code> 就回真 JSON。</li></ul>
+<h3>C.2 还没解</h3>
+<ul><li>签到提交（<code>studentSign</code> / <code>signIn</code>）的真实路径、字段全集、回包结构。</li><li><code>enc</code> 的计算方式：<code>XxtCrypto.enc</code> 写了，没对上过一次。</li><li><code>rcode</code> / <code>activeId</code> 的来源：是不是上一步响应里带的，未验证。</li><li>学生端&quot;列出我所有待签活动&quot;的独立接口：存在与否未知，也可能只能从课程列表挨个进。</li><li>章节列表 / 任务点 / 作业 / 考试：一条都没验，dex 里也没取到可用路径。</li><li><code>appType=15</code>：来自旧资料，未复测。</li><li>验证码风控的触发阈值：只有旧资料的说法。</li></ul></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-1.html">← 上一篇</a>
     <a href="doc-haut-protocol-3.html">下一篇 →</a>

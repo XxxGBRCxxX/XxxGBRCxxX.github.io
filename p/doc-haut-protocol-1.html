@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>协议文档 · 总入口 · 全平台协议文档库</title>
-<meta name="description" content="协议文档 · 总入口">
-<meta property="og:title" content="协议文档 · 总入口 · 全平台协议文档库">
-<meta property="og:description" content="协议文档 · 总入口">
+<title>01 狐友协议（三套签名 · 读接口 · 发帖评论 · 曝光埋点） · 全平台协议文档库</title>
+<meta name="description" content="01 狐友协议（三套签名 · 读接口 · 发帖评论 · 曝光埋点）">
+<meta property="og:title" content="01 狐友协议（三套签名 · 读接口 · 发帖评论 · 曝光埋点） · 全平台协议文档库">
+<meta property="og:description" content="01 狐友协议（三套签名 · 读接口 · 发帖评论 · 曝光埋点）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -26,7 +26,7 @@ try{
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
-    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
@@ -42,53 +42,183 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">2 / 39</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/README.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/README.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">2 / 9</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E7%8B%90%E5%8F%8B.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E7%8B%90%E5%8F%8B.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
-  <article class="md-body"><h1>协议文档 · 总入口</h1>
-<blockquote>2026-12-08 合并整理。原先散在三个地方（根 <code>协议文档\</code>、<code>交付产物\99-协议文档\</code>、各项目 <code>docs\</code>），</blockquote>
-<blockquote>现在正文统一在这里；旧 zip 已归档删除，需要历史版本从 git / 归档记录里找。</blockquote>
-<blockquote></blockquote>
-<blockquote>四套子文档：本目录散稿（01–10）、<code>全平台\</code>（2026-11-08，8 平台 + 错误码 + 附录）、</blockquote>
-<blockquote><code>插件协议\</code>（QQ 机器人插件侧 5 平台 + 通用约定）、<code>狐友-v2\</code>（狐友 9 篇 + 工具 + 数据 + 表情包）。</blockquote>
-<hr>
-<h2>一、按平台查</h2>
-<div class="md-table"><table><thead><tr><th>平台</th><th>包名 / 域名</th><th>覆盖项目</th><th>验证程度</th><th>读哪份</th></tr></thead><tbody><tr><td>狐友（搜狐）</td><td><code>com.sohu.sohuhy</code> / <code>api.passport.sohu.com</code>、<code>opapi-ol</code></td><td>06 运营、t01 机器人（刷浏览）</td><td>✅ 登录与埋点真账号验过；写接口差同源会话</td><td><code>狐友-v2\</code>（最新）+ 根 <code>09</code>、<code>10</code></td></tr><tr><td>闪动校园</td><td><code>com.huachenjie.shandong_school_pro</code> / 8.7.9</td><td>09 网页跑、04 安卓跑</td><td>✅ 签名双向验证 + 真账号登录成功；卡学期未开始</td><td>根 <code>03</code>、<code>06</code> + <code>全平台\05</code></td></tr><tr><td>学习通（超星）</td><td><code>com.chaoxing.mobile</code> / 7.0.4</td><td>04 签到、t01、<code>tools\04-xuetangx</code>、<code>tools\06-cx-listening-helper</code></td><td>🟡 登录与签到路径确认；字段未验全</td><td>根 <code>02</code>、<code>07</code>、<code>08</code> + <code>全平台\04</code></td></tr><tr><td>完美校园（水电）</td><td>17wanxiao / 河南工大 <code>customerCode=43</code></td><td>t01 机器人、04</td><td>✅ 接口简单、长期在用</td><td>根 <code>04</code> + <code>全平台\03</code> + <code>插件协议\03</code></td></tr><tr><td>河工大教务（强智 / CAS）</td><td><code>jwglxt</code>、<code>cas</code></td><td>04、t01、<code>tools\02-haut-protocol</code></td><td>✅ 长期在用</td><td><code>全平台\02</code> + <code>插件协议\04</code></td></tr><tr><td>河工大 AI（Dify）</td><td><code>chat.haut.edu.cn</code></td><td>04 AI 问答、t01</td><td>🟡 OpenAI 兼容，代码在用</td><td><code>全平台\06</code></td></tr><tr><td>胖乖生活</td><td><code>com.qiekj.user</code> 1.143.1</td><td>t01 机器人</td><td>⚠ 两份口径冲突，见下</td><td><code>插件协议\01</code> + 根 <code>01</code></td></tr><tr><td>校园资讯（天气/新闻）</td><td>open-meteo、官网公开页</td><td>t01</td><td>✅ 公开数据</td><td><code>插件协议\05</code></td></tr><tr><td>QQ 机器人面板</td><td>huyou-node:8899 + AstrBot v4.29.1</td><td>06 面板、t01</td><td>🟡 接口实测、部分待上线验证</td><td><code>全平台\07</code> + <code>交付产物\tools\01-qqbot插件\说明\</code></td></tr><tr><td>腾讯位置服务</td><td><code>apis.map.qq.com</code></td><td>01 明途（导航/底图/POI）</td><td>✅ 签名算法实证；配额受限</td><td>01 项目 <code>docs\agents-log.md</code> 1.82.0 段</td></tr><tr><td>B 站（WBI）</td><td><code>api.bilibili.com</code></td><td>t01 点歌/推送</td><td>🟡 代码在用</td><td><code>全平台\08</code></td></tr></tbody></table></div>
-<h2>二、四套文档怎么用</h2>
-<div class="md-table"><table><thead><tr><th>子目录</th><th>是什么</th><th>什么时候看</th></tr></thead><tbody><tr><td>（根）<code>01</code>–<code>10</code></td><td>早期按平台写的散稿，含大量<strong>实测细节与阴性结论</strong>（如闪动签名、学习通改版、狐友刷浏览）</td><td>查证具体参数、历史结论</td></tr><tr><td><code>全平台\</code></td><td>2026-11-08 的整合版：8 平台 + 错误码 + 抓包附录，结构统一、带验证标记</td><td><strong>先看这份</strong>，找接口全貌</td></tr><tr><td><code>插件协议\</code></td><td>面向 AstrBot 插件的接口约定（含通用约定：鉴权、分页、超时、重试）</td><td>写 / 改机器人插件时</td></tr><tr><td><code>狐友-v2\</code></td><td>狐友单平台深挖：域名矩阵、三套签名、登录链路、接口清单、写接口契约、监控运营、刷浏览、踩坑、未解项</td><td>做狐友相关任何事</td></tr></tbody></table></div>
-<p><strong>优先级</strong>：最新实测 &gt; <code>全平台\</code>（整合版）&gt; <code>插件协议\</code> &gt; 早期散稿。冲突时以后者为准并在文末记一条&quot;已修正&quot;。</p>
-<h3>已知口径冲突（读之前先知道）</h3>
-<ol><li><strong>胖乖生活</strong>：<code>插件协议\01-胖乖生活.md</code> 写「✅ 全部接口对着实机抓包核过」，而根 <code>01-胖乖生活协议.md</code> 写「登录抓到、设备列表接口 URL 未确认」。以根文档的<strong>具体结论</strong>为准（设备列表接口未确认），插件协议那份的&quot;全部核过&quot;偏乐观。</li><li><strong>完美校园</strong>：<code>插件协议\03</code> 写「⚠ 骨架、路径未验」，根 <code>04</code> 写「接口简单、已验证」。以根 <code>04</code> 与 <code>全平台\03</code> 为准（长期在用 = 已验证）。</li><li><strong>学习通签到</strong>：7.0.4 起签到接口由 <code>/v2/apis/sign/signIn</code> 改为 <code>/newsign/studentSign</code>（见根 <code>07</code>）。</li></ol>
-<h2>三、通用约定（跨平台）</h2>
-<ul><li><strong>失败四态</strong>：成功 / 需登录 / 被拒绝（签名·参数·配额·风控）/ 网络失败。文案必须区分，&quot;连不上&quot;和&quot;对面不认你&quot;对用户是两件事。</li><li><strong>签名</strong>：多数平台签名参与的是<strong>未编码原文值</strong>；编码只用于发请求。验签名要用汉字或空格参数做差分。</li><li><strong>回包形态</strong>：先确认真实形态再解析（压缩数组 vs 字符串、单位是分还是元、<code>-1</code> 表示无值）。说不清就说&quot;不知道&quot;，不拿 0 充数。</li><li><strong>配额</strong>：按 key 共享、不按接口分；用完如实说&quot;今天用完了，明天恢复&quot;，可用旧缓存但标 <code>stale</code>。</li><li><strong>占位</strong>：示例里账号密码一律 <code>&lt;学号&gt;</code> / <code>&lt;密码&gt;</code>，文档不含真实凭证。</li><li><strong>验证标记</strong>：✅ 已实测 / 🟡 代码在用未复测 / ⚪ 待抓包。⚪ 的条目照抄有风险。</li></ul>
-<h2>四、目录清单</h2>
-<pre><code>docs\协议文档\
-  README.md                        ← 本文件
-  01-胖乖生活协议.md
-  02-学习通协议.md
-  03-闪动校园协议.md
-  04-完美校园协议.md
-  05-河南工业大学教务图书馆AI协议.md
-  06-闪动提交可行性实测.md
-  07-学习通签到接口实测纠正.md
-  08-学习通登录与接口实测.md
-  09-狐友协议与刷浏览.md
-  10-狐友协议-登录与写接口（v2）.md
-  全平台\
-    01-狐友.md  02-教务系统-强智.md  03-完美校园.md  04-学习通.md
-    05-闪动校园.md  06-河工大AI-Dify.md  07-QQ机器人面板接口.md
-    08-错误码与风控.md  附录-抓包与复现.md  README.md
-  插件协议\
-    01-胖乖生活.md  02-闪动校园.md  03-完美校园.md  04-教务系统.md
-    05-校园资讯.md  06-通用约定.md  README.md
-  狐友-v2\
-    01-总览与域名矩阵.md  02-三套签名体系.md  03-登录链路与护照逆向.md
-    04-接口清单.md  05-写接口契约与实测.md  06-内容监控与运营手册.md
-    07-刷浏览与历史实测.md  08-踩坑与阴性结论.md  09-未解项与待验.md
-    README.md  工具\  数据\  表情包\</code></pre>
-<h2>五、维护规则</h2>
-<ol><li>新增平台 → 在 <code>全平台\</code> 加一篇，并在上表加一行（含验证程度）。</li><li>某条从 ⚪ 变 ✅ / 从 ✅ 变失效 → 改那一篇的标记，并在文末加&quot;YYYY-MM-DD 复测&quot;一行。</li><li>发现两份文档结论相反 → 修旧的那份，并在&quot;已知口径冲突&quot;里记一条。</li><li>接口变更导致代码要改 → 同步改项目里对应实现（如 <code>tools\02-haut-protocol</code>、06 的 <code>core\</code>），别只改文档。</li><li>别把真实 token / 密码 / cookie 写进文档。</li></ol></article>
+  <article class="md-body"><h1>狐友 协议（最新版）</h1>
+<blockquote>客户端：<code>com.sohu.sohuhy</code> 6.23.1（versionCode 1556，targetSdk 36，仅 arm64-v8a，无壳，R8 全量混淆 + 资源名混淆）</blockquote>
+<blockquote>抓包 / 验证时间：2026-10-23 ~ 2026-10-25 ｜ 状态：<strong>部分验证</strong> —— 读接口（330009）与护照登录（110502）已通，写接口只差一个「同源会话」</blockquote>
+<h2>一、平台概览</h2>
+<div class="md-table"><table><thead><tr><th>能力</th><th>走哪套签名</th><th>状态</th></tr></thead><tbody><tr><td>读帖子 / 评论 / 圈子 / 用户资料</td><td>cs-ol + 后台签名（appid <code>330009</code>）</td><td>匿名可用，无需登录</td></tr><tr><td>请求验证码 / 验证码登录</td><td>passport <code>/sapi/*</code> + 护照签名（appid <code>110502</code>）</td><td>签名已破，接口已通</td></tr><tr><td>发帖 / 转发 / 关注</td><td>cs-ol 写接口（<code>token</code> 作<strong>参数</strong>）</td><td>参数已确认，差一个真 <code>token</code></td></tr><tr><td>评论 / 图片评论 / 表情评论 / 点赞</td><td>cs-ol 写接口（要 <code>S-PID</code> 头）</td><td>参数已确认，差同源会话</td></tr><tr><td>私信读取</td><td><code>/user/msg/list/v21</code></td><td>路径与参数已知</td></tr><tr><td>私信发送</td><td><code>csmsg-ol</code> 下未定位</td><td>路径未找到</td></tr><tr><td>刷浏览量</td><td>匿名埋点 <code>opapi-ol/…/h5Report</code></td><td>1 条 = +1 曝光</td></tr></tbody></table></div>
+<pre><code>狐友 App (com.sohu.sohuhy)  原生客户端（Kotlin/Java + 3 套签名：CTA native / 后台 JS / 护照 SDK）
+  ├─ Web 主站   hy.sns.sohu.com                  Nuxt 3 SSR，未登录可读首页与 feed
+  ├─ 分享页     h5-ol.sns.sohu.com/hy-super-h5   Vue SPA
+  └─ 圈子后台   h5-ol.sns.sohu.com/hy-open-admin React SPA（圈主用）</code></pre>
+<p>包体 61 MB，5 个 dex 合计 39 MB，25 个 .so；仅 v2 签名（<code>CN=sohu</code>）；<code>allowBackup=false</code>；<code>networkSecurityConfig</code> 为</p>
+<p><code>cleartextTrafficPermitted=true</code>、<strong>无 pin-set</strong>、信任锚只有 <code>system</code>。Web 主站的基址在 <code>window.__NUXT__.config</code> 里明文写着</p>
+<p>（<code>csApiBaseUrl</code> / <code>opApiBaseUrl</code> / <code>dmApiBaseUrl</code> + <code>apiEnv=prod</code>）。</p>
+<h2>二、域名与基础约定</h2>
+<div class="md-table"><table><thead><tr><th>域名</th><th>用途</th><th>鉴权</th><th>实测</th></tr></thead><tbody><tr><td><code>cs-ol.sns.sohu.com</code></td><td>内容服务网关（绝大多数业务接口）</td><td>签名 330009 / 330000</td><td>200，裸调 401</td></tr><tr><td><code>opapi-ol.sns.sohu.com</code></td><td>开放 API（H5 埋点在此）</td><td>同上；埋点免签</td><td>200</td></tr><tr><td><code>dm-ol.sns.sohu.com</code></td><td>数据 / 埋点</td><td>同上</td><td>200</td></tr><tr><td><code>op-ol.sns.sohu.com</code></td><td>备用（Web 配置里的 <code>opApiBaseUrl</code>）</td><td>—</td><td>502</td></tr><tr><td><code>csmsg-ol.sns.sohu.com</code></td><td>消息服务（私信 / 通知）</td><td>同上</td><td>200，路径未定位</td></tr><tr><td><code>h5-ol.sns.sohu.com</code></td><td>分享页 + 圈子后台</td><td>web session</td><td>200</td></tr><tr><td><code>hy.sns.sohu.com</code></td><td>Web 主站</td><td>无</td><td>200</td></tr><tr><td><code>api.passport.sohu.com</code></td><td>护照（登录）</td><td>护照签名 110502</td><td>200</td></tr><tr><td><code>pol</code> / <code>tstm</code> / <code>v4</code>.passport.sohu.com</td><td>护照轮询与老版接口</td><td>challenge / pagetoken / cookie</td><td>200，未打穿</td></tr></tbody></table></div>
+<p>三套 appid（<strong>混用必挂</strong>）：</p>
+<div class="md-table"><table><thead><tr><th>场景</th><th>appid</th><th>版本串</th><th>盐 / 密钥</th><th>结果</th></tr></thead><tbody><tr><td>内容网关（H5 / 后台）</td><td><code>330009</code></td><td><code>6.24.0</code></td><td><code>iRdd30902004306B</code>（bundle 明文）</td><td>读接口全通</td></tr><tr><td>内容网关（App 本体）</td><td><code>330000</code></td><td><code>6.23.1</code></td><td><code>1m0960g2530s03t3</code>（.so 内 XOR 解出）</td><td>签名可过，写接口差 token</td></tr><tr><td>护照（登录）</td><td><code>110502</code></td><td><code>6.23.1</code></td><td><code>7Mf69HSh2mgUI3GEXxfkH1CnWLMwIdYGBQtARrlHWMKhx07KrM</code></td><td>登录链路通</td></tr><tr><td>Web 头 <code>P-APPID</code></td><td><code>110510</code></td><td>—</td><td>—</td><td>只作请求头，不参与签名</td></tr></tbody></table></div>
+<p>基础约定：</p>
+<ul><li><strong>参数一律放 query</strong>，POST 的 body 留空 —— body 不参与签名，放 body 会拿到 <code>400001</code> 或 HTTP 401；想摸契约用 GET。</li><li>每次请求带 <code>appid</code>、<code>app_key_vs</code>、<code>flyer=&lt;毫秒时间戳&gt;</code>；App 那套还要 <code>log_user_id</code>。<code>udid</code> <strong>进程内固定</strong>，每次换会被当成「串设备」。</li><li><code>gid</code> 三处同值：<code>S-CID</code>、<code>gid</code>、<code>PP-GID</code>，形如 <code>x011050210101…</code>。探测阶段请求间隔 <strong>≥ 2 秒</strong>，否则 <code>411000 访问过于频繁</code>。</li></ul>
+<p>App 侧请求头全集（<code>Lxu$a.a()</code> 的 const-string）：</p>
+<pre><code>S-AVS=6.23.1  S-VS  S-OS  S-VD  S-DV  S-NW  S-TO  S-HW  S-SD  S-PUSH
+real_ip | rip  UDID  S-PID  S-PPID  S-CID  gid  token  P-APPID  appid=330000  User-Agent</code></pre>
+<p>Web 端（<code>Ko()</code>）只 7 个：<code>S-PID</code>(cookie.hyuid)、<code>S-PPID</code>(cookie.pchypp)、<code>S-VS</code>、<code>S-CID</code>、<code>gid</code>、<code>token</code>(cookie.pchytk)、<code>P-APPID=110510</code>。</p>
+<h2>三、鉴权与签名</h2>
+<p>三套签名都是「按 key 排序的 <code>k=v</code> 拼接串 + 盐」，差别只在<strong>分隔符、参与字段、盐</strong>。</p>
+<p><strong>A. 内容网关 · 后台签名（330009，匿名读接口用）</strong></p>
+<pre><code>参与签名 = 业务参数 + flyer=&lt;毫秒&gt; + appid=330009 + app_key_vs=6.24.0
+           （有 s-nonce 时再并入 s-nonce=&lt;v&gt; 与 S-VS=&lt;v&gt; 两项）
+pairs    = 每个非空参数一项 &quot;k=v&quot;，按整串字典序升序（Ordinal，区分大小写）
+sig      = md5(&quot;&quot;.join(pairs) + &quot;iRdd30902004306B&quot;)     ← 无分隔符，盐追加末尾
+头       = S-VS: 6.24.0 / P-APPID: 110510 / S-CID: &lt;gid&gt; / gid: &lt;gid&gt;</code></pre>
+<p>验签标志：<code>GET /v1/zzz</code>（不存在的路径）回 <code>200002 Request api not found.</code> 即签名过关。</p>
+<p><strong>B. 内容网关 · App 签名（330000）</strong></p>
+<pre><code>参与签名 = 业务参数 + appid=330000 + app_key_vs=6.23.1 + flyer=&lt;毫秒&gt; + log_user_id
+           + S-PID + S-PPID + S-CID          ← 身份三件套必须并入签名
+pairs / 排序 同 A
+sig      = md5(&quot;&quot;.join(pairs) + &quot;1m0960g2530s03t3&quot;)
+落盘顺序 = map.put(&quot;sig&quot;) 之后再 remove S-PID / S-PPID / S-CID，改放请求头（签名用参数、传输用头）</code></pre>
+<p>身份映射（<strong>与 330009 那套相反</strong>，实测）：</p>
+<div class="md-table"><table><thead><tr><th>头</th><th>330000（App）</th><th>330009（Web / 后台）</th></tr></thead><tbody><tr><td><code>S-PID</code></td><td><strong>userId</strong> → <code>{uid}</code></td><td><strong>passportId</strong> → <code>{uid}</code></td></tr><tr><td><code>S-PPID</code></td><td><strong>passportId</strong> → <code>{uid}</code></td><td>护照 cookie 里的 pid</td></tr><tr><td><code>S-CID</code> / <code>gid</code></td><td><code>{gid}</code></td><td><code>{gid}</code></td></tr><tr><td><code>token</code></td><td>护照 JWT <code>{token}</code></td><td>同</td></tr></tbody></table></div>
+<p>实测：并入三件套后 <code>GET /v7/feeds/show?feed_id=…</code> 回 <code>100000</code> 真实数据；<strong>少并入任一项 → <code>400001</code>；userId / passportId 写反 → <code>300009</code></strong>。</p>
+<p><strong>C. 护照签名（110502，登录用）</strong></p>
+<pre><code>params = {appid:110502, vs:6.23.1, timestamp:&lt;毫秒&gt;, nonce:&lt;32 位&gt;} + 业务参数
+joined = &quot;&amp;&quot;.join(&quot;k=v&quot; for k in sorted(params))   ← 分隔符是 &amp;，与前两套不同
+sig    = md5(joined + &quot;7Mf69HSh2mgUI3GEXxfkH1CnWLMwIdYGBQtARrlHWMKhx07KrM&quot;)
+头     = PP-APPID PP-VS PP-HW(宽x高) PP-SDK(2.1.38) PP-OS(Android 12) PP-DV(机型)
+         PP-UA PP-GID PP-BUNDLEID(com.sohu.sohuhy) PP-JV(6.23.1)</code></pre>
+<p><code>nonce</code> 必须 32 位。服务端校验顺序即排错顺序：</p>
+<p>`appid is empty → request header error → header PP-APPID not equal to parameter appid → timestamp is empty → vs is empty →</p>
+<p>header PP-VS not equal to parameter vs → nonce is empty → nonce must be 32B → sig is empty → sig not right`。</p>
+<p>缺 <code>PP-HW</code> / <code>PP-SDK</code> 报 <code>40005 request header error</code>。</p>
+<p><strong>D. 密钥速查</strong>（均为客户端内置常量：bundle 明文或 .so 内 XOR 解得，不是账号凭证）</p>
+<div class="md-table"><table><thead><tr><th>名称</th><th>值</th><th>用途</th></tr></thead><tbody><tr><td>后台盐</td><td><code>iRdd30902004306B</code></td><td>cs-ol 读接口</td></tr><tr><td>App 盐</td><td><code>1m0960g2530s03t3</code></td><td>cs-ol 写接口（330000）</td></tr><tr><td>护照 appKey</td><td><code>7Mf69HSh2mgUI3GEXxfkH1CnWLMwIdYGBQtARrlHWMKhx07KrM</code></td><td>passport 登录（50 字符）</td></tr><tr><td>native XOR 密钥</td><td><code>a5cc407db200df5a8b06542c3da91787</code></td><td>.so 内解密用，<strong>不是网关盐</strong></td></tr></tbody></table></div>
+<h2>四、接口清单</h2>
+<p>网关路径三种写法：无前缀（<code>/v7/feeds/show</code>）、<code>/330000/vN/…</code>（App 专属，带 appid 段）、<code>/330009/vN/…</code>；两者<strong>不等价</strong>，要分别试。</p>
+<h3>4.1 读接口（匿名可用）</h3>
+<div class="md-table"><table><thead><tr><th>接口</th><th>方法</th><th>参数</th><th>状态 / 要点</th></tr></thead><tbody><tr><td><code>/v7/feeds/show</code></td><td>GET</td><td><code>feed_id</code></td><td><code>100000</code>，含 <code>exposureCount / commentCount / repostCount / circle</code></td></tr><tr><td><code>/v8/comment/list</code></td><td>GET</td><td><code>feed_id, score, count, stpl</code></td><td><code>100000</code>，含 <code>commentId/userId/userName/content/tid/replyCount</code></td></tr><tr><td><code>/v8/circle/feed/list</code></td><td>GET</td><td><code>circle_id, count, list_type, tpl=1, stpl=1, score</code></td><td><code>100000</code>，主监控入口</td></tr><tr><td><code>/circle/show/v20</code></td><td>GET</td><td><code>circle_id</code></td><td><code>100000</code>，圈子简介、板块、圈主、<code>joinLimitType</code></td></tr><tr><td><code>/330000/v8/userapi/industry/list</code></td><td>GET</td><td>—</td><td><code>100000</code>，行业列表（填资料用）</td></tr><tr><td><code>/comment/fast/list/v20</code></td><td>GET</td><td><code>feed_id, score, count</code></td><td><code>100000</code>，匿名回空表（快捷表情列表要登录态）</td></tr><tr><td>其他流</td><td>GET</td><td>—</td><td><code>/rcmd/popular/feeds/v20</code>(score,count)、<code>/v8/tag/feeds</code>(score,tpl,count,tag_id,stpl,order)、<code>/circle/feed/ranklist/v20</code>(circle_id)、<code>/v6/users/show_reduced</code>(user_id,log_user_id)</td></tr></tbody></table></div>
+<p><code>list_type</code> 口径（踩过一次坑，<code>0</code> 直接回 <code>300009 1&lt;list_type&lt;4</code>）：</p>
+<div class="md-table"><table><thead><tr><th>list_type</th><th>是什么</th><th>实测</th></tr></thead><tbody><tr><td><code>2</code></td><td><strong>圈子最新</strong></td><td>真帖，<code>score</code> 是毫秒时间戳（13 位）→ 监控用这个</td></tr><tr><td><code>3</code></td><td>树洞 / 板块流</td><td>全是老帖，<code>boardId</code> 有值</td></tr><tr><td><code>1</code></td><td>只有 1 条置顶 + 一堆 <code>tpl=10</code> 导流卡片</td><td>不能用</td></tr></tbody></table></div>
+<p><code>tpl=10</code> 的条目只有 <code>{&quot;tpl&quot;:10,&quot;upgrade&quot;:…}</code>、<strong>没有 <code>sourceFeed</code></strong>，遍历时要跳过。</p>
+<p>首屏 <code>score</code> 传 <code>0</code>（传别的值会回 <code>300009</code>）；分页拿上一条的 <code>score</code> 当游标，圈子流往回能翻约 28 页。</p>
+<p>回包字段坑：发布时间在 <code>feed.score</code>（<strong>毫秒</strong>），<code>feed.at</code> 是空数组；图片在 <code>picFeed.pics[]</code>，取 <code>bp</code>（大图）或 <code>tp</code>（缩略）；</p>
+<p>头像在 <code>avatar / avatarHd</code>，别当帖子图；同一条帖子会在不同页重复，按 <code>feedId</code> 去重。</p>
+<h3>4.2 登录（护照）</h3>
+<div class="md-table"><table><thead><tr><th>接口</th><th>方法</th><th>参数</th><th>状态</th></tr></thead><tbody><tr><td><code>/sapi/mobile/sendcode</code></td><td>POST</td><td><code>mobile</code></td><td>签名与头全过；无效号码回 <code>{&quot;status&quot;:500,&quot;message&quot;:&quot;发送失败&quot;}</code></td></tr><tr><td><code>/sapi/login/mcode</code></td><td>POST</td><td><code>mobile, smcode</code></td><td>错验证码回 <code>{&quot;status&quot;:40104,&quot;message&quot;:&quot;js code error&quot;}</code>（契约对上）</td></tr><tr><td><code>/sapi/login/pwd</code></td><td>POST</td><td><code>account, password</code></td><td>未验</td></tr><tr><td><code>/v8/login/qrcode/create</code></td><td>GET</td><td>—</td><td>匿名可用，回 <code>serialno</code> + base64 二维码图；取会话的轮询地址未找到</td></tr><tr><td><code>/passportapi/polling/apptkbyhy</code></td><td>GET</td><td><code>qrId</code></td><td><code>{&quot;code&quot;:400,&quot;msg&quot;:&quot;req param error&quot;}</code>，参数名未知</td></tr></tbody></table></div>
+<p>App 登录页只有「手机号 + 获取验证码」，没有密码框、没有三方登录 ⇒ 界面上只能短信码，但协议层短信登录已打通，不必碰界面。</p>
+<p>登录成功后要留的字段：<code>token</code>(JWT)、<code>userId</code>、<code>passportId</code>、<code>cid</code>、<code>gid</code>、<code>udid</code>；JWT payload 形如</p>
+<p><code>{&quot;exp&quot;:…,&quot;iat&quot;:…,&quot;pp&quot;:&quot;&lt;passportId&gt;@sohu.com&quot;,&quot;tk&quot;:&quot;…&quot;,&quot;v&quot;:0}</code>。</p>
+<h3>4.3 发帖 / 转发 / 关注</h3>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th><th>参数</th><th>备注</th></tr></thead><tbody><tr><td>发文字帖</td><td><code>/v7/feeds/text</code></td><td><code>user_id, token, content, circle_id</code>（<code>board_id</code> 可选）</td><td><strong>只校验 token 参数</strong>，不做 appid 比对</td></tr><tr><td>发图文 / 动态</td><td><code>/330000/v7/feeds/dynamic</code></td><td><code>content, dynamic_pic</code></td><td>需 App 签名</td></tr><tr><td>视频帖</td><td><code>/330000/v7/feeds/video/create</code></td><td>未验</td><td></td></tr><tr><td>图床上传</td><td><code>/330000/v5/upload/uploadFromFeed</code></td><td>multipart，见下</td><td></td></tr><tr><td>转发</td><td><code>/v6/feeds/repost</code></td><td><code>user_id, repost_feed_id, type, token</code></td><td>同「只校验 token」</td></tr><tr><td>关注 / 回关</td><td><code>/v6/user_relations/create</code></td><td><code>follower_user_id, follow_user_id, token</code></td><td>同上；批量 <code>/create/batch</code> 未验</td></tr><tr><td>取关</td><td><code>/v7/user/relation/delete</code></td><td><code>user_id, token</code></td><td></td></tr><tr><td>删帖 / 删评</td><td><code>/330000/v6/feeds/delete</code>、<code>/330000/v6/feeds/comment/remove</code></td><td>未验</td><td></td></tr></tbody></table></div>
+<p>上传契约（最容易踩）：</p>
+<pre><code>POST /330000/v5/upload/uploadFromFeed
+Content-Type: multipart/form-data
+  file=@&lt;图片&gt;
+  file_metas={&quot;width&quot;:W,&quot;height&quot;:H,&quot;size&quot;:N}      ← 必须带，否则回 100000 但 data 为空
+  dynamic_pic=[{&quot;p&quot;:&quot;&lt;文件名&gt;&quot;,&quot;w&quot;:W,&quot;h&quot;:H,&quot;f&quot;:&quot;1&quot;}]</code></pre>
+<p>成功判据不是 <code>status==100000</code>，而是 <strong><code>data.keys</code> / <code>data.files</code> 里有值</strong>；只有 <code>data:{}</code> 说明传了空图</p>
+<p>（后续报 <code>300009 only 1 subschema matches</code>）。</p>
+<h3>4.4 评论与点赞</h3>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th><th>参数（网关自报）</th><th>备注</th></tr></thead><tbody><tr><td>文字评论</td><td><code>/v8/comment/text</code></td><td><code>header:S-PID, comment_type, tid, feed_id, text</code></td><td>顶层评论 <code>tid=0</code>，回复某条 <code>tid=&lt;commentId&gt;</code></td></tr><tr><td>图片评论</td><td><code>/v8/comment/pic</code></td><td><code>dynamic_pic, header:S-PID, comment_type, tid, feed_id</code></td><td><code>dynamic_pic</code> 与上传返回的文件名同源，不传 base64</td></tr><tr><td>表情评论</td><td><code>/v8/comment/sticker</code></td><td><code>sticker, header:S-PID, comment_type, tid, feed_id</code></td><td><code>sticker</code> 取值来自 <code>/comment/fast/list/v20</code></td></tr><tr><td>点赞评论</td><td><code>/comment/like/v20</code></td><td><code>header:S-PID, comment_id, type, feed_id</code></td><td><strong>只收 POST</strong>，GET 回 <code>200005</code></td></tr><tr><td>快捷评论</td><td><code>/comment/fast/v20</code></td><td><code>pic_id, header:S-PID, fast_comment, tid, feed_id</code></td><td></td></tr><tr><td>楼中楼读取</td><td><code>/v8/comment/replylist</code></td><td><code>comment_id</code>（未验全）</td><td></td></tr></tbody></table></div>
+<p><code>GET /v8/comment/text?feed_id=…&amp;tid=0&amp;text=…</code> 回 <code>200003 header:S-PID</code>，说明 <code>feed_id/tid/text</code> 已被接受，<strong>只差同源身份头</strong>。</p>
+<h3>4.5 资料与圈子</h3>
+<div class="md-table"><table><thead><tr><th>目的</th><th>路径</th></tr></thead><tbody><tr><td>我的资料</td><td><code>/330000/v8/userapi/user/show</code>（<code>profile_user_id</code>）、<code>/330000/v7/userapi/ex/show</code>（要 <code>header:s-pid</code>）</td></tr><tr><td>资料更新 / 头像</td><td><code>/330000/v5/users/update</code>、<code>/330000/v5/users/first/update</code>、<code>/330000/v7/users/avatar/upload</code>、<code>/330000/v5/users/update/avatar</code></td></tr><tr><td>匿名区昵称 / 个性标签</td><td><code>/330000/v8/userapi/anonymous/name/replace</code>（+ <code>/replaceable</code>）、<code>/330000/v8/userapi/personality/category/update</code></td></tr><tr><td>行业 / 地区 / 学校</td><td><code>/330000/v8/userapi/industry/list</code>、<code>/330000/v8/userapi/get/area</code>（要 <code>inf_vs</code>）、<code>/330000/v6/get/{industry,area}</code>、<code>/330000/v6/users/school/update</code>、<code>/v6/search/school</code></td></tr><tr><td>简介类字段</td><td><code>/330000/v7/userapi/cid/update</code>（<code>type, suid</code>）、<code>/330000/v8/users/set/profilefs</code></td></tr></tbody></table></div>
+<div class="md-table"><table><thead><tr><th>圈子动作</th><th>路径</th></tr></thead><tbody><tr><td>申请加入 / 批量加入 / 退圈</td><td><code>/330000/v8/circle/dojoinrequest</code>、<code>/330000/v8/circle/user/batch/join</code>、<code>/330000/v8/circle/user/exit</code></td></tr><tr><td>是否在圈</td><td><code>/330000/v8/circle/user/exist</code>（<strong>带 <code>/330000/</code> 前缀实测 200002</strong>，无前缀未试）</td></tr><tr><td>搜索 / 置顶 / 加精 / 圈子资料</td><td><code>/circle/search/v21</code>、<code>/330000/v8/circle/search/user</code>、<code>/330000/v8/circle/feed/top</code>、<code>/330000/v8/circle/feed/addGood</code>、<code>/circle/show/v20</code>、<code>/circle/show/v21</code></td></tr></tbody></table></div>
+<p>示例校园圈 <code>circleId={circleId}</code>，<code>joinLimitType=3</code> ⇒ <strong>加入要圈主审核</strong>（要交校园圈截图 / 聊天记录），没进圈就发不了圈内帖。</p>
+<p>板块示例：树洞 <code>boardId={boardId}</code>（<code>anonymous=true</code>）。</p>
+<h3>4.6 曝光埋点（唯一能协议层刷浏览的入口）</h3>
+<pre><code>POST https://opapi-ol.sns.sohu.com/openapi/pingback/log/h5Report
+Content-Type: application/json
+Origin:  https://h5-ol.sns.sohu.com
+Referer: https://h5-ol.sns.sohu.com/
+User-Agent: &lt;移动端 UA&gt;
+
+{&quot;publicMeta&quot;:{&quot;deviceId&quot;:&quot;&quot;,&quot;sessionId&quot;:&quot;&quot;,&quot;userId&quot;:&quot;&quot;,&quot;passportId&quot;:&quot;&quot;,&quot;tel&quot;:&quot;&quot;,
+  &quot;channelId&quot;:&quot;&quot;,&quot;subChannelId&quot;:&quot;share_M10000063&quot;,&quot;createTime&quot;:&lt;毫秒&gt;,&quot;submitTime&quot;:&lt;毫秒&gt;,
+  &quot;version&quot;:&quot;&quot;,&quot;os&quot;:&quot;O_IOS&quot;,&quot;event&quot;:&quot;E_PAGE_VIEW&quot;},
+ &quot;pageViewMeta&quot;:{&quot;pageEnum&quot;:&quot;P_FEED_DETAIL_H5&quot;,&quot;feedIdList&quot;:&quot;&lt;feedId&gt;&quot;}}</code></pre>
+<p>回包 <code>{&quot;errorCode&quot;:0}</code>。<strong>免签名、免登录、免设备</strong>：<code>userId / passportId / tel / deviceId</code> 全传空串，</p>
+<p>服务端按 <code>feedIdList</code> + <code>sessionId</code> 计数（去重按 <code>sessionId</code>，空着反而全算）。<code>feedIdList</code> 两种形态只此一处不同：</p>
+<div class="md-table"><table><thead><tr><th>形态</th><th>结果</th></tr></thead><tbody><tr><td>字符串</td><td>1 请求 = +1 曝光</td></tr><tr><td><strong>数组</strong> <code>[&quot;id&quot;,&quot;id&quot;,…]</code></td><td>逐条记，<strong>不做同 id 去重</strong>；1 / 5 / 20 / 100 / 500 / 1000 条均 1:1，没截断</td></tr><tr><td>逗号串 <code>&quot;id,id,id&quot;</code></td><td><strong>+0</strong>，整串不认，别用</td></tr></tbody></table></div>
+<p>速率（2026-10-24 重测，24 条冷门帖，每批 10 次）：</p>
+<div class="md-table"><table><thead><tr><th>做法</th><th>结果</th></tr></thead><tbody><tr><td>间隔 1.2 / 1.0 / 0.8 s 单条</td><td>+9~+11，≈1:1（稳）</td></tr><tr><td>间隔 0.76 s 起</td><td>开始丢（+5 / 抖动）；0.3 s、0.05 s（12 次/秒单路）复测仍 1:1</td></tr><tr><td>并发与换 sessionId</td><td>20 路单条 +200/200（0.3 秒发完）；数组 20×20 路 +2000（0.19 秒）；换不换 <code>sessionId</code> 都 1:1</td></tr></tbody></table></div>
+<p>结论：<strong>卡的是请求数，不是间隔</strong> —— 提速靠「一次多塞几条 + 几路并发」。最终有效档位：</p>
+<div class="md-table"><table><thead><tr><th>档位</th><th>间隔</th><th>每请求条数</th><th>并发</th><th>实测</th></tr></thead><tbody><tr><td>标准（默认）</td><td>1.00 s</td><td>1</td><td>1</td><td>稳</td></tr><tr><td>高速</td><td>0.86 s</td><td>1</td><td>1</td><td>稳</td></tr><tr><td>极速</td><td>0.72 s</td><td>1</td><td>2</td><td>0.7 s 起抖</td></tr><tr><td>批量</td><td>0.30 s</td><td>20</td><td>5</td><td>200 条 = 10 请求，0.6 秒</td></tr><tr><td>极限</td><td>0.05 s</td><td>100</td><td>10</td><td>500 条 = 5 请求</td></tr></tbody></table></div>
+<p>三条硬规矩：</p>
+<ol><li><strong>落账延迟 20~25 秒</strong>（跑完再看才跳数）。停止条件必须是「发够 need 次」，再等落账（最多 60 秒）不够才补，总预算</li></ol>
+<p><code>need×1.5+10</code>；拿 <code>exposureCount</code> 当停止条件会超发一倍。</p>
+<ol><li><strong>限流判据只看 HTTP 成功率</strong>（<code>errorCode==0</code> 的比例），不拿曝光数参与降速 —— 延迟窗口里「实收 &lt; 已发」永远成立。</li><li>自适应只降不升：已发 ≥15 请求而成功率 &lt;60% 时间隔 +0.15 s（上限 1.2 s）。</li></ol>
+<p>深链模式（不用协议，要一台已登录的设备）：</p>
+<pre><code>adb shell am start -a android.intent.action.VIEW -d &quot;sohuhy://w.sohu.com/feedDetail?feedId=&lt;feedId&gt;&quot;
+adb shell am force-stop com.sohu.sohuhy     # 不重启则复用同一会话，服务端不重新计数</code></pre>
+<p><code>https://h5-ol…/share/feed/&lt;id&gt;</code> 只算 H5 PV 不计帖子曝光，深链才拉起原生详情页。实测 <strong>1 次打开 ≈ 1.9 次浏览</strong>，</p>
+<p>间隔别低于 5 秒（55 次打开 → +106）。</p>
+<h2>五、错误码与风控</h2>
+<p>内容网关（cs-ol，全部实测）：</p>
+<div class="md-table"><table><thead><tr><th>status</th><th>desc</th><th>含义</th><th>处置</th></tr></thead><tbody><tr><td><code>100000</code></td><td>success</td><td>成功</td><td>—</td></tr><tr><td><code>200001</code></td><td>服务器有点累，歇会再来</td><td>与 300009 同源，网关侧拒绝</td><td>换会话</td></tr><tr><td><code>200002</code></td><td>Request api not found.</td><td>路径不存在 / 方法不对</td><td>换路径；<strong>签名过关的标志</strong></td></tr><tr><td><code>200003</code></td><td>列出缺哪个参数（常带 <code>header:S-PID</code>）</td><td>半张接口文档</td><td>照抄参数名</td></tr><tr><td><code>200005</code></td><td>Http get is not supported</td><td>只收 POST</td><td>改 POST</td></tr><tr><td><code>300009</code></td><td>服务器有点累，歇会再来</td><td><strong>身份与签名 appid 不同源</strong>（不是限流）</td><td>用同源会话</td></tr><tr><td><code>400001</code></td><td>n:sig check fail!</td><td>签名错（参数放 body 时也会踩）</td><td>全 query 重签</td></tr><tr><td><code>40110</code></td><td>登录失败，请重新登录</td><td><code>token</code> 无效 / <code>S-PID</code> 错</td><td>换真会话</td></tr><tr><td><code>411000</code></td><td>访问过于频繁</td><td>真限流</td><td>间隔 ≥2 s</td></tr></tbody></table></div>
+<p>护照（api.passport）：<code>500 发送失败</code>（签名与头都过、号码不行）、<code>40104 js code error</code>（验证码错）、</p>
+<p><code>40005 request header error</code>（缺 <code>PP-HW</code>/<code>PP-SDK</code>）、<code>40002 sig not right</code>（密钥或拼接口径不对）。</p>
+<p>风控要点：</p>
+<ul><li><code>300009</code> 的触发条件是「带了身份头，而签名 appid 与身份不同源」——<strong>给纯读接口加 <code>S-PID</code> 头也会变 300009</strong>。</li></ul>
+<p>所以 330009 的签名只配 330009 签发的身份，330000 的签名只配 330000 的身份。</p>
+<ul><li>曝光计数按 <code>sessionId</code> 去重、按 <code>feedIdList</code> 落账；数组形态与「真人一次只看一帖」的行为差异明显，数据侧可辨。</li><li>T+1 离线重算是否剔除异常曝光：106 次与 25 次的增量在观察窗口内未被回滚，<strong>更大量级未验</strong>。</li><li>探测 / 抓参数阶段一律 ≥2 秒间隔；批量任务用自适应降速，别硬顶。</li></ul>
+<h2>附录 A · 技术实现</h2>
+<p><strong>A.1 签名可复现片段（三套共用骨架，只换分隔符、参与字段、盐）</strong></p>
+<pre><code>import hashlib, time
+
+def sign(params, appid, vs, salt, sep=&quot;&quot;):
+    p = dict(params)
+    p.update({&quot;appid&quot;: appid, &quot;app_key_vs&quot;: vs, &quot;flyer&quot;: str(int(time.time() * 1000))})
+    pairs = sorted(f&quot;{k}={v}&quot; for k, v in p.items() if v is not None)   # Ordinal 升序
+    return hashlib.md5((sep.join(pairs) + salt).encode()).hexdigest()
+
+# 330009：sep=&quot;&quot;, salt=&quot;iRdd30902004306B&quot;
+# 330000：再并入 log_user_id / S-PID / S-PPID / S-CID，sep=&quot;&quot;, salt=&quot;1m0960g2530s03t3&quot;
+# 110502：另有 timestamp / 32 位 nonce，sep=&quot;&amp;&quot;, salt=&lt;护照 appKey&gt;</code></pre>
+<p><strong>A.2 两把盐的 XOR 来历</strong></p>
+<pre><code>护照 appKey：libCtaApiJni.so @0x5b980 取 base64 常量（68 字符）
+             → 解码 50 字节 → 与 .so 0x37e4a 起 32 字节 ASCII 循环 XOR → 50 字符明文
+App 盐    ：base64 常量 UFhTWgIAUFZXAQBDVFVBUg== ⊕ a5cc407db200df5a8b06542c3da91787
+             → 1m0960g2530s03t3（16 位）</code></pre>
+<p>两处的算法都是逐字节 XOR（<code>out[i] = ct[i] ^ key[i % 32]</code>）；<code>.so</code> 里没有 AES S-box 也没有 md5/rc4 字面量。</p>
+<p><strong>A.3 护照调用链（字节码）</strong></p>
+<pre><code>HyApp.C() → PassportSDKUtil.registerAppIdAndKey(ctx, &quot;110502&quot;, sa.a().aea05ee…(), &quot;6.23.1&quot;, en4.c().a())
+  zwc.a  拼串（keySet 排序，&quot;k=v&quot; 以 &amp; 连接）
+  zwc.d  esc.a.apply(joined + appKey) → Guava HashFunction
+  ywc.a  请求头 ImmutableMap（PP-*，见三·C）</code></pre>
+<p>签名在 Java 层算，<strong>只有 appKey 藏在 native</strong>，所以拿到盐之后整套签名可纯软件复现。</p>
+<p><strong>A.4 会话获取与抓包</strong></p>
+<pre><code>adb exec-out cat /data/data/com.sohu.sohuhy/files/mmkv/startUpSP   # token(JWT) 等
+adb exec-out cat /data/data/com.sohu.sohuhy/files/mmkv/sputil      # 用户资料 + gid
+mount -t tmpfs tmpfs /system/etc/security/cacerts                  # /system 只读时装系统 CA 的唯一办法，重启即失效
+openssl x509 -inform PEM -subject_hash_old -noout -in ca.pem       # → &lt;hash&gt;.0，chmod 644 + chcon system_file</code></pre>
+<p><strong>A.5 脚本（只点名，不复述实现）</strong></p>
+<p>读取与签名：<code>huyou_client.py</code>（读+写封装，登录态从会话文件注入）、<code>huyou_api.py</code>（极简读）、<code>sign.js</code>（Node 版同口径）。</p>
+<p>登录：<code>login_api.py</code>（<code>send_code()</code> / <code>login_with_code()</code>）。摸契约：<code>probe_matrix.py</code>、<code>probe_contract.py</code>、<code>probe_auth.py</code></p>
+<p>（都靠 <code>200003</code> 的 <code>desc</code> 当 oracle）。抽路径：<code>dex_urls.py</code>、<code>dex_paths.py</code>、<code>dex_grep.py</code>（产物是 506 条 <code>*.sns.sohu.com</code> URL）。</p>
+<p>刷浏览：<code>huyou_boost_deeplink.ps1</code>（深链）、<code>huyou_proto.py</code>（埋点，含数组形态与档位）。</p>
+<h2>附录 B · 经验与踩坑</h2>
+<p>顺序（少一步就多 debug 半天）：<strong>先摸路径（<code>/v1/zzz</code> 验签名）→ 读接口跑通 → 协议登录拿会话 → 再碰写接口</strong>。</p>
+<p>拿到同源会话后的自检顺序：</p>
+<pre><code>1. GET /v7/feeds/show?feed_id=&lt;自己的帖&gt;       → 确认签名 OK
+2. GET /v8/comment/text?...&amp;text=测试           → 看是否仍 300009
+3. GET /v7/feeds/text?content=…&amp;circle_id=…     → 发帖
+4. GET /v6/user_relations/create?...            → 回关
+5. GET /user/msg/list/v21?type=1                → 私信 / 通知</code></pre>
+<p>环境坑：</p>
+<div class="md-table"><table><thead><tr><th>坑</th><th>现象</th><th>解法</th></tr></thead><tbody><tr><td>MuMu 默认关 ADB</td><td><code>adb connect</code> 失败</td><td>改 <code>shell_config.json</code> 的 <code>adb_debug.mode=1</code></td></tr><tr><td>APK 只有 arm64-v8a</td><td>Android Studio AVD 装不上</td><td>用 MuMu（有 ARM 转译）</td></tr><tr><td>模拟器被连坐杀掉</td><td><code>device not found</code></td><td>用长驻后台 job 启动并保持</td></tr><tr><td><code>adb exec-out</code> 重定向</td><td>文件打不开 / 尺寸不对</td><td>用 <code>cmd /c &quot;adb … &gt; file&quot;</code>，别走 PowerShell 管道</td></tr><tr><td><code>uiautomator dump</code> 坐标会变</td><td>按旧坐标点没反应</td><td>每次重新 dump 再算中心点；先 <code>rm</code> 旧 xml</td></tr><tr><td>中文 <code>.ps1</code> 无 BOM</td><td><code>Unexpected token</code></td><td>存 UTF-8 with BOM</td></tr><tr><td>PowerShell 排序不区分大小写</td><td>签名顺序错</td><td><code>[StringComparer]::Ordinal</code> 或 Python <code>sorted</code></td></tr><tr><td><code>d8.bat</code> 用错 JDK</td><td><code>UnsupportedClassVersionError</code></td><td><code>JAVA_HOME</code> 指向 Android Studio 的 jbr 21</td></tr></tbody></table></div>
+<p>方法教训：</p>
+<ul><li><code>200003</code> 的 <code>desc</code> 是最好的探测工具，等于半个接口文档；但 <strong>POST 全 query 时 <code>desc</code> 是空的</strong>，要摸契约就用 GET。</li><li><strong>没有对照组的增量不能当证据</strong>：曾连续观测到 +5/+8 以为埋点生效，hook XHR 才发现请求根本没发出去，是自然流量突发。</li><li>落账延迟会骗人：连读 20 秒都不动、第六十秒才跳数；任何「按曝光数决定停不停」的写法都会超发。</li><li>同一件事两次测量结论相反时，先怀疑 IP 级限流与服务端策略，再改算法（0.5 / 0.3 秒「整批丢」第二次没复现）。</li><li>抓包在本案性价比最低：App 不认系统代理，Reqable 抓得到包但不落请求头，最后靠 root 直读 mmkv。</li></ul>
+<h2>附录 C · 阴性结论与待验</h2>
+<p>阴性（试过不行，别重复）：</p>
+<ul><li>Reqable 能抓但请求头不落盘；mitmproxy 起得来但 App 零流量；<code>settings put global http_proxy</code> 无效。</li><li>用户 CA 不生效（信任锚只有 <code>system</code>）；<code>disable-verity</code> 在 USER build 上不可用，只能 tmpfs 覆盖 cacerts。</li><li><code>op-ol.sns.sohu.com</code> 回 502（尽管 Web 配置里写着它是 <code>opApiBaseUrl</code>）。</li><li><code>/v8/login/sms/send</code>、<code>/v8/login/mobile</code> 在 cs-ol 上是 <code>200002</code>（那是 passport 的活）。</li><li><code>tstm.passport.sohu.com/i/login/{appid}</code> 回 400（缺 challenge）；<code>v4.passport</code> 要 pagetoken + 页面 cookie。</li><li><code>api.passport.sohu.com/client/api_key</code> 之类下发接口 403（nginx 层就挡）；mmkv 里也找不到 key，只有空占位。</li><li>纯协议读接口不计曝光（连读 6 次 Δ=0）；H5 分享页真加载也只报 <code>P_FEED_DETAIL_H5</code>；浏览器里构造埋点被 CORS 挡掉、请求没发出。</li><li><code>feedIdList</code> 用逗号串形态 +0。</li><li>点赞数拿不到：<code>/v7/feeds/show</code>、<code>/v8/feeds/show</code>、<code>/feeds/show</code>、<code>/v7/feeds/detail</code>、<code>POST /v6/feeds/show</code> 全是 <code>200002</code> 或空 <code>data</code>。</li><li>按昵称搜索（<code>/v8/search/user</code>、<code>/v8/search/all</code> 带签名仍 <code>200002</code>）；举报类 <code>/v8/report/*</code> 一律 <code>200002</code>。</li><li>私信发送：<code>csmsg-ol</code> 下 <code>/v6/messages/{send,list,conversation,show,create,history,unread}</code> 全「路径不存在」。</li><li>扫码登录：<code>/v8/login/qrcode/{status,query,check,result,scan,login,poll,ticket,info,state,verify}</code> 全 <code>200002</code>。</li><li>把 <code>.so</code> 里的 <code>a5cc407db200df5a8b06542c3da91787</code> 当网关盐用 → <code>400001</code>（它是 native 的 XOR 密钥，不是盐）。</li><li>用 <code>/v1/zzz</code> 当 oracle 盲猜 App 盐 → 始终 <code>400001</code>，静态猜盐行不通，必须反汇编 XOR。</li><li>曾经以为「0.5 / 0.3 秒整批丢」是限速，第二次未复现，真因是当时的 IP 级限流。</li></ul>
+<p>待验：</p>
+<ul><li>拿到同源会话后 <code>/v8/comment/text</code> 是否仍 <code>300009</code>（通过则评论 / 点赞 / 图片评论全开）。</li><li>登录响应里 <code>token / passportId / userId / gid</code> 的确切字段名。</li><li><code>/330000/v8/circle/user/exist</code> 带不带 <code>/330000/</code> 前缀哪个对。</li><li><code>dynamic_pic</code> 吃文件名、图片 ID 还是上传返回值（与 <code>uploadFromFeed</code> 的 <code>data.files</code> 对不上就传不通）。</li><li>登录态下 <code>/comment/fast/list/v20</code> 是否回真表情表；树洞匿名发帖是否显示匿名区昵称。</li><li>发帖字数 / 配图数 / 连发折叠阈值；私信发送路径；扫码登录的轮询地址。</li><li>曝光落账延迟是否有更长尾；批量刷量在 T+1 是否被清洗。</li></ul></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-0.html">← 上一篇</a>
     <a href="doc-haut-protocol-2.html">下一篇 →</a>

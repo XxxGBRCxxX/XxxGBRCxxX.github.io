@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>学习通签到接口 · 实测纠正 · 全平台协议文档库</title>
-<meta name="description" content="学习通签到接口 · 实测纠正">
-<meta property="og:title" content="学习通签到接口 · 实测纠正 · 全平台协议文档库">
-<meta property="og:description" content="学习通签到接口 · 实测纠正">
+<title>06 教务与校园 AI 协议（强智 · 图书馆 · Dify） · 全平台协议文档库</title>
+<meta name="description" content="06 教务与校园 AI 协议（强智 · 图书馆 · Dify）">
+<meta property="og:title" content="06 教务与校园 AI 协议（强智 · 图书馆 · Dify） · 全平台协议文档库">
+<meta property="og:description" content="06 教务与校园 AI 协议（强智 · 图书馆 · Dify）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -26,7 +26,7 @@ try{
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
-    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
@@ -42,61 +42,158 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">7 / 39</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B%E7%BA%A0%E6%AD%A3.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-%E5%AD%A6%E4%B9%A0%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%B5%8B%E7%BA%A0%E6%AD%A3.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">7 / 9</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/06-%E6%95%99%E5%8A%A1%E4%B8%8E%E6%A0%A1%E5%9B%ADAI.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/06-%E6%95%99%E5%8A%A1%E4%B8%8E%E6%A0%A1%E5%9B%ADAI.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
-  <article class="md-body"><h1>学习通签到接口 · 实测纠正</h1>
-<blockquote>2026-10-22 打真服务器验的。<strong>这篇是纠正稿</strong> —— 上一篇里有两条判断是错的，这里改过来。</blockquote>
-<hr>
-<h2>两条纠正</h2>
-<h3>纠正一：「回 500 ⇒ 路径存在」这个判断是错的</h3>
-<p>上一版写的是：</p>
-<blockquote><code>studentSign</code> 打空参数回 <code>500 tengine</code> ⇒ <strong>路径存在</strong>（不存在会 404）</blockquote>
-<p><strong>实际做了对照组才发现的</strong>：</p>
-<div class="md-table"><table><thead><tr><th>打的路径</th><th>回包</th></tr></thead><tbody><tr><td><code>/newsign/studentSign</code></td><td>500 tengine</td></tr><tr><td><code>/v2/apis/active/activePanel</code></td><td>500 tengine</td></tr><tr><td><code>/v2/apis/sign/signIn</code></td><td>500 tengine</td></tr><tr><td><strong><code>/newsign/notExistAtAll_xyz</code>（瞎编的）</strong></td><td><strong>500 tengine —— 一模一样</strong></td></tr></tbody></table></div>
-<p><strong>瞎编的路径也回 500。</strong> 所以那个 500 是个<strong>统一兜底页</strong>，不是「路径存在」的信号。</p>
-<blockquote><strong>这条教训要记住</strong>：判断「路径存不存在」必须先打一个确定不存在的当对照。</blockquote>
-<blockquote>两者回一样的东西，说明你看到的那个「错误」根本不是你以为的那个错误。</blockquote>
-<blockquote>（这条在协议文档的 README 里也写过，这次自己又踩了一遍。）</blockquote>
-<h3>纠正二：<code>gotasksign</code> 不是「学生查待签到任务」</h3>
-<p>上一版把它列成了「取待签到任务」，猜它能列出所有待签的签到。</p>
-<p><strong>实际打了一次，它回的是教师端的「发放签到」页面</strong>（HTTP 200 / 169,329 字节）：</p>
-<pre><code>页面标题：签到
+  <article class="md-body"><h1>河南工业大学 教务 / 图书馆 / 校园 AI 协议（最新版）</h1>
+<blockquote>客户端：AstrBot 插件 <code>astrbot_plugin_haut_jwc</code>、<code>astrbot_plugin_haut_ai</code> ｜ Android 助手 ｜ 抓包/验证时间：2026-10-22（代码核对 2026-12-09）｜ 状态：部分验证</blockquote>
+<h2>一、平台概览</h2>
+<div class="md-table"><table><thead><tr><th>系统</th><th>入口</th><th>技术栈</th><th>状态</th></tr></thead><tbody><tr><td>统一身份认证</td><td><code>mapp.haut.edu.cn/cas</code></td><td>CAS 2.0</td><td>✅ 在用</td></tr><tr><td>教务</td><td><code>jwglxt.haut.edu.cn</code></td><td>强智 / ZF 系，路径带 <code>gnmkdm</code></td><td>✅ 在用</td></tr><tr><td>图书馆</td><td><code>libspace.haut.edu.cn</code></td><td>OPAC + 空间预约 + RFID</td><td>🟡 检索在用，借阅未抓</td></tr><tr><td>校园 AI</td><td><code>chat.haut.edu.cn</code></td><td>Dify 私有化部署</td><td>🟡 控制台 API 在用</td></tr></tbody></table></div>
+<p>三个系统共用<strong>同一套 CAS</strong>，区别只在 <code>service</code> 参数；但<strong>登录后的会话互不共享</strong>（各站各域）。</p>
+<p>教务插件的「水电」不在这里，走完美校园 Servlet，见 03 号文档。</p>
+<h2>二、域名与基础约定</h2>
+<h3>2.1 强智教务</h3>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>BASE</td><td><code>https://jwglxt.haut.edu.cn</code></td></tr><tr><td>CAS 入口</td><td><code>/sso/jhlogin</code>（GET，302 到 CAS）</td></tr><tr><td>功能模块参数</td><td><code>gnmkdm</code>，课表 <code>N2151</code> / 成绩 <code>N305005</code> / 考试 <code>N358105</code></td></tr><tr><td>会话</td><td><code>JSESSIONID</code> + <code>route</code>（分片路由 cookie），后续 <code>/jwglxt/**</code> 全带</td></tr><tr><td>编码</td><td>请求体 <code>application/x-www-form-urlencoded</code>，UTF-8</td></tr><tr><td>UA</td><td>浏览器的 UA；不带 UA 会被当成爬虫回 HTML</td></tr></tbody></table></div>
+<p><code>gnmkdm</code> 不是可选项：缺了它，成绩与考试接口回的是查询表单 HTML，不是数据。</p>
+<h3>2.2 图书馆</h3>
+<div class="md-table"><table><thead><tr><th>子系统</th><th>域名 / 路径</th><th>作用</th></tr></thead><tbody><tr><td>书目检索（OPAC）</td><td><code>https://libspace.haut.edu.cn/meta-local/opac</code></td><td>检索、馆藏、个人借阅</td></tr><tr><td>OPAC 登录回调</td><td><code>https://libspace.haut.edu.cn/meta-local/opac/cas/rosetta</code></td><td>CAS 的 <code>service</code></td></tr><tr><td>检索结果页</td><td><code>https://libspace.haut.edu.cn/space/searchList</code></td><td>关键词检索</td></tr><tr><td>空间预约（座位）</td><td><code>https://wslib.haut.edu.cn/index</code></td><td>座位 / 阅览室预约</td></tr><tr><td>射频图书馆</td><td><code>https://rflib.haut.edu.cn/tsdw/GotoFlash.aspx</code></td><td>RFID 借还</td></tr><tr><td>校外入口</td><td><code>https://webvpn.haut.edu.cn/webvpn/</code></td><td>校外访问</td></tr></tbody></table></div>
+<p><strong>书目系统与空间预约是两个账号体系</strong>，界面上也分两个入口 —— 同一个 CAS 账号，两边各建一份档案，不能拿一边的 cookie 用另一边。</p>
+<h3>2.3 校园 AI（Dify）</h3>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>CAS_HOST</td><td><code>https://mapp.haut.edu.cn</code></td></tr><tr><td>AI_HOST</td><td><code>https://chat.haut.edu.cn</code></td></tr><tr><td>CAS 回调</td><td><code>https://chat.haut.edu.cn/console/api/auth/cas/callback</code></td></tr><tr><td>控制台目标页</td><td><code>https://chat.haut.edu.cn/ai-capability-center</code></td></tr><tr><td>应用 API 前缀</td><td><code>/v1</code></td></tr><tr><td>控制台 API 前缀</td><td><code>/console/api</code></td></tr><tr><td>编码</td><td>JSON，UTF-8，<code>Content-Type: application/json</code></td></tr></tbody></table></div>
+<p><code>/console/api/<strong></code> 与 <code>/v1/</strong></code> 是 Dify 的标准两套口：前者给网页控制台（CAS 换 JWT），后者给应用调用（app key）。<strong>两套凭据不通用</strong>。</p>
+<h2>三、鉴权与签名</h2>
+<h3>3.1 CAS 登录流程</h3>
+<pre><code>1. GET  https://mapp.haut.edu.cn/cas/login?service=&lt;目标系统回调&gt;
+   → HTML 隐藏域：execution / _eventId / lt / service
+2. POST &lt;form 的 action&gt;
+     username  = {学号}
+     password  = *** + base64(utf8(明文密码))
+     execution = 上一步页面里的值（拿不到用默认 e1s1）
+     _eventId  = submit
+     lt        = 上一步页面里的值（有就带）
+3. 成功 → 302 回 service，带 ticket=ST-xxx</code></pre>
+<p>判断失败：回包再次出现 <code>login_slogin</code>、<code>id=&quot;loginForm&quot;</code>，或仍是 CAS 页面本身。</p>
+<p>页面出现验证码 ⇒ 自动化过不去，只能人工登录一次再导 cookie。</p>
+<h3>3.2 密码编码</h3>
+<p>不是加密，是 Base64 加固定前缀：</p>
+<pre><code>password = &quot;***&quot; + base64.b64encode(明文.encode(&quot;utf-8&quot;)).decode()  # abc123 → {gilight}_YWJjMTIz</code></pre>
+<p>明文只在构造 payload 那一行出现，发完立刻置 <code>None</code>，只留 cookie。</p>
+<h3>3.3 三个 service</h3>
+<div class="md-table"><table><thead><tr><th>系统</th><th>service</th></tr></thead><tbody><tr><td>教务</td><td><code>https://jwglxt.haut.edu.cn/sso/jhlogin</code></td></tr><tr><td>校园 AI</td><td><code>https://chat.haut.edu.cn/console/api/auth/cas/callback?current=&lt;base64(quote(目标页))&gt;</code></td></tr><tr><td>图书馆</td><td><code>https://libspace.haut.edu.cn/meta-local/opac/cas/rosetta</code></td></tr></tbody></table></div>
+<p>AI 的 <code>current</code> 是<strong>两层编码</strong>：先 <code>quote</code> 目标页，再整体 Base64，Dify 登录后按它跳回。</p>
+<h3>3.4 Dify 的两种凭据</h3>
+<div class="md-table"><table><thead><tr><th>场景</th><th>凭据</th><th>放哪</th></tr></thead><tbody><tr><td>网页控制台</td><td>CAS 换来的 JWT</td><td><code>Authorization: Bearer {token}</code>，走 <code>/console/api/**</code></td></tr><tr><td>应用调用</td><td>应用 API Key（<code>app-</code> 开头的一串）</td><td><code>Authorization: Bearer {apiKey}</code>，走 <code>/v1/**</code></td></tr></tbody></table></div>
+<p>应用 Key 与 appId 绑定：key 本身就能定位到应用，请求路径里不再带 appId；控制台侧才在路径里写 <code>apps/{app_id}</code>。</p>
+<p><code>appId</code> 只做两件事：选应用、在看板上对号。<strong>不要把 app key 写进前端或仓库</strong>，换 key 不需要发版 —— 从配置读。</p>
+<h2>四、接口清单</h2>
+<h3>4.1 强智教务</h3>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th><th>方法</th></tr></thead><tbody><tr><td>登录入口</td><td><code>/sso/jhlogin</code></td><td>GET（跳 CAS）</td></tr><tr><td>登录态校验</td><td><code>/jwglxt/xtgl/index_initMenu.html</code></td><td>GET</td></tr><tr><td>学期列表</td><td><code>/jwglxt/kbcx/xskbcx_cxXskbcxIndex.html?gnmkdm=N2151</code></td><td>GET</td></tr><tr><td>课表</td><td><code>/jwglxt/kbcx/xskbcx_cxXsKb.html?gnmkdm=N2151</code></td><td>POST(form)</td></tr><tr><td>成绩</td><td><code>/jwglxt/cjcx/cjcx_cxDgXscj.html?doType=query&amp;gnmkdm=N305005</code></td><td>POST(form)</td></tr><tr><td>考试安排</td><td><code>/jwglxt/kwgl/kscx_cxXsksxxIndex.html?gnmkdm=N358105</code></td><td>GET</td></tr><tr><td>校历</td><td><code>/jwglxt/xtgl/index_cxAreaFive.html</code></td><td>GET</td></tr></tbody></table></div>
+<h4>4.1.1 会话校验</h4>
+<p>登录流程走完 302 之后，<code>GET /jwglxt/xtgl/index_initMenu.html</code> 回 200 且页面里有用户名 ⇒ 成了。</p>
+<p>回 302 到 CAS ⇒ cookie 没带全，或者 302 链没跟完。</p>
+<h4>4.1.2 课表</h4>
+<pre><code>POST /jwglxt/kbcx/xskbcx_cxXsKb.html?gnmkdm=N2151
+Content-Type: application/x-www-form-urlencoded
 
-可见文字：
-  签到  普通  手势  位置  二维码  签到码  签到码：819756  重设手势  输入4-8位数字
-  要求参与人拍照  自动更新二维码  刷新频率过快，可能多次出现识别二维码不正确
-  二维码更新频率 10秒  允许参与者查看统计
-  指定签到地点  需要参与人开启位置服务  定位  签到范围 100米 300米 500米 1000米 2000米
-  活动时长 30分钟  结束后 分钟 以内签到，自动标记为迟到，之后不允许参与
-  下课签退  签退时间  防作弊工具  验证码  人脸识别  禁止通过微信公众号参与签到
-  定时发放  只允许课堂中学生参与  多班发放</code></pre>
-<p><strong>这是老师发签到用的页面</strong>（能看到签到码、签到范围、防作弊设置），</p>
-<p>不是学生查「我有哪些课要签到」的接口。</p>
-<p>而且它<strong>不需要登录就能渲染出页面骨架</strong>（鉴权多半在提交那一步）。</p>
-<hr>
-<h2>那「查全部签到活动」到底该走哪个？</h2>
-<p>现在只有两条线索，都没验通：</p>
-<div class="md-table"><table><thead><tr><th>候选</th><th>状态</th></tr></thead><tbody><tr><td><code>/v2/apis/active/activePanel?newVersion=1</code></td><td>回 500 兜底页 —— <strong>和瞎编路径一样，不能据此说它存在</strong></td></tr><tr><td><code>/ppt/activeAPI/courseactivelist</code></td><td>只在 dex 里见过字符串，没打过</td></tr></tbody></table></div>
-<p><strong>要定下来得换一种办法</strong>：把手机上的学习通真跑一次签到流程，抓包看学生端点进去时到底打了哪个接口。</p>
-<p>靠静态挖 + 打空参数猜，已经证明会猜错两次了（一次是 500 的含义，一次是 gotasksign 的用途）。</p>
-<hr>
-<h2>7.0.4 换接口这件事，重新表述</h2>
-<p>上一版说「签到接口从 <code>/v2/apis/sign/signIn</code> 换成了 <code>/newsign/studentSign</code>」。</p>
-<ul><li>后半句（<code>studentSign</code> 是新路径）<strong>仍然可能对</strong>，但<strong>我没有证据</strong> —— 它回的 500 和瞎编路径一样。</li><li>前半句（老接口废弃）也<strong>没有证据</strong> —— <code>signIn</code> 同样回 500。</li></ul>
-<p><strong>现在的准确说法是：这两条都没验出来。</strong></p>
-<hr>
-<h2>对 App 的影响（<code>XxtApi.kt</code>）</h2>
-<p>现在代码里的做法是「新接口优先 + 老接口兜底」，这个策略<strong>本身没问题</strong>（两条都试，哪条通了用哪条），</p>
-<p>但注释里那句「新接口确认存在」要改成「两条都还没验出来」。</p>
-<p>界面上那条提示（<code>XxtScreen.kt</code> 第 212-219 行那段）说得比较含糊，回头一起改。</p>
-<hr>
-<h2>下一步怎么做才对</h2>
-<p><strong>唯一靠得住的办法</strong>：拿一个真账号，在手机上完整走一次签到，同时抓包。</p>
-<p>要抓的是这几个问题的答案：</p>
-<ol><li>学生点进「签到」时，第一个请求打的是哪个路径？</li><li><code>rcode</code> / <code>activeId</code> 从哪来 —— 是不是上一步的响应里带的？</li><li>签到提交时带了哪些字段，<code>enc</code> 怎么算的？</li><li>有没有「列出我所有待签活动」的独立接口，还是只能从课程列表里挨个进？</li></ol>
-<p><strong>在那之前，静态挖 + 打空参数这条路我不再往下走了</strong> —— 已经错了两次，再猜第三次的意义不大。</p></article>
+xnm=&lt;学年，如 2026&gt;
+xqm=&lt;3 第一学期 / 12 第二学期 / 16 短学期&gt;
+kzlx=ck</code></pre>
+<p>回包是 <strong>JSON</strong>（强智少数直接回 JSON 的接口）。不是 JSON ⇒ 掉登录或改版了。</p>
+<div class="md-table"><table><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody><tr><td><code>kbList[]</code></td><td>课程数组</td></tr><tr><td><code>kcmc</code></td><td>课程名</td></tr><tr><td><code>xm</code></td><td>教师</td></tr><tr><td><code>cdmc</code></td><td>地点</td></tr><tr><td><code>xqj</code></td><td>星期（1–7）</td></tr><tr><td><code>jcs</code></td><td>节次，如 <code>1-2</code></td></tr><tr><td><code>zcd</code></td><td>周次串，如 <code>1-16周</code></td></tr></tbody></table></div>
+<h4>4.1.3 成绩</h4>
+<pre><code>POST /jwglxt/cjcx/cjcx_cxDgXscj.html?doType=query&amp;gnmkdm=N305005
+xnm=&lt;学年&gt;
+xqm=&lt;学期&gt;
+kzlx=ck</code></pre>
+<p><code>doType=query</code> 不能省，省了回 HTML 表单。回包 <code>items[]</code>：课程、学分、成绩、绩点、考试性质。</p>
+<h4>4.1.4 考试安排</h4>
+<pre><code>GET /jwglxt/kwgl/kscx_cxXsksxxIndex.html?gnmkdm=N358105&amp;doType=query&amp;xnm=&lt;学年&gt;&amp;xqm=&lt;学期&gt;</code></pre>
+<p><strong>必须 GET</strong>：用 POST 回 <code>901</code>。不带 <code>doType=query</code> 回的是查询表单页。</p>
+<p>字段：<code>kcmc</code> 课程、<code>ksrq</code> 日期、<code>kssj</code> 时间、<code>ksdd</code> 地点、<code>zwh</code> 座位号、<code>ksfs</code> 考试方式。</p>
+<h4>4.1.5 校历</h4>
+<p><code>GET /jwglxt/xtgl/index_cxAreaFive.html</code> → 教学周起止日期，用来算「今天第几周」。整页 HTML，按日期文本抠。</p>
+<h3>4.2 图书馆</h3>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th><th>方法</th><th>状态</th></tr></thead><tbody><tr><td>OPAC 登录</td><td><code>GET /meta-local/opac/cas/rosetta</code> → CAS → 回跳</td><td>GET</td><td>🟡</td></tr><tr><td>关键词检索</td><td><code>GET /space/searchList?kw=&lt;关键词&gt;</code></td><td>GET</td><td>🟡 页面级</td></tr><tr><td>馆藏/借阅状态</td><td>检索结果进入详情页</td><td>GET</td><td>⚪ 未抓</td></tr><tr><td>我的借阅 / 续借</td><td>OPAC 个人中心（路径未抓到）</td><td>—</td><td>⚪ 未抓</td></tr><tr><td>座位预约</td><td><code>https://wslib.haut.edu.cn/index</code></td><td>GET</td><td>⚪ 未抓</td></tr></tbody></table></div>
+<p>检索走的是<strong>服务端渲染的列表页</strong>，不是 JSON 接口：抓 <code>&lt;li&gt;</code> / 表格行，取书名、责任者、索书号、馆藏地、可借状态。</p>
+<p>借阅与续借在 OPAC 的个人中心，需要 CAS 之后的 OPAC 会话 cookie；<strong>接口路径尚未抓到，不猜</strong>。</p>
+<h3>4.3 校园 AI（Dify）</h3>
+<h4>4.3.1 应用侧（<code>/v1</code>，Bearer <code>{apiKey}</code>）</h4>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th><th>方法</th></tr></thead><tbody><tr><td>发消息（含流式）</td><td><code>/v1/chat-messages</code></td><td>POST</td></tr><tr><td>上传文件</td><td><code>/v1/files/upload</code></td><td>POST(multipart)</td></tr><tr><td>会话列表</td><td><code>/v1/conversations</code></td><td>GET</td></tr><tr><td>重命名会话</td><td><code>/v1/conversations/{id}/name</code></td><td>POST</td></tr><tr><td>删除会话</td><td><code>/v1/conversations/{id}</code></td><td>DELETE</td></tr></tbody></table></div>
+<pre><code>POST /v1/chat-messages
+Authorization: Bearer {apiKey}
+Content-Type: application/json
+
+{
+  &quot;response_mode&quot;: &quot;streaming&quot;,
+  &quot;conversation_id&quot;: &quot;&quot;,
+  &quot;query&quot;: &quot;&lt;问题&gt;&quot;,
+  &quot;inputs&quot;: {&quot;online&quot;: &quot;否&quot;},
+  &quot;files&quot;: [{&quot;type&quot;: &quot;document&quot;, &quot;transfer_method&quot;: &quot;local_file&quot;, &quot;url&quot;: &quot;&lt;file_id&gt;&quot;}]
+}</code></pre>
+<p><code>inputs</code> 必带：这个站的 Dify 应用普遍要求 <code>inputs.text</code>，缺了回 <code>400 text is required</code>。</p>
+<p>兜底做法：收到该错误后补一个 <code>text</code> 字段再发一次。</p>
+<h4>4.3.2 流式回包</h4>
+<pre><code>Content-Type: text/event-stream
+
+data: {&quot;event&quot;:&quot;message&quot;,&quot;answer&quot;:&quot;增&quot;,&quot;conversation_id&quot;:&quot;{session}&quot;}
+data: {&quot;event&quot;:&quot;message&quot;,&quot;answer&quot;:&quot;量&quot;,&quot;conversation_id&quot;:&quot;{session}&quot;}
+data: {&quot;event&quot;:&quot;message_end&quot;,&quot;metadata&quot;:{&quot;usage&quot;:{...}}}</code></pre>
+<p><code>event=message</code> 的 <code>answer</code> 是<strong>增量</strong>，要按到达顺序拼接；<code>message_end</code> 只带用量与元数据，不带正文。</p>
+<p><code>conversation_id</code> 首轮为空、由服务端下发，第二轮起带上它续聊。</p>
+<h4>4.3.3 上传文件</h4>
+<pre><code>POST /v1/files/upload
+Content-Type: multipart/form-data
+
+file=&lt;二进制&gt;</code></pre>
+<p>回 <code>{&quot;id&quot;: &quot;file-xxx&quot;}</code>，这个 id 直接当 <code>files[].url</code> 用（<code>transfer_method: local_file</code>）。</p>
+<h4>4.3.4 OpenAI 兼容口</h4>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th><th>方法</th></tr></thead><tbody><tr><td>聊天</td><td><code>https://chat.haut.edu.cn/v1/chat/completions</code></td><td>POST</td></tr><tr><td>旧路径</td><td><code>https://chat.haut.edu.cn/chat/completions</code></td><td>POST</td></tr><tr><td>模型列表</td><td><code>https://chat.haut.edu.cn/v1/models</code></td><td>GET</td></tr></tbody></table></div>
+<pre><code>Authorization: Bearer {apiKey}
+Content-Type: application/json
+
+{&quot;model&quot;:&quot;&lt;模型名&gt;&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;你好&quot;}],&quot;stream&quot;:true,&quot;temperature&quot;:0.7}</code></pre>
+<p>非流式取 <code>choices[0].message.content</code>；流式逐行 <code>data: {...}</code> 取 <code>choices[0].delta.content</code>，以 <code>data: [DONE]</code> 结束。</p>
+<p>两个前缀都在时优先 <code>/v1</code>，<code>/chat/completions</code> 只作旧部署兜底。</p>
+<h2>五、错误码与风控</h2>
+<div class="md-table"><table><thead><tr><th>现象</th><th>平台</th><th>含义</th><th>处置</th></tr></thead><tbody><tr><td>302 → CAS 登录页</td><td>教务</td><td>会话失效</td><td>重登，别重试原请求</td></tr><tr><td><code>901</code></td><td>教务</td><td>考试接口用了 POST</td><td>改 GET + <code>doType=query</code></td></tr><tr><td>回 HTML 而非 JSON</td><td>教务</td><td>缺 <code>gnmkdm</code> / 没带 cookie / UA 空</td><td>补参数与 cookie</td></tr><tr><td>课表 <code>kbList</code> 空</td><td>教务</td><td><code>xqm</code> 错（3/12）或该学期没排课</td><td>先查学期列表</td></tr><tr><td><code>login_slogin</code> / <code>loginForm</code></td><td>CAS</td><td>登录未通过</td><td>重新 GET 登录页取新 <code>execution</code></td></tr><tr><td>401</td><td>Dify</td><td>key 失效 / 没带 Bearer</td><td>换 <code>{apiKey}</code></td></tr><tr><td><code>400 text is required</code></td><td>Dify</td><td><code>inputs</code> 缺 <code>text</code></td><td>补字段重发</td></tr><tr><td>404</td><td>Dify</td><td><code>/v1</code> 与 <code>/chat</code> 前缀不对</td><td>按部署版本选</td></tr><tr><td>空回复</td><td>Dify</td><td>模型名错 / 不支持流式</td><td>换模型或关流式</td></tr></tbody></table></div>
+<p>风控面：</p>
+<ul><li>教务对<strong>高频登录</strong>敏感（同一 IP 连续失败会挂验证码），一个账号只跑一个会话；</li><li>境外 / 机房 IP 访问 <code>jwglxt</code> 会被学校 WAF 挡，走 WebVPN；</li><li>Dify 应用 key 有调用配额，流式断开要主动 <code>close</code>，否则连接堆积；</li><li>图书馆与空间预约各自限流，检索页不要并发抓。</li></ul>
+<h2>附录 A · 技术实现</h2>
+<h3>A.1 课表 HTML 表格解析（正方系页面）</h3>
+<p>正方系的课表是<strong>一张 HTML 表格</strong>，格子用 <code>rowspan</code> 合并：</p>
+<ol><li><strong>空的 <code>td</code> 不代表没课</strong>。被 <code>rowspan</code> 吃掉的格子根本没有 <code>td</code>，要从左上往右下扫，用「占用矩阵」标已占位，缺的格子按上一行的跨度回填。</li><li><strong>一格可能两门课</strong>：单双周分开上的课挤在同一格，用 <code>&lt;br&gt;</code> 分隔，按行拆成两条，别当一门。</li><li><strong>周次是区间不是列表</strong>：<code>1-8周</code>、<code>1-16周(单)</code> 都要展开成具体周集合。</li></ol>
+<p>强智的 JSON 接口（4.1.2）不需要这层解析，拿 <code>kbList</code> 直接用；只有老页面/降级路径才用表格。</p>
+<h3>A.2 周次串解析</h3>
+<p><code>zcd</code> 的格式很杂：</p>
+<pre><code>1-16周
+9周,12周,15-17周(单)
+1-8周,10-16周</code></pre>
+<p><strong>按逗号分段，逐段解析</strong>，奇偶 <code>(单)/(双)</code> <strong>只对当前那一段生效</strong>。</p>
+<p>把整串当一条规则的写法，<code>9周,12周,15-17周(单)</code> 会解成 <code>{15,17}</code>，丢掉 9 与 12 周 —— 表现是「第九周晚上该有英语课，软件里没有」。</p>
+<h3>A.3 复现命令</h3>
+<p>第一步，取登录页隐藏域：</p>
+<pre><code>curl -s -c jar.txt &quot;https://mapp.haut.edu.cn/cas/login?service=https://jwglxt.haut.edu.cn/sso/jhlogin&quot; \
+  | grep -oE 'name=&quot;(execution|lt|_eventId)&quot; value=&quot;[^&quot;]*&quot;'</code></pre>
+<p>第二步，提交表单（<code>password</code> 为 <code>{gilight}_</code> + Base64）：</p>
+<pre><code>curl -s -b jar.txt -c jar.txt -L \
+  -d &quot;username={学号}&quot; -d &quot;password=***&quot; \
+  -d &quot;execution=&lt;页面值&gt;&quot; -d &quot;_eventId=submit&quot; -d &quot;lt=&lt;页面值&gt;&quot; \
+  &quot;https://mapp.haut.edu.cn/cas/login?service=https://jwglxt.haut.edu.cn/sso/jhlogin&quot;</code></pre>
+<p>第三步，查课表：</p>
+<pre><code>curl -s -b jar.txt -X POST \
+  -d &quot;xnm=2026&quot; -d &quot;xqm=3&quot; -d &quot;kzlx=ck&quot; \
+  &quot;https://jwglxt.haut.edu.cn/jwglxt/kbcx/xskbcx_cxXsKb.html?gnmkdm=N2151&quot;</code></pre>
+<p><code>jar.txt</code> 里要同时有 CAS 域与教务域的 cookie。</p>
+<h3>A.4 凭据落点</h3>
+<div class="md-table"><table><thead><tr><th>类型</th><th>放哪</th></tr></thead><tbody><tr><td>教务密码</td><td><code>CredentialVault</code>（AndroidKeyStore 加密）</td></tr><tr><td>教务 cookie（<code>{cookie}</code>）</td><td><code>SessionRepo</code>（独立 prefs，按账号单清）</td></tr><tr><td>学号</td><td>普通 <code>Prefs</code>（非密）</td></tr><tr><td>Dify <code>{apiKey}</code></td><td><code>CredentialVault</code></td></tr></tbody></table></div>
+<p>判断标准：这个值泄露了别人能不能用你的账号。能 → 加密。</p>
+<h2>附录 B · 经验与踩坑</h2>
+<ol><li><strong><code>execution</code> 一次性</strong>。CAS 的 <code>execution</code> 是单次票据，同一份重试必失败；登录失败要重新 <code>GET</code> 登录页拿新的。拿不到时才用默认 <code>e1s1</code>，能拿到就必须用页面里的。</li><li><strong>密码只出现一次</strong>。构造 payload 时编码进 <code>password</code>，发完立刻置 <code>None</code>；任何日志、异常栈、<code>repr</code> 都不能带出来。</li><li><strong><code>/登录</code> 被两个插件抢</strong>。<code>haut_jwc</code> 与 <code>haut_services</code> 都注册了 <code>/登录</code>，AstrBot 会把消息分给每一个注册者，谁先返回谁赢，<strong>输的那个可能已经做了副作用</strong>。修法是白名单 + 提前 <code>return</code>：非教务平台直接交给下游插件。白名单漏一个平台，那个平台就会被当教务账号去登，报「用户名或密码错误」。</li><li><strong>三个系统各有各的 cookie 域</strong>。都过同一个 CAS，但 <code>jwglxt</code> / <code>chat</code> / <code>libspace</code> 的会话不共享，不能拿一个 jar 通吃。</li><li><strong>香港等境外服务器访问 <code>jwglxt</code> 会被 WAF 挡</strong>，这时填 WebVPN 上的地址；WebVPN 路径里的那串是 Base64 编码的 IP/域名。</li><li><strong>别写死 CAS 表单字段名</strong>。字段随学校配置变，必须解析页面。</li><li><strong>图书馆两个账号体系</strong>。书目与空间预约各建档案，串用 cookie 只会 302。</li></ol>
+<h2>附录 C · 阴性结论与待验</h2>
+<div class="md-table"><table><thead><tr><th>曾经以为</th><th>实测</th></tr></thead><tbody><tr><td>CAS 在 <code>my.haut.edu.cn</code></td><td>现行入口是 <code>mapp.haut.edu.cn/cas/login</code>；<code>my</code> 是旧记录</td></tr><tr><td>教务是「正方」，域名该是 <code>jw.haut.edu.cn</code></td><td>现行 BASE 是 <code>jwglxt.haut.edu.cn</code>，<code>jw</code> 是旧跳转入口</td></tr><tr><td>强智只回 HTML，课表要解析表格</td><td>课表接口直接回 JSON（<code>kbList</code>），表格解析只用于降级路径</td></tr><tr><td>周次串可以整串当一条规则</td><td>必须按逗号分段，奇偶只对所在段生效</td></tr><tr><td>三个系统共享 CAS 就等于共享会话</td><td>三个域各自独立，cookie 不通用</td></tr><tr><td>考试接口 GET/POST 都行</td><td>POST 一律 <code>901</code></td></tr></tbody></table></div>
+<p>待验：</p>
+<ul><li>图书馆「我的借阅 / 续借」的真实接口路径（OPAC 个人中心，未抓到）；</li><li>座位预约 <code>wslib</code> 的登录与选座接口；</li><li>Dify <code>/v1/models</code> 是否对应用 key 开放；</li><li>WebVPN 路径编码规则只确认到「Base64 编码的 IP/域名」，前缀与分隔符未逆完；</li><li>该站 Dify 应用是否统一要求 <code>inputs.text</code>，还是按应用配置。</li></ul></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-5.html">← 上一篇</a>
     <a href="doc-haut-protocol-7.html">下一篇 →</a>

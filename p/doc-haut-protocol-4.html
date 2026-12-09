@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>胖乖生活协议 · 全平台协议文档库</title>
-<meta name="description" content="胖乖生活协议">
-<meta property="og:title" content="胖乖生活协议 · 全平台协议文档库">
-<meta property="og:description" content="胖乖生活协议">
+<title>04 完美校园协议（水电费 · 三层信封 · 无签名） · 全平台协议文档库</title>
+<meta name="description" content="04 完美校园协议（水电费 · 三层信封 · 无签名）">
+<meta property="og:title" content="04 完美校园协议（水电费 · 三层信封 · 无签名） · 全平台协议文档库">
+<meta property="og:description" content="04 完美校园协议（水电费 · 三层信封 · 无签名）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -26,7 +26,7 @@ try{
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
-    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
@@ -42,129 +42,84 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">5 / 39</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E6%8F%92%E4%BB%B6%E5%8D%8F%E8%AE%AE/01-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E6%8F%92%E4%BB%B6%E5%8D%8F%E8%AE%AE/01-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">5 / 9</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
-  <article class="md-body"><h1>胖乖生活协议</h1>
-<blockquote>状态：✅ <strong>可用</strong> —— 全部接口对着实机抓包核过（2026-10-23，MuMu + Reqable）</blockquote>
-<p>面向洗衣机 / 烘干机 / 吹风机 / 热水器的校园共享设备平台。</p>
-<hr>
-<h2>一、基础信息</h2>
-<div class="md-table"><table><thead><tr><th>项</th><th>值</th><th>说明</th></tr></thead><tbody><tr><td>BASE</td><td><code>https://userapi.qiekj.com</code></td><td></td></tr><tr><td>UA</td><td><code>okhttp/3.14.9</code></td><td><strong>越简越不容易被拦</strong></td></tr><tr><td><code>Version</code></td><td><code>1.52.0</code></td><td>跟实机一致</td></tr><tr><td><code>channel</code></td><td><code>android_app</code></td><td>iOS 也能通，但参数名不同</td></tr><tr><td><code>phoneBrand</code></td><td><code>Redmi</code></td><td>实机是具体机型，随便填常见款</td></tr><tr><td>Content-Type</td><td><code>application/x-www-form-urlencoded;charset=UTF-8</code></td><td><strong>必须是表单，不是 JSON</strong></td></tr></tbody></table></div>
-<h3>三个坑</h3>
-<p><strong>① 请求体必须是表单</strong></p>
-<p>用 JSON 会回「参数不正确」—— 表现是「点了发验证码没反应」。</p>
-<p><strong>② UA 越简越好</strong></p>
-<p>实测 <code>okhttp/3.14.9</code> 能过；伪装的</p>
-<p><code>QEUser/1.70.1 (com.qiekj.QEUser; build:1.1; iOS 17.6.1) Alamofire/5.6.4</code></p>
-<p>反而更容易吃 WAF 兜底页。</p>
-<p>越像「正常手机 App 的默认 OkHttp」越安全。</p>
-<p><strong>③ <code>token</code> 要出现在三个地方</strong></p>
-<pre><code>Authorization: &lt;token&gt;        ← 头
-?token=&lt;token&gt;                ← query
-token=&lt;token&gt;                 ← 表单 body</code></pre>
-<p><strong>少 body 那一份，<code>/appointNew/near/newMachines</code> 会回「参数不正确」</strong>（实测）。</p>
-<p>头部有 token 也不顶用 —— 服务端是按表单参数校验的。</p>
-<hr>
-<h2>二、回包约定</h2>
-<pre><code>{&quot;code&quot;: 0, &quot;msg&quot;: &quot;成功&quot;, &quot;data&quot;: {...}, &quot;t&quot;: 1792733521916}</code></pre>
-<div class="md-table"><table><thead><tr><th><code>code</code></th><th>含义</th></tr></thead><tbody><tr><td><code>0</code></td><td>成功</td></tr><tr><td><code>2</code></td><td>登录态失效，需要重新登录</td></tr><tr><td><code>1</code></td><td><strong>参数不正确</strong>（不是路径不存在！）</td></tr></tbody></table></div>
-<p><strong><code>code: 1</code> 和「路径不存在」要分清</strong>：</p>
-<ul><li>路径不存在 → Spring 的 <code>{&quot;timestamp&quot;:..., &quot;status&quot;:404, ...}</code></li><li>路径存在但缺参数 → <code>{&quot;code&quot;:1,&quot;msg&quot;:&quot;参数不正确&quot;}</code></li></ul>
-<p>这个区别在排查时很关键 —— 见到 <code>code:1</code> 说明<strong>路径是对的，只是参数没给全</strong>。</p>
-<hr>
-<h2>三、接口清单</h2>
-<h3>3.1 登录</h3>
-<pre><code>POST /common/sms/sendCode
-     phone=&lt;11位手机号&gt;&amp;template=reg
-
-POST /user/reg
-     channel=android_app&amp;phone=&lt;手机号&gt;&amp;verify=&lt;4位验证码&gt;</code></pre>
-<p><strong>参数名是 <code>verify</code>，不是 <code>code</code></strong> —— 这是最容易搞错的一点。</p>
-<p>实机抓包里能看到 <code>code=A0000Y</code> 这种值，但那是<strong>客户端本地编码过的串</strong>，</p>
-<p>不是明文验证码。真正提交的是 <code>verify=&lt;4位明文&gt;</code>。</p>
-<h3>3.2 店铺</h3>
-<pre><code>POST /shop/nearby/list
-     longitude=&lt;经度&gt;&amp;latitude=&lt;纬度&gt;&amp;reserve=-1&amp;page=1&amp;pageSize=10&amp;type=7&amp;token=&lt;token&gt;</code></pre>
-<p>回 <code>data.items[]</code>，每条有：<code>id</code>（24 位）、<code>name</code>、<code>distance</code>、<code>freeMachine</code>、</p>
-<p><code>machineCount</code>、<code>latitude</code>、<code>longitude</code>。</p>
-<p><strong><code>type</code> 参数</strong>：<code>7</code> = 洗衣。这个和 <code>machineTypeId</code> <strong>是两套编号</strong>，别混。</p>
-<pre><code>POST /shop/outline
-     shopId=&lt;id&gt;&amp;needType=true&amp;longitude=&lt;经度&gt;&amp;latitude=&lt;纬度&gt;&amp;token=&lt;token&gt;</code></pre>
-<p>回店铺详情，关键是 <strong><code>typeList</code></strong> —— 这店有哪些类型的设备，例如 <code>[7, 1, 8]</code>。</p>
-<h3>3.3 设备</h3>
-<pre><code>POST /appointNew/near/newMachines        ← 设备列表在这里
-     goodsPage=1&amp;pageSize=200&amp;shopId=&lt;id&gt;&amp;machineTypeId=00&amp;orgId=0&amp;token=&lt;token&gt;</code></pre>
-<p>回：</p>
-<pre><code>{&quot;code&quot;:0, &quot;data&quot;:{&quot;items&quot;:[
-  {&quot;goodsId&quot;:1010353922, &quot;goodsName&quot;:&quot;001&quot;, &quot;deviceWorkStatus&quot;:10,
-   &quot;isReserve&quot;:1, &quot;endUseTimeValue&quot;:&quot;&quot;}
-], &quot;goodsPage&quot;:2}}</code></pre>
-<div class="md-table"><table><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody><tr><td><code>goodsId</code></td><td>设备 id（数字）</td></tr><tr><td><code>goodsName</code></td><td>编号（「001」或「B01公寓1号机」）</td></tr><tr><td><code>deviceWorkStatus</code></td><td><strong>10 = 空闲</strong>；<code>20/21/30</code> = 使用中；其它 = 未知</td></tr><tr><td><code>endUseTimeValue</code></td><td>使用中时显示剩余（「剩 10分钟」）</td></tr></tbody></table></div>
-<p><strong><code>/appointNew/point/listByShopId</code> 不是设备列表</strong> —— 那是「预约点位」，</p>
-<p>回 <code>data: []</code> 是<strong>正常的</strong>。这一点我们搞错过很久。</p>
-<h3>3.4 其它</h3>
-<pre><code>POST /goods/latestUsed        categoryCode=001      最近用过的设备
-POST /goods/water/sync                              饮水的设备同步
-POST /goods/water/unlock                            开水（未验，会真出水）
-POST /goods/shower/unlock                           开淋浴（未验，会真出水）</code></pre>
-<p><strong>开锁那两条只确认了路径存在，没有真的开过锁</strong> —— 那会实际出水/出电，</p>
-<p>不该拿别人的机器试。</p>
-<hr>
-<h2>四、<code>machineTypeId</code> 的规律（重点）</h2>
-<p><strong><code>machineTypeId</code> 是 <code>00</code>–<code>06</code>，不是 <code>typeList</code> 里的值。</strong></p>
-<p>实测对照：</p>
-<div class="md-table"><table><thead><tr><th>店铺</th><th><code>typeList</code></th><th>有数据的 <code>machineTypeId</code></th><th>首台设备</th><th>类型</th></tr></thead><tbody><tr><td>河南工业大学1</td><td><code>[7,1,8]</code></td><td><code>00</code> / <code>01</code> / <code>02</code></td><td>B01公寓1号机 / B01洗鞋机 / B03烘干机</td><td>洗衣 / 洗鞋 / 烘干</td></tr><tr><td>河南工业大学-吹风机</td><td><code>[2]</code></td><td><code>03</code></td><td>B01栋1楼南</td><td>吹风机</td></tr><tr><td>博士公寓</td><td><code>[5]</code></td><td><code>04</code></td><td>博士公寓21楼热水</td><td>热水/淋浴</td></tr></tbody></table></div>
-<p><strong>注意博士公寓</strong>：<code>typeList=[5]</code> 只该有 <code>00</code>，但数据在 <code>04</code> ——</p>
-<p>说明 <code>machineTypeId</code> 用的是<strong>全局类型表的位置</strong>，不是 <code>typeList</code> 的下标。</p>
-<p>所以实现上<strong>把 <code>00</code>–<code>06</code> 全试一遍</strong>，哪个有数据用哪个。</p>
-<h3>类型名映射</h3>
-<pre><code>MACHINE_TYPES = {
-    &quot;00&quot;: &quot;洗衣机&quot;,
-    &quot;01&quot;: &quot;洗鞋机&quot;,
-    &quot;02&quot;: &quot;烘干机&quot;,
-    &quot;03&quot;: &quot;吹风机&quot;,
-    &quot;04&quot;: &quot;热水/淋浴&quot;,
+  <article class="md-body"><h1>完美校园 协议（最新版）</h1>
+<blockquote>客户端：完美校园 H5 水电服务（<code>SWAEServlet</code>，河南工大 <code>customercode=43</code>）｜抓包/验证时间：2026-10-22 ｜状态：部分验证</blockquote>
+<h2>一、平台概览</h2>
+<p>完美校园（<code>17wanxiao.com</code>）是校园一卡通的第三方服务商。本文只覆盖<strong>宿舍水电查询</strong>这一条链路：查账号下绑定的房间、查某个房间的余额与用量。</p>
+<div class="md-table"><table><thead><tr><th>项</th><th>结论</th></tr></thead><tbody><tr><td>登录</td><td><strong>无</strong>。接口不认密码、不认 token、不认 cookie，身份就是 <code>account</code>（学号）</td></tr><tr><td>请求签名</td><td><strong>无</strong>。回包里的 <code>sign</code> 是服务端下发的校验串，客户端不参与生成</td></tr><tr><td>加密</td><td>无。参数是明文 JSON</td></tr><tr><td>前置条件</td><td>房间必须先在官方 App 里绑过，未绑定的账号拿不到房间列表</td></tr><tr><td>能力</td><td>房间列表、余额、今日用电、电价、近 7 天、近 3 月</td></tr><tr><td>不能做</td><td>缴费、拉闸、改绑房间（这些要登录态，本链路没有）</td></tr></tbody></table></div>
+<p>最小可用链路是两跳：<code>getbindroom</code> 拿 <code>roomverify</code> → <code>h5_getstuindexpage</code> 用 <code>roomverify</code> 拿水电数据。第二跳只认第一跳给的数字串，光有学号不够。</p>
+<h2>二、域名与基础约定</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>BASE</td><td><code>https://xqh5.17wanxiao.com</code></td></tr><tr><td>路径</td><td><code>/smartWaterAndElectricityService/SWAEServlet</code></td></tr><tr><td>方法</td><td><strong>只认 POST</strong>（GET 回 405）</td></tr><tr><td>参数位置</td><td>全部在 <strong>query string</strong>，body 留空</td></tr><tr><td>Content-Type</td><td><code>application/x-www-form-urlencoded</code>（body 为空也要带上）</td></tr><tr><td>编码</td><td><code>param</code> 的值是 URL 编码后的 JSON，其余参数原样</td></tr><tr><td>大小写</td><td><code>customercode</code> 参数名与取值都按小写写</td></tr></tbody></table></div>
+<h3>2.1 参数表</h3>
+<div class="md-table"><table><thead><tr><th>参数</th><th>必填</th><th>说明</th></tr></thead><tbody><tr><td><code>param</code></td><td>是</td><td>URL 编码的 JSON，内含 <code>cmd</code> 与业务参数</td></tr><tr><td><code>customercode</code></td><td>是</td><td>学校代码。河南工大 = <code>43</code></td></tr><tr><td><code>method</code></td><td>是</td><td>方法名，与 <code>param.cmd</code> 同名</td></tr><tr><td><code>command</code></td><td>部分接口</td><td>只有 <code>h5_getstuindexpage</code> 需要 <code>JBSWaterElecService</code></td></tr></tbody></table></div>
+<p><code>method</code> 与 <code>param.cmd</code> 必须一致；只改一个会落到「接收数据异常」。<code>command</code> 省略时 <code>h5_getstuindexpage</code> 一律失败，所以两个一起带。</p>
+<h3>2.2 学校代码</h3>
+<div class="md-table"><table><thead><tr><th>学校</th><th><code>customercode</code></th></tr></thead><tbody><tr><td>河南工业大学</td><td><code>43</code></td></tr><tr><td>其它学校</td><td>未采集，需按官方 App 抓一次 <code>getbindroom</code> 读出来</td></tr></tbody></table></div>
+<p>代码与学校一一对应、由服务端下发，不是学号前缀推算出来的。</p>
+<h3>2.3 响应信封（三层套娃）</h3>
+<p>外层是 JSON，<code>body</code> 又是一段 <strong>JSON 字符串</strong>，要再解一次：</p>
+<pre><code>{
+  &quot;code_&quot;: 0,
+  &quot;sign&quot;: &quot;{sign}&quot;,
+  &quot;result_&quot;: &quot;true&quot;,
+  &quot;body&quot;: &quot;{\&quot;result\&quot;:\&quot;0\&quot;,\&quot;ver\&quot;:2,\&quot;message\&quot;:\&quot;操作成功\&quot;}&quot;,
+  &quot;message_&quot;: &quot;获取成功！&quot;
 }</code></pre>
-<p>全部来自实测（看首台设备名反推）。<code>05</code> / <code>06</code> 没见过，不猜。</p>
-<hr>
-<h2>五、代码</h2>
-<pre><code>from haut_protocol.platforms import pangguai
-
-c = pangguai.PangguaiClient(token=&quot;***&quot;)
-
-# 店铺
-r = c.nearby_shops(&quot;34.83&quot;, &quot;113.55&quot;)
-r = c.shop_outline(&quot;&lt;shopId&gt;&quot;)          # 带 typeList
-
-# 设备
-r = c.near_machines(&quot;&lt;shopId&gt;&quot;, &quot;00&quot;)   # 某一类
-groups = c.all_devices(&quot;&lt;shopId&gt;&quot;)      # 全部类型汇总（00-06 全试）</code></pre>
-<p><code>all_devices()</code> 回 <code>{类型名: [设备dict, ...]}</code>，只含有数据的类型。</p>
-<hr>
-<h2>六、抓包方法（以后再抓别的接口照做）</h2>
-<pre><code># 1. MuMu 启动 + adb
-MuMuManager.exe control -v 0 launch
-adb connect 127.0.0.1:16384
-adb root
-
-# 2. 证书装进系统区（/system 是只读的，用 bind mount 绕过）
-adb shell &quot;mkdir -p /data/local/tmp/cacerts&quot;
-adb shell &quot;cp /system/etc/security/cacerts/* /data/local/tmp/cacerts/&quot;
-adb shell &quot;cp /data/local/tmp/reqable.pem /data/local/tmp/cacerts/&lt;hash&gt;.0&quot;
-adb shell &quot;mount --bind /data/local/tmp/cacerts /system/etc/security/cacerts&quot;
-
-# 3. 代理指向 Reqable
-adb shell settings put global http_proxy &lt;本机IP&gt;:9000</code></pre>
-<p><strong>证书文件名 <code>&lt;hash&gt;.0</code> 怎么来的</strong>：</p>
-<pre><code>hash = MD5(DER of subject) 的前 4 字节，反转成 hex，后缀 .0</code></pre>
-<p>不是 CN 里那串 <code>9E272DA0</code> —— 那个是给人看的，不是 Android 找的。</p>
-<p><strong><code>/system</code> 是 dm-verity 保护的只读分区</strong>，<code>mount -o remount,rw</code> 会失败，</p>
-<p>只能 <code>mount --bind</code> 一个目录上去。</p>
-<hr>
-<h2>七、没验到的</h2>
-<ul><li><strong>开锁</strong>（<code>/goods/water/unlock</code>、<code>/goods/shower/unlock</code>）只确认路径存在</li><li><strong><code>/shop/list</code></strong> 的参数名还没对上（<code>schoolId</code> / <code>pageNum</code> / <code>pageSize</code> 试过都不行）</li><li><strong><code>machineTypeId</code> 05 / 06</strong> 没见过有数据的店</li></ul></article>
+<div class="md-table"><table><thead><tr><th>层</th><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>外层</td><td><code>code_</code></td><td>请求是否被接收。<strong>恒为 0 也可能业务失败</strong></td></tr><tr><td>外层</td><td><code>result_</code></td><td><code>&quot;true&quot;</code> / <code>&quot;false&quot;</code>，字符串</td></tr><tr><td>外层</td><td><code>sign</code></td><td>服务端校验串，16 位 hex，客户端不用它做任何事</td></tr><tr><td>中层</td><td><code>body</code></td><td>JSON 字符串，最多再剥两层就到底</td></tr><tr><td>内层</td><td><code>result</code></td><td><code>&quot;0&quot;</code> = 成功，负数 = 错误码</td></tr><tr><td>内层</td><td><code>ver</code></td><td>协议版本，同名接口不同学校可能不同</td></tr><tr><td>内层</td><td><code>data</code></td><td>具体数据，键名随接口与学校变</td></tr></tbody></table></div>
+<h2>三、鉴权与签名</h2>
+<div class="md-table"><table><thead><tr><th>环节</th><th>做法</th></tr></thead><tbody><tr><td>身份</td><td><code>param.account</code> 填学号，就是全部凭证</td></tr><tr><td>登录态</td><td>无。没有 token、没有 cookie、没有 session</td></tr><tr><td>请求签名</td><td>无。不拼 <code>sign</code>、不拼时间戳签名</td></tr><tr><td>时间戳</td><td><code>param.timestamp</code> 传当前 13 位毫秒值，未观察到服务端据它拒请求</td></tr><tr><td>回包校验</td><td><code>sign</code> 只做完整性提示，客户端不解也不验</td></tr></tbody></table></div>
+<p>「绑定校园卡 / 绑定房间」发生在官方 App 内，走的是另一套要登录的接口，本文不复现。本链路只读：查询前先在官方 App 里把房间绑好，之后这里用学号就能查到。</p>
+<p>由此产生一个安全事实：<strong>学号即权限</strong>。任何人拿到学号就能查该学号名下房间的水电。反过来，服务端对不存在的学号也回成功（见 5.1），所以不能用它校验学号真伪。</p>
+<h2>四、接口清单</h2>
+<h3>4.1 查绑定房间 <code>getbindroom</code></h3>
+<pre><code>POST /smartWaterAndElectricityService/SWAEServlet
+     ?param={&quot;cmd&quot;:&quot;getbindroom&quot;,&quot;account&quot;:&quot;{学号}&quot;}
+     &amp;customercode=43
+     &amp;method=getbindroom</code></pre>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td><code>command</code></td><td>不带</td></tr><tr><td>关键返回</td><td><code>body.data</code> 里的房间数组，至少含房间显示名与 <code>roomverify</code></td></tr><tr><td>房间显示名</td><td>形如 <code>{楼栋}#{房间}</code></td></tr><tr><td>空数组</td><td>该学号没绑过房间（不是出错）</td></tr></tbody></table></div>
+<p><code>roomverify</code> 是一串<strong>纯数字</strong>，是第二跳的唯一钥匙。它不是房间号本身，不能自己拼。</p>
+<h3>4.2 查房间水电详情 <code>h5_getstuindexpage</code></h3>
+<pre><code>POST /smartWaterAndElectricityService/SWAEServlet
+     ?param={&quot;cmd&quot;:&quot;h5_getstuindexpage&quot;,&quot;roomverify&quot;:&quot;{房间}&quot;,&quot;account&quot;:&quot;{学号}&quot;,&quot;timestamp&quot;:&quot;{timestamp}&quot;}
+     &amp;customercode=43
+     &amp;method=h5_getstuindexpage
+     &amp;command=JBSWaterElecService</code></pre>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td><code>roomverify</code></td><td>取自 4.1，<strong>必须纯数字</strong>；传非数字回 <code>-1000213</code></td></tr><tr><td><code>command</code></td><td>必带 <code>JBSWaterElecService</code></td></tr><tr><td>返回</td><td><code>body.data</code>：余额、今日用电、电价、近 7 天、近 3 月</td></tr></tbody></table></div>
+<h3>4.3 数据字段</h3>
+<p><code>body.data</code> 的键名<strong>不同学校不一样</strong>，实现上对每项准备一个候选键名列表，按序取第一个存在的键：</p>
+<div class="md-table"><table><thead><tr><th>语义</th><th>单位</th><th>备注</th></tr></thead><tbody><tr><td>楼栋</td><td>—</td><td>展示用，打码成 <code>{楼栋}</code></td></tr><tr><td>房间</td><td>—</td><td>展示用，打码成 <code>{房间}</code></td></tr><tr><td>余额</td><td>元</td><td>有的学校给「剩余金额」，有的给「已用金额」，语义要看键名</td></tr><tr><td>今日用电</td><td>度</td><td>单日累计</td></tr><tr><td>电价</td><td>元/度</td><td>用于把余额折算成可用电量</td></tr><tr><td>近 7 天</td><td>度/天</td><td>数组，长度不保证是 7</td></tr><tr><td>近 3 月</td><td>度/月</td><td>数组，长度不保证是 3</td></tr></tbody></table></div>
+<p>余额与用量是两条独立的数，<strong>不要用「余额 ÷ 电价」反推已用</strong>，部分学校按预付费扣减、部分是后付费出账。</p>
+<h3>4.4 调用顺序</h3>
+<ol><li><code>getbindroom</code> → 房间数组；为空则停，不要继续。</li><li>取第一个房间（或多房间逐个）的 <code>roomverify</code>。</li><li><code>h5_getstuindexpage</code> → 水电数据。</li><li>缓存 <code>roomverify</code> 与房间显示名，缩短链路；水电数据不缓存（余额会变）。</li></ol>
+<h2>五、错误码与风控</h2>
+<h3>5.1 错误码</h3>
+<div class="md-table"><table><thead><tr><th>层</th><th>值</th><th>含义</th><th>处置</th></tr></thead><tbody><tr><td>HTTP</td><td>405</td><td>用了 GET</td><td>改 POST</td></tr><tr><td>外层 <code>code_</code></td><td>0</td><td>请求被接收</td><td><strong>不代表成功</strong>，继续看 <code>body</code></td></tr><tr><td>外层 <code>code_</code></td><td>55</td><td>无效的参数</td><td>查 <code>customercode</code> 写法与取值</td></tr><tr><td>外层 <code>result_</code></td><td><code>&quot;false&quot;</code></td><td>外层就失败</td><td>学号格式 / 学校代码不对</td></tr><tr><td>内层 <code>result</code></td><td><code>&quot;0&quot;</code></td><td>成功</td><td>读 <code>data</code></td></tr><tr><td>内层 <code>result</code></td><td><code>-1000213</code></td><td>接收数据异常</td><td><code>roomverify</code> 非数字、<code>cmd</code> 为空、参数缺失</td></tr><tr><td>内层 <code>result</code></td><td>其它负数</td><td>业务错误</td><td>按 <code>message</code> 判断，不要猜</td></tr></tbody></table></div>
+<p>判成功的唯一依据是「<code>body</code> 能被解析成 JSON，且内层 <code>result</code> 为 <code>&quot;0&quot;</code> 且 <code>data</code> 有内容」。<code>code_ == 0</code> 是恒真的，拿它判成功会一直误判。</p>
+<h3>5.2 风控</h3>
+<div class="md-table"><table><thead><tr><th>项</th><th>观测</th></tr></thead><tbody><tr><td>鉴权风控</td><td>无。没有 token、没有设备指纹、没有 UA 校验</td></tr><tr><td>频控</td><td>未观测到限流；短时间连续查询未见封禁</td></tr><tr><td>枚举</td><td>不存在的学号同样回成功，无法据此判断学号有效性</td></tr><tr><td>越权</td><td><code>account</code> 与 <code>roomverify</code> 不做交叉校验的可能存在（换学号配同一 <code>roomverify</code> 未验）</td></tr></tbody></table></div>
+<h2>附录 A · 技术实现</h2>
+<h3>A.1 请求构造</h3>
+<p><code>param</code> 的键序按 <code>cmd</code> → 业务参数 → <code>account</code> → <code>timestamp</code> 拼，再整串 URL 编码。键序不影响结果，但保持固定便于对比抓包。</p>
+<pre><code>BASE='https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEServlet'
+curl -s -X POST &quot;$BASE?param=%7B%22cmd%22%3A%22getbindroom%22%2C%22account%22%3A%22%7B%E5%AD%A6%E5%8F%B7%7D%22%7D&amp;customercode=43&amp;method=getbindroom&quot; --data ''</code></pre>
+<p><code>--data ''</code> 是为了让 curl 发出 POST 且 body 为空；不带它 curl 会退化成 GET，直接吃 405。</p>
+<h3>A.2 三层解包</h3>
+<pre><code>val outer = JSONObject(raw)                 // 第一层
+val body  = outer.optString(&quot;body&quot;)         // 第二层是字符串
+val mid   = runCatching { JSONObject(body) }.getOrNull() ?: return Fail
+if (mid.optString(&quot;result&quot;) != &quot;0&quot;) return Fail(mid.optString(&quot;message&quot;))
+val data  = mid.optJSONObject(&quot;data&quot;) ?: return Fail</code></pre>
+<p><code>ok</code> 的判据写成「<code>body</code> 能解析」，不要写成 <code>code_ == 0</code>。最多剥两层，防止学校返回嵌套 JSON 字符串导致死循环。</p>
+<h3>A.3 字段同义兜底</h3>
+<p>对每个语义项准备候选键名数组，逐个 <code>opt</code> 取第一个非空值；全部落空时该项为 <code>null</code>，界面显示「暂无」而不是 0。<code>null</code> 与 <code>0</code> 必须区分，余额 0 元和「没取到」是两件事。</p>
+<h2>附录 B · 经验与踩坑</h2>
+<ol><li><strong>先 <code>getbindroom</code> 再 <code>h5_getstuindexpage</code></strong>。<code>roomverify</code> 每次绑定变化都会变，不要硬编码。</li><li><strong><code>customercode</code> 小写</strong>。参数名与取值都按小写写；大写在某些学校回 <code>code_ = 55</code>。</li><li><strong>不要用 <code>code_</code> 判成功</strong>。无效学号、非法 <code>cmd</code> 都回 <code>code_ = 0</code>。</li><li><strong><code>body</code> 里可能还有一层</strong>。学校不同，<code>data</code> 有时直接是对象，有时又包一层字符串。</li><li><strong>房间名不要原样入库</strong>。<code>{楼栋}#{房间}</code> 能定位到具体寝室，落库前打码。</li><li><strong>余额语义要按学校区分</strong>。预付费是剩余，后付费是已出账，混淆会把「欠费」显示成「有余额」。</li><li><strong>GET 405 不是接口挂了</strong>。这个 Servlet 只挂 POST。</li></ol>
+<h2>附录 C · 阴性结论与待验</h2>
+<ul><li>曾把参数名写成 <code>customerCode</code>，实测按小写 <code>customercode</code> 通。</li><li>曾以为要登录或要密码，实测只要学号，服务端压根不要密码。</li><li>曾用 <code>getroominfo</code> 查余额，实测该 <code>method</code> 不存在，正确的是 <code>h5_getstuindexpage</code> + <code>command=JBSWaterElecService</code>。</li><li>曾以为 <code>code_ == 0</code> 即成功，实测无效学号也回 0，判据改为解析 <code>body</code>。</li><li>待验：其它学校的 <code>customercode</code> 取值表。</li><li>待验：<code>timestamp</code> 是否参与时效校验、窗口多大。</li><li>待验：换学号配同一 <code>roomverify</code> 是否可越权读到别人房间。</li><li>待验：近 7 天 / 近 3 月数组的实际长度与缺失位补 <code>0</code> 还是省略。</li></ul></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-3.html">← 上一篇</a>
     <a href="doc-haut-protocol-5.html">下一篇 →</a>

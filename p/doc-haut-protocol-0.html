@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>全平台协议文档库 · 全平台协议文档库</title>
-<meta name="description" content="全平台协议文档库">
-<meta property="og:title" content="全平台协议文档库 · 全平台协议文档库">
-<meta property="og:description" content="全平台协议文档库">
+<title>全平台协议文档库 · 索引 · 全平台协议文档库</title>
+<meta name="description" content="全平台协议文档库 · 索引">
+<meta property="og:title" content="全平台协议文档库 · 索引 · 全平台协议文档库">
+<meta property="og:description" content="全平台协议文档库 · 索引">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -26,7 +26,7 @@ try{
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
-    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
@@ -42,54 +42,21 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">1 / 39</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/README.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/README.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">1 / 9</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/README.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/README.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
-  <article class="md-body"><h1>工作区总览（DeepSeek Works）</h1>
-<blockquote>最后整理：2026-12-08。整理前约 35 GB / 顶层 30+ 个编号目录，整理后约 8.2 GB。</blockquote>
-<blockquote>详细索引见 <a href="docs/工作区导航.md" target="_blank" rel="noopener"><code>docs/工作区导航.md</code></a>，项目状态见 <a href="docs/项目总览.md" target="_blank" rel="noopener"><code>docs/项目总览.md</code></a>，</blockquote>
-<blockquote>踩过的坑见 <a href="docs/试错与教训.md" target="_blank" rel="noopener"><code>docs/试错与教训.md</code></a>，可复用做法见 <a href="docs/方法与经验.md" target="_blank" rel="noopener"><code>docs/方法与经验.md</code></a>。</blockquote>
-<h2>一句话</h2>
-<p><strong>projects</strong> 放大型项目（有源码、要编译），<strong>tools</strong> 放工具（协议 / 插件 / 脚本 / 参考工程），</p>
-<p><strong>files</strong> 放文件类成果（PPT / 图片 / 作业 / 存档），<strong>交付产物</strong>只放能直接发给别人的成品，</p>
-<p><strong>归档</strong>只放确实还要留底的东西，<strong>_work</strong> 是临时区（可随时清空）。</p>
-<h2>目录地图</h2>
-<div class="md-table"><table><thead><tr><th>目录</th><th>放什么</th><th>规则</th></tr></thead><tbody><tr><td><code>projects\</code></td><td>编号 01–09 的大型项目（Android / Windows / Flutter / 网页）</td><td>单项目内源码按客户端 / 服务端 / 共享 分；构建产物不进仓库</td></tr><tr><td><code>tools\</code></td><td>编号 01–08 的工具：QQ 机器人插件、协议工具、校园网、学习通、iTEST、听力助手、参考工程、MC 服务端构建器</td><td>工具没有&quot;交付/项目&quot;之分，成品另放交付产物</td></tr><tr><td><code>files\</code></td><td>01–11 编号的文件类成果：课程作业、征文、演讲、竞赛、MC 存档、宣传图、截图</td><td>就地保存，不再复制进交付产物</td></tr><tr><td><code>交付产物\</code></td><td>只放可分发成品：<code>projects\&lt;项目&gt;\{软件本体,分享包,宣传图}</code>、<code>tools\&lt;工具&gt;\{...}</code></td><td>同一份文件不再同时出现在项目目录里；<code>SHA256SUMS.txt</code> 可校验</td></tr><tr><td><code>docs\</code></td><td>工作区导航、项目总览、协议文档、试错与教训、方法与经验</td><td>跨项目知识，唯一来源</td></tr><tr><td><code>归档\</code></td><td>界面快照、离线反编译、临时日志、整理记录、参赛作品</td><td>只放还要留底的</td></tr><tr><td><code>_work\</code></td><td>临时脚本（<code>scripts\</code>）、日志（<code>txtout\</code>）、截图（<code>imgs\</code>）、当前批次目录</td><td>可随时清空，不进任何交付</td></tr><tr><td><code>Skills\</code></td><td>DSH 技能文件（<code>SKILL.md</code>）</td><td>应用按路径读取，不要移动</td></tr><tr><td><code>AGENTS.md</code></td><td>明途守护（01-mingtu）工程约定 + 全工作区硬约定</td><td>每个会话自动加载，改前先读</td></tr></tbody></table></div>
-<h2>交付产物结构（统一三分）</h2>
-<pre><code>交付产物\
-  projects\
-    01-明途守护\   软件本体\ 分享包\ 宣传图\
-    02-聚合英语\   分享包\
-    03-SteamHelper\ 软件本体\ 宣传图\
-    04-工大小助手\ 软件本体\ 交接文档-Alpha-9.31.md
-    05-WindowsCleaner\ 软件本体\ 分享包\
-    06-狐友运营\   分享包\ 宣传图\
-    07-UnipusAI-Helper\ 软件本体\ 分享包\
-    08-HautSchedule\ 软件本体\ 宣传图\ README.md
-    09-闪动刷跑网站\ 分享包\
-  tools\
-    01-qqbot插件\  软件本体\ 宣传图\ 说明\
-    02-haut-protocol\ 分享包\
-    03-校园网工具\  分享包\</code></pre>
-<ul><li><strong>软件本体</strong>：安装包 / 可执行文件 / APK / 主程序目录。</li><li><strong>分享包</strong>：能整包转发的 zip（含源码、文档、素材），或赛事提交材料。</li><li><strong>宣传图</strong>：截图、海报、图标、PPT 导出的预览图。</li><li>三个目录按项目实际情况给，没有就空着，不建空壳。</li></ul>
-<h2>当前版本一览</h2>
-<div class="md-table"><table><thead><tr><th>编号</th><th>项目</th><th>版本</th><th>形态</th></tr></thead><tbody><tr><td>01</td><td>明途守护（明途助手）</td><td>1.89.0 / versionCode 118</td><td>Android APK + Node 服务端</td></tr><tr><td>02</td><td>聚合英语</td><td>群聊弹窗版</td><td>安卓 / 打包 zip</td></tr><tr><td>03</td><td>SteamHelper</td><td>9.7.2</td><td>Windows 桌面（.NET）</td></tr><tr><td>04</td><td>工大小助手</td><td>9.31.0 Alpha</td><td>Android APK</td></tr><tr><td>05</td><td>WindowsCleaner</td><td>0.9.9</td><td>Windows 单文件 exe</td></tr><tr><td>06</td><td>狐友 × DeepSeek 运营</td><td>20261108-1930</td><td>Node 服务 + 网页面板</td></tr><tr><td>07</td><td>UnipusAI-Helper（算法完善版）</td><td>3.9.18-algo</td><td>Windows 免安装目录</td></tr><tr><td>08</td><td>HautSchedule</td><td>0.4.9</td><td>Flutter Android APK</td></tr><tr><td>09</td><td>闪动校园自动跑</td><td>1.6.0</td><td>本地网页工具</td></tr><tr><td>t01</td><td>QQ 机器人（AstrBot 插件）</td><td>10 个插件</td><td>AstrBot 插件包</td></tr></tbody></table></div>
-<h2>约定（硬性）</h2>
-<ol><li><strong>只保留一份</strong>：源码在 <code>projects\</code>，成品在 <code>交付产物\</code>；不要把同一份 zip 复制两处。</li><li><strong>构建产物不入库</strong>：<code>build\</code>、<code>.dart_tool\</code>、<code>bin\</code>、<code>obj\</code>、<code>dist\</code>(纯打包中间)、<code>__pycache__</code> 随用随删，需要时重新生成。</li><li><strong>目录名用 ASCII</strong>：Android/Gradle 拒绝非 ASCII 路径，所以顶层 <code>projects/tools/files/docs/_work</code> 全英文；只有 <code>交付产物</code>、<code>归档</code> 用中文。</li><li><strong>交付产物只放成品</strong>：<code>files\</code> 里的 PPT、图片本身就是成品，不再复制进 <code>交付产物\files\</code>；只有需要分发的打包件才进交付。</li><li><strong>文件编码</strong>：含中文的 <code>.ps1</code> 存 UTF-8 <strong>带 BOM</strong>；<code>.kt</code>/<code>.dart</code>/<code>.md</code> 无 BOM。</li><li><strong>改路径先搜引用</strong>：移动目录后，搜 <code>01-mingtu</code>、<code>10-huyou-deepseek</code>、<code>11-haut-schedule</code> 等旧名，把脚本和文档里的路径一起改掉。</li><li><strong>整理留痕</strong>：删除/搬移清单写在 <code>_work\tidy-&lt;日期&gt;\</code>，可回查。</li></ol>
-<h2>本次整理做了什么（2026-12-08）</h2>
-<ul><li>顶层从&quot;编号目录平铺&quot;改成 <strong>projects / tools / files</strong> 三分：项目 9 个、工具 8 个、文件 11 类。</li><li><code>交付产物\</code> 由&quot;按文件平铺&quot;改成 <strong>按项目 + 软件本体/分享包/宣传图</strong> 三层。</li><li>删除历史版本与可再生产物约 <strong>26 GB</strong>：各项目 <code>build/.dart_tool/bin/obj</code>、SteamHelper 9.1–9.7.0 历史构建、haut-assistant 9.14–9.30 旧包、MC 服务端 v4–v22 历史构建、<code>_work</code> 下载缓存与一次性数据、<code>归档\旧版本</code> 全部历史包。</li><li>临时文件归入 <code>_work\{scripts,txtout,imgs}</code>，<code>_mc26</code> 精简后移入 <code>tools\08-mc-builder</code>。</li><li>协议文档合并到 <code>docs\协议文档\</code>（根目录散稿 + 全平台 + 插件协议 + 狐友 v2），旧 zip 归档后删除。</li><li>新增/重写：本 README、<code>docs\工作区导航.md</code>、<code>docs\项目总览.md</code>、<code>docs\试错与教训.md</code>、<code>docs\方法与经验.md</code>、<code>交付产物\README.md</code>、<code>交付产物\SHA256SUMS.txt</code>。</li></ul>
-<p>删除清单在 <code>_work\tidy-2026-12-08\</code>。</p>
-<h2>常用操作</h2>
-<pre><code># 明途门禁（在 projects\01-mingtu\AndroidApp 下）
-cmd /c gradle.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --console=plain --no-daemon &quot;-Dkotlin.compiler.execution.strategy=in-process&quot;
-node ..\server\selftest.js
-
-# 校验交付产物
-Get-FileHash -Algorithm SHA256 (Get-ChildItem -Recurse -File) | Sort-Object Path
-
-# 清理可再生目录（确认没有正在编译/运行的进程）
-Get-ChildItem projects,tools -Recurse -Directory -Include build,.dart_tool,obj,__pycache__ | Remove-Item -Recurse -Force</code></pre></article>
+  <article class="md-body"><h1>全平台协议文档库</h1>
+<p>九个平台 / 工具的移动端与 Web 接口协议，逐条来自抓包、反编译与实测复现。每个平台<strong>只保留一份最新版</strong>，一份文档内部固定分三层：上层是域名与鉴权，中层是接口清单，底部三个附录放<strong>技术实现、经验与踩坑、阴性结论与待验</strong>。</p>
+<p>已脱敏：手机号、学号、uid、token、cookie、签名、密钥、内网 IP、本机路径一律占位符；<strong>字段名、路径、参数顺序、签名拼接规则原样保留</strong>，照着能复现。</p>
+<h2>文档</h2>
+<div class="md-table"><table><thead><tr><th>#</th><th>文档</th><th>覆盖内容</th><th>状态</th></tr></thead><tbody><tr><td>01</td><td><a href="01-狐友.md" target="_blank" rel="noopener">狐友</a></td><td>搜狐狐友：三套签名（330009 / 330000 / 110502）、读接口、登录、发帖评论点赞、曝光埋点</td><td>部分验证</td></tr><tr><td>02</td><td><a href="02-学习通.md" target="_blank" rel="noopener">学习通</a></td><td>超星学习通 7.0.4：AES-128-CBC 登录、课程与章节、活动与签到路径表</td><td>部分验证</td></tr><tr><td>03</td><td><a href="03-闪动校园.md" target="_blank" rel="noopener">闪动校园</a></td><td>阳光跑：登录、跑步数据提交、协议与数据合理性两层结论</td><td>已打通</td></tr><tr><td>04</td><td><a href="04-完美校园.md" target="_blank" rel="noopener">完美校园</a></td><td>水电费查询：无登录无签名、三层信封、余额与用电字段</td><td>已打通</td></tr><tr><td>05</td><td><a href="05-胖乖生活.md" target="_blank" rel="noopener">胖乖生活</a></td><td>共享洗衣机：token、设备号绑定、门店与设备查询、开锁指令</td><td>部分验证</td></tr><tr><td>06</td><td><a href="06-教务与校园AI.md" target="_blank" rel="noopener">教务与校园 AI</a></td><td>强智教务、图书馆、Dify 校园 AI 三条线</td><td>已打通</td></tr><tr><td>07</td><td><a href="07-QQ机器人与校园资讯.md" target="_blank" rel="noopener">QQ 机器人与校园资讯</a></td><td>AstrBot 面板接口、插件路由、校园资讯抓取</td><td>已打通</td></tr><tr><td>08</td><td><a href="08-跨平台通用约定.md" target="_blank" rel="noopener">跨平台通用约定</a></td><td>抓包环境、证书固定绕过、通用错误码、复现顺序</td><td>方法沉淀</td></tr></tbody></table></div>
+<h2>怎么读</h2>
+<ul><li><strong>只想知道能不能做</strong>：看每篇的「一、平台概览」表格。</li><li><strong>要写代码</strong>：直接跳到「四、接口清单」，附录 A 有可复制的请求骨架与签名片段。</li><li><strong>踩坑排查</strong>：附录 B 是每条弯路的具体现象与根因；附录 C 列出「曾经以为、实测不是」的阴性结论和还没验通的部分。</li></ul>
+<h2>状态口径</h2>
+<ul><li><strong>已打通</strong>：端到端实测成功，关键路径有回包证据。</li><li><strong>部分验证</strong>：主链路通了，个别接口（多为写操作、私信、扫码登录）只确认了参数契约。</li><li>每篇附录 C 都如实列出未验项，不把推测写成结论。</li></ul>
+<h2>说明</h2>
+<ul><li>文档只描述网络层：请求构造、鉴权、字段、错误码。人物设定、运营话术、素材清单这类非协议内容不在本库范围内。</li><li>抓包与调试脚本按用途在附录 A 点名，不随文档分发。</li><li>旧版拆分文档（10 篇平台文档 + 全平台/、插件协议/、狐友-v2/ 三组）已归档，不再维护。</li></ul></article>
   <div class="doc-bar doc-nav">
     <span></span>
     <a href="doc-haut-protocol-1.html">下一篇 →</a>

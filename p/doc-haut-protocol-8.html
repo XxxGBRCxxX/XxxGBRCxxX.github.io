@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>超星学习通协议（只读） · 全平台协议文档库</title>
-<meta name="description" content="超星学习通协议（只读）">
-<meta property="og:title" content="超星学习通协议（只读） · 全平台协议文档库">
-<meta property="og:description" content="超星学习通协议（只读）">
+<title>08 跨平台通用约定（抓包 · 证书 · 错误码 · 复现顺序） · 全平台协议文档库</title>
+<meta name="description" content="08 跨平台通用约定（抓包 · 证书 · 错误码 · 复现顺序）">
+<meta property="og:title" content="08 跨平台通用约定（抓包 · 证书 · 错误码 · 复现顺序） · 全平台协议文档库">
+<meta property="og:description" content="08 跨平台通用约定（抓包 · 证书 · 错误码 · 复现顺序）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -26,7 +26,7 @@ try{
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
-    <a class="m-keep m-hide" href="../index.html#projects">我的项目</a>
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
@@ -42,29 +42,110 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">9 / 39</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/04-%E5%AD%A6%E4%B9%A0%E9%80%9A.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/%E5%85%A8%E5%B9%B3%E5%8F%B0/04-%E5%AD%A6%E4%B9%A0%E9%80%9A.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">9 / 9</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8%E7%BA%A6%E5%AE%9A.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8%E7%BA%A6%E5%AE%9A.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
-  <article class="md-body"><h1>超星学习通协议（只读）</h1>
-<blockquote>验证状态：⚪ 待抓包。以下路径来自项目方案文档，<strong>未在本机复测</strong>；照抄前先自己打一遍。</blockquote>
-<h2>1. 登录</h2>
-<div class="md-table"><table><thead><tr><th>接口</th><th>方法</th><th>参数</th><th>说明</th></tr></thead><tbody><tr><td><code>https://passport2-api.chaoxing.com/v11/loginregister</code></td><td>POST</td><td><code>uname</code>、<code>password</code>、<code>fid</code>、<code>t</code>、<code>refer</code></td><td>老登录接口；可能已换成 DES 版 <code>fanyalogin</code></td></tr><tr><td><code>https://passport2-api.chaoxing.com/api/login</code></td><td>POST</td><td>同上</td><td>备选</td></tr></tbody></table></div>
-<p>密码只在内存中使用，用完即丢；文档不保存凭证。</p>
-<h2>2. 课程</h2>
-<pre><code>GET https://mooc1-api.chaoxing.com/mycourse/backclazzdata?view=json&amp;rss=1
-Cookie: ***</code></pre>
-<p>回包：<code>channelList[]</code>（课程/班级），用于拿 <code>courseId</code>、<code>clazzid</code>、<code>cpi</code>。</p>
-<h2>3. 签到活动（只读）</h2>
-<pre><code>GET https://mobilelearn.chaoxing.com/v2/apis/active/student/activelist
-    ?fid=&lt;fid&gt;&amp;courseId=&lt;courseId&gt;&amp;classId=&lt;clazzid&gt;&amp;_=&lt;时间戳&gt;</code></pre>
-<p>回包：<code>activeList[]</code>，含活动类型（签到/抢答/问卷）、开始时间、状态。</p>
-<p><strong>只查询，不签到</strong>：不实现 <code>preSign</code>、<code>stuSignajax</code> 这类写接口。</p>
-<h2>4. 风险</h2>
-<div class="md-table"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>登录接口</td><td>老 <code>loginregister</code> 可能已弃用，报错再切 <code>fanyalogin</code>（DES 加密参数）</td></tr><tr><td>风控</td><td>短时间大量请求会要验证码</td></tr><tr><td>写接口</td><td>一律不做，避免&quot;代签到&quot;风险</td></tr></tbody></table></div></article>
+  <article class="md-body"><h1>跨平台通用约定与错误码（最新版）</h1>
+<blockquote>客户端：<code>haut_protocol</code> 协议层 + 各 AstrBot 插件 ｜ 抓包/验证时间：2026-10-22（代码核对 2026-12-09）｜ 状态：已验证（约定与码表均来自实测）</blockquote>
+<h2>一、通用请求约定</h2>
+<h3>1.1 请求头</h3>
+<div class="md-table"><table><thead><tr><th>头</th><th>约定</th><th>备注</th></tr></thead><tbody><tr><td><code>User-Agent</code></td><td>必带，写真实浏览器 / 客户端 UA</td><td>缺 UA 会被当爬虫，回 HTML 而不是数据</td></tr><tr><td><code>Content-Type</code></td><td>表单 <code>application/x-www-form-urlencoded</code>；JSON 接口 <code>application/json</code>；上传 <code>multipart/form-data</code></td><td>教务全表单，狐友与 AI 走 JSON</td></tr><tr><td><code>Accept</code></td><td>JSON 接口写 <code>application/json</code>；SSE 写 <code>text/event-stream</code></td><td>不写也能用，写了少掉坑</td></tr><tr><td><code>Authorization</code></td><td><code>Bearer {token}</code> / <code>Bearer {apiKey}</code></td><td>Dify、B 站、面板的插件侧</td></tr><tr><td>设备头</td><td>狐友要全套设备头（型号 / 系统版本 / <code>udid</code>）</td><td>缺一项即风控</td></tr></tbody></table></div>
+<h3>1.2 参数放哪</h3>
+<div class="md-table"><table><thead><tr><th>平台</th><th>位置</th><th>后果</th></tr></thead><tbody><tr><td>狐友读接口</td><td><strong>只认 query</strong></td><td>放 body 不参与签名，回 <code>200003</code></td></tr><tr><td>狐友写接口</td><td>body + query 混用</td><td>以抓包为准，别猜</td></tr><tr><td>教务（强智）</td><td>form body，功能码 <code>gnmkdm</code> 在 query</td><td>缺 <code>gnmkdm</code> 回 HTML</td></tr><tr><td>面板</td><td>全 query，含 <code>token</code></td><td>无 body</td></tr><tr><td>Dify</td><td>JSON body，<code>Authorization</code> 头</td><td>—</td></tr></tbody></table></div>
+<p><strong>签名只覆盖参与签名的那部分</strong>：query 签名就把参数放 query，别一半 body 一半 query。</p>
+<h3>1.3 时间、随机数与编码</h3>
+<ul><li>时间戳统一<strong>毫秒</strong>；服务端偶尔收秒，看抓包定，别按「13 位 = 毫秒」硬转；</li><li>时间字段位置因平台而异：狐友帖子时间在 <code>score</code>（毫秒），不在 <code>at</code>；</li><li><code>nonce</code> / <code>udid</code> / <code>S-PID</code> 一类标识<strong>一次会话内保持不变</strong>，每次换会被当串设备；</li><li>编码一律 UTF-8；表单提交前 <code>quote</code>，JSON 不转义中文（除非接口明确要 <code>\uXXXX</code>）；</li><li>标题、昵称等展示文本要清零宽字符（<code>\u200b</code>、<code>\ufeff</code>）与全角空格，否则渲染成缺字方块。</li></ul>
+<h3>1.4 重试</h3>
+<div class="md-table"><table><thead><tr><th>失败种类</th><th>重试</th><th>说明</th></tr></thead><tbody><tr><td>超时 / 连接被拒</td><td>可重试，退避 1s → 2s → 4s</td><td>上限 3 次</td></tr><tr><td>5xx</td><td>可重试一次</td><td>仍失败按失败上报</td></tr><tr><td>4xx（参数 / 鉴权）</td><td><strong>不重试</strong></td><td>重试一万次也一样</td></tr><tr><td>签名错</td><td>不重试，重算签名</td><td>先查参数是否被编码过</td></tr><tr><td>风控码</td><td>降频或换出口</td><td>别连打</td></tr></tbody></table></div>
+<h2>二、签名与加密共性</h2>
+<h3>2.1 各平台签名一览</h3>
+<div class="md-table"><table><thead><tr><th>平台</th><th>算法</th><th>拼接规则</th><th>载体</th></tr></thead><tbody><tr><td>狐友</td><td>MD5</td><td><code>sort(所有参与参数 k=v)</code> 直接相连 + 固定盐</td><td>query <code>sig</code></td></tr><tr><td>B 站</td><td>WBI</td><td>参数按 mixinKey 重排后拼 + 时间戳</td><td>query <code>w_rid</code>、<code>wts</code></td></tr><tr><td>教务 CAS</td><td>非签名，编码</td><td><code>{gilight}_</code> + Base64(明文)</td><td>form <code>password</code></td></tr><tr><td>面板</td><td>无签名</td><td>令牌原样放 query</td><td>`?token=***</td></tr><tr><td>Dify</td><td>Bearer</td><td>无签名</td><td><code>Authorization</code> 头</td></tr><tr><td>天气</td><td>无</td><td>公开接口</td><td>—</td></tr></tbody></table></div>
+<h3>2.2 四条共性</h3>
+<ol><li><strong>参数名升序、原值拼接、不加分隔符</strong>：<code>a=1&amp;b=2</code> 要拼成 <code>a=1b=2</code>，多一个 <code>&amp;</code> 就错；</li><li><strong>参与签名的是未编码的原文值</strong>，URL 编码只用于发请求那一层 —— 先编码再签名是最常见的错；</li><li><strong>盐 / 密钥写死在客户端里</strong>（狐友的盐就在包里），换版本可能变，逆向时先找它；</li><li><strong>签名与设备头绑定</strong>：只补 <code>sig</code> 不补设备头，照样 <code>200003</code>。</li></ol>
+<h3>2.3 可复现片段（狐友）</h3>
+<pre><code>const crypto = require('crypto');
+const SALT = '1m0960g2530s03t3';
+function sign(biz, id) {
+  const m = Object.assign({}, biz, id);          // id = S-PID / S-PPID / S-CID
+  const str = Object.keys(m).sort().map(k =&gt; k + '=' + m[k]).join('');
+  return crypto.createHash('md5').update(str + SALT, 'utf8').digest('hex');
+}</code></pre>
+<p>拿到 <code>sig</code> 拼进 query，带全套设备头即可。B 站那条路是 WBI：<code>mixinKey</code> 会过期，<code>-352</code> 时刷新重试。</p>
+<h3>2.4 密码编码（CAS 系）</h3>
+<pre><code>password = &quot;***&quot; + base64.b64encode(明文.encode(&quot;utf-8&quot;)).decode()</code></pre>
+<p>这是编码不是加密：解码即明文。所以明文只在构造 payload 那一行出现，发完立刻置 <code>None</code>，异常栈与日志都不许带出来。</p>
+<h2>三、错误码总表</h2>
+<h3>3.1 跨平台一张表</h3>
+<div class="md-table"><table><thead><tr><th>平台</th><th>码 / 现象</th><th>含义</th><th>处置</th></tr></thead><tbody><tr><td>狐友</td><td><code>100000</code></td><td>成功</td><td>上传接口即使回它，<code>data:{}</code> 也可能是假成功</td></tr><tr><td>狐友</td><td><code>200002</code></td><td>参数错 / 接口不存在</td><td>参数名对不上，或路径不存在</td></tr><tr><td>狐友</td><td><code>200003</code></td><td>签名 / 身份不合法</td><td>查 <code>sig</code>、<code>S-PID</code>、<code>token</code>、<code>udid</code></td></tr><tr><td>狐友</td><td><code>300009</code></td><td>schema 不匹配</td><td>典型：图片上传缺 <code>file_metas</code> 或空图</td></tr><tr><td>狐友</td><td><code>40110</code></td><td>设备 / 版本被风控</td><td>补齐设备头，别频繁换 <code>udid</code></td></tr><tr><td>B 站</td><td><code>0</code></td><td>成功</td><td>—</td></tr><tr><td>B 站</td><td><code>-352</code></td><td>风控校验失败</td><td>刷新 WBI <code>mixinKey</code> 重试；仍失败基本是 IP 被限</td></tr><tr><td>B 站</td><td><code>-412</code></td><td>请求被拦截</td><td>机房 IP 常见，换出口或走 RSSHub 兜底</td></tr><tr><td>B 站</td><td><code>-799</code></td><td>限流</td><td>降频，等下一轮</td></tr><tr><td>B 站</td><td><code>-404</code></td><td>UP 主不存在</td><td>查 <code>mid</code></td></tr><tr><td>教务</td><td>302 → 登录页</td><td>会话失效</td><td>重登，别重试原请求</td></tr><tr><td>教务</td><td><code>901</code></td><td>考试接口用了 POST</td><td>改 GET + <code>doType=query</code></td></tr><tr><td>教务</td><td>回 HTML</td><td>缺 <code>gnmkdm</code> / 没带 cookie / UA 空</td><td>补参数与 cookie</td></tr><tr><td>完美校园</td><td>HTTP 405</td><td>用了 GET</td><td>只认 POST</td></tr><tr><td>完美校园</td><td><code>result_:&quot;false&quot;</code></td><td>学号未绑房间 / <code>customerCode</code> 错</td><td>查绑定关系</td></tr><tr><td>面板</td><td>401 / 403</td><td>令牌错或 IP 不在白名单</td><td>核对 <code>token</code> 与 <code>allow_ips</code></td></tr><tr><td>Dify</td><td>401</td><td>key 失效 / 没带 Bearer</td><td>换 <code>{apiKey}</code></td></tr><tr><td>Dify</td><td><code>400 text is required</code></td><td><code>inputs</code> 缺 <code>text</code></td><td>补字段重发</td></tr></tbody></table></div>
+<h3>3.2 结果类型（四态）</h3>
+<div class="md-table"><table><thead><tr><th>类型</th><th>含义</th><th>调用方该做什么</th></tr></thead><tbody><tr><td><code>Ok</code></td><td>成功，<code>data</code> 是业务数据</td><td>正常处理</td></tr><tr><td><code>Rejected</code></td><td>对面明确拒绝（参数错 / 没权限）</td><td><strong>告诉用户原因，别重试</strong></td></tr><tr><td><code>NeedLogin</code></td><td>登录态失效</td><td>清 token，提示重新登录</td></tr><tr><td><code>Failed</code></td><td>网络 / 解析 / 其它</td><td>可以说「过会儿再试」</td></tr></tbody></table></div>
+<p>码 → 类型：<code>401</code>/302 跳登录 → <code>NeedLogin</code>；<code>200002</code>/<code>300009</code>/405/<code>901</code> → <code>Rejected</code>；超时、<code>notjson</code> → <code>Failed</code>；<code>100000</code>/<code>0</code> → <code>Ok</code>。</p>
+<p>分四态而不是「成功 / 失败」的理由只有一个：<strong>「对面拒绝」和「连不上」对用户是两件事</strong>。连不上重试有意义，参数错重试一万次也没用；混成一句「网络错误」，用户会一直重试一个永远不会成功的操作。</p>
+<pre><code>r = client.nearby_shops(&quot;34.83&quot;, &quot;113.55&quot;)
+if isinstance(r, Ok):
+    shops = r.data
+elif isinstance(r, NeedLogin):
+    yield event.plain_result(&quot;登录过期了，重新登一下&quot;)
+elif isinstance(r, Rejected):
+    yield event.plain_result(&quot;接口不认这个参数：&quot; + r.message)
+else:
+    yield event.plain_result(&quot;没查成：&quot; + r.message)</code></pre>
+<h3>3.3 错误分类（<code>HttpError.kind</code>）</h3>
+<div class="md-table"><table><thead><tr><th><code>kind</code></th><th>触发条件</th><th>用户话术</th></tr></thead><tbody><tr><td><code>connect</code></td><td>DNS / 超时 / 连接被拒</td><td>连不上，过会儿再试</td></tr><tr><td><code>status</code></td><td>HTTP 4xx / 5xx</td><td>对面不认（4xx）或对面挂了（5xx）</td></tr><tr><td><code>notjson</code></td><td>回包不是 JSON</td><td>回了段网页，可能被限流</td></tr><tr><td><code>parse</code></td><td>JSON 能解析但字段读不懂</td><td>接口变了</td></tr></tbody></table></div>
+<h2>四、风控共性</h2>
+<h3>4.1 频率</h3>
+<ul><li>任何平台都<strong>不要</strong>短时间高频打同一接口；同接口间隔 ≥ 1s，批量任务串行；</li><li>出错误码先判断是<strong>参数 / 签名</strong>问题，再看风控 —— 大多数「被封」其实是签名错；</li><li>文档里标「未验证」的接口，先小流量试一次再写进代码。</li></ul>
+<h3>4.2 设备与出口</h3>
+<ul><li><code>udid</code> 换一次就被当新设备（<code>300009</code> / <code>40110</code>），一次会话内固定；</li><li>机房 / 境外 IP 在 B 站（<code>-412</code>）与学校 WAF（教务）都吃亏，能换住宅出口就换；</li><li>代理是<strong>双向</strong>的：胖乖对本机代理敏感，走代理吃 WAF 兜底页（表现是所有请求回 HTML，像「接口挂了」），必须 <code>ProxyMode.NONE</code>；其余平台默认直连，需要时再显式选 <code>SYSTEM</code> / <code>CUSTOM</code>。</li></ul>
+<h3>4.3 凭据分层</h3>
+<div class="md-table"><table><thead><tr><th>类型</th><th>放哪</th><th>例子</th></tr></thead><tbody><tr><td>密码 / token</td><td><code>CredentialVault</code>（AndroidKeyStore 加密）</td><td>胖乖 token、教务密码、<code>{apiKey}</code></td></tr><tr><td>session / cookie</td><td><code>SessionRepo</code>（独立 prefs 文件）</td><td>教务 <code>{cookie}</code></td></tr><tr><td>标识（非密）</td><td>普通 <code>Prefs</code></td><td>学号、房间号、设备号</td></tr></tbody></table></div>
+<p>判断标准：<strong>这个值泄露了，别人能不能用你的账号</strong>。能 → 加密；不能（学号）→ 普通 prefs 够。</p>
+<p>一旦有明文密码落进 <code>gongda_prefs</code>，「加密存储」这层就白做了。</p>
+<p><code>NeedLogin</code> 出现时<strong>必须把存的 token 删掉</strong>，否则下次进来又拿它去试，一直失败。</p>
+<h3>4.4 私聊与群聊</h3>
+<p><strong>所有登录类操作只能私聊</strong>。群里发出来等于给了这个群每个人，还有所有能翻记录的人。</p>
+<div class="md-table"><table><thead><tr><th>命令</th><th>拦</th></tr></thead><tbody><tr><td><code>/登录 ...</code>（账号密码）</td><td>是</td></tr><tr><td><code>/胖乖验证码</code>（手机号）</td><td>是</td></tr><tr><td><code>/凭证</code>、<code>/导入凭证</code>（token）</td><td>是</td></tr><tr><td><code>/查水电</code>、<code>/胖乖设备</code></td><td>否，只读不涉凭据</td></tr></tbody></table></div>
+<h3>4.5 「说失败」的规矩</h3>
+<p><strong>说失败，还要说对是哪一种失败</strong>：</p>
+<pre><code>❌ 出错了，请稍后重试
+✅ 连不上胖乖的服务器（超时 20 秒）—— 过会儿再试
+✅ 胖乖的服务器不认这个参数 —— 重试也没用
+✅ 胖乖回了段网页而不是数据 —— 可能被限流了，过几分钟再试</code></pre>
+<p>第一种看着礼貌，实际什么信息都没有。</p>
+<h2>附录 A 抓包与复现</h2>
+<h3>A.1 工具链</h3>
+<div class="md-table"><table><thead><tr><th>工具</th><th>用途</th></tr></thead><tbody><tr><td>Charles / mitmproxy</td><td>HTTPS 抓包，装证书后看明文</td></tr><tr><td>HTTP Toolkit</td><td>单应用抓包，省去全局代理</td></tr><tr><td><code>curl</code> / Node <code>fetch</code></td><td>复现请求（签名自己算）</td></tr><tr><td><code>jq</code></td><td>拆回包，先确认信封再写解析</td></tr><tr><td>Frida / objection</td><td>抓不到时上 SSL pinning 绕过，只对可调试包</td></tr></tbody></table></div>
+<h3>A.2 证书</h3>
+<ul><li>Android 7+ 起用户证书默认不被应用信任：要么把 CA 装进<strong>系统信任区</strong>（需 root 或改 <code>system/etc/security/cacerts</code>），要么用<strong>可调试包</strong>（<code>android:debuggable=&quot;true&quot;</code>，改 <code>network_security_config</code>）；</li><li>有 pinning 的应用，改包或上 Frida 比装证书快；</li><li>抓完后把 CA 删掉，别留在系统里。</li></ul>
+<h3>A.3 模拟器</h3>
+<ul><li>用 AVD（x86_64，API 34 一档），启动走后台任务，别分离启动；</li><li>模拟器里访问宿主机服务用 <code>10.0.2.2</code>，不是 <code>127.0.0.1</code>；</li><li>抓包代理指向宿主机：<code>adb shell settings put global http_proxy 10.0.2.2:8080</code>，抓完 <code>:0</code> 清掉；</li><li><code>adb shell am force-stop &lt;包名&gt;</code> 后再 <code>am start</code>，否则 intent 只投给前台实例，页面不换。</li></ul>
+<h3>A.4 脱敏脚本</h3>
+<p>抓包原文不能直接进文档。落盘前跑一遍替换，规则就是那张脱敏表：</p>
+<pre><code>const RULES = [
+  [/1[3-9][0-9]{9}/g, &quot;{手机号}&quot;],
+  [/&quot;(uid|user_?id|userId)&quot;[ ]*:[ ]*&quot;?[0-9]+&quot;?/g, '&quot;$1&quot;:&quot;{uid}&quot;'],
+  [/(&quot;?(token|access_token|sign|ticket|session)&quot;?[ ]*:[ ]*&quot;?)[^&quot;&amp;,} ]+/g, &quot;$1{token}&quot;],
+  [/(&quot;?(cookie|JSESSIONID|set-cookie)&quot;?[ ]*:[ ]*&quot;?)[^&quot;&amp;]+/g, &quot;$1{cookie}&quot;],
+  [/app-[A-Za-z0-9]{8,}/g, &quot;{apiKey}&quot;],
+  [/C:.{0,1}Users.{0,1}[^ &quot;]+/g, &quot;%USERPROFILE%&quot;],
+  [/Bearer [A-Za-z0-9._-]{12,}/g, &quot;Bearer {token}&quot;],
+];
+
+const mask = (s) =&gt; RULES.reduce((acc, [re, rep]) =&gt; acc.replace(re, rep), s);</code></pre>
+<p><code>Bearer</code> 那条放最后：先换掉真 key，剩下的 <code>{apiKey}</code> / <code>{token}</code> 都短于长度门槛，不会被二次误伤。</p>
+<p>写完再自查（三份文档都跑一遍，应无输出）：</p>
+<pre><code>grep -nE '1[3-9][0-9]{9}|Users|app-[A-Za-z0-9]{8,}|Bearer [A-Za-z0-9._-]{12,}' *.md</code></pre>
+<h3>A.5 复现时最容易踩的五个坑</h3>
+<ol><li><strong>参数放 body</strong>：狐友读接口只认 query，body 不参与签名；</li><li><strong><code>udid</code> 每次换</strong>：会被当串设备（<code>300009</code> / <code>40110</code>）；</li><li><strong>上传不带 <code>file_metas</code></strong>：回 <code>100000</code> 但图片是空的；</li><li><strong>时间字段读错</strong>：狐友帖子时间在 <code>score</code>（毫秒），不是 <code>at</code>；</li><li><strong>头像当帖子图</strong>：<code>picFeed.pics</code> 才是帖子图，<code>avatar</code> / <code>avatarHd</code> 是头像。</li></ol>
+<h2>附录 B 经验</h2>
+<ol><li><strong>两套并行实现要同步改</strong>。协议层（<code>haut_protocol/platforms/*.py</code>）与插件层（<code>main.py</code> 的 <code>pg_call</code> / <code>_PG_PATHS</code>）逻辑一致但代码分开，接口变了要改两处。下次大改胖乖功能时顺手收敛成一份。</li><li><strong>模块加载不能走缓存</strong>。<code>importlib</code> 每次重新 <code>exec_module</code>、不进 <code>sys.modules</code>：走缓存的话重装包后内存里还是旧代码，表现是日志说「Installed successfully」但跑的是老逻辑。11KB 的 py 文件一天加载两次，这点开销换「改完就生效」值得。</li><li><strong>按行号切代码很脆弱</strong>。用行号做结构化重排，每删一行后面全错位；改用结构标记（唯一字符串）定位，或先输出分界标记人工核对再动手。</li><li><strong>先记上再执行</strong>。定时任务、推送、重试计数都先落状态再干活，避免同一分钟内反复重试。</li><li><strong>签名错误优先怀疑编码</strong>。「先 URL 编码再签名」是最高频的错；验签名要用带汉字或空格的参数，纯数字 / 坐标编码前后长得一样，验不出问题。</li><li><strong>写完新协议要过一张清单</strong>：路径是抓包来的还是猜的（猜的要在 <code>PATHS</code> 里空着并注明）；失败分类分了没有（<code>connect</code> / <code>status</code> / <code>notjson</code> / <code>parse</code>）；token 放了几处；有没有「参数不正确 ≠ 路径不存在」这类陷阱；凭据存在哪一层；需不需要私聊；「未验」写清了没有。</li></ol>
+<h2>附录 C 阴性结论</h2>
+<div class="md-table"><table><thead><tr><th>曾经以为</th><th>实测</th></tr></thead><tbody><tr><td>一句「网络错误」够用</td><td>必须分 <code>connect</code> / <code>status</code> / <code>notjson</code> / <code>parse</code> 四类，否则用户会一直重试必败操作</td></tr><tr><td>默认走系统代理更稳</td><td>胖乖对代理敏感，走代理全回 HTML，看着像接口挂了；必须 <code>NONE</code></td></tr><tr><td><code>/登录</code> 被两个插件注册只是重复回复</td><td>输的那个可能已做副作用；要白名单 + 提前 <code>return</code></td></tr><tr><td>时间字段都叫 <code>at</code> / <code>time</code></td><td>狐友帖子时间在 <code>score</code>（毫秒）</td></tr><tr><td><code>100000</code> 就是真成功</td><td>上传接口回 <code>100000</code> 时 <code>data:{}</code> 可能是空图</td></tr><tr><td><code>udid</code> 换来换去更安全</td><td>会被判定成串设备，<code>300009</code> / <code>40110</code></td></tr><tr><td>改完文件 <code>import</code> 一下就生效</td><td>走 <code>sys.modules</code> 缓存时不生效，必须每次重新 <code>exec</code></td></tr></tbody></table></div>
+<p>未解 / 待验：B 站 WBI <code>mixinKey</code> 的刷新周期未量化（只知道过期回 <code>-352</code>）；狐友写接口哪些参数必须放 body 只验过一部分；面板是否也认 <code>Authorization</code> 头仍未知。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-7.html">← 上一篇</a>
-    <a href="doc-haut-protocol-9.html">下一篇 →</a>
+    <span></span>
   </div>
 </main>
 <footer class="wrap">
