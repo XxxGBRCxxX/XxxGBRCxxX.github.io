@@ -68,8 +68,8 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>chaoxing-exporter-1.0.1.zip</strong>
-          <span>27,139 字节 / 0.0 MB</span>
+          <strong>chaoxing-exporter-1.1.0.zip</strong>
+          <span>163,469 字节 / 0.2 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v1.0.1</span>
@@ -77,12 +77,12 @@ try{
         </div>
         <p class="dl-note">解压后 manifest.json 就在最外层：edge://extensions → 开发人员模式 → 加载解压缩的扩展 → 选这个文件夹。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.0.1.zip" data-base="https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.0.1.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.1.0.zip" data-base="https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.1.0.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>c1df2572d5c0a4536b5823a3e1a13d99ab5bb9b51639eeffccfd3e96bd6f7e96</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>4d4744015e6dbe17210d6759dea8e24a3cf3f43e4dacffc6e571a511e0e1bfd2</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -100,14 +100,22 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通考试、作业、课堂自测三类页面的 MV3 浏览器扩展：按行形态统一解析题干、选项、我的答案、正确答案、答案解析与得分，导出成 Word(.docx)、PDF（浏览器打印）或 Markdown，同时把页面里的听力音频与视频按 objectid 解析直链后单独放进 media/ 目录，连同 data.json 一起打成一个压缩包。不接 AI，纯离线解析；只读取不写入，不发请求改答案、不点提交。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.0.1 已拿真实账号页面校准：答题结果页 6 题、作业页 1 题逐项核对通过，导出流水线跑通（zip 17,653 字节 / docx 64 段 / CRC 与 XML 全部通过）；容器解析另加结构兜底，超星再改 class 名也不至于整页 0 题。考试详情页暂无真实样本，未验。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.1.0：多份材料拼接导出、卷子版式、PDF 走扩展打印页。本版以 23 条单元断言 + 生成件结构核对（docx 段落、制表位、两种答案色）验证；队列与打印流程尚未在登录态页面上复跑，如实标注。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 20 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 22 项，按模块分组，逐条对应源码里的实现</p>
     
+    <div class="feat-group">
+      <h3 class="feat-group-h">导出与版式<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>多份材料拼成一份</h4><p>每份材料点一次「加入队列」，最后在任意一页点导出：队列全部 + 当前页拼成一份，题号全局重编，标题自动变成「期中考试等5项」。考试、作业、课堂自测可混着来。</p></div>
+        <div class="feature"><h4>卷子版式</h4><p>题号与题干同一行；分节标题已写「选择题」时题号后不再重复题型；短选项（≤14 字）并两列；正确答案绿 #137333、我的答案蓝 #1A73E8、错题题号前打 ※。三个标记开关各自独立，全关就是干净原卷。</p></div>
+      </div>
+    </div>
+  
     <div class="feat-group">
       <h3 class="feat-group-h">安装与入口<span>2</span></h3>
       <div class="feature-grid">
