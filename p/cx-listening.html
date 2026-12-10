@@ -74,15 +74,19 @@ try{
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 44 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 46 项，按模块分组，逐条对应源码里的实现</p>
     
     <div class="feat-group">
-      <h3 class="feat-group-h">主要功能<span>4</span></h3>
+      <h3 class="feat-group-h">主要功能<span>8</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4>音频三层嗅探</h4><p>主世界钩住媒体元素的 src 与 fetch/XHR，再扫 DOM 的 audio/source，最后用 webRequest 观察媒体请求。</p></div>
+        <div class="feature"><h4>题目提取三策略</h4><p>以选项组为锚点：class 命中、只剩一个字母 A–H 的徽标叶子节点、以及剥掉 A. 前缀的老式页面。</p></div>
+        <div class="feature"><h4>iframe 音频归属</h4><p>超星音频是带 filename 与 objectid 的 iframe，靠同源直读、objectid 匹配、/ananas/status 三层取真链。</p></div>
+        <div class="feature"><h4>转写清洗与缓存</h4><p>去掉「字幕由…提供」「[音乐]」这类幻觉尾巴并折叠复读；清洗后按音频 URL 缓存，上限 300 条。</p></div>
+        <div class="feature"><h4>三个答题后端</h4><p>DeepSeek 官方 API、任意 OpenAI 兼容端点，以及免 key 的网页版——后台开标签页代填代读。</p></div>
+        <div class="feature"><h4>答案解析与补答</h4><p>兼容 1:A、第1题：A、**1:A** 等写法，多选去重；AI 漏答的题只带缺的那几道再问一次。</p></div>
+        <div class="feature"><h4>一键应用到页面</h4><p>点卡片里的选项即选中打勾，「全部应用」逐题自动点；按显示顺序点，间隔 240~700ms 随机。</p></div>
+        <div class="feature"><h4>原文可见与替换播放器</h4><p>答案卡片、音频条目、原文页都能看转写；播放器旁一键隐藏 iframe、原地显示原文并可中英切换。</p></div>
       </div>
     </div>
   
@@ -95,12 +99,11 @@ try{
     </div>
   
     <div class="feat-group">
-      <h3 class="feat-group-h">音频采集<span>5</span></h3>
+      <h3 class="feat-group-h">音频采集<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>页面主世界网络钩子</h4><p>在页面自己的执行环境里包住媒体元素的地址写入、属性设置与网络请求，播放器一取地址就被记下，绕开扩展与页面隔离。</p></div>
         <div class="feature"><h4>DOM 扫描补齐</h4><p>再扫页面里的音频、视频、source 与带 data-src 的节点，把主世界漏掉的地址补上，两条来源合并后按文件名去重。</p></div>
         <div class="feature"><h4>网络请求旁听</h4><p>后台按扩展名与媒体类型观察所有请求，抓播放器真正拉取的音频流，域名不写死，CDN 换域名也不用改代码。</p></div>
-        <div class="feature"><h4>iframe 音频归属</h4><p>超星音频藏在带文件名与对象编号的 iframe 里，先同源直读内部播放器，再用对象编号匹配已抓地址，最后请求状态接口拿直链。</p></div>
         <div class="feature"><h4>音频回放列表</h4><p>面板音频页按抓取顺序列出每条音频，带播放器可回放、带下载键可单下；一条都没抓到时会提示先让播放器播一下。</p></div>
       </div>
     </div>
@@ -127,9 +130,8 @@ try{
     </div>
   
     <div class="feat-group">
-      <h3 class="feat-group-h">AI 答题<span>6</span></h3>
+      <h3 class="feat-group-h">AI 答题<span>5</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>三个答题后端</h4><p>DeepSeek 官方接口、任意 OpenAI 兼容端点，以及完全免 key 的网页版：后台开一个标签页代填提问、读回复、再关掉。</p></div>
         <div class="feature"><h4>提示词构造</h4><p>把每段音频的转写与整页原文按顺序拼进提示词，附上题号、题型与选项，要求只回题号到答案的对应关系。</p></div>
         <div class="feature"><h4>答案解析</h4><p>兼容 1:A、1.A、第1题：A、加粗包一层等写法，多选去重，不会把「the answer is A」这类句子当成答案。</p></div>
         <div class="feature"><h4>漏答补问</h4><p>AI 少答几题时只把缺的那几道再问一次，补回来的答案合并进结果，不整页重跑也不重复计费。</p></div>
