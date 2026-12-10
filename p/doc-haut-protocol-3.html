@@ -47,16 +47,16 @@ try{
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/03-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
   <article class="md-body"><h1>闪动校园 协议（最新版）</h1>
-<blockquote>客户端：<code>com.huachenjie.shandong_school_pro</code> 8.7.9（协议基线）/ 2.0.9（本机 APK） ｜ 抓包/验证时间：2026-10-22 ~ 2026-10-23 ｜ 状态：部分验证</blockquote>
+<blockquote>客户端：<code>com.huachenjie.shandong_school_pro</code> <strong>8.8.1 / Build 26102914（当前基线）</strong> ｜ 历史基线：8.7.9 / 26101910、2.0.9 / 26101018 ｜ 抓包/验证时间：2026-10-22 ~ 2026-10-23（8.7.9 实抓）、2026-11-01（8.8.1 变化来自上游实现对齐） ｜ 状态：部分验证</blockquote>
 <p>登录链、签名、字段加密、只读接口为真服务器实测；写入类七步与防作弊判定为结构对齐 + 上游实现推断，逐条标「未验」。</p>
 <h2>一、平台概览</h2>
 <p>学校采购的阳光跑打卡平台，学生按学期跑量考核。客户端 Flutter + 网易易盾加固，<code>classes.dex</code> 头部 <code>string_ids=1004 / class_defs=30 / data_size≈50 KB</code>、全文件无第二个合法 <code>dex\n035</code> ⇒ 壳 + 追加加密数据，业务逻辑静态拿不到。协议只能靠真机抓包重放 + 上游开源实现对齐。</p>
-<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>包名</td><td><code>com.huachenjie.shandong_school_pro</code></td></tr><tr><td>版本口径 A</td><td><code>appVersion 8.7.9</code> / <code>buildVersion 26101910</code>（协议基线，登录已打通）</td></tr><tr><td>版本口径 B</td><td><code>appVersion 2.0.9</code> / <code>buildVersion 26101018</code>（本机 APK，同一代协议）</td></tr><tr><td>加固</td><td>网易易盾 <code>libNetHTProtect.so</code>：通信保护 + native <code>getToken()</code></td></tr><tr><td>业务闭环</td><td>登录 → 查学期规则 → 起跑 → 分片上传轨迹/步频/配速/步幅 → 人脸抽检 → 结算</td></tr></tbody></table></div>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>包名</td><td><code>com.huachenjie.shandong_school_pro</code></td></tr><tr><td>版本口径 A（当前）</td><td><code>appVersion 8.8.1</code> / <code>buildVersion 26102914</code> —— <strong>服务端最低版本</strong>，低于它直接回「请安装最新的 V8.8.1 及以上版本」</td></tr><tr><td>版本口径 B（历史）</td><td><code>appVersion 8.7.9</code> / <code>buildVersion 26101910</code> —— 登录链与字段加密是<strong>在这一档实抓的</strong></td></tr><tr><td>版本口径 C（历史）</td><td><code>appVersion 2.0.9</code> / <code>buildVersion 26101018</code> —— 本机旧 APK，同一代协议</td></tr><tr><td>加固</td><td>网易易盾 <code>libNetHTProtect.so</code>：通信保护 + native <code>getToken()</code></td></tr><tr><td>业务闭环</td><td>登录 → 查学期规则 → 起跑 → 分片上传轨迹/步频/配速/步幅 → 人脸抽检 → 结算</td></tr></tbody></table></div>
 <p>两套版本号打的是<strong>同一个 API</strong>，只改公共参数里的 <code>appVersion</code> / <code>buildVersion</code>。</p>
 <h2>二、域名与基础约定</h2>
 <div class="md-table"><table><thead><tr><th>用途</th><th>地址</th></tr></thead><tbody><tr><td>API</td><td><code>https://api.huachenjie.com/run-front</code></td></tr><tr><td>CDN（验证码图、头像）</td><td><code>http://oss-cdn.huachenjie.com</code>（<strong>http</strong>，不是 https）</td></tr><tr><td>对象存储（人脸图）</td><td><code>https://sd-campus-badge.oss-cn-hangzhou.aliyuncs.com</code></td></tr><tr><td>人脸比对（阿里云）</td><td><code>https://facebody.cn-shanghai.aliyuncs.com</code>（<code>CompareFace</code>，<code>2019-12-30</code>）</td></tr><tr><td>设备风控（阿里）</td><td><code>umini.shujupie.com</code>（<code>AliAgainstId</code>，抓包里是 CONNECT 隧道）</td></tr></tbody></table></div>
 <p>固定值：</p>
-<div class="md-table"><table><thead><tr><th>项</th><th>值</th><th>备注</th></tr></thead><tbody><tr><td><code>appCode</code></td><td><code>SD001</code></td><td>恒</td></tr><tr><td><code>platform</code></td><td><code>2</code></td><td>Android</td></tr><tr><td><code>channel</code></td><td><code>xiaomi</code></td><td>抓包里是 <code>other</code>，实测 <code>xiaomi</code> 更稳</td></tr><tr><td><code>Content-Type</code></td><td><code>application/json; charset=utf-8</code></td><td></td></tr><tr><td><code>Accept-Encoding</code></td><td><code>gzip</code></td><td>服务端真会 gzip，不解包拿到的是二进制</td></tr><tr><td>UA</td><td><code>ShanDong/&lt;appVersion&gt; (&lt;品牌小写&gt;;Android &lt;版本&gt;)</code></td><td>例 <code>ShanDong/8.7.9 (xiaomi;Android 14)</code></td></tr></tbody></table></div>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th><th>备注</th></tr></thead><tbody><tr><td><code>appCode</code></td><td><code>SD001</code></td><td>恒</td></tr><tr><td><code>platform</code></td><td><code>2</code></td><td>Android</td></tr><tr><td><code>channel</code></td><td><code>xiaomi</code></td><td>抓包里是 <code>other</code>，实测 <code>xiaomi</code> 更稳</td></tr><tr><td><code>Content-Type</code></td><td><code>application/json; charset=utf-8</code></td><td></td></tr><tr><td><code>Accept-Encoding</code></td><td><code>gzip</code></td><td>服务端真会 gzip，不解包拿到的是二进制</td></tr><tr><td>UA</td><td><code>ShanDong/&lt;appVersion&gt; (&lt;品牌小写&gt;;Android &lt;版本&gt;)</code></td><td>例 <code>ShanDong/8.8.1 (xiaomi;Android 14)</code></td></tr></tbody></table></div>
 <p>两种请求形态：</p>
 <ol><li><strong>JSON 体</strong>（多数接口）：公共参数放 body，按第三节算 <code>sign</code>。</li><li><strong>表单式</strong>（<code>run/checkSunRunConfig</code> 一类）：请求头补 <code>app: run-front</code>、<code>api</code>/<code>v</code> = 端点路径前两段、<code>pv: 2</code>、<code>e: 1</code>、<code>k: ''</code>。</li></ol>
 <p><code>modelName</code> 客户端发的是「品牌 机型」，空格分隔。</p>
@@ -79,11 +79,20 @@ environmentRunSecret(env):
 <h3>3.3 滑块</h3>
 <p>明文 <code>{&quot;x&quot;:&lt;n&gt;,&quot;y&quot;:15}</code>，<code>n = trunc(rawX - 6.5) + 16.5</code>（先减、再取整、再加，<strong>顺序不能换</strong>）；数字按浮点序列化（<code>15</code> 要写成 <code>15.0</code>），整体 AES-128-ECB 后 base64 得 <code>pointJson</code>。</p>
 <h3>3.4 公共参数（body 前 9 个，顺序固定）</h3>
-<pre><code>{&quot;modelName&quot;:&quot;Xiaomi 14&quot;,&quot;appVersion&quot;:&quot;8.7.9&quot;,&quot;buildVersion&quot;:&quot;26101910&quot;,
+<pre><code>{&quot;modelName&quot;:&quot;Xiaomi 14&quot;,&quot;appVersion&quot;:&quot;8.8.1&quot;,&quot;buildVersion&quot;:&quot;26102914&quot;,
  &quot;channel&quot;:&quot;xiaomi&quot;,&quot;appCode&quot;:&quot;SD001&quot;,&quot;deviceId&quot;:&quot;{deviceId}&quot;,
  &quot;systemVersion&quot;:&quot;14&quot;,&quot;platform&quot;:&quot;2&quot;,&quot;timestamp&quot;:&quot;{毫秒时间戳字符串}&quot;}</code></pre>
 <p>顺序：<code>modelName, appVersion, buildVersion, channel, appCode, deviceId, systemVersion, platform, timestamp</code>，业务字段一律排在其后。<code>timestamp</code> 是<strong>字符串</strong>，不是数字。</p>
 <p><code>captcha/get</code> 与 <code>captcha/check</code> 例外：<strong>不带公共参数、不带 sign</strong>，只带 UA / Origin / Referer。</p>
+<h3>3.6 8.8.1 新增：风控摘要 <code>ext</code></h3>
+<p>8.8.1 起 <code>finishSunRun_v2</code> 与 <code>abnormalFinishSunRun</code> 的请求体多一个 <code>ext</code>。它不是签名的替代，而是<strong>结算时的风控凭据</strong>：</p>
+<pre><code>salt  = AES-256-CBC-Decrypt( base64(saltCipher),  riskKey )
+token = *** base64(tokenCipher), riskKey )
+ext   = md5hex( token + salt + action + timestamp )</code></pre>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td><code>saltCipher</code></td><td><code>queryCommonUserInfo</code> 回包 <code>data.ext</code>（按账号下发，加密盐）</td></tr><tr><td><code>tokenCipher</code></td><td><code>startSunRun_v2</code> / <code>queryUnFinishRun</code> 回包 <code>data.ext</code>（按每条跑步下发）</td></tr><tr><td><code>riskKey</code></td><td>生产（环境 9）<code>m5G1LQmCcPK2w5LJhITkB30psyOzHL4V</code>；其它环境 <code>android850aeskey0000000000000000</code></td></tr><tr><td>IV</td><td><code>01234ABCDEF56789</code>（与签名同一套）</td></tr><tr><td><code>action</code></td><td><code>SUN_FINISH</code> / <code>SUN_ABNORMAL_FINISH</code></td></tr><tr><td><code>timestamp</code></td><td><strong>与请求 body 里的 <code>timestamp</code> 同一个值</strong>，差一秒就对不上</td></tr></tbody></table></div>
+<p>两条硬约束：</p>
+<ol><li><strong>任何一环缺了就不要塞 <code>ext</code></strong>（官方客户端也是省略），塞空串比不塞更像脚本；</li><li><code>ext</code> 不能替代 <code>sign</code>，两者是两套东西：<code>sign</code> 校验请求完整性，<code>ext</code> 判「是不是官方客户端在结算」。</li></ol>
+<blockquote>上游 EasyRun 当前适配的就是 <code>8.8.1 / 26102914</code>，与本仓库基线一致；本项目 <code>run/RunRisk.kt</code> 是这一节的纯逻辑实现（<code>RunRiskTest</code> 11 条单测）。</blockquote>
 <h3>3.5 双凭证</h3>
 <p>登录成功同时下发两个凭证，后续请求<strong>两个都要带</strong>：</p>
 <div class="md-table"><table><thead><tr><th>头</th><th>值</th></tr></thead><tbody><tr><td><code>Authorization</code></td><td>JWT <code>token</code></td></tr><tr><td><code>satoken</code></td><td>会话 <code>{session}</code></td></tr></tbody></table></div>
