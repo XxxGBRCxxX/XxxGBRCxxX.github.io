@@ -1318,3 +1318,6 @@ html.promo-lock, html.promo-lock body { overflow: hidden; }
 :root[data-theme="light"] .promo-card { box-shadow: 0 30px 70px rgba(16, 21, 39, .22); }
 :root[data-theme="light"] .promo-btn { color: #fff; }
 :root[data-theme="light"] .promo-btn.ghost { color: var(--text); }
+
+.promo-card:focus { outline: none; }
+.promo-card:focus-visible { outline: none; }
