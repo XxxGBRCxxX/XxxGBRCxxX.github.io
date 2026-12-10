@@ -1217,3 +1217,104 @@ footer a:hover { color: var(--text); }
 
 /* 粘性筛选栏只跟到列表结束，别压住下方声明 */
 .list-zone { position: relative; }
+
+/* ===== 首访提示：服务器在上、群聊在下，只弹一次 ===== */
+html.promo-lock, html.promo-lock body { overflow: hidden; }
+
+.promo { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 18px; }
+.promo[hidden] { display: none; }
+
+.promo-mask {
+  position: absolute; inset: 0;
+  background: rgba(4, 6, 12, .72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .22s ease;
+}
+.promo.on .promo-mask { opacity: 1; }
+
+.promo-card {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: min(88vh, 720px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  opacity: 0; transform: translateY(14px) scale(.985);
+  transition: opacity .24s ease, transform .24s cubic-bezier(.2, .8, .2, 1);
+}
+.promo.on .promo-card { opacity: 1; transform: none; }
+
+.promo-x {
+  position: absolute; top: 10px; right: 10px;
+  width: 32px; height: 32px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
+  font-size: 14px; line-height: 1; cursor: pointer;
+}
+.promo-x:hover { color: var(--text); border-color: var(--brand); }
+
+.promo-sec { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+
+.promo-mc {
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--brand-3) 20%, transparent), transparent 62%),
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 60%),
+    var(--card-2);
+}
+.promo-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; letter-spacing: .04em; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--card);
+}
+.promo-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-3); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-3) 22%, transparent); }
+.promo-mc h2 { margin: 10px 0 4px; font-size: 21px; line-height: 1.3; }
+
+.promo-desc { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+.promo-acts { margin-top: 12px; }
+
+.promo-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 16px; border-radius: 999px;
+  font-size: 14px; font-weight: 600;
+  background: linear-gradient(120deg, var(--brand), var(--brand-2));
+  color: #fff; text-decoration: none;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--brand) 30%, transparent);
+}
+.promo-btn:hover { filter: brightness(1.06); }
+.promo-btn.ghost {
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--line); box-shadow: none; font-weight: 500;
+}
+.promo-btn.ghost:hover { border-color: var(--brand); color: var(--brand); }
+.promo-btn:focus-visible { outline: 2px solid var(--brand-3); outline-offset: 2px; }
+
+.promo-qq { display: flex; gap: 14px; align-items: center; }
+.promo-qr { flex-shrink: 0; }
+.promo-qr img {
+  width: 104px; height: 104px; border-radius: 12px;
+  border: 1px solid var(--line); background: #fff; padding: 5px; display: block;
+}
+.promo-qq-copy { min-width: 0; }
+.promo-qq-copy h3 { margin: 0 0 4px; font-size: 16px; }
+.promo-qq-copy .promo-desc { margin-bottom: 10px; }
+
+.promo-foot { margin: 0; text-align: center; font-size: 12px; color: var(--dim); }
+
+@media (max-width: 420px) {
+  .promo { padding: 12px; }
+  .promo-card { padding: 14px; gap: 12px; }
+  .promo-mc h2 { font-size: 19px; }
+  .promo-qr img { width: 84px; height: 84px; }
+  .promo-qq { gap: 12px; }
+  .promo-btn { width: 100%; }
+}
+
+:root[data-theme="light"] .promo-mask { background: rgba(16, 21, 39, .42); }
+:root[data-theme="light"] .promo-card { box-shadow: 0 30px 70px rgba(16, 21, 39, .22); }
+:root[data-theme="light"] .promo-btn { color: #fff; }
+:root[data-theme="light"] .promo-btn.ghost { color: var(--text); }

@@ -217,7 +217,29 @@ try{
 </section>
   </div>
 </main>
-<footer class="wrap">
+<div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
   <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
   <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
@@ -251,6 +273,35 @@ try{
   document.querySelectorAll('.topnav a').forEach(function(a){
     var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
     if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var f = m.querySelector('.promo-btn');
+    if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
 </script>
