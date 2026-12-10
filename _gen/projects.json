@@ -3924,15 +3924,15 @@
       },
       "changelog": null,
       "srcShots": [
-        "projects/04-haut-assistant/haut-assistant/p2.png",
-        "projects/04-haut-assistant/haut-assistant/m1.png",
-        "projects/04-haut-assistant/docs/chat1.png",
-        "projects/04-haut-assistant/docs/gpa1.png",
-        "projects/04-haut-assistant/docs/tool2.png",
-        "projects/04-haut-assistant/docs/task2.png",
-        "projects/04-haut-assistant/docs/files5.png",
-        "projects/04-haut-assistant/docs/sess6.png",
-        "projects/04-haut-assistant/docs/plan1.png"
+        "projects/04-haut-assistant/docs/live/promo.png",
+        "projects/04-haut-assistant/docs/live/01-schedule.jpg",
+        "projects/04-haut-assistant/docs/live/02-more.jpg",
+        "projects/04-haut-assistant/docs/live/03-account.jpg",
+        "projects/04-haut-assistant/docs/live/04-academic.jpg",
+        "projects/04-haut-assistant/docs/live/05-mine.jpg",
+        "projects/04-haut-assistant/docs/live/06-settings.jpg",
+        "projects/04-haut-assistant/docs/live/07-ai.jpg",
+        "projects/04-haut-assistant/docs/live/08-login.jpg"
       ]
     },
     {
@@ -4307,13 +4307,15 @@
       },
       "changelog": null,
       "srcShots": [
-        "projects/05-WindowsCleaner/WindowsCleaner/dist/promo/WindowsCleaner-0.9.4-界面示意-01-弹窗溯源.png",
-        "projects/05-WindowsCleaner/WindowsCleaner/dist/promo/WindowsCleaner-0.9.4-界面示意-02-持久化扫描.png",
-        "projects/05-WindowsCleaner/WindowsCleaner/dist/promo/WindowsCleaner-0.9.4-界面示意-03-互拉关系.png",
-        "projects/05-WindowsCleaner/WindowsCleaner/dist/promo/WindowsCleaner-0.9.4-界面示意-04-复活链检查.png",
-        "projects/05-WindowsCleaner/WindowsCleaner/dist/promo/WindowsCleaner-0.9.4-宣传图-1080x1080.png",
-        "projects/05-WindowsCleaner/WindowsCleaner/dist/promo/WindowsCleaner-0.9.4-宣传图-1920x1080.png",
-        "projects/05-WindowsCleaner/WindowsCleaner/dist/promo/WindowsCleaner-0.9.4-宣传图-1920x800.png"
+        "projects/05-WindowsCleaner/screenshots/promo.png",
+        "projects/05-WindowsCleaner/screenshots/01-popup.jpg",
+        "projects/05-WindowsCleaner/screenshots/02-persist.jpg",
+        "projects/05-WindowsCleaner/screenshots/03-process.jpg",
+        "projects/05-WindowsCleaner/screenshots/04-relate.jpg",
+        "projects/05-WindowsCleaner/screenshots/05-uninstall.jpg",
+        "projects/05-WindowsCleaner/screenshots/06-revive.jpg",
+        "projects/05-WindowsCleaner/screenshots/07-reset.jpg",
+        "projects/05-WindowsCleaner/screenshots/08-default.jpg"
       ]
     },
     {
@@ -6522,7 +6524,7 @@
         }
       ],
       "vibe": "是拿着保存下来的真实考试页一轮轮改出来的：先把 DOM 结构和音频地址摸清再动笔，页面一改版就先补一条诊断命令，整个仓库没有一行是从模板抄来的。",
-      "status": "v1.9.0 没有听力材料的页面不再弹面板（轮询等音频出现才亮，工具栏仍可唤出）；跑完先回传答案、再翻译，翻译慢也不挡着看答案。",
+      "status": "v1.10.0",
       "repo": "cx-listening-helper",
       "version": "v1.7.3",
       "mono": "",
@@ -6533,17 +6535,7 @@
       ],
       "docs": [],
       "homepage": "",
-      "download": {
-        "release": false,
-        "tag": "v1.9.0",
-        "name": "cx-listening-extension-1.9.0.zip",
-        "href": "https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-extension-1.9.0.zip",
-        "size": "94,401 字节 / 0.1 MB",
-        "sha256": "327b871320413ae966a3eb594ca0347bb201039c511f18fe7d7b1244be677459",
-        "note": "解压后 manifest.json 就在最外层：chrome://extensions → 开发者模式 → 加载已解压的扩展程序 → 选这个文件夹。",
-        "bytes": 94401,
-        "updated": "2026-12-09"
-      },
+      "download": "cx-listening-helper-1.10.0.zip",
       "changelog": null,
       "srcShots": [
         "_work/shots-tmp/cx-home.png",
@@ -6617,7 +6609,7 @@
         }
       ],
       "vibe": "和听力插件同一套做法：先把真实页面结构摸清楚再动笔，解析规则按「行」写而不是按 class 写，所以三种页面共用一份代码；打包与文档格式全部自己实现，不引任何第三方库。",
-      "status": "v1.4.0 按真实 DOM 解析：公式取 img.ans-latex-moudle 的 data（URL 编码的 LaTeX），选项改读 ul.mark_letter 结构（纯公式选项以前读成 0 个），题干取 .qtContent 不再混进选项字母。已在数学作业实页验证 16 题全过。单测 67 条全过。",
+      "status": "v1.5.0",
       "repo": "chaoxing-exporter",
       "version": "v1.0.1",
       "mono": "",
@@ -6628,17 +6620,7 @@
       ],
       "docs": [],
       "homepage": "",
-      "download": {
-        "release": false,
-        "tag": "v1.4.0",
-        "name": "chaoxing-exporter-1.4.0.zip",
-        "href": "https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.4.0.zip",
-        "size": "199,536 字节 / 0.2 MB",
-        "sha256": "45a1aa40638f34751a105258f770e5ed45d01ece3f286f436a0c839892af3bb6",
-        "note": "解压后 manifest.json 就在最外层：edge://extensions → 开发人员模式 → 加载解压缩的扩展 → 选这个文件夹。",
-        "bytes": 198764,
-        "updated": "2026-12-09"
-      },
+      "download": "chaoxing-exporter-1.5.0.zip",
       "changelog": null,
       "srcShots": [
         "tools/07-chaoxing-exporter/docs/screenshots/01-导出面板.png",
@@ -6648,8 +6630,8 @@
     {
       "slug": "haut-protocol",
       "name": "全平台协议文档库",
-      "tagline": "九个平台的接口协议库：抓包、签名、字段与错误码",
-      "summary": "九个平台的接口协议收成一份库：狐友三套签名、学习通 AES 登录、闪动跑步提交、完美校园水电费、胖乖洗衣机开锁、强智教务与校园 AI、QQ 机器人面板，外加跨平台抓包与错误码约定。每份文档固定五章加三个附录（技术实现 / 经验与踩坑 / 阴性结论与待验），字段名、路径、参数顺序与签名规则原样保留，账号凭证一律占位符。",
+      "tagline": "校园平台协议的自写实现与文档库",
+      "summary": "把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边还整理了一份 38 篇的协议文档库，覆盖十个平台的接口、错误码与抓包复现。",
       "category": "tool",
       "platform": [
         "Windows",
@@ -6664,70 +6646,226 @@
       ],
       "features": [
         {
-          "title": "九个平台，一平台一篇",
-          "desc": "只保留最新版，旧拆分稿归档；同平台多份实测合并，冲突处标注采信依据。"
+          "group": "协议实现",
+          "title": "胖乖生活客户端",
+          "desc": "表单体提交、okhttp/3.14.9 的 UA、验证码走 verify 参数；发码、登录、附近店铺、店铺设备与最近设备五条链路，路径都对着实机流量核过。"
         },
         {
-          "title": "固定五章 + 三附录",
-          "desc": "概览、域名与约定、鉴权与签名、接口清单、错误码与风控；技术实现、经验、阴性结论各一附录。"
+          "group": "协议实现",
+          "title": "闪动校园签名",
+          "desc": "sign 用 AES-256-CBC 再 swap8，种子串补零到 32 字节；字段加密与滑块 pointJson 用另外两把密钥，混用的表现是 1604 密码不正确。"
         },
         {
-          "title": "签名规则可复现",
-          "desc": "拼接顺序、分隔符、参与字段、盐的位置逐条列出并附片段；只对凭证打码，不动算法。"
+          "group": "协议实现",
+          "title": "闪动登录与只读查询",
+          "desc": "四步登录、会话校验、阳光跑规则与记录列表真发请求；请求体构造离线可预览，提交跑步记录明确不做，留给别处编排。"
         },
         {
-          "title": "如实标状态",
-          "desc": "已打通 / 部分验证两级口径，未验项集中在附录 C，不把推测写成结论。"
+          "group": "协议实现",
+          "title": "完美校园水电查询",
+          "desc": "不登录只要学号，customercode 必须小写 43；回包三层嵌套，判成功要看 body 里有没有房间，外层 code_ 为 0 不代表查到东西。"
         },
         {
-          "title": "阴性结论单列",
-          "desc": "「曾经以为、实测不是」的路径、参数、错误码成因逐条留档，避免重复试错。"
+          "group": "协议实现",
+          "title": "学习通加密构件",
+          "desc": "登录密码与签到 enc 共用一把 AES-128-ECB 密钥，PKCS#7 填充后输出小写 hex；七字段顺序固定，差一个字节就是签到失败。"
         },
         {
-          "title": "纯网络层",
-          "desc": "只写请求构造、鉴权、字段与错误码；人物设定、运营话术、素材清单不在范围内。"
+          "group": "协议实现",
+          "title": "学习通活动解析",
+          "desc": "活动列表回包解析与签到类型判定，与 App 端 XxtSignList.isSign 同一口径；只给构造与解析，不代点签到、也不带账号。"
         },
         {
-          "title": "零依赖可复现",
-          "desc": "请求骨架用 curl / Node 原生模块，不依赖特定抓包工具即可照文档打通。"
+          "group": "核心层",
+          "title": "标准库 HTTP 层",
+          "desc": "基于 urllib 自建，默认 ProxyMode.NONE，环境里的 HTTP_PROXY 一律不读；传输失败统一抛 HttpError，把状态码与回包正文一起带出来。"
         },
         {
-          "title": "随项目同步更新",
-          "desc": "平台改版时按同一模板重写对应一篇，站点与仓库同时更新。"
+          "group": "核心层",
+          "title": "四态结果类型",
+          "desc": "Ok、NeedLogin、Rejected、Failed 四个类，用 isinstance 判而不是看 ok 字段；成功给 unwrap，其余把 message 与原文一起带出来。"
+        },
+        {
+          "group": "核心层",
+          "title": "错误归类",
+          "desc": "Hint 按关键词给下一步建议，规则从具体排到宽泛；每条都附服务器原话，认不出就整句照抄，不编一句网络不好糊弄过去。"
+        },
+        {
+          "group": "核心层",
+          "title": "请求追踪",
+          "desc": "在内存里按环形记录每次出网的 URL、头、body、耗时与回包；token 只留前后四位、手机号打码，条数封顶且不落盘。"
+        },
+        {
+          "group": "核心层",
+          "title": "纯 Python AES",
+          "desc": "自实现 FIPS-197：128/192/256 位密钥、ECB 与 CBC、PKCS#7 填充；单测钉着 NIST SP 800-38A 官方向量，改一行实现就会红。"
+        },
+        {
+          "group": "服务与中转",
+          "title": "零依赖 REST 服务",
+          "desc": "http.server 包出健康探针与胖乖五个端点，除探针外都要 X-API-Key；四种结果分别映射 200、400、401、502，冷却回 429。"
+        },
+        {
+          "group": "服务与中转",
+          "title": "国内中转（Python）",
+          "desc": "relay_server、relay_v2、relay_win 三份：国内机器把 /proxy/ 后的原路径原样转发并带回回包，分别适配 Linux 与 Windows 常驻。"
+        },
+        {
+          "group": "服务与中转",
+          "title": "Node 中转",
+          "desc": "relay.js 零 npm 依赖，只用内置 http、https、crypto；起因是服务器上的 Python 3.8 不认 dataclass(slots=True)。"
+        },
+        {
+          "group": "测试与验证",
+          "title": "100 条单测",
+          "desc": "test_core 39 条、shandong 19、wanxiao 18、xxt 14、aes 10，共 100 条；常量、错误归类、参数校验与加解密固定向量都钉住。"
+        },
+        {
+          "group": "测试与验证",
+          "title": "原始请求探针",
+          "desc": "raw_probe.py 完全绕开 haut_protocol，直接用 urllib 打一条请求，把每个头与 body 逐字节摊开，用来证明请求不是自己发明的一套。"
+        },
+        {
+          "group": "测试与验证",
+          "title": "离线可跑",
+          "desc": "HAUT_OFFLINE=1 只跑不联网的用例；联网那几条验的是业务层能过 WAF，而不是被兜底页挡住，两种结果分开看。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "四套子文档",
+          "desc": "docs 下 38 篇：按平台写的散稿 01 到 10、全平台整合版八平台加错误码与附录、面向机器人插件的插件协议、狐友单平台深挖的 v2 十篇。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "验证标记",
+          "desc": "每篇标已实测、代码在用未复测、待抓包三档；待抓包的条目只是线索不是结论，照抄有风险，这个区分写在每份文档开头。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "平台索引与口径冲突",
+          "desc": "总入口按平台列包名、域名、覆盖项目与验证程度，并登记三处已知口径冲突，读之前先知道哪一份更可信、该以谁为准。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "跨平台错误码",
+          "desc": "狐友、B 站、教务的常见状态码与处置方式收在一篇，配风控说明，避免把对面拒绝当成连不上、让用户白重试一晚上。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "抓包附录",
+          "desc": "Charles 与 mitmproxy 的抓包环境、Android 7 以上证书要装进系统信任区或用可调试包、签名怎么复现、以及踩过的常见坑。"
         }
       ],
       "featuresAll": [
         {
-          "title": "九个平台，一平台一篇",
-          "desc": "只保留最新版，旧拆分稿归档；同平台多份实测合并，冲突处标注采信依据。"
+          "group": "协议实现",
+          "title": "胖乖生活客户端",
+          "desc": "表单体提交、okhttp/3.14.9 的 UA、验证码走 verify 参数；发码、登录、附近店铺、店铺设备与最近设备五条链路，路径都对着实机流量核过。"
         },
         {
-          "title": "固定五章 + 三附录",
-          "desc": "概览、域名与约定、鉴权与签名、接口清单、错误码与风控；技术实现、经验、阴性结论各一附录。"
+          "group": "协议实现",
+          "title": "闪动校园签名",
+          "desc": "sign 用 AES-256-CBC 再 swap8，种子串补零到 32 字节；字段加密与滑块 pointJson 用另外两把密钥，混用的表现是 1604 密码不正确。"
         },
         {
-          "title": "签名规则可复现",
-          "desc": "拼接顺序、分隔符、参与字段、盐的位置逐条列出并附片段；只对凭证打码，不动算法。"
+          "group": "协议实现",
+          "title": "闪动登录与只读查询",
+          "desc": "四步登录、会话校验、阳光跑规则与记录列表真发请求；请求体构造离线可预览，提交跑步记录明确不做，留给别处编排。"
         },
         {
-          "title": "如实标状态",
-          "desc": "已打通 / 部分验证两级口径，未验项集中在附录 C，不把推测写成结论。"
+          "group": "协议实现",
+          "title": "完美校园水电查询",
+          "desc": "不登录只要学号，customercode 必须小写 43；回包三层嵌套，判成功要看 body 里有没有房间，外层 code_ 为 0 不代表查到东西。"
         },
         {
-          "title": "阴性结论单列",
-          "desc": "「曾经以为、实测不是」的路径、参数、错误码成因逐条留档，避免重复试错。"
+          "group": "协议实现",
+          "title": "学习通加密构件",
+          "desc": "登录密码与签到 enc 共用一把 AES-128-ECB 密钥，PKCS#7 填充后输出小写 hex；七字段顺序固定，差一个字节就是签到失败。"
         },
         {
-          "title": "纯网络层",
-          "desc": "只写请求构造、鉴权、字段与错误码；人物设定、运营话术、素材清单不在范围内。"
+          "group": "协议实现",
+          "title": "学习通活动解析",
+          "desc": "活动列表回包解析与签到类型判定，与 App 端 XxtSignList.isSign 同一口径；只给构造与解析，不代点签到、也不带账号。"
         },
         {
-          "title": "零依赖可复现",
-          "desc": "请求骨架用 curl / Node 原生模块，不依赖特定抓包工具即可照文档打通。"
+          "group": "核心层",
+          "title": "标准库 HTTP 层",
+          "desc": "基于 urllib 自建，默认 ProxyMode.NONE，环境里的 HTTP_PROXY 一律不读；传输失败统一抛 HttpError，把状态码与回包正文一起带出来。"
         },
         {
-          "title": "随项目同步更新",
-          "desc": "平台改版时按同一模板重写对应一篇，站点与仓库同时更新。"
+          "group": "核心层",
+          "title": "四态结果类型",
+          "desc": "Ok、NeedLogin、Rejected、Failed 四个类，用 isinstance 判而不是看 ok 字段；成功给 unwrap，其余把 message 与原文一起带出来。"
+        },
+        {
+          "group": "核心层",
+          "title": "错误归类",
+          "desc": "Hint 按关键词给下一步建议，规则从具体排到宽泛；每条都附服务器原话，认不出就整句照抄，不编一句网络不好糊弄过去。"
+        },
+        {
+          "group": "核心层",
+          "title": "请求追踪",
+          "desc": "在内存里按环形记录每次出网的 URL、头、body、耗时与回包；token 只留前后四位、手机号打码，条数封顶且不落盘。"
+        },
+        {
+          "group": "核心层",
+          "title": "纯 Python AES",
+          "desc": "自实现 FIPS-197：128/192/256 位密钥、ECB 与 CBC、PKCS#7 填充；单测钉着 NIST SP 800-38A 官方向量，改一行实现就会红。"
+        },
+        {
+          "group": "服务与中转",
+          "title": "零依赖 REST 服务",
+          "desc": "http.server 包出健康探针与胖乖五个端点，除探针外都要 X-API-Key；四种结果分别映射 200、400、401、502，冷却回 429。"
+        },
+        {
+          "group": "服务与中转",
+          "title": "国内中转（Python）",
+          "desc": "relay_server、relay_v2、relay_win 三份：国内机器把 /proxy/ 后的原路径原样转发并带回回包，分别适配 Linux 与 Windows 常驻。"
+        },
+        {
+          "group": "服务与中转",
+          "title": "Node 中转",
+          "desc": "relay.js 零 npm 依赖，只用内置 http、https、crypto；起因是服务器上的 Python 3.8 不认 dataclass(slots=True)。"
+        },
+        {
+          "group": "测试与验证",
+          "title": "100 条单测",
+          "desc": "test_core 39 条、shandong 19、wanxiao 18、xxt 14、aes 10，共 100 条；常量、错误归类、参数校验与加解密固定向量都钉住。"
+        },
+        {
+          "group": "测试与验证",
+          "title": "原始请求探针",
+          "desc": "raw_probe.py 完全绕开 haut_protocol，直接用 urllib 打一条请求，把每个头与 body 逐字节摊开，用来证明请求不是自己发明的一套。"
+        },
+        {
+          "group": "测试与验证",
+          "title": "离线可跑",
+          "desc": "HAUT_OFFLINE=1 只跑不联网的用例；联网那几条验的是业务层能过 WAF，而不是被兜底页挡住，两种结果分开看。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "四套子文档",
+          "desc": "docs 下 38 篇：按平台写的散稿 01 到 10、全平台整合版八平台加错误码与附录、面向机器人插件的插件协议、狐友单平台深挖的 v2 十篇。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "验证标记",
+          "desc": "每篇标已实测、代码在用未复测、待抓包三档；待抓包的条目只是线索不是结论，照抄有风险，这个区分写在每份文档开头。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "平台索引与口径冲突",
+          "desc": "总入口按平台列包名、域名、覆盖项目与验证程度，并登记三处已知口径冲突，读之前先知道哪一份更可信、该以谁为准。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "跨平台错误码",
+          "desc": "狐友、B 站、教务的常见状态码与处置方式收在一篇，配风控说明，避免把对面拒绝当成连不上、让用户白重试一晚上。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "抓包附录",
+          "desc": "Charles 与 mitmproxy 的抓包环境、Android 7 以上证书要装进系统信任区或用可调试包、签名怎么复现、以及踩过的常见坑。"
         }
       ],
       "tech": {

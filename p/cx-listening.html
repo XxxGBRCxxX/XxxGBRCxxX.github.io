@@ -62,45 +62,13 @@ try{
       <div class="cover-frame"><img src="../assets/shots/cx-listening/01.png" alt="学习通英语听力助手 封面"></div>
     </div>
   </section>
-<section class="section" id="download">
-    <h2>下载</h2>
-    <p class="sub">成品包放在仓库的 dist/ 目录里，下面几条线下载的是同一个文件</p>
-    <div class="dl-box">
-      <div class="dl-main">
-        <div class="dl-lead">
-          <strong>cx-listening-extension-1.9.0.zip</strong>
-          <span>94,401 字节 / 0.1 MB</span>
-        </div>
-        <div class="dl-meta">
-          <span class="pill ver">v1.7.3</span>
-          <span class="dl-updated">更新于 2026-12-09</span>
-        </div>
-        <p class="dl-note">解压后 manifest.json 就在最外层：chrome://extensions → 开发者模式 → 加载已解压的扩展程序 → 选这个文件夹。</p>
-        <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-extension-1.9.0.zip" data-base="https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-extension-1.9.0.zip" rel="noopener">下载当前线路</a>
-          <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
-          <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
-        </div>
-        <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>327b871320413ae966a3eb594ca0347bb201039c511f18fe7d7b1244be677459</code></details>
-        <ul class="dl-foot">
-          <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
-          <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
-          <li>打不开 GitHub 时选 <b>gh-proxy.com</b> 或 <b>gh-proxy.org</b>（这两条是服务器直出，不跳回 GitHub）；带 CDN 的两条会 302 回 GitHub，能用直连时才快。</li>
-        </ul>
-      </div>
-      <div class="dl-side">
-        <img class="dl-qr" src="../assets/qr/cx-listening.png" alt="扫码下载 学习通英语听力助手" loading="lazy">
-        <div class="dl-nodes"><button type="button" class="dl-node is-on" data-prefix="https://gh-proxy.com/"><b>gh-proxy.com</b><span>中转直出 · 国内首选</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.org/"><b>gh-proxy.org</b><span>中转直出 · 备用</span></button><button type="button" class="dl-node" data-prefix="https://cdn.gh-proxy.com/"><b>cdn.gh-proxy.com</b><span>CDN · 会 302 回 GitHub</span></button><button type="button" class="dl-node" data-prefix="https://edgeone.gh-proxy.com/"><b>edgeone.gh-proxy.com</b><span>EdgeOne · 会 302</span></button><button type="button" class="dl-node" data-prefix=""><b>github.com</b><span>GitHub 官方直连</span></button></div>
-      </div>
-    </div>
-  </section>
+
 
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从页面主世界、DOM 与网络请求三层嗅探听力音频，解析出 iframe 里的真实直链，调用语音识别转成文字，再交给 AI 逐题给出答案，面板里点一下就能应用到页面或一键全应用。另有原文页可看整页转写、翻成中文，页面上还能把播放器就地换成文字；转写带清洗与缓存，答案解析兼容多种写法，漏答会自动补问，所有配置与 key 只留在本机。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.9.0 没有听力材料的页面不再弹面板（轮询等音频出现才亮，工具栏仍可唤出）；跑完先回传答案、再翻译，翻译慢也不挡着看答案。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.10.0</p>
     </div>
   </section>
 

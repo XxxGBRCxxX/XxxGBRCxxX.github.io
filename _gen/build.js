@@ -100,6 +100,32 @@ function mcBand(root) {
 </div></section>`;
 }
 
+function stmtBand(root) {
+  return `<section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>`;
+}
+
 function qqBand(root) {
   return `<section class="qq-band" id="qq">
   <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="${root}assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
@@ -114,7 +140,7 @@ function qqBand(root) {
 function footer(root) {
   return `<footer class="wrap">
   <div>© ${new Date().getFullYear()} ${esc(SITE_META.owner)} · 项目与文档索引</div>
-  <div><a href="${root}recommend.html">推荐</a> · <a href="${root}software.html">软件清单</a> · 所有代码以各仓库 README 为准 · <a href="${esc(SITE_META.github)}" target="_blank" rel="noopener">GitHub</a></div>
+  <div><a href="${root}recommend.html">推荐</a> · <a href="${root}software.html">软件清单</a> · <a href="${root}index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="${esc(SITE_META.github)}" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 <script>
 (function(){
@@ -246,6 +272,7 @@ ${mcBand('')}
     </div>
   </div></section>
 
+  <div class="list-zone">
   <section class="controls" id="projects"><div class="wrap controls-in">
     <div class="searchbox">
       <span class="search-icon">⌕</span>
@@ -261,7 +288,11 @@ ${mcBand('')}
 ${cards}
       <div class="empty" id="empty" hidden><b>没有匹配的项目</b>换个关键词，或点「全部」看所有项目</div>
     </div>
-    ${qqBand('')}
+  </div>
+  </div>
+  <div class="wrap">
+    ${stmtBand('')}
+${qqBand('')}
   </div>
 </main>
 ${footer('')}
@@ -347,7 +378,8 @@ ${cards}
       <p class="sub">自己写的、开源、真的有在用</p>
       <div class="panel"><p style="margin:0;color:var(--muted)">在群里丢个链接就行，我看到会试用一段时间，用得下去就放上来。不做友情互挂，也不收钱。</p></div>
     </section>
-    ${qqBand('')}
+    ${stmtBand('')}
+${qqBand('')}
   </div>
 </main>
 ${footer('')}
@@ -396,7 +428,8 @@ ${mcBand('')}
       <p class="sub">为什么全是官网</p>
       <div class="panel"><p style="margin:0;color:var(--muted)">第三方下载站常把安装包重新打包、塞推广甚至捆绑别的程序。这里只给官网或官方仓库，页面上不提供任何修改版、绿色版、破解版；能用免费版 / 开源版的都优先写了免费的那条。</p></div>
     </section>
-    ${qqBand('')}
+    ${stmtBand('')}
+${qqBand('')}
   </div>
 </main>
 ${footer('')}
@@ -472,7 +505,8 @@ ${mcBand('')}
     </div>
     <p class="sw-count" id="siteCount"></p>
     <div id="siteList">${groups}</div>
-    ${qqBand('')}
+    ${stmtBand('')}
+${qqBand('')}
   </div>
 </main>
 ${footer('')}
@@ -621,7 +655,9 @@ ${mcBand('../')}
     ${idx > 0 ? `<a href="doc-${p.slug}-${idx - 1}.html">← 上一篇</a>` : '<span></span>'}
     ${idx < total - 1 ? `<a href="doc-${p.slug}-${idx + 1}.html">下一篇 →</a>` : '<span></span>'}
   </div>
+${stmtBand('../')}
 </main>
+${qqBand('../')}
 ${footer('../')}
 </body></html>`;
 }
@@ -903,6 +939,7 @@ ${p.download ? downloadPanel(p) + '\n\n' : '\n'}${changelogPanel(p)}  <section c
       : `<a class="sib next ghost" href="../index.html"><span>已经最后一个 →</span><b>看看全部</b></a>`}
   </nav>
 
+  ${stmtBand('../')}
   ${qqBand('../').replace('id="qq"', 'id="qq"')}
   </div>
 </main>
