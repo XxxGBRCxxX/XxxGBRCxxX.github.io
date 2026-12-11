@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>河工大站内检索 · 明途</title>
+<meta name="description" content="河南工业大学主站公告、教务处、图书馆与各学院站点标题的离线索引，浏览器内检索，不需要登录。">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1b1f24;--mute:#6b7380;--line:#e3e6ea;--accent:#3b6ea5;--accent2:#2f5b88;--chip:#eef1f5;--hot:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1216;--card:#161a20;--fg:#e6e9ee;--mute:#98a2b3;--line:#252b34;--accent:#7aa7d6;--accent2:#9dbde3;--chip:#1e242d;--hot:#f0b27a}}
+:root[data-theme=dark]{--bg:#0f1216;--card:#161a20;--fg:#e6e9ee;--mute:#98a2b3;--line:#252b34;--accent:#7aa7d6;--accent2:#9dbde3;--chip:#1e242d;--hot:#f0b27a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 64px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.top a.back{color:var(--mute);text-decoration:none;font-size:14px}
+.top .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:9px;padding:7px 12px;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.searchbar{display:flex;gap:8px;flex-wrap:wrap}
+.searchbar input{flex:1;min-width:220px;background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--fg);font-size:16px}
+.searchbar input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.searchbar select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin:10px 0 0}
+.chips{display:flex;gap:8px;overflow:auto;padding:10px 2px 2px;margin-top:10px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.list{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.item h3{margin:0 0 6px;font-size:16.5px;font-weight:600;line-height:1.45}
+.item h3 a{text-decoration:none;color:var(--fg)}
+.item h3 a:hover{color:var(--accent);text-decoration:underline}
+.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:12.5px;align-items:center}
+.tag{background:var(--chip);border-radius:6px;padding:1px 7px}
+.hot{color:var(--hot);font-size:12px}
+.empty{color:var(--mute);text-align:center;padding:34px 10px}
+.more{display:block;margin:16px auto 0}
+.links{margin-top:22px}
+.links h2{font-size:15px;color:var(--mute);font-weight:600;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;text-decoration:none;color:var(--fg);font-size:14px}
+.grid a small{display:block;color:var(--mute);font-size:12px}
+.note{margin-top:20px;color:var(--mute);font-size:12.5px;line-height:1.8}
+.qr{margin-top:26px;text-align:center;color:var(--mute);font-size:12.5px}
+@media (max-width:600px){.wrap{padding:12px 10px 48px}.item{padding:11px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../index.html">← 我的项目</a>
+    <span class="sp"></span>
+    <button class="btn" id="themeBtn" type="button">深色</button>
+  </div>
+  <h1>河工大站内检索</h1>
+  <div class="sub">主站公告 + 教务处 + 图书馆 + 各学院站点的标题索引，在浏览器里打分排序，不登录、不上传查询。</div>
+
+  <div class="box">
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="搜索：选课、四六级、奖学金、图书馆开放时间…" autocomplete="off">
+      <select id="sort" aria-label="排序">
+        <option value="rel">按相关度</option>
+        <option value="new">按时间</option>
+      </select>
+    </div>
+    <div class="stats" id="stats">索引加载中…</div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="list" id="list"></div>
+  <button class="btn more" id="more" type="button" hidden>再显示 30 条</button>
+
+  <div class="links">
+    <h2>常用入口</h2>
+    <div class="grid">
+      <a href="https://jwgl.haut.edu.cn/" target="_blank" rel="noopener">教务系统<small>选课 · 成绩</small></a>
+      <a href="https://jwc.haut.edu.cn/" target="_blank" rel="noopener">教务处<small>通知 · 文件</small></a>
+      <a href="https://lib.haut.edu.cn/" target="_blank" rel="noopener">图书馆<small>借阅 · 数据库</small></a>
+      <a href="https://ehall.haut.edu.cn/" target="_blank" rel="noopener">网上办事大厅<small>证明 · 审批</small></a>
+      <a href="https://www.haut.edu.cn/" target="_blank" rel="noopener">学校主站<small>公告 · 新闻</small></a>
+      <a href="https://job.haut.edu.cn/" target="_blank" rel="noopener">就业创业<small>招聘 · 宣讲</small></a>
+      <a href="https://search.bilibili.com/all?keyword=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener">B 站<small>校园视频</small></a>
+      <a href="https://weixin.sogou.com/weixin?type=2&query=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener">公众号检索<small>推文</small></a>
+    </div>
+  </div>
+
+  <div class="note" id="note"></div>
+  <div class="qr">数据由本地抓取器生成，按 URL 去重、每日增量更新；只索引标题，正文请点进原站看。</div>
+</div>
+<script src="../assets/rank.js"></script>
+<script>
+(function () {
+  var DATA = '../data/hs/';
+  var state = { docs: [], q: '', ch: '', sort: 'rel', limit: 30 };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fmtDate = function (d) { return d ? d.slice(0, 10) : '日期未标'; };
+  var daysAgo = function (d) {
+    var t = Date.parse(d || ''); if (!t) return '';
+    var n = Math.round((Date.now() - t) / 86400000);
+    return n <= 0 ? '今天' : n === 1 ? '昨天' : n < 30 ? n + ' 天前' : n < 365 ? Math.round(n / 30) + ' 个月前' : Math.round(n / 365) + ' 年前';
+  };
+
+  function theme() {
+    var cur = localStorage.getItem('hs-theme') || 'auto';
+    if (cur === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', cur);
+    $('themeBtn').textContent = cur === 'dark' ? '浅色' : cur === 'light' ? '跟随系统' : '深色';
+  }
+  $('themeBtn').onclick = function () {
+    var cur = localStorage.getItem('hs-theme') || 'auto';
+    var next = cur === 'auto' ? 'dark' : cur === 'dark' ? 'light' : 'auto';
+    localStorage.setItem('hs-theme', next); theme();
+  };
+  theme();
+
+  fetch(DATA + 'docs.json').then(function (r) { return r.json(); }).then(function (docs) {
+    state.docs = docs || [];
+    return fetch(DATA + 'meta.json').then(function (r) { return r.json(); }).catch(function () { return {}; });
+  }).then(function (meta) {
+    var sites = meta.sites || new Set(state.docs.map(function (d) { return d.s; })).size;
+    $('stats').innerHTML = '共 <b>' + state.docs.length + '</b> 条 · ' + sites + ' 个站点 · 更新于 ' + (meta.generatedAt || '').slice(0, 10);
+    $('note').textContent = meta.total ? ('本次索引覆盖主站 ' + meta.main + ' 条公告与 ' + Object.keys(meta.bySite || {}).length + ' 个二级站点。') : '';
+    buildChips(); render();
+  }).catch(function (e) {
+    $('stats').textContent = '索引没加载出来：' + e.message;
+  });
+
+  function buildChips() {
+    var cnt = {};
+    state.docs.forEach(function (d) { var k = d.ch || '其他'; cnt[k] = (cnt[k] || 0) + 1; });
+    var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 14);
+    var box = $('chips'); box.innerHTML = '';
+    var all = document.createElement('button');
+    all.className = 'chip on'; all.textContent = '全部 ' + state.docs.length;
+    all.onclick = function () { state.ch = ''; paintChips(); render(); };
+    box.appendChild(all);
+    keys.forEach(function (k) {
+      var b = document.createElement('button');
+      b.className = 'chip'; b.dataset.ch = k; b.textContent = k + ' ' + cnt[k];
+      b.onclick = function () { state.ch = k; paintChips(); render(); };
+      box.appendChild(b);
+    });
+  }
+  function paintChips() {
+    Array.prototype.forEach.call($('chips').children, function (el, i) {
+      el.classList.toggle('on', i === 0 ? !state.ch : el.dataset.ch === state.ch);
+    });
+  }
+
+  function pool() {
+    return state.ch ? state.docs.filter(function (d) { return (d.ch || '其他') === state.ch; }) : state.docs;
+  }
+
+  function render() {
+    var list = $('list'), q = state.q.trim();
+    var docs = pool();
+    var rows;
+    if (!q) {
+      rows = docs.slice().sort(function (a, b) { return (b.d || '').localeCompare(a.d || ''); }).slice(0, state.limit)
+        .map(function (d) { return Object.assign({ score: 0 }, d); });
+    } else if (window.Rank) {
+      rows = window.Rank.rank(docs, q, { limit: state.limit });
+      if (state.sort === 'new') rows.sort(function (a, b) { return (b.d || '').localeCompare(a.d || ''); });
+    } else {
+      rows = [];
+    }
+    if (!rows.length) {
+      list.innerHTML = '<div class="empty">' + (q ? '没有匹配「' + esc(q) + '」的条目。换个说法试试，或点下面的入口直接去站内。' : '索引是空的，先跑一次抓取。') + '</div>';
+      $('more').hidden = true;
+      return;
+    }
+    list.innerHTML = rows.map(function (d) {
+      return '<div class="item">' +
+        '<h3><a href="' + esc(d.u) + '" target="_blank" rel="noopener">' + esc(d.t) + '</a></h3>' +
+        '<div class="meta"><span class="tag">' + esc(d.ch || '其他') + '</span>' +
+        '<span>' + esc(d.s || '') + '</span><span>' + fmtDate(d.d) + '</span>' +
+        (d.d ? '<span class="hot">' + daysAgo(d.d) + '</span>' : '') +
+        (d.score ? '<span>相关度 ' + d.score + '</span>' : '') +
+        '</div></div>';
+    }).join('');
+    $('more').hidden = rows.length < state.limit;
+  }
+
+  var timer;
+  $('q').oninput = function (e) {
+    clearTimeout(timer);
+    var v = e.target.value;
+    timer = setTimeout(function () { state.q = v; state.limit = 30; render(); }, 160);
+  };
+  $('sort').onchange = function (e) { state.sort = e.target.value; render(); };
+  $('more').onclick = function () { state.limit += 30; render(); };
+})();
+</script>
+</body>
+</html>
