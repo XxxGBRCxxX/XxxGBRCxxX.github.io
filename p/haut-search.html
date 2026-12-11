@@ -47,6 +47,21 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
 .note{margin-top:20px;color:var(--mute);font-size:12.5px;line-height:1.8}
 .qr{margin-top:26px;text-align:center;color:var(--mute);font-size:12.5px}
 @media (max-width:600px){.wrap{padding:12px 10px 48px}.item{padding:11px 12px}}
+
+.share{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.share .btn{font-size:13px;padding:6px 11px}
+.share .btn.ok{border-color:var(--accent);color:var(--accent)}
+.cat{margin-top:22px}
+.cat h2{font-size:15px;color:var(--mute);font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.cat h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.dcard{display:flex;flex-direction:column;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-decoration:none;color:var(--fg);position:relative}
+.dcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+.dcard b{font-size:14.5px;font-weight:600}
+.dcard span{color:var(--mute);font-size:12.5px;line-height:1.5}
+.dcard i{position:absolute;top:9px;right:10px;font-size:11px;color:var(--mute);font-style:normal;background:var(--chip);border-radius:6px;padding:1px 6px}
+.copy-mini{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:6px;font-size:11.5px;padding:1px 7px;cursor:pointer;margin-left:6px}
+.copy-mini:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -57,6 +72,12 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
     <button class="btn" id="themeBtn" type="button">深色</button>
   </div>
   <h1>河工大站内检索</h1>
+  <div class="share" id="shareBar">
+    <button class="btn" id="shCopy" type="button">复制本页链接</button>
+    <button class="btn" id="shSys" type="button">分享到…</button>
+    <a class="btn" id="shQQ" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">QQ 群问问题</a>
+    <a class="btn" href="../index.html#projects">回项目页</a>
+  </div>
   <div class="sub">主站公告 + 教务处 + 图书馆 + 各学院站点的标题索引，在浏览器里打分排序，不登录、不上传查询。</div>
 
   <div class="box">
@@ -75,19 +96,57 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
   <button class="btn more" id="more" type="button" hidden>再显示 30 条</button>
 
   <div class="links">
-    <h2>常用入口</h2>
-    <div class="grid">
-      <a href="https://jwgl.haut.edu.cn/" target="_blank" rel="noopener">教务系统<small>选课 · 成绩</small></a>
-      <a href="https://jwc.haut.edu.cn/" target="_blank" rel="noopener">教务处<small>通知 · 文件</small></a>
-      <a href="https://lib.haut.edu.cn/" target="_blank" rel="noopener">图书馆<small>借阅 · 数据库</small></a>
-      <a href="https://ehall.haut.edu.cn/" target="_blank" rel="noopener">网上办事大厅<small>证明 · 审批</small></a>
-      <a href="https://www.haut.edu.cn/" target="_blank" rel="noopener">学校主站<small>公告 · 新闻</small></a>
-      <a href="https://job.haut.edu.cn/" target="_blank" rel="noopener">就业创业<small>招聘 · 宣讲</small></a>
-      <a href="https://search.bilibili.com/all?keyword=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener">B 站<small>校园视频</small></a>
-      <a href="https://weixin.sogou.com/weixin?type=2&query=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener">公众号检索<small>推文</small></a>
-    </div>
-  </div>
+    <div class="cat"><h2>教务与学工</h2><div class="cards">
+      <a class="dcard" href="https://jwgl.haut.edu.cn/" target="_blank" rel="noopener"><i>常用</i><b>教务系统</b><span>选课 · 成绩 · 考试安排</span></a>
+      <a class="dcard" href="https://jwc.haut.edu.cn/" target="_blank" rel="noopener"><b>教务处</b><span>通知 · 培养方案 · 文件下载</span></a>
+      <a class="dcard" href="https://ehall.haut.edu.cn/" target="_blank" rel="noopener"><b>网上办事大厅</b><span>证明打印 · 审批 · 一网通办</span></a>
+      <a class="dcard" href="https://gradstu.haut.edu.cn/" target="_blank" rel="noopener"><b>研究生院</b><span>招生 · 培养 · 学位</span></a>
+      <a class="dcard" href="https://job.haut.edu.cn/" target="_blank" rel="noopener"><b>就业创业</b><span>招聘 · 宣讲会 · 三方</span></a>
+    </div></div>
 
+    <div class="cat"><h2>图书馆与资源</h2><div class="cards">
+      <a class="dcard" href="https://lib.haut.edu.cn/" target="_blank" rel="noopener"><i>常用</i><b>图书馆</b><span>借阅 · 开馆时间 · 座位</span></a>
+      <a class="dcard" href="http://lib.haut.edu.cn/gk/kgsj.htm" target="_blank" rel="noopener"><b>开馆时间</b><span>按校区与楼层查</span></a>
+      <a class="dcard" href="http://zyzx.haut.edu.cn/" target="_blank" rel="noopener"><b>数字资源中心</b><span>数据库 · 文献传递</span></a>
+      <a class="dcard" href="https://dag.haut.edu.cn/" target="_blank" rel="noopener"><b>档案馆</b><span>成绩单 · 学历证明</span></a>
+    </div></div>
+
+    <div class="cat"><h2>学院速达</h2><div class="cards">
+      <a class="dcard" href="http://lysp.haut.edu.cn/" target="_blank" rel="noopener"><b>粮油食品学院</b><span>通知 · 就业 · 实验室</span></a>
+      <a class="dcard" href="http://cee.haut.edu.cn/" target="_blank" rel="noopener"><b>电气工程学院</b><span>通知 · 师资 · 实验中心</span></a>
+      <a class="dcard" href="http://computer.haut.edu.cn/" target="_blank" rel="noopener"><b>信息科学与工程学院</b><span>通知 · 竞赛 · 就业</span></a>
+      <a class="dcard" href="http://hxhgyhjxy.haut.edu.cn/" target="_blank" rel="noopener"><b>化学化工学院</b><span>通知 · 科研 · 实验室</span></a>
+      <a class="dcard" href="http://jdxy.haut.edu.cn/" target="_blank" rel="noopener"><b>机电工程学院</b><span>通知 · 实训 · 竞赛</span></a>
+      <a class="dcard" href="http://design.haut.edu.cn/" target="_blank" rel="noopener"><b>设计艺术学院</b><span>展讯 · 毕设 · 课程</span></a>
+      <a class="dcard" href="http://economics.haut.edu.cn/" target="_blank" rel="noopener"><b>经济贸易学院</b><span>通知 · 学术 · 就业</span></a>
+      <a class="dcard" href="http://glxy.haut.edu.cn/" target="_blank" rel="noopener"><b>管理学院</b><span>通知 · MBA · 案例</span></a>
+      <a class="dcard" href="http://sfl.haut.edu.cn/" target="_blank" rel="noopener"><b>外语学院</b><span>四六级 · 竞赛 · 交换</span></a>
+      <a class="dcard" href="http://mse.haut.edu.cn/" target="_blank" rel="noopener"><b>材料科学与工程学院</b><span>通知 · 科研平台</span></a>
+      <a class="dcard" href="http://hjgc.haut.edu.cn/" target="_blank" rel="noopener"><b>环境工程学院</b><span>通知 · 实验室 · 就业</span></a>
+      <a class="dcard" href="https://www.haut.edu.cn/jgsz1.htm" target="_blank" rel="noopener"><b>全部 75 个站点</b><span>学院 · 处室 · 直属单位总表</span></a>
+    </div></div>
+
+    <div class="cat"><h2>生活与后勤</h2><div class="cards">
+      <a class="dcard" href="http://hqjt.haut.edu.cn/" target="_blank" rel="noopener"><b>后勤服务中心</b><span>宿舍 · 水电 · 报修</span></a>
+      <a class="dcard" href="http://hospital.haut.edu.cn/" target="_blank" rel="noopener"><b>校医院</b><span>门诊 · 体检 · 医保</span></a>
+      <a class="dcard" href="http://bwc.haut.edu.cn/" target="_blank" rel="noopener"><b>保卫处</b><span>户籍 · 车辆 · 报警</span></a>
+      <a class="dcard" href="http://cwc.haut.edu.cn/" target="_blank" rel="noopener"><b>财务处</b><span>缴费 · 报销 · 发票</span></a>
+    </div></div>
+
+    <div class="cat"><h2>学习平台</h2><div class="cards">
+      <a class="dcard" href="https://mooc1.chaoxing.com/" target="_blank" rel="noopener"><b>超星学习通</b><span>网课 · 章节测验</span></a>
+      <a class="dcard" href="https://www.zhihuishu.com/" target="_blank" rel="noopener"><b>智慧树</b><span>共享课 · 见面课</span></a>
+      <a class="dcard" href="https://www.xuetangx.com/" target="_blank" rel="noopener"><b>学堂在线</b><span>慕课 · 雨课堂</span></a>
+      <a class="dcard" href="https://ucloud.unipus.cn/" target="_blank" rel="noopener"><b>U 校园</b><span>视听说 · 作业</span></a>
+      <a class="dcard" href="https://itestcloud.unipus.cn/" target="_blank" rel="noopener"><b>iTEST</b><span>英语测试</span></a>
+    </div></div>
+
+    <div class="cat"><h2>站外检索</h2><div class="cards">
+      <a class="dcard" href="https://search.bilibili.com/all?keyword=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><b>B 站</b><span>校园视频 · 课程录播</span></a>
+      <a class="dcard" href="https://weixin.sogou.com/weixin?type=2&query=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><b>公众号推文</b><span>搜狗微信检索</span></a>
+      <a class="dcard" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><b>GitHub</b><span>源码与协议文档</span></a>
+    </div></div>
+  </div>
   <div class="note" id="note"></div>
   <div class="qr">数据由本地抓取器生成，按 URL 去重、每日增量更新；只索引标题，正文请点进原站看。</div>
 </div>
@@ -181,10 +240,36 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
         '<span>' + esc(d.s || '') + '</span><span>' + fmtDate(d.d) + '</span>' +
         (d.d ? '<span class="hot">' + daysAgo(d.d) + '</span>' : '') +
         (d.score ? '<span>相关度 ' + d.score + '</span>' : '') +
-        '</div></div>';
+        '<button class="copy-mini" type="button">复制</button></div></div>';
     }).join('');
     $('more').hidden = rows.length < state.limit;
   }
+
+
+  // 分享：优先系统分享面板，退回复制
+  (function(){
+    var u = location.href.split('#')[0];
+    var txt = '河工大站内检索 · ' + document.title;
+    function flash(btn, t){ var o = btn.textContent; btn.textContent = t; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = o; btn.classList.remove('ok'); }, 1500); }
+    function copy(v, btn){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(function(){ flash(btn, '已复制'); }, function(){ window.prompt('复制这个链接：', v); }); else window.prompt('复制这个链接：', v); }
+    var c = document.getElementById('shCopy'); if (c) c.onclick = function(){ copy(u, c); };
+    var sys = document.getElementById('shSys');
+    if (sys) sys.onclick = function(){
+      if (navigator.share) navigator.share({ title: document.title, text: txt, url: u }).catch(function(){});
+      else copy(u, sys);
+    };
+  })();
+
+  // 每条结果右侧一个「复制」小按钮（事件委托，不重新绑）
+  document.getElementById('list').addEventListener('click', function(e){
+    var b = e.target.closest('.copy-mini'); if (!b) return;
+    e.preventDefault();
+    var a = b.parentNode.querySelector('a');
+    if (!a) return;
+    var t = b.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(a.href).then(function(){ b.textContent = '已复制'; setTimeout(function(){ b.textContent = t; }, 1200); }, function(){ window.prompt('复制这个链接：', a.href); });
+    else window.prompt('复制这个链接：', a.href);
+  });
 
   var timer;
   $('q').oninput = function (e) {

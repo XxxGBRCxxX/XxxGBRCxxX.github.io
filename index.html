@@ -555,4 +555,22 @@ try{
   if (badges.length && 'requestIdleCallback' in window) requestIdleCallback(step); else setTimeout(step, 1200);
 })();
 </script>
+
+  <script>
+  (function(){
+    var b = document.getElementById('pgShare');
+    if (!b) return;
+    b.addEventListener('click', function(){
+      var u = location.href.split('#')[0];
+      var name = document.querySelector('.detail-hero h1');
+      var text = (name ? name.textContent.trim() : document.title) + ' · ' + u;
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: text, url: u }).catch(function(){});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u).then(function(){ var t = b.textContent; b.textContent = '已复制'; setTimeout(function(){ b.textContent = t; }, 1500); },
+          function(){ window.prompt('复制这个链接：', u); });
+      } else { window.prompt('复制这个链接：', u); }
+    });
+  })();
+  </script>
 </body></html>
