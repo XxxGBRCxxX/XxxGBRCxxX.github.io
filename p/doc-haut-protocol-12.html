@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙） · 全平台协议文档库</title>
+<meta name="description" content="11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙）">
+<meta property="og:title" content="11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙） · 全平台协议文档库">
+<meta property="og:description" content="11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">13 / 13</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/11-%E5%B7%A5%E5%A4%A7%E4%BF%A1%E6%81%AF%E8%81%9A%E5%90%88%E6%A3%80%E7%B4%A2.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/11-%E5%B7%A5%E5%A4%A7%E4%BF%A1%E6%81%AF%E8%81%9A%E5%90%88%E6%A3%80%E7%B4%A2.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>工大信息聚合检索 协议（校内栏目 · 必应 · 公众号 · 校园墙）</h1>
+<blockquote>这一篇是<strong>在真实探测之后写的</strong>：哪些接口能用、哪些被反爬、哪些根本没有公开接口，都在第 2 节和第 8 节里点名。实现见 <code>tools\10-haut-search</code>。</blockquote>
+<blockquote>与本库其它篇的关系：06 讲「教务系统内部接口」（强智/Dify），本篇讲<strong>对外可检索的公开页面</strong>；01（狐友）与 07（QQ 机器人）提供校园墙与资讯侧的另一半视角。</blockquote>
+<h2>一、平台概览</h2>
+<div class="md-table"><table><thead><tr><th>来源</th><th>形态</th><th>是否能检索</th><th>结论</th></tr></thead><tbody><tr><td>工大通知公告 <code>www.haut.edu.cn/xwzx/tzgg.htm</code></td><td>静态列表，140 页</td><td>能（列表 + 正文）</td><td>主力，稳定</td></tr><tr><td>教务处 <code>jwc.haut.edu.cn</code></td><td>首页 + <code>content.jsp</code></td><td>只能取首页十条</td><td>无翻页 URL，见 2.2</td></tr><tr><td>图书馆 <code>lib.haut.edu.cn</code></td><td>首页</td><td>能（首页条目）</td><td>辅助</td></tr><tr><td>必应 <code>cn.bing.com</code></td><td>HTML 结果页</td><td>能，但实体改写</td><td>唯一可用引擎，需相关性过滤</td></tr><tr><td>百度</td><td>HTML</td><td>不能</td><td>302 到「安全验证码」</td></tr><tr><td>搜狗</td><td>HTML</td><td>不能</td><td>200 但 0 字节</td></tr><tr><td>360 搜索 <code>so.com</code></td><td>HTML</td><td>半可用</td><td>结果链接是跳转壳，取不到真地址</td></tr><tr><td>搜狗微信 <code>weixin.sogou.com</code></td><td>HTML</td><td>不能</td><td>0 字节</td></tr><tr><td>微信公众号</td><td>无搜索接口</td><td>只能借必应 <code>site:mp.weixin.qq.com</code></td><td>命中率看索引</td></tr><tr><td>兜圈子 / 校园墙 / 树洞</td><td>各自 APP</td><td>无公开接口</td><td>借必应 + 相关性过滤</td></tr><tr><td>狐友</td><td>APP 接口（三套签名）</td><td>协议层能读，但要登录</td><td>见协议 01</td></tr></tbody></table></div>
+<h2>二、域名与基础约定</h2>
+<h3>2.1 主站通知公告</h3>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>列表首页</td><td><code>https://www.haut.edu.cn/xwzx/tzgg.htm</code></td></tr><tr><td>翻页</td><td><code>https://www.haut.edu.cn/xwzx/tzgg/&lt;n&gt;.htm</code>（n 从 1 到 139，实测 1、2 均 200）</td></tr><tr><td>条目</td><td><code>&lt;a href=&quot;../info/&lt;栏目&gt;/&lt;id&gt;.htm&quot; title=&quot;标题&quot; class=&quot;con&quot;&gt;</code></td></tr><tr><td>日期</td><td>条目内 <code>div.date</code>，形如 <code>2025-03-25</code></td></tr><tr><td>编码</td><td><strong>GBK</strong>（<code>TextDecoder('gbk')</code> 解码；页面有 <code>charset</code> 声明时按声明走）</td></tr></tbody></table></div>
+<p>每页约 20 条，全量约 2800 条公告。</p>
+<h3>2.2 教务处（关键限制）</h3>
+<ul><li>首页 <code>https://jwc.haut.edu.cn/</code> 200，UTF-8，条目形如 <code>content.jsp?urltype=news.NewsContentUrl&amp;wbtreeid=1113&amp;wbnewsid=11061</code>。</li><li><strong>翻页 URL 全部不存在</strong>，实测都失败：</li></ul>
+<div class="md-table"><table><thead><tr><th>试过的</th><th>结果</th></tr></thead><tbody><tr><td><code>/1113/list.htm</code>、<code>/1113/list1.htm</code>、<code>/1113/list2.htm</code></td><td>404</td></tr><tr><td><code>/list.jsp?wbtreeid=1113</code></td><td>200 但只有 <strong>101 字节</strong>（空壳）</td></tr><tr><td><code>/list.jsp?urltype=news.NewsListUrl&amp;wbtreeid=1114</code></td><td>200 / 101 字节</td></tr><tr><td><code>/tzgg.htm</code>、<code>/index/tzgg.htm</code>、<code>/jwc/1113/list.htm</code></td><td>404</td></tr></tbody></table></div>
+<p>⇒ 教务处的公告只能从首页那十条拿，历史通知要靠必应或自建索引。</p>
+<h3>2.3 图书馆</h3>
+<p><code>https://lib.haut.edu.cn/</code> 200 / 44KB，首页有「开馆时间」「文献传递」等入口；列表页同样不是标准 <code>&lt;n&gt;.htm</code>，只取首页条目。</p>
+<h2>三、鉴权与签名</h2>
+<p>校内站点<strong>全部匿名可读</strong>，无 cookie、无签名、无 Referer 校验（实测直接 <code>fetch</code> 即可）。</p>
+<p>唯一需要注意的是编码与 UA：不带 UA 也能取，但部分 WAF 对空 UA 更敏感，实现里固定了一个桌面 Chrome UA。</p>
+<h2>四、接口清单</h2>
+<h3>4.1 列表抓取（已验证）</h3>
+<pre><code>GET https://www.haut.edu.cn/xwzx/tzgg.htm          → 200, 93,075 字节, GBK
+GET https://www.haut.edu.cn/xwzx/tzgg/2.htm        → 200, 88,322 字节
+GET https://jwc.haut.edu.cn/                       → 200, 31,794 字节, UTF-8
+GET https://lib.haut.edu.cn/                       → 200, 44,204 字节</code></pre>
+<p>抽取规则（不写死选择器，换模板也不用改）：</p>
+<pre><code>/&lt;a\b([^&gt;]*)&gt;([\s\S]*?)&lt;\/a&gt;/gi   // 取 href 与 title 属性（无 title 时用去标签正文）
+标题长度 &gt;= 6、href 不是 javascript:/#/mailto:
+只保留 .htm/.html/.jsp/.php/.aspx 结尾
+日期 = 锚点后 600 字符内的第一个 20\d{2}[-/年.]\d{1,2}[-/月.]\d{1,2}</code></pre>
+<h3>4.2 必应（唯一可用引擎）</h3>
+<pre><code>GET https://cn.bing.com/search?q=&lt;urlencoded&gt;&amp;setlang=zh-CN&amp;count=10</code></pre>
+<ul><li>结果块：<code>&lt;li class=&quot;b_algo&quot;&gt;</code>，标题 <code>&lt;h2&gt;&lt;a href&gt;</code>，摘要 <code>&lt;p&gt;</code>。</li><li><strong><code>site:</code> 必须写在查询末尾</strong>：<code>宿舍 site:haut.edu.cn</code> 才有意义；写在前面返回 0 条（实测）。</li><li><strong>查询会被实体改写</strong>：本机实测 <code>河南工业大学 宿舍</code> 返回的全是「河南省」百科/政府页（标题里的查询词是对的）。⇒ 引擎这一路必须过一遍相关性过滤（标题/摘要含「河南工业大学|河工大|工大」或域名是 <code>haut.edu.cn</code>），并屏蔽百科、政府、地图类域名。</li></ul>
+<h3>4.3 公众号</h3>
+<pre><code>GET https://cn.bing.com/search?q=&lt;账号名或校名 关键词&gt; site:mp.weixin.qq.com</code></pre>
+<ul><li>搜狗微信 <code>https://weixin.sogou.com/weixin?type=2&amp;query=…</code> 实测 <strong>200 / 0 字节</strong>，不可用。</li><li>账号名单（页面 chips 同源）：工大校园墙、健康工大、工大心理健康、河南工业大学、河南工业大学宿妈。</li></ul>
+<h3>4.4 校园墙</h3>
+<p>没有原生接口，实现成三条查询 + 过滤：</p>
+<pre><code>&quot;河南工业大学&quot; 兜圈子 &lt;关键词&gt;
+&quot;河南工业大学&quot; 校园墙 &lt;关键词&gt;
+&quot;河南工业大学&quot; 树洞 &lt;关键词&gt;</code></pre>
+<p>过滤：域名命中 <code>baike/wikipedia/gov.cn/sohu/163/sina/zhihu</code> 一律丢；必须是 <code>haut.edu.cn</code> 或标题摘要提到工大。</p>
+<h3>4.5 聚合接口（本工具自己的协议）</h3>
+<pre><code>GET /api/search?q=宿舍&amp;sources=campus,bing,weixin,wall&amp;limit=8&amp;deep=1
+→ { ok, q, ms, groups:[{id,label,count,error}], items:[{cat,source,sourceLabel,title,url,snippet,date}], blocked:[…] }</code></pre>
+<ul><li><code>deep=1</code>：命中不足时抽查正文（每栏目最多 30 篇，页面缓存 30 分钟）。</li><li>合并：同 URL 去重，类别优先级 <code>campus &gt; wechat &gt; wall &gt; engine</code>。</li><li>单路异常不影响整体，会进 <code>groups[].error</code> 并在页面上显示成一条黄条。</li></ul>
+<h2>五、错误码与风控</h2>
+<div class="md-table"><table><thead><tr><th>现象</th><th>含义</th><th>处理</th></tr></thead><tbody><tr><td>列表页 200 但 101 字节</td><td>模板空壳（<code>list.jsp</code> 系）</td><td>该路径不存在，换首页</td></tr><tr><td>百度 302 / 3KB 页面</td><td>撞安全验证码</td><td>不接，或改用必应</td></tr><tr><td>搜狗 0 字节</td><td>反爬直接断流</td><td>不接</td></tr><tr><td>360 返回跳转链接</td><td>结果走 <code>so.com/link?m=</code></td><td>取不到真地址，不接</td></tr><tr><td>必应结果与查询词无关</td><td>实体改写</td><td>相关性过滤（4.2）</td></tr><tr><td>GBK 乱码</td><td>主站是 GBK</td><td><code>TextDecoder('gbk')</code></td></tr></tbody></table></div>
+<h2>六、抓取礼节（本工具的默认值）</h2>
+<ul><li>只抓列表页与少量正文，单页 12 秒超时，串行 + 缓存，不并发轰炸学校站。</li><li>不携带任何登录态；不绕验证码、不伪造 Referer。</li><li>结果只在本机页面上展示，不做二次聚合发布。</li></ul>
+<h2>七、技术实现</h2>
+<h3>7.1 目录</h3>
+<pre><code>server.js           路由：/api/search /api/sources /api/probe + 静态页
+sources/campus.js   列表抓取 + 正文抽查
+sources/bing.js     必应解析 + 相关性过滤
+sources/weixin.js   公众号（借必应）
+sources/wall.js     校园墙（借必应 + 过滤）
+sources/web.js      百度/搜狗/360 探针
+lib/http.js         取页 + GBK/UTF-8 自动解码
+lib/cache.js        TTL 缓存
+public/index.html   聚合搜索页</code></pre>
+<h3>7.2 前端要点</h3>
+<ul><li>类别 chips 至少留一个；切换即重查（会命中缓存）。</li><li>结果按类别分组，校内在前；标题与摘要里的关键词用 <code>&lt;mark&gt;</code> 高亮。</li><li>深色模式跟随系统（<code>prefers-color-scheme</code>），三档断点：480 / 620 / 900。</li></ul>
+<h2>八、阴性结论与待验</h2>
+<p><strong>阴性（试过、确实不通）</strong></p>
+<ol><li>百度 / 搜狗 / 搜狗微信 三家从本机网络均不可用（验证码或空响应）。</li><li>教务处的列表翻页 URL 不存在 —— 这是本篇最值得记住的一条，别再去猜 <code>list.htm</code>。</li><li>兜圈子、校园墙、树洞没有公开检索接口；狐友虽能读，但要三套签名 + 登录（01 篇）。</li><li>必应 <code>site:</code> 前置写法无效。</li></ol>
+<p><strong>待验 / 下一步计划（按收益排序）</strong></p>
+<div class="md-table"><table><thead><tr><th>步骤</th><th>做什么</th><th>解决什么</th></tr></thead><tbody><tr><td>1</td><td>把主站 140 页公告全量落 SQLite（约 2800 条，一次 10 分钟）</td><td>「宿舍/补考」这类词才能全文命中；现在只能抽查正文</td></tr><tr><td>2</td><td>教务处、图书馆、各学院站点建成同样的小索引</td><td>覆盖二级单位通知（目前只有首页十条）</td></tr><tr><td>3</td><td>公众号改用「文章链接采集」：从校内推文互相引用里扩种子，再离线索引</td><td>摆脱必应索引命中率</td></tr><tr><td>4</td><td>校园墙走 APP 侧（兜圈子/狐友）协议，按 01 篇的路子补</td><td>拿到时间线与搜索</td></tr><tr><td>5</td><td>增量：每天抓新增页，按 URL 去重</td><td>让检索接近实时</td></tr><tr><td>6</td><td>排序：时间衰减 + 关键词在标题权重 + 来源权重</td><td>现在只有「标题命中优先」</td></tr></tbody></table></div>
+<h2>附录 A · 关键实测记录</h2>
+<pre><code>www.haut.edu.cn            200  305,623 B
+jwc.haut.edu.cn            200   31,794 B
+lib.haut.edu.cn            200   44,204 B
+news.haut.edu.cn           000（连不上）
+yjs.haut.edu.cn            000（连不上）
+cn.bing.com/search         200  111,198 B（10 条 b_algo）
+www.baidu.com/s            302 → 安全验证码（3,298 B）
+weixin.sogou.com/weixin    200        0 B
+www.so.com/s               200  567,227 B（链接是跳转壳）</code></pre>
+<h2>附录 B · 经验与踩坑</h2>
+<ol><li><strong>先探针再写代码</strong>：<code>/api/probe</code> 用 20 行解决「哪家能用」，比逐个试省一小时。</li><li><strong><code>site:</code> 放末尾</strong>，这条能省掉一小时的“为什么搜不到”。</li><li><strong>必应会做实体改写</strong>，不要拿它的第一页当“全网事实”。</li><li><strong>学校站编码不统一</strong>：主站 GBK、教务处 UTF-8，解码要按 <code>charset</code> 声明 + 字节回退。</li><li><strong>教务处没有列表页</strong>，别在 404 上耗时间；要历史通知就自建索引。</li><li><strong>抓取要有预算</strong>：列表页 + 正文抽查 + 缓存，这三件事决定它会不会把学校站拖慢。</li></ol></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-11.html">← 上一篇</a>
+    <span></span>
+  </div>
+<section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+<section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+</body></html>
