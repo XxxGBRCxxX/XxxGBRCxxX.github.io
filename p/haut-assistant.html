@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>工大小助手</h1>
         <p class="lede">河工大学生的教务与校园助手，带一个会动手的 AI</p>
         <div class="meta-list">
-          <span class="pill brand">成品应用</span>
+          <span class="pill brand">手机软件</span>
           <span class="pill ver">v9.60.0</span>
           <span class="pill">Android</span>
           <span class="pill">Kotlin 2.0.21</span><span class="pill">Jetpack Compose（BOM 2024.09）</span><span class="pill">Material 3</span><span class="pill">Room 2.6.1</span><span class="pill">DataStore</span><span class="pill">OkHttp 4.12</span><span class="pill">jsoup 1.17.2</span><span class="pill">ZXing core 3.5.3</span><span class="pill">CameraX 1.3.4</span><span class="pill">Coil 2.7</span><span class="pill">WorkManager 2.9.1</span><span class="pill">RemoteViews 小组件</span><span class="pill">Android Keystore</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="haut-assistant" data-slug="haut-assistant">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          <span class="dh-stat"><b>v9.60.0</b><i>当前版本</i></span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-assistant" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -107,45 +112,44 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 74 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="3">
       <h3 class="feat-group-h">课表与时间<span>7</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>周课表网格</h4><p>从教务拉本学期课表画成周网格，横竖各一个滚动状态互不抢手势，一屏放下七天，进页面自动滚到本周那一列。</p></div>
         <div class="feature"><h4>手动增删改课</h4><p>课块能新建、编辑、删除，周次与单双周自己填；改的只是本机数据，不回传教务，课块上只写课程名与学分学时。</p></div>
         <div class="feature"><h4>上课时间引擎</h4><p>十一节固定时刻表：上午八点半、下午两点半、晚上七点半开课；大课间与第十到十一节之间的间隔可调，也能按单课覆盖。</p></div>
         <div class="feature"><h4>全部课程</h4><p>列出这学期选的每一门课，包括没排进课表的；标出理论课与特殊课并写清为什么算特殊课，可以按课程名搜索。</p></div>
-        <div class="feature"><h4>课程详情</h4><p>页首放大地点、时间与老师，下面是完整字段；课程性质取自成绩表，班级那一栏只认用户备注并标出处，不猜。</p></div>
-        <div class="feature"><h4>桌面小组件</h4><p>两张原生卡片：两格课表卡与今日课卡，显示当前课、下一节与剩余时间，点一下进课表，开机与升级后自动刷新。</p></div>
-        <div class="feature"><h4>校历与课表角标</h4><p>把教务校历事件解析后存进本机数据库，按月份分组列出，课表表头带角标，点开看当天事件详情。</p></div>
+        <div class="feature feat-extra" hidden><h4>课程详情</h4><p>页首放大地点、时间与老师，下面是完整字段；课程性质取自成绩表，班级那一栏只认用户备注并标出处，不猜。</p></div>
+        <div class="feature feat-extra" hidden><h4>桌面小组件</h4><p>两张原生卡片：两格课表卡与今日课卡，显示当前课、下一节与剩余时间，点一下进课表，开机与升级后自动刷新。</p></div>
+        <div class="feature feat-extra" hidden><h4>校历与课表角标</h4><p>把教务校历事件解析后存进本机数据库，按月份分组列出，课表表头带角标，点开看当天事件详情。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 3 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">提醒与通知<span>6</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>课前提醒</h4><p>每门课单独开关与提前分钟数，排的是系统闹钟而不是轮询，开机后自动重排，改时间规则会跟着重算。</p></div>
         <div class="feature"><h4>上课倒计时</h4><p>通知栏常驻一条：今天第几节、下一节几点、还剩多久，正在上课就报这节课还剩多少；今天没课就写没课。</p></div>
         <div class="feature"><h4>自动签到</h4><p>被闹钟叫醒后按规则判断要不要签：开关关着、会话过期、刚跑过、夜里不打扰时段一律跳过，并说清是哪一种。</p></div>
         <div class="feature"><h4>消息中心</h4><p>通知都收进主页右上角铃铛的收件箱：按类别筛、单条删除、未读数，点开回到对应页面，划掉也不会丢。</p></div>
-        <div class="feature"><h4>定时任务</h4><p>到点说一句话或替我跑一句提问，用精确闹钟排在锁屏省电下也准；没授准点闹钟权限就退化成不精确并如实说明。</p></div>
-        <div class="feature"><h4>事件触发规则</h4><p>别的应用弹通知、电量低、插拔电、亮熄屏、开机、网络切换时触发动作，靠系统广播与通知使用权，不需要 root。</p></div>
+        <div class="feature feat-extra" hidden><h4>定时任务</h4><p>到点说一句话或替我跑一句提问，用精确闹钟排在锁屏省电下也准；没授准点闹钟权限就退化成不精确并如实说明。</p></div>
+        <div class="feature feat-extra" hidden><h4>事件触发规则</h4><p>别的应用弹通知、电量低、插拔电、亮熄屏、开机、网络切换时触发动作，靠系统广播与通知使用权，不需要 root。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">教务查询<span>6</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>教务十六个页面</h4><p>学籍、学业预警、旷课预警、公选课学分、最近使用、新闻公告、首页各区、评价未提交数、毕设与学分确认时间等十六页都读出来排成表。</p></div>
         <div class="feature"><h4>教务菜单与入口</h4><p>教务里的页面菜单从教务首页真 HTML 解析，不写死；教务已从底部栏挪进更多页，界面写清去处，一个功能只留一个入口。</p></div>
         <div class="feature"><h4>个人信息解析</h4><p>多策略抠姓名、学号、班级、学院与入学照片，命中即停；照片按类型依次试，认出教务的占位头像会直说没照片。</p></div>
         <div class="feature"><h4>登录凭据</h4><p>按域分组看教务、图书馆与智慧空间三处会话，点开才显示、标红提示敏感、可复制；清一处只清这一处。</p></div>
-        <div class="feature"><h4>工大新闻与天气</h4><p>抓学校与教务处的公开列表页加上天气，抓不到就写清是连不上、对面拒绝还是页面改版，不拿暂无数据糊过去。</p></div>
-        <div class="feature"><h4>请假与违纪</h4><p>先走协议读表，读不到就切官方网页；原生页一个写请求都没有，提交动作永远只在网页那一层发生。</p></div>
+        <div class="feature feat-extra" hidden><h4>工大新闻与天气</h4><p>抓学校与教务处的公开列表页加上天气，抓不到就写清是连不上、对面拒绝还是页面改版，不拿暂无数据糊过去。</p></div>
+        <div class="feature feat-extra" hidden><h4>请假与违纪</h4><p>先走协议读表，读不到就切官方网页；原生页一个写请求都没有，提交动作永远只在网页那一层发生。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">成绩与学业<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>成绩查询</h4><p>按学期筛选、给成绩做标记、算平均绩点，可导出成绩单的 PDF 与图片，学期与课程性质跟着成绩表走。</p></div>
@@ -153,140 +157,143 @@ try{
         <div class="feature"><h4>学时统计</h4><p>按学院的第二课堂认定办法算学时与学分，六大类要求、学期与毕业差额都列出来；超三学时的条目只提示不拦截。</p></div>
         <div class="feature"><h4>粘贴导入学时</h4><p>把活动清单粘进来批量导入，逐条选类别与学时、带截图存本机；导出成 Excel 交上去，判不出类别的单独放一栏。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">抢课<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>一键抢课</h4><p>按自己定的时间规则在后台轮询，每轮重取教学班 id，抢到就通知；冲突只贴教务原话，客户端不做本地预判。</p></div>
         <div class="feature"><h4>抢课任务与设置</h4><p>任务能暂停、恢复、删除，多账号可以抢同一门课且每个账号一行开关；随机延迟与自动抢下一门的轮数也在设置里。</p></div>
         <div class="feature"><h4>非选课期说明</h4><p>不在选课时间段就不硬试，页面写明窗口关闭或还没开放，避免拿账号白挨风控；有原话就贴原话。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="4">
       <h3 class="feat-group-h">图书馆<span>8</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>图书检索</h4><p>智能检索只留封面、作者与馆藏位置，高级检索带字段、匹配、排序与筛选；一本书的详情分六块展示。</p></div>
         <div class="feature"><h4>馆藏与还书提醒</h4><p>馆藏位置、借阅趋势与电子版二维码都能看，快到期时提醒还书；图书馆登录态与教务分开，各一份 Cookie。</p></div>
         <div class="feature"><h4>约座位</h4><p>按馆舍、楼层、区域方位多选筛选，只看能约的；座位图一格一个座位并写几号桌几位，连坐能约两到四个。</p></div>
         <div class="feature"><h4>我的预约</h4><p>座位与研讨间分开列，按签到、违约、取消分类可折叠；能取消，已结束的记录能删掉也能恢复。</p></div>
-        <div class="feature"><h4>图书馆签到</h4><p>在我的里签到、临时离开、回到座位与签退，签到前请你开蓝牙；服务器原话照实显示，不说成网络问题。</p></div>
-        <div class="feature"><h4>违约与自动取消</h4><p>显示距离违约还剩多少分钟并每秒倒计时，可在剩五、十、三十分钟时替你退掉，省下一次违约与可能的封禁。</p></div>
-        <div class="feature"><h4>预约助手</h4><p>按每周几或某一天到点自动约座位，只在七点半到二十二点之间动手，约成功后还能续约，失败写原因。</p></div>
-        <div class="feature"><h4>座位提醒</h4><p>开始前与结束前各可提前几分钟提醒，一条预约最多两个闹钟，档位自选也能关掉，开机后重新排。</p></div>
+        <div class="feature feat-extra" hidden><h4>图书馆签到</h4><p>在我的里签到、临时离开、回到座位与签退，签到前请你开蓝牙；服务器原话照实显示，不说成网络问题。</p></div>
+        <div class="feature feat-extra" hidden><h4>违约与自动取消</h4><p>显示距离违约还剩多少分钟并每秒倒计时，可在剩五、十、三十分钟时替你退掉，省下一次违约与可能的封禁。</p></div>
+        <div class="feature feat-extra" hidden><h4>预约助手</h4><p>按每周几或某一天到点自动约座位，只在七点半到二十二点之间动手，约成功后还能续约，失败写原因。</p></div>
+        <div class="feature feat-extra" hidden><h4>座位提醒</h4><p>开始前与结束前各可提前几分钟提醒，一条预约最多两个闹钟，档位自选也能关掉，开机后重新排。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">学习通<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>学习通签到</h4><p>填活动 id 与坐标签到，也有扫二维码那一路；按账号分别存签到自拍，照片只在本机，不上传别处。</p></div>
         <div class="feature"><h4>批量与组合签到</h4><p>多个账号可以批量签、按课程组合签，签到列表与日志一页看完，失败写清是哪一步失败。</p></div>
         <div class="feature"><h4>学习通待办</h4><p>逐门课抠出课程标识后读作业与考试列表，还读综合成绩；这一页只做读，点开详情是浏览器里的原页面。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">校园跑<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>自动校园跑</h4><p>把跑步平台的链路跑通：登录票据、设备标识、轨迹与步频按规则生成，提交前把轨迹平滑一次去掉跳点。</p></div>
         <div class="feature"><h4>轨迹与配速</h4><p>可选轨迹形状、配速与分段，实时地图看跑到的位置与进度，跑完出成绩卡与分段明细，里程不变。</p></div>
         <div class="feature"><h4>跑完润色</h4><p>跑完可以请工大 AI 把这段路写成一句人话说明，开关在 AI 设置里；不开就按原始数据出成绩卡。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">场馆与自习<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>抢场地</h4><p>看羽毛球馆与乒乓球馆的时段与余量，点一下真约；允许真提交默认关着，号变了把分享链接粘进来就能认。</p></div>
         <div class="feature"><h4>场地预约计划</h4><p>按星期与时刻定计划，到点提醒并把预约页推到眼前；提交要过学校的滑块码，所以不替你提交。</p></div>
         <div class="feature"><h4>自习找空教室</h4><p>按本机课表反推哪间教室这一节没课，页面顶上写清这是推算而不是教务的查询结果，也不当成有人在用的保证。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="3">
       <h3 class="feat-group-h">生活服务<span>7</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>宿舍水电</h4><p>查宿舍电费与水费，欠费时记一条消息并发通知；页面自己记学号，帮室友查不用重新登录。</p></div>
         <div class="feature"><h4>校园网状态</h4><p>只读认证服务器的状态与用量，掉线记消息并通知、点通知进认证页；不发假的重连请求。</p></div>
         <div class="feature"><h4>流量月报</h4><p>服务器只给累计量，月报靠本机采样差算；本月样本不足两条就说还没攒够，不拿零冒充这个月没用流量。</p></div>
         <div class="feature"><h4>快递查询</h4><p>填五家平台的 key，一个单号按顺序接力查；单号先按规则认公司，认不出让你在界面上选，不硬塞默认公司。</p></div>
-        <div class="feature"><h4>胖乖设备</h4><p>看洗衣机、吹风机等设备忙闲，空出来就记一条消息并提醒一次；页面不写已预约，因为并没有替你占住。</p></div>
-        <div class="feature"><h4>校园地图</h4><p>内置学校自己的三维地图站，站内跳转留在应用内，加载失败给再试一次与用浏览器打开两条路。</p></div>
-        <div class="feature"><h4>常用电话与校园应用</h4><p>学校常用电话一页可直接拨；常用软件按格子排，装了直接拉起，没装走应用商店，商店也没有才开网页。</p></div>
+        <div class="feature feat-extra" hidden><h4>胖乖设备</h4><p>看洗衣机、吹风机等设备忙闲，空出来就记一条消息并提醒一次；页面不写已预约，因为并没有替你占住。</p></div>
+        <div class="feature feat-extra" hidden><h4>校园地图</h4><p>内置学校自己的三维地图站，站内跳转留在应用内，加载失败给再试一次与用浏览器打开两条路。</p></div>
+        <div class="feature feat-extra" hidden><h4>常用电话与校园应用</h4><p>学校常用电话一页可直接拨；常用软件按格子排，装了直接拉起，没装走应用商店，商店也没有才开网页。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 3 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="4">
       <h3 class="feat-group-h">AI 助手<span>8</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>工大 AI 对话</h4><p>接学校的 AI 通道，回答保留 Markdown，LaTeX 公式与 HTML 片段都能渲染，回答下面可复制、朗读、重试、分享。</p></div>
         <div class="feature"><h4>语音与视频通话</h4><p>点麦克风把输入区换成按住说话，松手转字发出去；通话页有呼吸圈，视频与共享屏幕都在同一页。</p></div>
         <div class="feature"><h4>AI 操作手机</h4><p>能点屏幕、长按、滚动、开深链、调亮度音量手电筒、读传感器与剪贴板，写操作要逐项授权并弹确认。</p></div>
         <div class="feature"><h4>AI 文件与 Python</h4><p>读写工作区、批量改名、全文搜索、压缩解压都在工具里，另有 Python 工具可跑一段脚本用现成小库发请求。</p></div>
-        <div class="feature"><h4>技能与工具插件</h4><p>技能可增删启停，插件像 mod 一样自己写工具（文本、HTTP、shell、串联），加载即用，插件统一前缀防自递归。</p></div>
-        <div class="feature"><h4>MCP 与子代理</h4><p>能接 MCP 服务当工具，也能派子代理跑独立任务，思考与调工具的每一步都在回答下就地展开可点开。</p></div>
-        <div class="feature"><h4>悬浮球</h4><p>悬浮球长按直接说话，点开是状态气泡；工具名单跟着设置里的档位与开关同步，未登录时点它直接去登录。</p></div>
-        <div class="feature"><h4>提示词与上下文</h4><p>能力表只在新会话注入一次，长内容外置成攻略按需读，设置里能预览真正注入的提示词与上一轮的字数。</p></div>
+        <div class="feature feat-extra" hidden><h4>技能与工具插件</h4><p>技能可增删启停，插件像 mod 一样自己写工具（文本、HTTP、shell、串联），加载即用，插件统一前缀防自递归。</p></div>
+        <div class="feature feat-extra" hidden><h4>MCP 与子代理</h4><p>能接 MCP 服务当工具，也能派子代理跑独立任务，思考与调工具的每一步都在回答下就地展开可点开。</p></div>
+        <div class="feature feat-extra" hidden><h4>悬浮球</h4><p>悬浮球长按直接说话，点开是状态气泡；工具名单跟着设置里的档位与开关同步，未登录时点它直接去登录。</p></div>
+        <div class="feature feat-extra" hidden><h4>提示词与上下文</h4><p>能力表只在新会话注入一次，长内容外置成攻略按需读，设置里能预览真正注入的提示词与上一轮的字数。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="1">
       <h3 class="feat-group-h">文件与传输<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>文件小工具</h4><p>浏览、预览、压缩解压、文本转 PDF 都在这一页；解压会挡目录穿越与压缩炸弹，不安全的条目跳过并计数。</p></div>
         <div class="feature"><h4>全部文件访问</h4><p>要清理手机或整理文件夹才需要开共享存储权限，得跳系统设置手动开；不开也不影响课表成绩这些。</p></div>
         <div class="feature"><h4>局域网传文件</h4><p>在这页起一个临时服务，同网段另一台设备的浏览器打开就能下载；白名单整串比对文件名，目录穿越没有落点。</p></div>
         <div class="feature"><h4>下载器</h4><p>多线程分段下载：小文件单流、慢连接拆段、每段重试与字节数校验；右上角有下载管理器看进度与速度。</p></div>
-        <div class="feature"><h4>扫一扫与分享码</h4><p>扫码与生成二维码共用一套，扫码页连着相机预览逐帧识别；分享码能把课表或文件发给同学。</p></div>
+        <div class="feature feat-extra" hidden><h4>扫一扫与分享码</h4><p>扫码与生成二维码共用一套，扫码页连着相机预览逐帧识别；分享码能把课表或文件发给同学。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">导出与分享<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>导出 PDF 与图片</h4><p>课表、成绩、教务信息与学习统计都能出 PDF 或图片，本周课表与全部课表各一份，全部课表带周次列。</p></div>
         <div class="feature"><h4>生成图片</h4><p>成绩单、学习统计与教务页三套图一处点一下出图，长正文不会压到页脚，出图后可存可分享。</p></div>
         <div class="feature"><h4>软件介绍图</h4><p>介绍图在应用内按一千零八十乘一千六百二十出图，含能做什么的清单与免责声明，分享给同学就是这一张。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">账号与安全<span>6</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>统一登录</h4><p>走统一身份认证的 CAS 为主、教务自带页作回落；登录四步有进度，密码用 Keystore 加密存在本机。</p></div>
         <div class="feature"><h4>多账号隔离</h4><p>多账号的课表、凭据与缓存各自分开；Cookie 按域名、路径、名字三元组存，同名时最长路径优先。</p></div>
         <div class="feature"><h4>自动登录</h4><p>可记住教务密码，掉线时替你自动登录一次；说密码不对就彻底停手，开关旁写着这样做的风险原文。</p></div>
         <div class="feature"><h4>操作审计与日志</h4><p>本地的写操作与网络请求都记下来可查，日志页能筛能导出，失败带原因码，隐私字段先脱敏。</p></div>
-        <div class="feature"><h4>权限体检</h4><p>一页列清每个权限干什么用、缺了哪几项，逐项给去允许的按钮；另有能力自检与无障碍检查当场说结果。</p></div>
-        <div class="feature"><h4>校外 WebVPN</h4><p>校外自动走学校的 WebVPN 中转，校内直连更快；票据过期会补登一次再重试，补不上就直说要重登。</p></div>
+        <div class="feature feat-extra" hidden><h4>权限体检</h4><p>一页列清每个权限干什么用、缺了哪几项，逐项给去允许的按钮；另有能力自检与无障碍检查当场说结果。</p></div>
+        <div class="feature feat-extra" hidden><h4>校外 WebVPN</h4><p>校外自动走学校的 WebVPN 中转，校内直连更快；票据过期会补登一次再重试，补不上就直说要重登。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">设置与外观<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>主题与外观</h4><p>主题色与深浅色可跟随系统，课表跨昼夜自动换配色；卡片大圆角、底栏浮动，宽屏左右两栏各自滚动。</p></div>
         <div class="feature"><h4>设置与关于</h4><p>通知、闹钟、工具域、库与登录都在设置里分块；关于页列能做什么、最近更新与已知限制，版本号从构建信息读。</p></div>
       </div>
+      
     </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 74 项功能（还有 21 项）</button>
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="shot"><img src="../assets/shots/haut-assistant/01.png" alt="工大小助手 界面截图 1" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/haut-assistant/02.jpg" alt="工大小助手 界面截图 2" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/haut-assistant/03.jpg" alt="工大小助手 界面截图 3" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/haut-assistant/04.jpg" alt="工大小助手 界面截图 4" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/haut-assistant/05.jpg" alt="工大小助手 界面截图 5" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/haut-assistant/06.jpg" alt="工大小助手 界面截图 6" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/haut-assistant/07.jpg" alt="工大小助手 界面截图 7" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/haut-assistant/08.jpg" alt="工大小助手 界面截图 8" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/haut-assistant/09.jpg" alt="工大小助手 界面截图 9" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/haut-assistant/04.jpg" alt="工大小助手 界面截图 4" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/haut-assistant/05.jpg" alt="工大小助手 界面截图 5" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/haut-assistant/06.jpg" alt="工大小助手 界面截图 6" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/haut-assistant/07.jpg" alt="工大小助手 界面截图 7" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/haut-assistant/08.jpg" alt="工大小助手 界面截图 8" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/haut-assistant/09.jpg" alt="工大小助手 界面截图 9" loading="lazy"></div>
     </div>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 9 张截图</button>
   </section>
 
   <section class="section">
@@ -342,7 +349,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -429,6 +491,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -451,6 +535,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 <script>

@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>WindowsCleaner</h1>
         <p class="lede">不搞一键清理，只把弹窗背后的程序挖出来</p>
         <div class="meta-list">
-          <span class="pill brand">成品应用</span>
+          <span class="pill brand">电脑软件</span>
           <span class="pill ver">v0.9.9</span>
           <span class="pill">Windows</span>
           <span class="pill">C# / .NET 8</span><span class="pill">WPF（net8.0-windows）</span><span class="pill">.NET Framework 4.8 启动器</span><span class="pill">命名管道进程间通信</span><span class="pill">Win32 P/Invoke</span><span class="pill">PowerShell 构建脚本</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="windows-cleaner" data-slug="windows-cleaner">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          <span class="dh-stat"><b>v0.9.9</b><i>当前版本</i></span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/windows-cleaner" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -107,17 +112,16 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 28 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">弹窗溯源<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>抓取弹窗并定位程序</h4><p>按 Ctrl+Alt+P 后把鼠标移到弹窗上，程序按坐标取窗口句柄，回传进程、路径、签名、启动参数与进程来源链。</p></div>
         <div class="feature"><h4>进程来源链</h4><p>从弹窗所属进程逐级向上列出父进程，直到资源管理器或系统服务，说明这次弹窗是谁启动、启动时带了什么参数。</p></div>
         <div class="feature"><h4>关联持久化项</h4><p>用弹窗程序路径去和上一次扫描结果比对，列出可能把它拉起来的启动项、计划任务与服务，并提示先做一次深度扫描。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">持久化扫描<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>快速扫描与深度扫描</h4><p>快速扫描看常见自启位置，深度扫描再加上隐藏计划任务、WMI 订阅、服务与浏览器通知来源；扫描只读，不删任何东西。</p></div>
@@ -125,51 +129,51 @@ try{
         <div class="feature"><h4>计划任务处置</h4><p>对单条计划任务可禁用、启用、修改启动命令或删除，改前先备份任务定义，破坏性动作一律交给提权进程一条一条执行。</p></div>
         <div class="feature"><h4>导出扫描报告</h4><p>把当前结果导出成可读报告，含路径、签名、持久化位置与判定理由，方便转给懂电脑的人复核，不用口头描述。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">进程管理器<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>进程列表与自动刷新</h4><p>每两秒刷新一次，列出进程号、CPU 占用、内存、磁盘读写与连接数，可隐藏系统进程、只看常见进程。</p></div>
         <div class="feature"><h4>结束前准入判定</h4><p>结束前先判定：系统序号靠前的关键进程、安全软件、Windows 目录内的程序一律拒绝并说明原因，自己是允许但会警告。</p></div>
         <div class="feature"><h4>打开位置与卸载入口</h4><p>选中进程可打开所在文件夹；确认这只是关掉这一次、不删文件之后才强制结束，也能直接跳去卸载引导处理这个软件。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">互拉关系<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>互拉关系分析</h4><p>静态分析同目录兄弟进程、组内父子关系与共享的命名互斥体和事件，找出互相拉起的看门狗组合，只报告不自动处置。</p></div>
         <div class="feature"><h4>观察十五秒</h4><p>选中一组后观察十五秒，记录期间谁启动了谁，用实际事件纠正静态分析的误判，再决定要不要把整组一起关。</p></div>
         <div class="feature"><h4>同时关闭一组</h4><p>先把整组挂起再统一终止，五秒后复查有没有复活，并提醒关闭进程不等于卸载，启动项、任务与服务都还在。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">卸载引导<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>卸载引导</h4><p>列出已安装程序与卸载方式，有自带卸载程序就调它；没有也不直接删目录，先查服务与驱动、熔断、停服务、改名目录。</p></div>
         <div class="feature"><h4>生成清理方案</h4><p>按步骤生成清理方案，每一步写明要做什么、是否需要管理员，破坏性步骤执行前先导出注册表或做备份。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">复活链<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>复活链检查</h4><p>输入目标路径与关键词，逐条检查启动项、计划任务、服务、驱动与 WMI 订阅，回答删掉之后会不会又被拉回来。</p></div>
         <div class="feature"><h4>导出复活链报告</h4><p>把逐条结论导出成报告，含证据、能不能安全删除、不删会怎么样，方便事后核对或交给别人继续处理。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">受控重置<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>受控系统重置</h4><p>条件都满足才解锁，先只生成备份清单（工具不替你复制文件），再引导进系统重置界面，绝不代替你格式化。</p></div>
         <div class="feature"><h4>重启进入恢复环境</h4><p>先要有备份清单，再逐字输入确认短语，才允许把机器送进 Windows 恢复环境，属于实在没办法时的最后手段。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">日志与设置<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>操作日志</h4><p>扫描结果、用户确认、执行的动作与备份路径一行一条记在本机，可一键打开日志目录，日志只写本地不上传。</p></div>
@@ -177,40 +181,43 @@ try{
         <div class="feature"><h4>日夜主题</h4><p>跟随系统、日间、夜间三档，夜间只压暗底色，红黄绿三档风险色保持可辨，标题栏颜色也一起跟着改。</p></div>
         <div class="feature"><h4>术语与进程对照表</h4><p>设置页内置术语对照与常用进程对照，遇到看不懂的词或进程名可以现场查，不用再去搜索引擎里翻。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">默认应用<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>默认应用一览</h4><p>只读展示当前默认应用与各类文件的默认打开方式，需要修改时引导到系统设置，避免和系统抢着写同一处配置。</p></div>
         <div class="feature"><h4>浏览器初始页体检</h4><p>读 Chrome、Edge、Firefox 等浏览器的启动页与主页设置，列出被改过的项，可先备份再改回空白页。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">启动与部署<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>启动器与自动提权</h4><p>启动器先看有没有装运行时，缺了就打开官方下载页；主程序默认请求管理员权限，取消也能以标准用户运行。</p></div>
         <div class="feature"><h4>加入群聊</h4><p>首次启动弹一次群二维码，可复制群号或直接点链接进群，之后随时能在设置里重新打开这个窗口。</p></div>
         <div class="feature"><h4>命令行自检</h4><p>支持自检与后台扫描参数，可在没有界面的机器上验签名、进程、WMI 与命令行，也支持托盘常驻与热键。</p></div>
       </div>
+      
     </div>
+    
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="shot"><img src="../assets/shots/windows-cleaner/01.png" alt="WindowsCleaner 界面截图 1" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/windows-cleaner/02.jpg" alt="WindowsCleaner 界面截图 2" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/windows-cleaner/03.jpg" alt="WindowsCleaner 界面截图 3" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/windows-cleaner/04.jpg" alt="WindowsCleaner 界面截图 4" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/windows-cleaner/05.jpg" alt="WindowsCleaner 界面截图 5" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/windows-cleaner/06.jpg" alt="WindowsCleaner 界面截图 6" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/windows-cleaner/07.jpg" alt="WindowsCleaner 界面截图 7" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/windows-cleaner/08.jpg" alt="WindowsCleaner 界面截图 8" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/windows-cleaner/09.jpg" alt="WindowsCleaner 界面截图 9" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/windows-cleaner/04.jpg" alt="WindowsCleaner 界面截图 4" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/windows-cleaner/05.jpg" alt="WindowsCleaner 界面截图 5" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/windows-cleaner/06.jpg" alt="WindowsCleaner 界面截图 6" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/windows-cleaner/07.jpg" alt="WindowsCleaner 界面截图 7" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/windows-cleaner/08.jpg" alt="WindowsCleaner 界面截图 8" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/windows-cleaner/09.jpg" alt="WindowsCleaner 界面截图 9" loading="lazy"></div>
     </div>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 9 张截图</button>
   </section>
 
   <section class="section">
@@ -266,7 +273,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -353,6 +415,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -375,6 +459,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 <script>

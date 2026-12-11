@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>狐友 × DeepSeek 运营</h1>
         <p class="lede">让一个账号像人在运营狐友圈子</p>
         <div class="meta-list">
-          <span class="pill brand">成品应用</span>
+          <span class="pill brand">电脑软件</span>
           
           <span class="pill">Windows</span><span class="pill">Linux</span>
           <span class="pill">Node.js 18 及以上（零运行时依赖）</span><span class="pill">原生 http 与 crypto 模块</span><span class="pill">DeepSeek 对话接口</span><span class="pill">可选 sharp 图片处理</span><span class="pill">单文件 HTML 面板</span><span class="pill">命令行子命令 + 计划任务</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="huyou-deepseek" data-slug="huyou-deepseek">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/huyou-deepseek" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -107,103 +112,105 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 30 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="1">
       <h3 class="feat-group-h">登录与会话<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>扫码登录</h4><p>面板里点扫码，程序取登录二维码并每几秒轮询一次状态，过期就换一张；登录成功后写进本地会话文件，重启仍可用。</p></div>
         <div class="feature"><h4>手机验证码登录</h4><p>本账号没有密码，只能扫码或用手机验证码：发码、验码、查会话、保存四步走完才落盘，中途失败不留下半条会话。</p></div>
         <div class="feature"><h4>会话信息卡</h4><p>面板显示头像、昵称、简介、粉丝、关注、访客、新访客、帖子数与地区，也显示会话长度、签发时间与剩余有效期。</p></div>
         <div class="feature"><h4>网页端代开</h4><p>把会话注入浏览器再打开狐友网页端对应页面，用来人工核对帖子和评论到底发出去了没有，不靠接口回包猜。</p></div>
-        <div class="feature"><h4>单实例锁</h4><p>启动先抢本地锁文件，抢不到就直接退出，避免循环任务、面板和一键任务同时跑，把同一批评论回两遍。</p></div>
+        <div class="feature feat-extra" hidden><h4>单实例锁</h4><p>启动先抢本地锁文件，抢不到就直接退出，避免循环任务、面板和一键任务同时跑，把同一批评论回两遍。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">内容发布<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>定时发帖</h4><p>按计划里的时刻挑稿发布，发完把文案指纹写进账本；同一天不会重发同一条，跨天还留一段宽限时间。</p></div>
         <div class="feature"><h4>今日计划</h4><p>每天生成六到八条发帖时刻与稿子，纯逻辑算出来、同日重启不重算，并自动避开最近已经发过的内容。</p></div>
         <div class="feature"><h4>带图发帖与图文合一</h4><p>支持先传图再带图发帖、图文合一评论，也能删掉已发内容；图片处理是可选依赖，没装也能只发文字。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="1">
       <h3 class="feat-group-h">互动与回复<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>评论区回复</h4><p>定时扫新评论，按人设与上下文写回复，回之前先回读确认，一条评论只回一次，账本里记着防止重复的标记。</p></div>
         <div class="feature"><h4>楼中楼回复</h4><p>只回「我最后一句之后对方还没回过」的新子回复，先增量扫再用深扫兜底，避免在同一层楼里刷屏。</p></div>
         <div class="feature"><h4>好友动态评论</h4><p>定时看互关好友的新动态并评论，同一个人有冷却时间，评论要过复读闸和判重才发，不发重复的套话。</p></div>
         <div class="feature"><h4>圈子评论</h4><p>在所属圈子里挑帖子评论，每小时有上限，同一帖在账本里记一段时间，避免同一圈子反复出现同一个人。</p></div>
-        <div class="feature"><h4>表情包回复</h4><p>从几百张表情包里按场景挑一张配文字，一天之内不重复同一张；可以把不想用的图写进屏蔽清单。</p></div>
+        <div class="feature feat-extra" hidden><h4>表情包回复</h4><p>从几百张表情包里按场景挑一张配文字，一天之内不重复同一张；可以把不想用的图写进屏蔽清单。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">好友与私信<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>自动回关</h4><p>定时检查新增关注并回关，有每日上限与账本记录；模型判断不值得回关的会记一段冷却，不会一直重试。</p></div>
         <div class="feature"><h4>私信自动回复</h4><p>定时看私信并回复，同一个人有冷却、账本记较长时间；模型可以决定这条不回，回了也要过判重。</p></div>
         <div class="feature"><h4>互关判定</h4><p>用接口返回的双向标志判断互关，阈值可配，决定谁能进好友评论与私信范围，避免只按粉丝数放行。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">计划与去重<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>三层去重</h4><p>账本先预占再落盘、发完回读核验、文案近似查重三关；网络状态不明时保留预占，宁可漏回也不重复。</p></div>
         <div class="feature"><h4>模型决策开关</h4><p>发帖、回复、评论、回关、私信五个动作都能交给模型决定，有每日次数上限；模型不可用时自动回落模板。</p></div>
         <div class="feature"><h4>限速与熔断</h4><p>读、写、社交三类请求各有最小间隔，连续失败就熔断并把退避拉长，另有每小时与每天的预算上限。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">面板与运维<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>网页面板</h4><p>本地起一个面板，带令牌与地址白名单，连续输错会被锁一段时间；能看到调度状态、账本、日志与数据快照。</p></div>
         <div class="feature"><h4>数据快照与周报</h4><p>每天存一份数据快照，周日中午自动出周报，含粉丝与互动变化，可导出成图片卡片方便直接发出去。</p></div>
         <div class="feature"><h4>上线包脱敏</h4><p>打包时清空面板令牌与模型密钥，会话可按需带上；冻结、限流、登录失效都写进日志，调度器不会自动重登。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">数据与复盘<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>数据洞察</h4><p>按时段算权重、标出曝光异常，给人设做 A/B，追踪回关归因并统计评论风格，用来调整下一步计划。</p></div>
         <div class="feature"><h4>周报排行</h4><p>把本周涨粉、互动与评论量按人设和时段排行，直接给出下周该在哪些时间点、用哪套人设多发。</p></div>
         <div class="feature"><h4>话题与热梗池</h4><p>话题池与热梗池按圈子维护，发帖时自动挑一个贴上，让文案更像本校学生在说话，而不是通用模板。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">素材与人设<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>十四套人设</h4><p>内置多套人设预设，可按场景、轮换、随机或固定分配；每套带人设描述，回帖时一并交给模型参考。</p></div>
         <div class="feature"><h4>圈子写法学习</h4><p>抓取圈子里已有的帖子与评论，统计句长、语气词和表情用法，生成写作风格提示，供模型写得更像圈内人。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">命令行与任务<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>命令行子命令</h4><p>提供自检、单次运行、循环、生成计划、发帖、回复、回关、评论、统计等子命令，适合放进系统计划任务里定时跑。</p></div>
         <div class="feature"><h4>自检脚本</h4><p>自带一份不联网的自检脚本，逐项校验签名、账本、文案查重与计划生成，发布前先跑一遍，不写线上状态。</p></div>
         <div class="feature"><h4>签名与参数</h4><p>请求参数按名字排序拼串再算摘要签名，参数只走地址栏、请求体留空，规避不同客户端对编码处理不一致。</p></div>
       </div>
+      
     </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 30 项功能（还有 2 项）</button>
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="shot"><img src="../assets/shots/huyou-deepseek/01.png" alt="狐友 × DeepSeek 运营 界面截图 1" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/huyou-deepseek/02.png" alt="狐友 × DeepSeek 运营 界面截图 2" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/huyou-deepseek/03.png" alt="狐友 × DeepSeek 运营 界面截图 3" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/huyou-deepseek/04.png" alt="狐友 × DeepSeek 运营 界面截图 4" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/huyou-deepseek/05.png" alt="狐友 × DeepSeek 运营 界面截图 5" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/huyou-deepseek/06.png" alt="狐友 × DeepSeek 运营 界面截图 6" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/huyou-deepseek/04.png" alt="狐友 × DeepSeek 运营 界面截图 4" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/huyou-deepseek/05.png" alt="狐友 × DeepSeek 运营 界面截图 5" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/huyou-deepseek/06.png" alt="狐友 × DeepSeek 运营 界面截图 6" loading="lazy"></div>
     </div>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 6 张截图</button>
   </section>
 
   <section class="section">
@@ -259,7 +266,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -346,6 +408,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -368,6 +452,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 <script>

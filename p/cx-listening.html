@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>学习通英语听力助手</h1>
         <p class="lede">嗅探听力音频，转写后让 AI 逐题给答案</p>
         <div class="meta-list">
-          <span class="pill brand">工具 / 插件</span>
+          <span class="pill brand">Edge 拓展</span>
           <span class="pill ver">v1.7.3</span>
           <span class="pill">Chrome</span><span class="pill">Edge</span>
           <span class="pill">JavaScript（ES Module）</span><span class="pill">Chrome MV3 扩展</span><span class="pill">Shadow DOM</span><span class="pill">chrome.storage.local / downloads / webRequest</span><span class="pill">OpenAI 兼容 ASR 接口</span><span class="pill">阿里云百炼多模态接口</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="cx-listening-helper" data-slug="cx-listening">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          <span class="dh-stat"><b>v1.7.3</b><i>当前版本</i></span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/cx-listening-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -75,30 +80,29 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 46 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="4">
       <h3 class="feat-group-h">主要功能<span>8</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>音频三层嗅探</h4><p>主世界钩住媒体元素的 src 与 fetch/XHR，再扫 DOM 的 audio/source，最后用 webRequest 观察媒体请求。</p></div>
         <div class="feature"><h4>题目提取三策略</h4><p>以选项组为锚点：class 命中、只剩一个字母 A–H 的徽标叶子节点、以及剥掉 A. 前缀的老式页面。</p></div>
         <div class="feature"><h4>iframe 音频归属</h4><p>超星音频是带 filename 与 objectid 的 iframe，靠同源直读、objectid 匹配、/ananas/status 三层取真链。</p></div>
         <div class="feature"><h4>转写清洗与缓存</h4><p>去掉「字幕由…提供」「[音乐]」这类幻觉尾巴并折叠复读；清洗后按音频 URL 缓存，上限 300 条。</p></div>
-        <div class="feature"><h4>三个答题后端</h4><p>DeepSeek 官方 API、任意 OpenAI 兼容端点，以及免 key 的网页版——后台开标签页代填代读。</p></div>
-        <div class="feature"><h4>答案解析与补答</h4><p>兼容 1:A、第1题：A、**1:A** 等写法，多选去重；AI 漏答的题只带缺的那几道再问一次。</p></div>
-        <div class="feature"><h4>一键应用到页面</h4><p>点卡片里的选项即选中打勾，「全部应用」逐题自动点；按显示顺序点，间隔 240~700ms 随机。</p></div>
-        <div class="feature"><h4>原文可见与替换播放器</h4><p>答案卡片、音频条目、原文页都能看转写；播放器旁一键隐藏 iframe、原地显示原文并可中英切换。</p></div>
+        <div class="feature feat-extra" hidden><h4>三个答题后端</h4><p>DeepSeek 官方 API、任意 OpenAI 兼容端点，以及免 key 的网页版——后台开标签页代填代读。</p></div>
+        <div class="feature feat-extra" hidden><h4>答案解析与补答</h4><p>兼容 1:A、第1题：A、**1:A** 等写法，多选去重；AI 漏答的题只带缺的那几道再问一次。</p></div>
+        <div class="feature feat-extra" hidden><h4>一键应用到页面</h4><p>点卡片里的选项即选中打勾，「全部应用」逐题自动点；按显示顺序点，间隔 240~700ms 随机。</p></div>
+        <div class="feature feat-extra" hidden><h4>原文可见与替换播放器</h4><p>答案卡片、音频条目、原文页都能看转写；播放器旁一键隐藏 iframe、原地显示原文并可中英切换。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">安装与入口<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>扩展加载与首次配置</h4><p>Chrome 或 Edge 111+ 打开扩展页进开发人员模式，加载含清单的目录；首次装完自动开控制台，配好两条通道后刷新学习通页面才注入。</p></div>
         <div class="feature"><h4>三个界面</h4><p>工具栏弹窗看进度与答案，页内 Shadow DOM 悬浮面板做逐题操作，控制台负责配 key、自测、历史与帮助，三处职责不重叠。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">音频采集<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>页面主世界网络钩子</h4><p>在页面自己的执行环境里包住媒体元素的地址写入、属性设置与网络请求，播放器一取地址就被记下，绕开扩展与页面隔离。</p></div>
@@ -106,9 +110,9 @@ try{
         <div class="feature"><h4>网络请求旁听</h4><p>后台按扩展名与媒体类型观察所有请求，抓播放器真正拉取的音频流，域名不写死，CDN 换域名也不用改代码。</p></div>
         <div class="feature"><h4>音频回放列表</h4><p>面板音频页按抓取顺序列出每条音频，带播放器可回放、带下载键可单下；一条都没抓到时会提示先让播放器播一下。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">题目提取<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>三条探测路径</h4><p>先按已知选项容器类名找，再找只剩一个连号字母的徽标叶子节点，最后认选项文字自带字母前缀的老式页面，前一条不通才退下一条。</p></div>
@@ -116,40 +120,40 @@ try{
         <div class="feature"><h4>水印与题号头过滤</h4><p>取文字时跳过水印节点，并按两到四个汉字加十到十四位数字的规律丢掉水印行；只有题号没有题干的标成缺题干，提示模型从录音推。</p></div>
         <div class="feature"><h4>选项按显示顺序点</h4><p>页面会打乱显示字母与真实编号，所以点选一律按屏幕上的第几个选项点，不按字母去找，避免选中错项。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="1">
       <h3 class="feat-group-h">转写<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>三种识别通道</h4><p>OpenAI 兼容接口（OpenAI、硅基流动、Groq 都走这条）、阿里云百炼的多模态接口，以及「关闭识别」走手动贴原文。</p></div>
         <div class="feature"><h4>连通性自测</h4><p>各通道点一次测试就发一段一秒静音音频，返回成功即说明地址、key、模型与网络这条链通了，返回空文本也属正常。</p></div>
         <div class="feature"><h4>转写清洗</h4><p>去掉字幕提供商、感谢观看、音乐符号这类幻觉尾巴，相邻重复行去重，同一句循环三遍以上的直接折叠成一句。</p></div>
         <div class="feature"><h4>转写缓存</h4><p>清洗后的结果按音频地址存本机，上限三百条、单条截五千字，同一页重跑直接命中；控制台可一键清空缓存。</p></div>
-        <div class="feature"><h4>限流退避</h4><p>识别被限流或返回 429 时按零点八、一点六、三点二秒逐次退避重试三次，仍失败就把这条标红，不影响其他音频继续。</p></div>
+        <div class="feature feat-extra" hidden><h4>限流退避</h4><p>识别被限流或返回 429 时按零点八、一点六、三点二秒逐次退避重试三次，仍失败就把这条标红，不影响其他音频继续。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="1">
       <h3 class="feat-group-h">AI 答题<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>提示词构造</h4><p>把每段音频的转写与整页原文按顺序拼进提示词，附上题号、题型与选项，要求只回题号到答案的对应关系。</p></div>
         <div class="feature"><h4>答案解析</h4><p>兼容 1:A、1.A、第1题：A、加粗包一层等写法，多选去重，不会把「the answer is A」这类句子当成答案。</p></div>
         <div class="feature"><h4>漏答补问</h4><p>AI 少答几题时只把缺的那几道再问一次，补回来的答案合并进结果，不整页重跑也不重复计费。</p></div>
         <div class="feature"><h4>空题目拦截</h4><p>页面上一道题都没提取到时直接报错停下，不再拿空列表去问模型，避免模型凭空编出一整套答案。</p></div>
-        <div class="feature"><h4>批量翻译</h4><p>转写完成后可按需把英文原文成批翻成中文，走同一个 AI 通道多一次请求；失败只标翻译失败，原文照常可用。</p></div>
+        <div class="feature feat-extra" hidden><h4>批量翻译</h4><p>转写完成后可按需把英文原文成批翻成中文，走同一个 AI 通道多一次请求；失败只标翻译失败，原文照常可用。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">应用到页面<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>单题点选</h4><p>点卡片里的某个选项就往页面对应选项发一串鼠标事件并滚动到该题，选中态由页面自己渲染，点完回读是否已选中。</p></div>
         <div class="feature"><h4>全部应用</h4><p>一键逐题点选，每题之间随机间隔两三百到七百毫秒，模拟人的节奏；中途可取消，已点的不会回退。</p></div>
         <div class="feature"><h4>自动应用倒计时</h4><p>开着「自动」时结果一出就显示倒计时条，默认三秒后自动逐题点选，倒计时秒数可改成零即立刻点，默认关闭。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">原文与翻译<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>原文页四视图</h4><p>原文页顶部有原文、译文、双语与翻译四个按钮，双语并排显示；文本可编辑，改完错字能拿改后的文本重新作答。</p></div>
@@ -157,55 +161,58 @@ try{
         <div class="feature"><h4>页面上显示文字</h4><p>每段听力播放器旁多一个按钮，点了隐藏播放器、原地显示这段原文，再点文字在英文与中文之间切换，收起后播放器回来。</p></div>
         <div class="feature"><h4>答案与音频跟随原文</h4><p>答案卡片的题卡底部、音频条目下方都会跟一段对应原文并带语言角标，看答案时不用来回切页。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">导出与下载<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>导出菜单五项</h4><p>面板底部菜单可复制原文、导出原文文本、复制答案、导出答案文本、下载全部音频；弹窗里也有单独的导出原文按钮。</p></div>
         <div class="feature"><h4>导出文件格式</h4><p>导出的 txt 带字节序标记与回车换行，记事本打开不乱码；落在下载目录下的学习通听力文件夹，文件名含试卷名与时间戳。</p></div>
         <div class="feature"><h4>下载听力音频</h4><p>单个音频点下载键，全部下载按顺序间隔两百多毫秒逐个下，复用浏览器登录态所以带鉴权的 CDN 也能取；临时地址会单独报出。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">界面<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>弹窗</h4><p>弹窗顶部显示页面是否受支持与当前标签页，下面是阶段进度、音频题目已答三个计数、开始或取消、显示面板、全部应用等按钮与答案列表。</p></div>
         <div class="feature"><h4>页内面板</h4><p>悬浮面板有采集、转写、作答三步步骤条与进度条，答案、原文、音频三个标签页，可拖标题栏移动、收起、隐藏，不挡答题区。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">配置与历史<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>面板行为设置</h4><p>可设打开页面自动显示面板、翻译模式、结果出来自动应用、倒计时秒数、下载目录层级、网页版答题时保留标签页排错。</p></div>
         <div class="feature"><h4>运行历史</h4><p>记录最近三十次运行，只存本机，可在控制台刷新或清空；首页概览显示两条通道状态、历史次数与最近一次的摘要。</p></div>
         <div class="feature"><h4>凭据只留本机</h4><p>key 只写进扩展本机存储，不上传任何第三方；权限只用存储、网络观察、标签页、脚本注入与下载五项，各自有明确用途。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">诊断与边界<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>页面调试命令</h4><p>页面控制台挂一组调试命令：看识别用了哪条策略与每题挂哪段音频、看题目与音频、直接跑、全部应用、导出原文与答案、下载音频。</p></div>
         <div class="feature"><h4>适配与改版应对</h4><p>只适配学习通的听力考试页；页面改版导致取不到题时先看诊断输出的策略与选项组数，把新的选项容器类名补进探测列表。</p></div>
         <div class="feature"><h4>已知限制</h4><p>自定义单选框若校验事件可信度就只能手点；临时地址音频下不下来；识别与答题都要联网，配错 key 会直接报 401 或 400。</p></div>
       </div>
+      
     </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 46 项功能（还有 6 项）</button>
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="shot"><img src="../assets/shots/cx-listening/01.png" alt="学习通英语听力助手 界面截图 1" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/cx-listening/02.png" alt="学习通英语听力助手 界面截图 2" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/cx-listening/03.png" alt="学习通英语听力助手 界面截图 3" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/cx-listening/04.png" alt="学习通英语听力助手 界面截图 4" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/cx-listening/05.png" alt="学习通英语听力助手 界面截图 5" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/cx-listening/06.png" alt="学习通英语听力助手 界面截图 6" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/cx-listening/04.png" alt="学习通英语听力助手 界面截图 4" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/cx-listening/05.png" alt="学习通英语听力助手 界面截图 5" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/cx-listening/06.png" alt="学习通英语听力助手 界面截图 6" loading="lazy"></div>
     </div>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 6 张截图</button>
   </section>
 
   <section class="section">
@@ -261,7 +268,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -348,6 +410,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -370,6 +454,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 <script>

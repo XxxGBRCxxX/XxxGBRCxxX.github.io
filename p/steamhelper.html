@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>SteamHelper</h1>
         <p class="lede">Steam 免安装加速、库管理与修复工具</p>
         <div class="meta-list">
-          <span class="pill brand">工具 / 插件</span>
+          <span class="pill brand">电脑软件</span>
           <span class="pill ver">v9.7.2</span>
           <span class="pill">Windows</span>
           <span class="pill">C# WPF</span><span class="pill">.NET 10（net10.0-windows）</span><span class="pill">WebView2</span><span class="pill">WebView2 + QRCoder</span><span class="pill">System.Management</span><span class="pill">单文件发布（win-x64）</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="steamhelper" data-slug="steamhelper">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          <span class="dh-stat"><b>v9.7.2</b><i>当前版本</i></span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/steamhelper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -107,8 +112,7 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 51 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">购买与折扣<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>折扣列表与愿望单</h4><p>读愿望单与商店特惠，按折扣排序并可切「全部折扣、50% 以上、仅史低、无折扣、愿望单」几种视图；点卡片用 steam 协议直接拉起购买窗口，拿不到包就直接开商店页。</p></div>
@@ -116,73 +120,73 @@ try{
         <div class="feature"><h4>降价关注与提醒</h4><p>可以关注单款游戏并设降价阈值，价格达标写进通知中心；关注列表与愿望单分开维护，方便只盯几款真正想买的。</p></div>
         <div class="feature"><h4>折扣推荐与封面补全</h4><p>按折扣力度与热度生成推荐区块，宽屏下用更大的特惠卡片；封面先读本机缓存，缺的异步从商店 CDN 取，取不到就用手写首字母占位。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="1">
       <h3 class="feat-group-h">下载<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>下载任务监视</h4><p>列出当前与排队任务，实时给当前速度、峰值、本次已下、剩余量与预计时间；速度用网卡计数器算，磁盘写入另采下载目录体积变化。</p></div>
         <div class="feature"><h4>Hosts 链路修复</h4><p>拉当前下载节点列表与日志里出现过的跳转域名，对每个 IP 并行探活，只把有死 IP 的域名钉到最快活 IP，全不通的用黑洞地址让客户端快速失败。</p></div>
         <div class="feature"><h4>下完自动收尾</h4><p>全部下载完成后可选关机、睡眠、休眠或不操作，动手前留 30 秒倒计时可取消；顺手可勾「自动还原 Hosts」，避免改过的解析留在系统里。</p></div>
         <div class="feature"><h4>一键挂机下载</h4><p>调用系统接口阻止息屏与待机，顺手把屏幕亮度调低；台式机与外接屏不支持调亮度时会如实说明，不假装设置成功。</p></div>
-        <div class="feature"><h4>下载速度记录</h4><p>每次下载把采样点记进本地记录，可回看这一段的速度曲线与峰值；记录可清空，只存本机，不上传任何地方。</p></div>
+        <div class="feature feat-extra" hidden><h4>下载速度记录</h4><p>每次下载把采样点记进本地记录，可回看这一段的速度曲线与峰值；记录可清空，只存本机，不上传任何地方。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">加速与守护<span>6</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>DoH 三端点解析</h4><p>阿里、Cloudflare、DNSPod 三个加密 DNS 并发查询，按返回同一 IP 的端点数给可信度，系统 DNS 只做兜底；私网、回环与组播地址一律剔除。</p></div>
         <div class="feature"><h4>三段计时打分选 IP</h4><p>每组每域名取可信度前六个候选，做 TCP 连接、TLS 握手（用真实域名做 SNI）与 HTTP 首字节三段计时，两轮取小后按权重打分取最优。</p></div>
         <div class="feature"><h4>分组加速与只测速</h4><p>五个分组共 25 个域名可勾选（Steam 商店、下载、GitHub 网页与 API、raw 与 release、第三方镜像默认关）；「只测速」只看结果不写 hosts。</p></div>
         <div class="feature"><h4>hosts 写入与还原</h4><p>只动带标记的区块，同一 IP 的多个域名合并成一行注释；应用前自动快照，可一键还原，也能把旧的钉 IP 规则一起纳入计算避免两套规则打架。</p></div>
-        <div class="feature"><h4>校园网守护</h4><p>面向深澜认证的门户：填账号、门户地址、认证服务器、探测周期与重登间隔，掉线自动重登一次，掉线与恢复都记事件并可选通知。</p></div>
-        <div class="feature"><h4>延迟与实时速率</h4><p>侧边栏显示到 Steam API 的握手延迟并定时刷新，加速页另显示整机实时上下行速率，用来判断是本地网络慢还是解析选错了节点。</p></div>
+        <div class="feature feat-extra" hidden><h4>校园网守护</h4><p>面向深澜认证的门户：填账号、门户地址、认证服务器、探测周期与重登间隔，掉线自动重登一次，掉线与恢复都记事件并可选通知。</p></div>
+        <div class="feature feat-extra" hidden><h4>延迟与实时速率</h4><p>侧边栏显示到 Steam API 的握手延迟并定时刷新，加速页另显示整机实时上下行速率，用来判断是本地网络慢还是解析选错了节点。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="7">
       <h3 class="feat-group-h">库<span>11</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>库扫描与筛选</h4><p>扫库文件夹清单与全部清单文件，补上时长、最后运行、占用大小与入库时间；可按最近运行、时长、入库时间、名称、大小、发行日期排序与筛选搜索。</p></div>
         <div class="feature"><h4>启动与右键菜单</h4><p>左键选「通过 Steam 启动」或直接启动；右键能打开文件夹、看详情、生成分享图、重命名换封面、加入挂时长、加入收藏、隐藏、清创意工坊与本地存档、卸载。</p></div>
         <div class="feature"><h4>分享图与二维码</h4><p>按 16:9 或 9:16 生成带封面、时长与二维码的分享图，直接进剪贴板；封面做圆角与内边距，不用另开图片工具处理。</p></div>
         <div class="feature"><h4>分类与收藏三栏编辑</h4><p>左收藏夹、中已在其中、右不在其中三栏勾选加减，直接改云端收藏存储文件；智能筛选与内置收藏标为只读，保存前备份、可撤销，并要求 Steam 先退出。</p></div>
-        <div class="feature"><h4>收藏夹体检</h4><p>扫出空收藏夹、同名重复与「指向已卸载且商店也查不到」的孤儿条目，只列问题并给一键处理，不自己乱删用户的收藏。</p></div>
-        <div class="feature"><h4>自动整理与标签归并</h4><p>按游玩时长分桶或按社区标签生成分类计划，先出预计结果再应用、可撤销；标签可自定义归并规则，也能导出清单交给 AI 排好再导回。</p></div>
-        <div class="feature"><h4>成就进度与本地读写</h4><p>抓每款游戏的成就解锁数与总数并缓存，可筛「完美通关」；另可借游戏自带的接口在本机读写成就，只改本机记录，服务端解锁不可撤销。</p></div>
-        <div class="feature"><h4>社区标签筛选</h4><p>商店接口不给标签，改成抓商店页里的标签并缓存，工具栏可一键抓取，再按高频标签下拉筛选，比只按类型分更贴近玩家说法。</p></div>
-        <div class="feature"><h4>存储管理与卸载</h4><p>按磁盘分组列出占用与占比，勾选可批量卸载；同时给出每款游戏的占用、最后运行与所在库目录，找「谁把 C 盘吃满了」很直接。</p></div>
-        <div class="feature"><h4>存档备份与回滚</h4><p>把存档目录按游戏打包成 zip，可看历史与回滚；与云冲突检测配对，发现本地比云新时先备份再让用户决定是否覆盖。</p></div>
-        <div class="feature"><h4>假入库条目</h4><p>纯本地条目：手动填 AppID，或从 lua 文件里解析标识建索引并补商店名与封面，可删除、可跳商店页；刻意不显示在库页，也不碰授权校验。</p></div>
+        <div class="feature feat-extra" hidden><h4>收藏夹体检</h4><p>扫出空收藏夹、同名重复与「指向已卸载且商店也查不到」的孤儿条目，只列问题并给一键处理，不自己乱删用户的收藏。</p></div>
+        <div class="feature feat-extra" hidden><h4>自动整理与标签归并</h4><p>按游玩时长分桶或按社区标签生成分类计划，先出预计结果再应用、可撤销；标签可自定义归并规则，也能导出清单交给 AI 排好再导回。</p></div>
+        <div class="feature feat-extra" hidden><h4>成就进度与本地读写</h4><p>抓每款游戏的成就解锁数与总数并缓存，可筛「完美通关」；另可借游戏自带的接口在本机读写成就，只改本机记录，服务端解锁不可撤销。</p></div>
+        <div class="feature feat-extra" hidden><h4>社区标签筛选</h4><p>商店接口不给标签，改成抓商店页里的标签并缓存，工具栏可一键抓取，再按高频标签下拉筛选，比只按类型分更贴近玩家说法。</p></div>
+        <div class="feature feat-extra" hidden><h4>存储管理与卸载</h4><p>按磁盘分组列出占用与占比，勾选可批量卸载；同时给出每款游戏的占用、最后运行与所在库目录，找「谁把 C 盘吃满了」很直接。</p></div>
+        <div class="feature feat-extra" hidden><h4>存档备份与回滚</h4><p>把存档目录按游戏打包成 zip，可看历史与回滚；与云冲突检测配对，发现本地比云新时先备份再让用户决定是否覆盖。</p></div>
+        <div class="feature feat-extra" hidden><h4>假入库条目</h4><p>纯本地条目：手动填 AppID，或从 lua 文件里解析标识建索引并补商店名与封面，可删除、可跳商店页；刻意不显示在库页，也不碰授权校验。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 7 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">库存<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>库存总览</h4><p>汇总库占用、平均单款体积、总时长与最近两周新增，区分已装与已购未装，可只重扫本机或含已购清单，一键导出 CSV 留档比对。</p></div>
         <div class="feature"><h4>完整性检查与变化</h4><p>对本地清单做一次完整性核对，列出异常项；另有库存变化视图，按新增与时长增长排最近变动，换机或大促后想知道多了什么很方便。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">挂机<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>多游戏挂机</h4><p>搜游戏名或 AppID 加入挂机，可同时挂多个并按秒计时；每个在挂条目能结束进程、移除或全部停止，最近挂过的会留在列表里便于再开。</p></div>
         <div class="feature"><h4>挂机三种模式</h4><p>可设一直挂、挂满 N 小时或挂到累计 M 小时；开始就真的用 steam 协议把游戏跑起来，暂停即结束该目录下的进程，不伪造在线状态。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">性能与系统<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>性能监视</h4><p>一页看 CPU 型号与频率、GPU 与驱动版本、内存占用、各分区余量与读写、网卡实时流量，按固定周期采样后画成进度条与曲线。</p></div>
         <div class="feature"><h4>游戏窗口工具</h4><p>列出窗口后可按标题或进程名过滤，只留游戏进程；能全屏铺满、去边框、置顶、居中、最小化、结束进程，还能对选中窗口截图存盘。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">统计<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>时长统计与区间</h4><p>按今日、本周、本月、本年或自选区间统计时长，给活跃游戏排行与日均，可切升降序，一键导出成图片分享，数据来自每天一次的时长采样。</p></div>
@@ -190,18 +194,18 @@ try{
         <div class="feature"><h4>账户与估值</h4><p>登录态下同步余额、点数、好友数与成就进度；另可按当前商店价累加库里游戏给账号估值，价格缓存三天，缺价如实留空。</p></div>
         <div class="feature"><h4>每日采样与周报</h4><p>每天记一次每款游戏的累计分钟，只留最近 45 天；有了采样才能算「本周新增」和最近在玩什么，没采样时界面写清只能估算。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">我的<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>多账号切换</h4><p>列出记住的账号并高亮当前项：退出 Steam、备份账号文件、只改目标账号的自动登录标记，写完回读校验账号数与标记，不通过自动回滚再启动。</p></div>
         <div class="feature"><h4>账号信息与状态</h4><p>显示昵称、头像、好友码与等级，并按进程路径判断「正在玩某游戏、在线未游戏、未运行」三种状态；好友码可一键复制，位数按账号 ID 而不是长 ID。</p></div>
         <div class="feature"><h4>常用跳转</h4><p>从我的页直接去市场、愿望单、我的库存、交易报价与激活游戏；激活页在内置浏览器里打开，可把输入框里的激活码直接填进表单提交。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">修复<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>一键修复 Steam</h4><p>把常见故障拆成单步动作依次执行：修注册表权限、修 Web Helper、清下载与网页缓存、校验文件、重启 Steam，每步都有结果行，失败写原因不吞掉。</p></div>
@@ -209,43 +213,46 @@ try{
         <div class="feature"><h4>自动关错误弹窗</h4><p>定时找标题为「Steam 错误」的窗口并只发关闭消息，等于替用户点叉；不杀进程，所以不会打断正在跑的游戏或下载。</p></div>
         <div class="feature"><h4>硬重启与兼容启动</h4><p>先普通结束 Steam，结束不掉再提权结束一次；另可生成兼容模式快捷方式启动，用于客户端在某些机器上反复出错的情况。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">日志与诊断<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>日志页与诊断包</h4><p>日志页可自动刷新、自动换行、复制全部，能导出崩溃日志与抓取原文；「导出诊断包」把版本、环境、日志与脱敏设置打成 zip，便于反馈一次说清。</p></div>
         <div class="feature"><h4>内置逻辑自检</h4><p>把最容易回归的纯逻辑跑一遍：标签归并、时长分桶、AI 返回的 JSON 解析、字节格式化与前缀解析，结果直接显示在日志页，不依赖外部测试框架。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">通用<span>6</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>命令面板与热键</h4><p>Ctrl+K 打开面板，输页面名跳页、输游戏名开商店页；Ctrl+Alt+S 显隐窗口、Ctrl+Alt+R 重启 Steam、Ctrl+Alt+C 清下载缓存，注册失败只记日志。</p></div>
         <div class="feature"><h4>通知中心与托盘</h4><p>修复、下载完成、账号切换、收藏保存等动作都写一条通知，铃铛红点是未读数，可全部已读或清空；另有托盘菜单与自绘淡入淡出的角标提示。</p></div>
         <div class="feature"><h4>设置与外观</h4><p>主题模式与主题色、背景色、窗口透明度、毛玻璃、开机自启、桌面快捷方式、关闭窗口行为、背景音乐与启动参数都在设置页，改完立刻写配置文件。</p></div>
         <div class="feature"><h4>首次引导与配置向导</h4><p>首次启动四步引导：主题、API Key、登录抓 Cookie、功能导览；配置向导在内置浏览器里先登录再申请密钥，自动读出并保存，不用手抄一串字符。</p></div>
-        <div class="feature"><h4>换机迁移与清数据</h4><p>迁移包把设置、收藏夹、库目录清单与下载地区打成一个 zip，刻意不含账号与 Cookie；清数据只动本程序目录，并逐项列出会删什么。</p></div>
-        <div class="feature"><h4>命令行参数与卸载</h4><p>支持直达页面、直达挂机页、直接弹某个对话框，以及只在副本上跑的账号切换自检；安装版写卸载项并支持带参数卸载，免安装版可直接删目录。</p></div>
+        <div class="feature feat-extra" hidden><h4>换机迁移与清数据</h4><p>迁移包把设置、收藏夹、库目录清单与下载地区打成一个 zip，刻意不含账号与 Cookie；清数据只动本程序目录，并逐项列出会删什么。</p></div>
+        <div class="feature feat-extra" hidden><h4>命令行参数与卸载</h4><p>支持直达页面、直达挂机页、直接弹某个对话框，以及只在副本上跑的账号切换自检；安装版写卸载项并支持带参数卸载，免安装版可直接删目录。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
     </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 51 项功能（还有 12 项）</button>
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="shot"><img src="../assets/shots/steamhelper/01.png" alt="SteamHelper 界面截图 1" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/steamhelper/02.png" alt="SteamHelper 界面截图 2" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/steamhelper/03.png" alt="SteamHelper 界面截图 3" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/steamhelper/04.png" alt="SteamHelper 界面截图 4" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/steamhelper/05.png" alt="SteamHelper 界面截图 5" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/steamhelper/06.png" alt="SteamHelper 界面截图 6" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/steamhelper/07.png" alt="SteamHelper 界面截图 7" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/steamhelper/08.png" alt="SteamHelper 界面截图 8" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/steamhelper/09.png" alt="SteamHelper 界面截图 9" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/steamhelper/04.png" alt="SteamHelper 界面截图 4" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/steamhelper/05.png" alt="SteamHelper 界面截图 5" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/steamhelper/06.png" alt="SteamHelper 界面截图 6" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/steamhelper/07.png" alt="SteamHelper 界面截图 7" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/steamhelper/08.png" alt="SteamHelper 界面截图 8" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/steamhelper/09.png" alt="SteamHelper 界面截图 9" loading="lazy"></div>
     </div>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 9 张截图</button>
   </section>
 
   <section class="section">
@@ -301,7 +308,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -388,6 +450,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -410,6 +494,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 <script>

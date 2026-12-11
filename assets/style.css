@@ -1321,3 +1321,120 @@ html.promo-lock, html.promo-lock body { overflow: hidden; }
 
 .promo-card:focus { outline: none; }
 .promo-card:focus-visible { outline: none; }
+
+/* ===== 2026-12-11：分类重排后的补充样式 ===== */
+
+/* hidden 属性一律压制（.feature/.shot 自带 display，会盖掉浏览器默认） */
+[hidden] { display: none !important; }
+
+/* 顶栏 logo 改成按钮后重置默认外观 */
+button.logo {
+  border: 0; background: none; padding: 0; margin: 0;
+  color: inherit; font: inherit; cursor: pointer; text-align: left;
+}
+button.logo:hover .logo-mark { filter: brightness(1.08); }
+button.logo:focus-visible { outline: 2px solid var(--brand-3); outline-offset: 3px; border-radius: 10px; }
+
+.logo-more {
+  font-size: 11.5px; font-weight: 600; color: var(--dim);
+  border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
+  white-space: nowrap;
+}
+button.logo:hover .logo-more { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+
+/* 联系方式弹窗 */
+html.social-lock, html.social-lock body { overflow: hidden; }
+
+.social { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 18px; }
+.social-mask {
+  position: absolute; inset: 0;
+  background: rgba(4, 6, 12, .70);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .2s ease;
+}
+.social.on .social-mask { opacity: 1; }
+
+.social-card {
+  position: relative;
+  width: min(420px, 100%); max-height: min(86vh, 640px); overflow: auto;
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--card); box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  padding: 20px; display: grid; gap: 14px;
+  opacity: 0; transform: translateY(14px) scale(.985);
+  transition: opacity .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+.social.on .social-card { opacity: 1; transform: none; }
+.social-card:focus { outline: none; }
+
+.social-x {
+  position: absolute; top: 10px; right: 10px;
+  width: 32px; height: 32px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
+  font-size: 14px; line-height: 1; cursor: pointer;
+}
+.social-x:hover { color: var(--text); border-color: var(--brand); }
+
+.social-head { display: flex; align-items: center; gap: 12px; padding-right: 30px; }
+.social-head h2 { margin: 0; font-size: 18px; }
+.social-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+.soc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.soc-row {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card-2); padding: 10px 12px;
+  transition: border-color .18s ease, background .18s ease;
+}
+.soc-row:hover { border-color: color-mix(in srgb, var(--brand) 42%, var(--line)); }
+.soc-link {
+  display: flex; align-items: baseline; gap: 10px;
+  color: inherit; text-decoration: none;
+}
+.soc-link:focus-visible { outline: 2px solid var(--brand-3); outline-offset: 2px; border-radius: 6px; }
+.soc-name { font-weight: 700; font-size: 14.5px; flex-shrink: 0; }
+.soc-handle { font-family: var(--mono); font-size: 12.5px; color: var(--muted); word-break: break-all; }
+.soc-go { margin-left: auto; color: var(--dim); font-size: 12.5px; flex-shrink: 0; }
+.soc-row:hover .soc-go { color: var(--brand); }
+.soc-note { margin: 4px 0 0; font-size: 12px; color: var(--dim); line-height: 1.55; }
+
+.social-foot {
+  margin: 0; padding-top: 4px; border-top: 1px dashed var(--line);
+  font-size: 12.5px; color: var(--muted);
+}
+
+/* 详情页：下载 / 浏览统计条 */
+.dh-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.dh-stat {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card-2); padding: 5px 12px;
+}
+.dh-stat b { font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.dh-stat i { font-style: normal; font-size: 12px; color: var(--muted); }
+
+/* 展开按钮 */
+.more-btn {
+  display: block; width: 100%; margin: 14px 0 0;
+  padding: 10px 14px; border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--brand) 40%, var(--line));
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+  color: var(--brand); font: inherit; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; transition: background .18s ease, border-color .18s ease;
+}
+.more-btn:hover { background: color-mix(in srgb, var(--brand) 16%, transparent); border-style: solid; }
+.more-btn:focus-visible { outline: 2px solid var(--brand-3); outline-offset: 2px; }
+.more-btn.wide { margin-top: 18px; }
+.feat-group .more-btn { margin-top: 10px; }
+
+/* 卡片上的下载数 */
+.card-dlcount {
+  font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .logo-more { display: none; }
+  .social { padding: 12px; }
+  .social-card { padding: 16px; }
+  .dh-stats { gap: 8px; }
+  .dh-stat { padding: 4px 10px; }
+}

@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>iTEST 自动答题</h1>
         <p class="lede">把 iTEST 试卷读下来，逐页让模型填回去</p>
         <div class="meta-list">
-          <span class="pill brand">工具 / 插件</span>
+          <span class="pill brand">电脑软件</span>
           <span class="pill ver">v2.0.0</span>
           <span class="pill">Windows</span>
           <span class="pill">.NET 8 / WPF（net8.0-windows）</span><span class="pill">C#</span><span class="pill">Python 3.10+（backend 虚拟环境）</span><span class="pill">Selenium（Edge / Chrome）</span><span class="pill">OpenAI 兼容接口（openai SDK 1.66）</span><span class="pill">faster-whisper / vosk</span><span class="pill">ffmpeg</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="itest-helper" data-slug="itest">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          <span class="dh-stat"><b>v2.0.0</b><i>当前版本</i></span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/itest-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -131,8 +136,7 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 31 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">登录<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>学号密码登录</h4><p>在 SSO 登录页填学号与密码并提交，随后每秒轮询一次是否跳回 iTEST，最多等 25 秒；超时或落回登录页都判失败，日志里写明是哪种。</p></div>
@@ -140,33 +144,33 @@ try{
         <div class="feature"><h4>接口 Key 加密保存</h4><p>模型 Key 用 Windows DPAPI 以当前用户身份加密，落在用户配置目录的 api-key.bin 文件里，换 Windows 用户或换机器都解不开。</p></div>
         <div class="feature"><h4>模型通道配置</h4><p>可填任意 OpenAI 兼容的 Base URL、模型名与 Key，默认 api.deepseek.com 与 deepseek-chat；Key 空着也能登录，作答前补上。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">读卷<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>读练习与考试列表</h4><p>登录后先读练习页与考试页：练习从 train 页的表格行解析，考试走 exam/list 接口按 10 条一页翻，最多翻 20 页。</p></div>
         <div class="feature"><h4>列表信息与刷新</h4><p>每份试卷显示类型（练习或考试）、名称、上次得分与是否需要考试码；可随时点「刷新列表」重新拉取，不必重新登录。</p></div>
         <div class="feature"><h4>进入试卷</h4><p>选中后按类型分流：练习走 doMockTest 带 ppId，考试先取考试校验串再用 judgeEntry 拿入口地址；两处都追加 skipEnvTest 跳过环境检测。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="5">
       <h3 class="feat-group-h">答题<span>9</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>逐页遍历</h4><p>用各页 pageNumber 之和与 ITest.Answer.curPageNumber 算出总页数，从第 1 页走到第 N 页；翻页先调 gotoPage，失败再点答题卡。</p></div>
         <div class="feature"><h4>页面探针收题</h4><p>在页面里按 qid 分组读可见区块，取题型 single、multiple、dropdown、write 与题号、选项文字，模型只看这份结构化数据。</p></div>
         <div class="feature"><h4>文本净化</h4><p>发模型前先剥掉 script、style、答题卡、倒计时与姓名学号区，并删掉 mm:ss 形式的剩余时间，免得模型把倒计时当题干。</p></div>
         <div class="feature"><h4>模型作答与解析</h4><p>按 JSON 模式请求，temperature 0.2，失败重试 3 次；回包按题号与 qid 对齐，多余键丢弃，缺的题留给核对阶段再问。</p></div>
-        <div class="feature"><h4>本地答案缓存</h4><p>同一页文本取前 4000 字做 SHA1 再拼题号当键，命中就直接复用上次答案；重跑同一份卷不会重复花钱。</p></div>
-        <div class="feature"><h4>选择题填写</h4><p>单选、多选一律点 label 而不是 input（Vue 只认 label 的点击），多选逐个点，点完回读选中态确认没被清掉。</p></div>
-        <div class="feature"><h4>填空与简答</h4><p>填空、阅读简答、翻译、作文按控件类型分别写：输入框与文本域用原生 setter 再派发 input 事件，富文本编辑区直接改 innerText。</p></div>
-        <div class="feature"><h4>完形填空与改错</h4><p>完形填空写 select 并同步隐藏域 selIntVal；改错题既写 value 属性也写当前值，少写一处网站就认定未作答。</p></div>
-        <div class="feature"><h4>15 选 10 题型</h4><p>按 qsubindex 把答案映射成选项字母逐个点选，选项顺序以页面实际渲染顺序为准，不按题面标的字母。</p></div>
+        <div class="feature feat-extra" hidden><h4>本地答案缓存</h4><p>同一页文本取前 4000 字做 SHA1 再拼题号当键，命中就直接复用上次答案；重跑同一份卷不会重复花钱。</p></div>
+        <div class="feature feat-extra" hidden><h4>选择题填写</h4><p>单选、多选一律点 label 而不是 input（Vue 只认 label 的点击），多选逐个点，点完回读选中态确认没被清掉。</p></div>
+        <div class="feature feat-extra" hidden><h4>填空与简答</h4><p>填空、阅读简答、翻译、作文按控件类型分别写：输入框与文本域用原生 setter 再派发 input 事件，富文本编辑区直接改 innerText。</p></div>
+        <div class="feature feat-extra" hidden><h4>完形填空与改错</h4><p>完形填空写 select 并同步隐藏域 selIntVal；改错题既写 value 属性也写当前值，少写一处网站就认定未作答。</p></div>
+        <div class="feature feat-extra" hidden><h4>15 选 10 题型</h4><p>按 qsubindex 把答案映射成选项字母逐个点选，选项顺序以页面实际渲染顺序为准，不按题面标的字母。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 5 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">听力<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>整段录音</h4><p>页面里检测到 audio 或 video 才注入 MediaRecorder 整段录制，时长夹在 4 秒到 15 分钟之间；没有音频的题直接跳过，不空转。</p></div>
@@ -174,45 +178,48 @@ try{
         <div class="feature"><h4>转写双通道</h4><p>优先 faster-whisper 的 small.en 模型（CPU int8、开 VAD），装不上再回落 model 目录里的 vosk 英文模型，两个都没有就明确报错。</p></div>
         <div class="feature"><h4>转写结果复用</h4><p>同一段音频只转写一次并按音频键缓存，交给模型的文本截到 4000 字，整卷多题共用一段录音时不重复识别。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">核对与交卷<span>6</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>答题卡核对</h4><p>每页填完读答题卡里题号项的勾选类名强制核对，把没勾上的题号收集起来，作为补答依据。</p></div>
         <div class="feature"><h4>缺题补答</h4><p>缺题时跳回对应页只重问缺的那几道，最多 4 轮；仍有缺口就写 diagnostics 下的未完成 JSON 并停下，不静默交卷。</p></div>
         <div class="feature"><h4>交卷前等待</h4><p>填完先等设定秒数（默认 8 秒）再动提交按钮，留出人工复核时间；等待时长在设置里改，改成 0 就是立即提交。</p></div>
         <div class="feature"><h4>手动交卷二次确认</h4><p>点「提交试卷」先弹确认框问是否现在交卷、并提醒交卷后答案就定稿，确认后点提交按钮再点确认层，两步都做完才算发出。</p></div>
-        <div class="feature"><h4>自动交卷开关</h4><p>勾「答题完成后自动交卷」就把等待与提交接在作答流程尾部；默认不勾，避免一场还没核对完的卷子被交掉。</p></div>
-        <div class="feature"><h4>停止与中断</h4><p>「停止」给后端发 stop 与 close，2.5 秒内没退出就杀掉整个后端进程树，界面回到可重新登录的状态。</p></div>
+        <div class="feature feat-extra" hidden><h4>自动交卷开关</h4><p>勾「答题完成后自动交卷」就把等待与提交接在作答流程尾部；默认不勾，避免一场还没核对完的卷子被交掉。</p></div>
+        <div class="feature feat-extra" hidden><h4>停止与中断</h4><p>「停止」给后端发 stop 与 close，2.5 秒内没退出就杀掉整个后端进程树，界面回到可重新登录的状态。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">界面与配置<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>进度与日志</h4><p>状态行按 goto、read、fill、done 四个阶段更新，进度条跟着走；日志按级别上色只留最近 600 行，可一键清空。</p></div>
         <div class="feature"><h4>后端进程桥接</h4><p>启动时向上找 backend 虚拟环境里的 python，找不到就用系统 python；配置以临时 JSON 交给后端，子进程 TEMP 统一指到项目内临时目录。</p></div>
         <div class="feature"><h4>崩溃与诊断</h4><p>后端异常退出会把退出码写进日志并落到用户配置目录的 crash.log；第三方库的 ANSI 颜色码与调试行在显示前被剥掉。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">旧实现对照<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>旧 Tkinter 界面版</h4><p>gui 目录是上一代界面：保存配置、登录并读取试卷、刷新列表、开始答题、单独提交当前试卷、停止，进考试时弹框要六位考试码。</p></div>
         <div class="feature"><h4>最早的命令行版</h4><p>src 目录是最早的脚本版：改 config.yml 里的账号、模型地址与等待秒数后跑 main.py，功能与新版同源但没有界面与核对。</p></div>
       </div>
+      
     </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 31 项功能（还有 7 项）</button>
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="shot"><img src="../assets/shots/itest/01.png" alt="iTEST 自动答题 界面截图 1" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/itest/02.png" alt="iTEST 自动答题 界面截图 2" loading="lazy"></div>
     </div>
+    
   </section>
 
   <section class="section">
@@ -268,7 +275,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -355,6 +417,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -377,6 +461,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 <script>

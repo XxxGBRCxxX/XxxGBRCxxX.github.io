@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>XPlus 26.1.2 服务端整合包</h1>
         <p class="lede">MC 26.1.2 服务端整合与成就汉化</p>
         <div class="meta-list">
-          <span class="pill brand">工具 / 插件</span>
+          <span class="pill brand">游戏整合包</span>
           <span class="pill ver">v26.1.2</span>
           <span class="pill">Windows</span><span class="pill">Linux</span>
           <span class="pill">Python</span><span class="pill">Java 25</span><span class="pill">Fabric 0.19.3</span><span class="pill">mcfunction</span><span class="pill">数据包 JSON</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="mc-modpack" data-slug="mc-modpack">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          <span class="dh-stat"><b>v26.1.2</b><i>当前版本</i></span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/mc-modpack" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -74,46 +79,45 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 21 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="1">
       <h3 class="feat-group-h">构建流水线<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>模组依赖递归抓取</h4><p>getmods.py 按 26.1.2 与 fabric 过滤 Modrinth，release 优先，再顺 required 依赖往下走三层补齐前置，缺版本会指名是哪个模组。</p></div>
         <div class="feature"><h4>Java 25 按清单拉取</h4><p>getjre.py 读 piston-meta 的 manifest，逐条下载后先写 .tmp 再原子改名，已存在且校验通过就跳过，断点重跑不重复下载。</p></div>
         <div class="feature"><h4>客户端一键装机</h4><p>install_client.py 把 26.1.2、Fabric 0.19.3 与整合包装进 PCL 目录，线程池并发拉库与资源，按 sha1 校验、失败重试四次。</p></div>
         <div class="feature"><h4>模组检索小工具</h4><p>msearch、mver、dsearch、check2、check26、getextra 一组脚本：按 facets 搜 26.1.2 fabric、批量查版本、探测候选模组。</p></div>
-        <div class="feature"><h4>汉化词表抽取</h4><p>translate_adv.py 从数据包的 advancement 里抽标题与描述，把 translate、text、extra 三种写法展平去重，攒成待译词表再回写。</p></div>
+        <div class="feature feat-extra" hidden><h4>汉化词表抽取</h4><p>translate_adv.py 从数据包的 advancement 里抽标题与描述，把 translate、text、extra 三种写法展平去重，攒成待译词表再回写。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">数据包与计分板<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>成就 id 全量扫描</h4><p>gen_board.py 从服务端 jar 与两个成就包里扫出全部 advancement id，按命名空间记下来，成就数就照这份清单点，一条只算一次。</p></div>
         <div class="feature"><h4>十六个榜轮播</h4><p>服务端算十六个榜：挖掘、合成、拾取、丢弃都是逐项相加，成就按命名空间分账；侧边栏轮换显示，客户端不装模组也能看。</p></div>
         <div class="feature"><h4>一千多条梗成就</h4><p>gen_memes.py 把梗与具体动作配对，生成七个分类页签、每条都无前置，图标跟着动作走；成品里一千零三十一个文件含页签根节点。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">汉化<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>BACAP 整包汉化</h4><p>1288 个成就文件改写 1218 个、替换 2436 条标题与描述，译文取官方语言包的 3460 条，只剩 12 条留英文并写明原因。</p></div>
         <div class="feature"><h4>Advancements+ 汉化</h4><p>576 个成就里 921 条英文标题与描述逐条译成简体再重打包；这个包官方没有中文语言包，客户端也不用再装别的东西。</p></div>
         <div class="feature"><h4>资源包补语言文件</h4><p>hgdz_zh_patch 给只有英文 lang 的模组补 zh_cn.json 打进资源包，服务端侧就显示中文，不指望客户端装什么。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">玩家侧<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>cbot 假人模组</h4><p>自写 Fabric 模组：每人最多五个、只能动自己的，出生后两秒内传送到脚下、最多重试六次，统一打上假人标签。</p></div>
         <div class="feature"><h4>假人不进榜</h4><p>名字以 bot 开头或被收进假人队的一律跳过，四个榜每分钟清一次旧分数，侧边栏与成就数里都不会出现它们。</p></div>
         <div class="feature"><h4>坐下与站起</h4><p>cbot 里顺带注册了坐下与站起，还提供一次补满假人上限的子命令；玩家权限只走 carpet 的 commandPlayer ops。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">分发与部署<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>开箱即用服务端包</h4><p>dist_v23 里 56 个 jar、预生成 config、五个数据包与说明文档一并打齐，压成 zip 直接上传就能开服。</p></div>
@@ -121,24 +125,27 @@ try{
         <div class="feature"><h4>RankBoard 预配置</h4><p>第三方排行榜模组的配置也预生成：十九个榜的中文名与颜色、二十秒轮播、网页监听 8765，玩家进服弹菜单。</p></div>
         <div class="feature"><h4>假人开关数据包</h4><p>hgdz_botcfg 在每次开服把无限玩家上限与 commandPlayer ops 设回去，换存档或换机后假人系统不会整个失效。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">说明文档<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>上传与验证清单</h4><p>上传说明写了包内清单、Java 25 与端口要求、五步上传，以及控制台里五条验证命令，装完自己就能核对是否生效。</p></div>
         <div class="feature"><h4>三份使用说明</h4><p>假人、排行榜与梗成就各一份说明：命令怎么敲、十六个榜各算什么、一千多条梗成就怎么查，都按玩家视角写。</p></div>
         <div class="feature"><h4>汉化说明</h4><p>汉化说明逐条交代两个成就包改了多少文件、多少条，并提醒换包前先删旧包，否则进度会重复定义。</p></div>
       </div>
+      
     </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 21 项功能（还有 1 项）</button>
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="empty" style="grid-column:1/-1"><b>该项目是命令行 / 协议类工具</b>没有图形界面可截，功能与用法见上方说明与仓库 README</div>
     </div>
+    
   </section>
 
   <section class="section">
@@ -194,7 +201,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -281,6 +343,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -303,6 +387,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 </body></html>

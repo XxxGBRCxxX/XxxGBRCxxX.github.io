@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>刷题宝典</h1>
         <p class="lede">题库自己传、进度只留本机：刷题 / 背题 / 错题 / 收藏 / 模拟考 / 统计，一个网页全包</p>
         <div class="meta-list">
-          <span class="pill brand">工具 / 插件</span>
+          <span class="pill brand">手机软件</span>
           <span class="pill ver">v1.0.0</span>
           <span class="pill">浏览器</span><span class="pill">Android</span><span class="pill">iOS</span>
           <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="tiku" data-slug="tiku">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          <span class="dh-stat"><b>v1.0.0</b><i>当前版本</i></span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/tiku" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -107,100 +112,102 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 20 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">题库管理<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>题库即一个 JSON 文件</h4><p>导入后可命名、改名、删除、重新导入覆盖；同名再导入会问覆盖还是并存。</p></div>
         <div class="feature"><h4>三种导入入口</h4><p>选 .json 文件、粘贴 JSON、直接选 .docx（浏览器里解 zip 抽 XML 读题）。</p></div>
         <div class="feature"><h4>题库编辑器</h4><p>增删改题、改选项、勾正确选项、设分值、写解析；改完即生效，不用重新导入。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">练习与考试<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>随机抽题可按题型分配</h4><p>单选 10、判断 5、多选 3 这样分别设数量，总题数按设置来；也可以整份顺序刷。</p></div>
         <div class="feature"><h4>两种判分时机</h4><p>练习模式选完立刻判对错并出解析；考试模式交卷后统一出分，可设限时，到点自动交卷。</p></div>
         <div class="feature"><h4>背题模式</h4><p>先只看题，答案折叠着，点开才出，适合第一遍过概念。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">判分规则<span>1</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>五种题型与多答案</h4><p>单选 / 多选 / 判断 / 填空 / 简答；多选支持少选按 1/4 给分，填空按空判、一个空可写多个同义答案。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">学习记录<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>错题本与收藏</h4><p>判错自动进错题本，可只看错题继续刷；收藏单独成册。</p></div>
         <div class="feature"><h4>统计与用时</h4><p>练习次数、累计题数、平均分、正确率，按题库分组 + 最近 20 次明细（含方式、题数、得分、用时）。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">编辑与导出<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>公式渲染</h4><p>题干 / 选项 / 解析里写 $\frac{\sin 3x}{2x}$ 这类 LaTeX，页面直接显示真分式、根号、上下标，不依赖第三方库。</p></div>
         <div class="feature"><h4>Word 双向互转</h4><p>题库导出成排好版的 Word（页脚带页码）；排好版的 Word 也能直接导入成题库。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">其它<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>数据和记录不出本机</h4><p>全部存在 localStorage，没有账号与服务器；换设备就把 JSON 搬过去。</p></div>
         <div class="feature"><h4>GitHub 开源 + 在线版</h4><p>源码在 XxxGBRCxxX/tiku，Pages 上有一份同款在线版；离线把 app/index.html 双击开也能用，数据都在浏览器本地。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="1">
       <h3 class="feat-group-h">阅读<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>文档阅读（五科讲义）</h4><p>内置高数 / 英语 / 化学 / 思政 / AI 五份复习讲义，像电子书一样按页翻，目录按「章 → 知识点」两级列出、可搜索跳转，字号可调。</p></div>
         <div class="feature"><h4>讲义也能自己导入</h4><p>支持 .docx / .md / 讲义 JSON：在浏览器里解 zip 抽 XML 直接读，导入后可改名、删除，阅读进度自动记住。</p></div>
         <div class="feature"><h4>讲义与题库同源</h4><p>docs/review/*.md 一份源文，同时产出 Word 讲义、阅读数据与题库，改一处三处同步，不用担心版本对不上。</p></div>
         <div class="feature"><h4>课程包一键导入</h4><p>把讲义（.md / .docx）和题库（.json）打进同一个 zip，导入后讲义进书架、题库进列表，两个同时到位。</p></div>
-        <div class="feature"><h4>讲义带颜色标记</h4><p>正文里写【重点】【易错】【易混】【记忆】【拓展】，自动变成彩色标签，整段还带一条同色左边条，扫一眼就知道哪段该背。</p></div>
+        <div class="feature feat-extra" hidden><h4>讲义带颜色标记</h4><p>正文里写【重点】【易错】【易混】【记忆】【拓展】，自动变成彩色标签，整段还带一条同色左边条，扫一眼就知道哪段该背。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">题库<span>1</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>题库首页就是卡片</h4><p>内置的五科和本机题库排成同一套卡片：题型分布、章数、知识点、错题收藏都在卡上，按「开始练习」就自动载入并开练，不会再出现「点一下载入」这种半成品列表。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">练习<span>1</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>题量可以摇</h4><p>每种题型后面一颗骰子，在 0 ~ 该类上限之间随机取一个数；还有「四类随机」一键让四种题各摇一次。</p></div>
       </div>
+      
     </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 20 项功能（还有 1 项）</button>
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="shot"><img src="../assets/shots/tiku/01.png" alt="刷题宝典 界面截图 1" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/tiku/02.png" alt="刷题宝典 界面截图 2" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/tiku/03.png" alt="刷题宝典 界面截图 3" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/04.png" alt="刷题宝典 界面截图 4" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/05.png" alt="刷题宝典 界面截图 5" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/06.png" alt="刷题宝典 界面截图 6" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/07.png" alt="刷题宝典 界面截图 7" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/08.png" alt="刷题宝典 界面截图 8" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/09.png" alt="刷题宝典 界面截图 9" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/10.png" alt="刷题宝典 界面截图 10" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/11.png" alt="刷题宝典 界面截图 11" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/12.png" alt="刷题宝典 界面截图 12" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/tiku/13.png" alt="刷题宝典 界面截图 13" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/04.png" alt="刷题宝典 界面截图 4" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/05.png" alt="刷题宝典 界面截图 5" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/06.png" alt="刷题宝典 界面截图 6" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/07.png" alt="刷题宝典 界面截图 7" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/08.png" alt="刷题宝典 界面截图 8" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/09.png" alt="刷题宝典 界面截图 9" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/10.png" alt="刷题宝典 界面截图 10" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/11.png" alt="刷题宝典 界面截图 11" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/12.png" alt="刷题宝典 界面截图 12" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/13.png" alt="刷题宝典 界面截图 13" loading="lazy"></div>
     </div>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 13 张截图</button>
   </section>
 
   <section class="section">
@@ -256,7 +263,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -343,6 +405,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -365,6 +449,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 <script>

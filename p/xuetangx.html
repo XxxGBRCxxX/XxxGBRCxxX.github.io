@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>学堂在线刷课助手</h1>
         <p class="lede">先摸清页面再动笔的学堂在线刷课台</p>
         <div class="meta-list">
-          <span class="pill brand">工具 / 插件</span>
+          <span class="pill brand">电脑软件</span>
           
           <span class="pill">Web</span><span class="pill">Windows</span>
           <span class="pill">Python 3.8+</span><span class="pill">Playwright（chromium.connect_over_cdp）</span><span class="pill">Chrome DevTools Protocol</span><span class="pill">标准库 http.server</span><span class="pill">Windows 批处理（bat）</span><span class="pill">OpenCLI（可选后端）</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="xuetangx-helper" data-slug="xuetangx">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/xuetangx-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -107,8 +112,7 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 31 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">启动与环境<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>一键启动</h4><p>一个 bat 起 Chrome、装扩展、起面板再打开页面；端口上已跑着 Chrome 或面板就直接复用，不会起第二份。</p></div>
@@ -116,9 +120,9 @@ try{
         <div class="feature"><h4>多账号 profile</h4><p>可建多个账号 profile 切换，默认账号沿用早期的用户目录；切换账号会关掉旧 Chrome，新 profile 要重新登录一次。</p></div>
         <div class="feature"><h4>扩展加载兜底</h4><p>新版 Chrome 已移除命令行加载扩展的能力，改走调试协议的未打包扩展接口，启动参数额外开一个调试开关才生效。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">视频<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>心跳注入刷视频</h4><p>逐个打开视频页，按真实时长发完 80 次心跳（首条播放、末条结束），不真实播放就把任务点刷满，默认每个视频约七分钟。</p></div>
@@ -126,44 +130,44 @@ try{
         <div class="feature"><h4>按已有进度续刷</h4><p>先读每个视频的已完成百分比，只补差额部分的心跳，已刷满的任务点跳过；加参数可以让它连已完成的重刷。</p></div>
         <div class="feature"><h4>只看不刷的探测</h4><p>探测模式逐个打开视频页只读真实时长与进度、不发心跳，用来开跑前确认课程结构与限流情况。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">图文<span>1</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>图文标记看完</h4><p>在页面数据层把图文任务点直接置为已完成，去掉按钮的禁用属性与禁用类名，再补上鼠标按下、抬起、点击这一串事件才真正生效。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">讨论<span>1</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>讨论区发评论</h4><p>定位讨论输入框，填内容后派发输入事件让页面感知，再按回车发送；评论内容可自定义，默认写「已阅」。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">作业<span>6</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>先抓题再作答</h4><p>抓题模式把每份作业的题干、选项导出成 JSON，供人工或模型补答案表；可限制单份作业最多翻几题。</p></div>
         <div class="feature"><h4>按答案表批量提交</h4><p>读答案表逐题点选并提交，可带抓题导出的题干做校验，防止答案表与题目错位；支持只做某一份、试运行与结果日志。</p></div>
         <div class="feature"><h4>单个作业作答</h4><p>针对当前或指定作业页作答，可直接给一题答案、也可给整份答案表；试运行先打印每题会点哪个选项。</p></div>
         <div class="feature"><h4>题库匹配</h4><p>题面先做归一化（去空白、全角转半角、不分大小写）再比，匹配不到退到题面哈希前 12 位，答过的题自动写回题库。</p></div>
-        <div class="feature"><h4>题型与选项映射</h4><p>判断题认对错、勾叉与真假三种写法，单选认字母、序号与选项原文，多选传一串字母依次点，填空写文本框。</p></div>
-        <div class="feature"><h4>Playwright 与 OpenCLI 双后端</h4><p>默认用 Playwright 直接接管浏览器不装扩展；也可切到 OpenCLI 后端，它要求浏览器窗口可见才能做原生点击。</p></div>
+        <div class="feature feat-extra" hidden><h4>题型与选项映射</h4><p>判断题认对错、勾叉与真假三种写法，单选认字母、序号与选项原文，多选传一串字母依次点，填空写文本框。</p></div>
+        <div class="feature feat-extra" hidden><h4>Playwright 与 OpenCLI 双后端</h4><p>默认用 Playwright 直接接管浏览器不装扩展；也可切到 OpenCLI 后端，它要求浏览器窗口可见才能做原生点击。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">考试<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>期末考试作答</h4><p>对着已打开的试卷页逐题点选，题型从题目区块的类型文字判断，判断题按选项值判对错，答案表形如题号到答案。</p></div>
         <div class="feature"><h4>多选点击间隔</h4><p>多选每题点完一个选项要等 400 毫秒再点下一个，连发会被页面合并只剩一个勾，实测丢过整题分数。</p></div>
         <div class="feature"><h4>交卷开关与预演</h4><p>默认只作答不交卷，加参数才点交卷；试运行模式先逐题打印会点哪个选项，核对无误再真跑。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">进度与日志<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>课程进度查看</h4><p>分别统计视频、图文、讨论的完成比例与待做明细，末尾附日志尾巴；可把结果追加到日志文件。</p></div>
@@ -171,9 +175,9 @@ try{
         <div class="feature"><h4>一次跑完</h4><p>按视频、图文、讨论、作业的顺序依次跑，最后汇总进度；作业缺答案表就明确跳过，不静默失败。</p></div>
         <div class="feature"><h4>中断只影响当前项</h4><p>每个动作都是独立子进程，控制台里按中断只停当前这一项，浏览器与面板都还在，可以接着干下一项。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">WebUI<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>本机状态面板</h4><p>本机端口上的网页面板四秒轮询一次，显示课程总进度、浏览器连接状态、当前任务与已跑时长，以及账号下拉框。</p></div>
@@ -181,36 +185,39 @@ try{
         <div class="feature"><h4>面板按钮与任务日志</h4><p>面板上可直接刷视频（并发 1 到 6）、刷图文、刷讨论、做作业、考试作答与停止，并实时滚动子进程输出。</p></div>
         <div class="feature"><h4>面板侧接口</h4><p>面板是一组本机 HTTP 接口：取状态、列账号、切账号、起浏览器、跑动作、停任务、拉日志，前端只负责画页面。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">配置与分发<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>配置与覆盖</h4><p>课程地址、调试端口、面板端口、浏览器静音、扩展目录都写在配置文件里，另有临时覆盖文件可局部改写，换课只改一处。</p></div>
         <div class="feature"><h4>限速与试运行参数</h4><p>都能加试运行、限量与心跳间隔参数：试运行只看不点，限量先跑几个任务点，心跳间隔调慢可躲开限流。</p></div>
         <div class="feature"><h4>安装与打包</h4><p>安装脚本建虚拟环境并从国内镜像装依赖，几分钟完成；打包脚本生成带样例答案表的压缩包，解压改配置即可用。</p></div>
       </div>
+      
     </div>
-  
-    <div class="feat-group">
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">边界<span>1</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>适配范围与已知限制</h4><p>只面向学堂在线与雨课堂 SPOC；心跳的倍速字段必须写 1，过快会被限流；页面改版时题目与任务点选择器要跟着改。</p></div>
       </div>
+      
     </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 31 项功能（还有 2 项）</button>
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="shot"><img src="../assets/shots/xuetangx/01.png" alt="学堂在线刷课助手 界面截图 1" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/xuetangx/02.png" alt="学堂在线刷课助手 界面截图 2" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/xuetangx/03.png" alt="学堂在线刷课助手 界面截图 3" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/xuetangx/04.png" alt="学堂在线刷课助手 界面截图 4" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/xuetangx/05.png" alt="学堂在线刷课助手 界面截图 5" loading="lazy"></div>
-      <div class="shot"><img src="../assets/shots/xuetangx/06.png" alt="学堂在线刷课助手 界面截图 6" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/xuetangx/04.png" alt="学堂在线刷课助手 界面截图 4" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/xuetangx/05.png" alt="学堂在线刷课助手 界面截图 5" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/xuetangx/06.png" alt="学堂在线刷课助手 界面截图 6" loading="lazy"></div>
     </div>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 6 张截图</button>
   </section>
 
   <section class="section">
@@ -266,7 +273,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -353,6 +415,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -375,6 +459,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 <script>

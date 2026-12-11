@@ -24,7 +24,7 @@ try{
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
@@ -47,10 +47,15 @@ try{
         <h1>工大 QQ 机器人</h1>
         <p class="lede">AstrBot 插件组：11 个插件、156 条命令</p>
         <div class="meta-list">
-          <span class="pill brand">工具 / 插件</span>
+          <span class="pill brand">插件 / 机器人</span>
           
           <span class="pill">Windows</span><span class="pill">Linux</span>
           <span class="pill">Python</span><span class="pill">AstrBot</span><span class="pill">OneBot v11</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="astrbot-haut-qqbot" data-slug="qqbot">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/astrbot-haut-qqbot" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -107,30 +112,32 @@ try{
   <section class="section">
     <h2>完整功能</h2>
     <p class="sub">共 8 项，按模块分组，逐条对应源码里的实现</p>
-    
-    <div class="feat-group">
+    <div class="feat-group" data-extra="4">
       <h3 class="feat-group-h">主要功能<span>8</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>一套权限，四个插件共用</h4><p>/权限 初始化 把自己设成 owner；owner › 群管理员 › 可信 › 普通 › 黑名单 五级。权限文件只有一份，bot_perm、group_guard、plugin_doctor、haut_campus 一起生效。</p></div>
         <div class="feature"><h4>课表只答「现在上什么」</h4><p>整张课表多行粘贴即可导入，支持增删清空；问「现在上什么 / 下一节」直接给一节，不把整周念一遍。</p></div>
         <div class="feature"><h4>教务：CAS 登录后出课表图</h4><p>私聊登录拿会话，课表图本地渲染；周次、成绩、考试、校历、上课提醒各有命令，成绩按学期列。</p></div>
         <div class="feature"><h4>校园 AI 走 SSE 流式</h4><p>chat.haut.edu.cn / Dify 两条通道，CAS 登录态、流式增量回包，会话可续，支持带文件提问。</p></div>
-        <div class="feature"><h4>群守卫只提醒不禁言</h4><p>短时间刷屏或复读先提醒（每人有冷却），管理员登记「词 → 回复」；不删消息、不读私聊、不落聊天正文。</p></div>
-        <div class="feature"><h4>插件体检与命令总表</h4><p>/插件体检 查命令重名、依赖缺失、metadata 与体积异常；/全部指令 列出所有插件命令并标重名。总表由 tools/gen-commands.py 从源码生成，过期会被 --check 拦下。</p></div>
-        <div class="feature"><h4>生活服务聚合</h4><p>完美校园查水电、闪动账号绑定与状态、图书馆与校园新闻、天气，一个插件里按子命令分派。</p></div>
-        <div class="feature"><h4>离线自检与单包交付</h4><p>tools/selftest_offline.py 40 项不装 AstrBot、不联网也能跑；pack-plugins.py 出 11 个单包（根下直接是 main.py）+ 合集，附 MANIFEST 的字节数与 SHA256。</p></div>
+        <div class="feature feat-extra" hidden><h4>群守卫只提醒不禁言</h4><p>短时间刷屏或复读先提醒（每人有冷却），管理员登记「词 → 回复」；不删消息、不读私聊、不落聊天正文。</p></div>
+        <div class="feature feat-extra" hidden><h4>插件体检与命令总表</h4><p>/插件体检 查命令重名、依赖缺失、metadata 与体积异常；/全部指令 列出所有插件命令并标重名。总表由 tools/gen-commands.py 从源码生成，过期会被 --check 拦下。</p></div>
+        <div class="feature feat-extra" hidden><h4>生活服务聚合</h4><p>完美校园查水电、闪动账号绑定与状态、图书馆与校园新闻、天气，一个插件里按子命令分派。</p></div>
+        <div class="feature feat-extra" hidden><h4>离线自检与单包交付</h4><p>tools/selftest_offline.py 40 项不装 AstrBot、不联网也能跑；pack-plugins.py 出 11 个单包（根下直接是 main.py）+ 合集，附 MANIFEST 的字节数与 SHA256。</p></div>
       </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
     </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 8 项功能（还有 4 项）</button>
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       <div class="shot"><img src="../assets/shots/qqbot/01.png" alt="工大 QQ 机器人 界面截图 1" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/qqbot/02.png" alt="工大 QQ 机器人 界面截图 2" loading="lazy"></div>
       <div class="shot"><img src="../assets/shots/qqbot/03.png" alt="工大 QQ 机器人 界面截图 3" loading="lazy"></div>
     </div>
+    
   </section>
 
   <section class="section">
@@ -186,7 +193,62 @@ try{
 </section>
   </div>
 </main>
-<div class="promo" id="promo" hidden>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
   <div class="promo-mask" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
     <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
@@ -273,6 +335,28 @@ try{
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
 <script>
@@ -295,6 +379,72 @@ try{
       if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
 })();
 </script>
 <script>
