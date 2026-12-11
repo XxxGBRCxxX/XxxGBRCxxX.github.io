@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>刷题宝典 · XxxGBRCxxX</title>
+<meta name="description" content="给「手上有题、只想赶紧练」的人做的离线刷题站。题库是 JSON，自己上传（也可以粘贴文本、整份 Word 导入），一次导入就是一个可命名的题库，能改名、能删、能重新导入覆盖。刷题支持随机抽题并精确到题型分别设数量（单选 10、判断 5、多选 3 这样），考试模式可以在「选完立刻判对错」和「交卷后统一出分」之间切；每道题的选择、填空、简答都能答，多选支持 1/4 半分。所有数据只写浏览器的 localStorage，不上传服务器，换个浏览器就是干净的一份。">
+<meta property="og:title" content="刷题宝典 · XxxGBRCxxX">
+<meta property="og:description" content="给「手上有题、只想赶紧练」的人做的离线刷题站。题库是 JSON，自己上传（也可以粘贴文本、整份 Word 导入），一次导入就是一个可命名的题库，能改名、能删、能重新导入覆盖。刷题支持随机抽题并精确到题型分别设数量（单选 10、判断 5、多选 3 这样），考试模式可以在「选完立刻判对错」和「交卷后统一出分」之间切；每道题的选择、填空、简答都能答，多选支持 1/4 半分。所有数据只写浏览器的 localStorage，不上传服务器，换个浏览器就是干净的一份。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>刷题宝典</h1>
+        <p class="lede">题库自己传、进度只留本机：刷题 / 背题 / 错题 / 收藏 / 模拟考 / 统计，一个网页全包</p>
+        <div class="meta-list">
+          <span class="pill brand">工具 / 插件</span>
+          <span class="pill ver">v1.0.0</span>
+          <span class="pill">浏览器</span><span class="pill">Android</span><span class="pill">iOS</span>
+          <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/XxxGBRCxxX.github.io" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/XxxGBRCxxX.github.io/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          <a class="btn btn-ghost" href="https://XxxGBRCxxX.github.io/tiku/" target="_blank" rel="noopener">在线用一下 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+        </div>
+      </div>
+      <div class="cover-frame"><img src="../assets/shots/tiku/01.png" alt="刷题宝典 封面"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">给「手上有题、只想赶紧练」的人做的离线刷题站。题库是 JSON，自己上传（也可以粘贴文本、整份 Word 导入），一次导入就是一个可命名的题库，能改名、能删、能重新导入覆盖。刷题支持随机抽题并精确到题型分别设数量（单选 10、判断 5、多选 3 这样），考试模式可以在「选完立刻判对错」和「交卷后统一出分」之间切；每道题的选择、填空、简答都能答，多选支持 1/4 半分。所有数据只写浏览器的 localStorage，不上传服务器，换个浏览器就是干净的一份。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.0.0：题库导入/编辑、五种题型、练习与模拟考、错题与收藏、统计、Word 互转、公式渲染全部可用；自检 40 项全过。不足是没有账号与云同步，换设备得自己搬 JSON。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 10 项，按模块分组，逐条对应源码里的实现</p>
+    
+    <div class="feat-group">
+      <h3 class="feat-group-h">主要功能<span>10</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots">
+      <div class="shot"><img src="../assets/shots/tiku/01.png" alt="刷题宝典 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/tiku/02.png" alt="刷题宝典 界面截图 2" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/tiku/03.png" alt="刷题宝典 界面截图 3" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/tiku/04.png" alt="刷题宝典 界面截图 4" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/tiku/05.png" alt="刷题宝典 界面截图 5" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        <p class="tech-arch">先想清楚数据长什么样，再写界面：题库 JSON 的字段是唯一契约，导入、导出、Word 互转、编辑器、统计都围着它转，所以后面加功能基本不用改老代码。</p>
+        
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><p class="refs-note">本项目为原创实现，未直接复用他人代码。</p></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>localStorage 容量与 quota 文档：https://developer.mozilla.org/docs/Web/API/Window/localStorage</li><li>OOXML（docx）包结构：Content_Types.xml + _rels/.rels + word/document.xml</li><li>ZIP 格式：PKZIP Appnote（本地头 0x04034b50 / 中央目录 0x02014b50 / EOCD 0x06054b50）</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="qqbot.html"><span>← 上一个项目</span><b>工大 QQ 机器人</b></a>
+    <a class="sib next ghost" href="../index.html"><span>已经最后一个 →</span><b>看看全部</b></a>
+  </nav>
+
+  <section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+  <section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+  </div>
+</main>
+<div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+</script>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+</body></html>
