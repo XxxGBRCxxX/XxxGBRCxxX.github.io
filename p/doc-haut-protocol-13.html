@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>12 社交平台与校园 App 接口（B 站接口合集 · 校园墙怎么摸 · 差分验签） · 全平台协议文档库</title>
+<meta name="description" content="12 社交平台与校园 App 接口（B 站接口合集 · 校园墙怎么摸 · 差分验签）">
+<meta property="og:title" content="12 社交平台与校园 App 接口（B 站接口合集 · 校园墙怎么摸 · 差分验签） · 全平台协议文档库">
+<meta property="og:description" content="12 社交平台与校园 App 接口（B 站接口合集 · 校园墙怎么摸 · 差分验签）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <a class="m-keep" href="../p/haut-search.html"><span class="lbl">站内检索</span><span class="lbl-s">检索</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">14 / 14</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/12-%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0%E4%B8%8E%E6%A0%A1%E5%9B%ADApp%E6%8E%A5%E5%8F%A3.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/12-%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0%E4%B8%8E%E6%A0%A1%E5%9B%ADApp%E6%8E%A5%E5%8F%A3.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>12 · 社交平台与校园 App 的接口线索（公开项目 + 抓包方法）</h1>
+<blockquote>本篇回答两个问题：<strong>（一）别人已经整理好的接口文档有哪些、能用到什么程度；（二）没有公开文档的校园 App（比如校园墙）该怎么自己摸。</strong></blockquote>
+<blockquote>所有条目都在 2026-12-12 复核过链接；标注「已归档 / 已废弃」的仓库仍可读，但<strong>不要指望它继续跟着上游改</strong>。</blockquote>
+<h2>一、可以直接拿来用的公开接口文档</h2>
+<div class="md-table"><table><thead><tr><th>项目</th><th>覆盖</th><th>现状</th><th>注意</th></tr></thead><tbody><tr><td><a href="https://github.com/SocialSisterYi/bilibili-API-collect" target="_blank" rel="noopener">SocialSisterYi/bilibili-API-collect</a></td><td>B 站 Web / App 接口：视频、动态、搜索、弹幕、直播间、登录态（cookie / access_key）、wbi 签名</td><td><strong>已归档</strong>（默认分支 <code>deprecated</code>），2026-01 之后不再更新</td><td>仍然是最全的一份；wbi 签名算法各语言实现散落在 fork 里</td></tr><tr><td><a href="https://github.com/pskdje/bilibili-API-collect" target="_blank" rel="noopener">pskdje/bilibili-API-collect</a></td><td>同上，贡献者复刻；<code>master</code> 与上游同步到 2026-01，<code>main</code> 存了额外资源</td><td>已归档</td><td>拿它当镜像读，路径与上游一致</td></tr><tr><td><a href="https://github.com/ILoveScratch2/bilibili-api-collect-new" target="_blank" rel="noopener">ILoveScratch2/bilibili-api-collect-new</a></td><td>上游的社区续作</td><td>活跃</td><td>内容比上游少，胜在还在改</td></tr></tbody></table></div>
+<p><strong>用法边界</strong>：这些是「接口形状」的文档，不是授权。B 站侧有 wbi 签名与风控，请求频率、UA、referer 都要像浏览器；拿它做批量抓取会被风控（<code>-412</code>）。</p>
+<h2>二、没有公开文档的（校园墙 / 各类校园 App）</h2>
+<p>公开仓库里<strong>没有</strong>找到「兜圈子（校园墙）」或河工大校园 App 的接口整理 —— 我按关键词在 GitHub 搜过 <code>校园墙</code>、<code>兜圈子</code>、<code>haut</code>、<code>河南工业大学 校园墙</code>，命中的都是 UI 复刻或课程作业，没有协议层内容。所以这一类只能自己摸，方法和 01 篇一致：</p>
+<ol><li><strong>先看有没有 H5 版</strong>：<code>m.</code> / <code>h5.</code> 子域、微信里打开的分享页，往往是同一套接口的明文版，比逆向 App 省一半力气。</li><li><strong>抓包</strong>：Android 7 起用户证书不再被 App 信任 ⇒ 要么 root + 装到系统证书区（Magisk 模块 MoveCertificates），要么用 Frida 关掉 pinning（见 03 篇）。抓的时候只留 <code>POST</code> 与 <code>Content-Type: application/json</code> 的请求，噪声最少。</li><li><strong>认签名</strong>：把同一个动作（点赞）连打两次，比对参数差异：</li></ol>
+<ul><li>只差时间戳与 <code>sign</code> ⇒ 常见 <code>md5(排序后的参数 + 时间戳 + 固定盐)</code>；</li><li>参数里有 <code>nonce</code> + <code>ts</code> + <code>sign</code> ⇒ 大概率 HMAC-SHA256；</li><li>正文整体是密文（<code>data=...</code> 一长串）⇒ 先看是不是 AES-CBC 固定 key（抓包工具里逐字节试 padding 就能看出来）。</li></ul>
+<ol><li><strong>验签要差分</strong>：改一个字节重放，若服务端回「签名错误」而不是「参数错误」，说明签名在参数校验之前 —— 这一步能确定签名参与哪些字段。</li><li><strong>写进 <code>wall.js</code> 的只有能复现的部分</strong>：现在这一版对校园墙只做「公开可见内容的检索尝试」，签名与登录态一律不落盘、不写死。</li></ol>
+<h2>三、我们自己的抓取器怎么接</h2>
+<ul><li><code>tools/10-haut-search/sources/wall.js</code>：校园墙侧只有检索入口，没拿到稳定接口时<strong>如实返回空</strong>（不编造帖子）。</li><li><code>sources/bili.js</code> / <code>platform.js</code>：B 站走公开搜索页（<code>search.bilibili.com</code>），没碰需要签名的那部分 —— 需要视频详情时再按上表接 wbi。</li><li>新增平台时的规矩：<strong>先写「能不能拿到」的探测脚本</strong>（一条 <code>curl</code> 看状态码与正文），拿到再写解析；拿不到就在文档里记「未通」，别用假数据糊过去。</li></ul>
+<h2>四、结论（给检索功能的边界）</h2>
+<ol><li>校内 69 个站点的标题索引已经能覆盖「公告/通知」这一类需求，这是检索的主干。</li><li>社交平台（B 站、公众号）只做<strong>跳转式检索</strong>：把关键词拼进对方站内搜索，不代理内容 —— 既不用处理签名，也不碰风控。</li><li>校园墙等 App 侧内容，在拿到可复现的接口前不进入索引；<code>wall.js</code> 留了插口，拿到就接。</li></ol></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-12.html">← 上一篇</a>
+    <span></span>
+  </div>
+<section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+<section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+</body></html>

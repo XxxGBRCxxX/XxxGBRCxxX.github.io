@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST） · 全平台协议文档库</title>
-<meta name="description" content="10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST）">
-<meta property="og:title" content="10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST） · 全平台协议文档库">
-<meta property="og:description" content="10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST）">
+<title>11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙） · 全平台协议文档库</title>
+<meta name="description" content="11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙）">
+<meta property="og:title" content="11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙） · 全平台协议文档库">
+<meta property="og:description" content="11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -44,64 +44,123 @@ try{
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
     <span class="pill">12 / 13</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/10-%E5%9C%A8%E7%BA%BF%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/10-%E5%9C%A8%E7%BA%BF%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md" target="_blank" rel="noopener">下载 .md</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/11-%E5%B7%A5%E5%A4%A7%E4%BF%A1%E6%81%AF%E8%81%9A%E5%90%88%E6%A3%80%E7%B4%A2.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/11-%E5%B7%A5%E5%A4%A7%E4%BF%A1%E6%81%AF%E8%81%9A%E5%90%88%E6%A3%80%E7%B4%A2.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
-  <article class="md-body"><h1>在线学习平台 协议（智慧树 / 雨课堂 / U 校园 / iTEST）</h1>
-<blockquote>这一篇是<strong>新增的社区资料汇编</strong>：四个平台本库都没有自己抓包复现，内容全部来自公开仓库与官方站点，标了来源、也标了「没验」，照它实现前先按附录 B 的顺序自己打一遍。</blockquote>
-<blockquote>与本库其它篇的关系：这四家做的是「课程 / 作业 / 考试 / 听力」，与 02 学习通 同一类业务，鉴权形态各不相同 —— 智慧树是 cookie、雨课堂是 xtoken、U 校园是 AES 包体、iTEST 是网页会话。</blockquote>
+  <article class="md-body"><h1>工大信息聚合检索 协议（校内栏目 · 必应 · 公众号 · 校园墙）</h1>
+<blockquote>这一篇是<strong>在真实探测之后写的</strong>：哪些接口能用、哪些被反爬、哪些根本没有公开接口，都在第 2 节和第 8 节里点名。实现见 <code>tools\10-haut-search</code>。</blockquote>
+<blockquote>与本库其它篇的关系：06 讲「教务系统内部接口」（强智/Dify），本篇讲<strong>对外可检索的公开页面</strong>；01（狐友）与 07（QQ 机器人）提供校园墙与资讯侧的另一半视角。</blockquote>
 <h2>一、平台概览</h2>
-<div class="md-table"><table><thead><tr><th>平台</th><th>域名</th><th>鉴权</th><th>客户端</th><th>本库状态</th></tr></thead><tbody><tr><td>智慧树 / 知到</td><td><code>passport.zhihuishu.com</code>、<code>onlineweb.zhihuishu.com</code>、<code>studyh5.zhihuishu.com</code></td><td>cookie（<code>CASLOGC</code> / <code>SERVERID</code>）+ <code>uuid</code></td><td>Android / Web</td><td>未实测，社区资料</td></tr><tr><td>雨课堂 / 学堂在线</td><td><code>www.yuketang.cn</code>、<code>www.xuetangx.com</code></td><td><code>xtoken</code> 头 + cookie</td><td>Android <code>com.xuetangx.ykt</code></td><td>未实测，社区资料</td></tr><tr><td>U 校园（Unipus）</td><td><code>u.unipus.cn</code>（旧）/ <code>uai.unipus.cn</code>（AI 版）</td><td>登录后 cookie + 包体 AES</td><td>网页 / APP</td><td>未实测，本地项目已跑通登录与提交（见 07-UnipusAI-Helper）</td></tr><tr><td>iTEST</td><td>各校独立域名（<code>itest-xxx</code>）</td><td>网页会话 + 考试令牌</td><td>网页</td><td>未实测，本地项目用 .NET 重写版跑通</td></tr></tbody></table></div>
+<div class="md-table"><table><thead><tr><th>来源</th><th>形态</th><th>是否能检索</th><th>结论</th></tr></thead><tbody><tr><td>工大通知公告 <code>www.haut.edu.cn/xwzx/tzgg.htm</code></td><td>静态列表，140 页</td><td>能（列表 + 正文）</td><td>主力，稳定</td></tr><tr><td>教务处 <code>jwc.haut.edu.cn</code></td><td>首页 + <code>content.jsp</code></td><td>只能取首页十条</td><td>无翻页 URL，见 2.2</td></tr><tr><td>图书馆 <code>lib.haut.edu.cn</code></td><td>首页</td><td>能（首页条目）</td><td>辅助</td></tr><tr><td>必应 <code>cn.bing.com</code></td><td>HTML 结果页</td><td>能，但实体改写</td><td>唯一可用引擎，需相关性过滤</td></tr><tr><td>百度</td><td>HTML</td><td>不能</td><td>302 到「安全验证码」</td></tr><tr><td>搜狗</td><td>HTML</td><td>不能</td><td>200 但 0 字节</td></tr><tr><td>360 搜索 <code>so.com</code></td><td>HTML</td><td>半可用</td><td>结果链接是跳转壳，取不到真地址</td></tr><tr><td>搜狗微信 <code>weixin.sogou.com</code></td><td>HTML</td><td>不能</td><td>0 字节</td></tr><tr><td>微信公众号</td><td>无搜索接口</td><td>只能借必应 <code>site:mp.weixin.qq.com</code></td><td>命中率看索引</td></tr><tr><td>兜圈子 / 校园墙 / 树洞</td><td>各自 APP</td><td>无公开接口</td><td>借必应 + 相关性过滤</td></tr><tr><td>狐友</td><td>APP 接口（三套签名）</td><td>协议层能读，但要登录</td><td>见协议 01</td></tr></tbody></table></div>
 <h2>二、域名与基础约定</h2>
-<h3>2.1 智慧树</h3>
-<div class="md-table"><table><thead><tr><th>路径</th><th>作用</th><th>来源</th></tr></thead><tbody><tr><td><code>POST passport.zhihuishu.com/passport/loginV2</code></td><td>账号密码登录（返回 <code>uuid</code> 与跳转票据）</td><td>社区</td></tr><tr><td><code>GET studyh5.zhihuishu.com/studyVideo?courseId=&amp;recruitId=</code></td><td>学习页入口</td><td>社区</td></tr><tr><td><code>POST studyvideoh5.zhihuishu.com/studytime</code></td><td>上报观看时长</td><td>社区</td></tr><tr><td><code>GET onlineweb.zhihuishu.com/onlinesweb/…</code></td><td>课程 / 成绩列表（Web 侧）</td><td>社区</td></tr></tbody></table></div>
-<p>要点：<code>uuid</code> 是学习页的会话标识，<strong>每个课程各自一份</strong>，不要跨课程复用；<code>recruitId</code> 是选课批次，同一门课不同学期不同。</p>
-<h3>2.2 雨课堂</h3>
-<div class="md-table"><table><thead><tr><th>路径</th><th>作用</th><th>来源</th></tr></thead><tbody><tr><td><code>POST www.yuketang.cn/api/v3/user/login</code></td><td>网页登录</td><td>社区</td></tr><tr><td><code>GET /v1/lesson/list</code></td><td>课程 / 课堂列表</td><td>社区逆向（1.3.6）</td></tr><tr><td><code>POST /v1/lesson/checkin</code></td><td>签到</td><td>社区逆向</td></tr><tr><td><code>GET /v1/lesson/homework</code></td><td>作业</td><td>社区逆向</td></tr></tbody></table></div>
-<p>要点：APP 走 <code>xtoken</code> 头（登录后由服务端下发），网页走 cookie；两套别混。</p>
-<h3>2.3 U 校园</h3>
-<div class="md-table"><table><thead><tr><th>路径</th><th>作用</th><th>来源</th></tr></thead><tbody><tr><td><code>POST u.unipus.cn/v3/login</code></td><td>登录（包体 AES）</td><td>社区</td></tr><tr><td><code>GET /v3/content/…</code></td><td>课程内容</td><td>社区（schema 已变，见下）</td></tr><tr><td><code>GET /v3/answer/…</code></td><td>答案接口</td><td>社区（<strong>schema 与老文档不一致</strong>）</td></tr><tr><td><code>uai.unipus.cn</code></td><td>AI 版（对话 / 作文批改）</td><td>本地项目 07 已用</td></tr></tbody></table></div>
-<p>要点：社区明确记录「老版 <code>/v3/answer/</code>、<code>/v3/content/</code> 的 schema 与老文档不一致，且 AES key 有多个候选」——<strong>这正是本库不把 U 校园写成「已打通」的原因</strong>，实现时以自己抓到的为准。</p>
-<h3>2.4 iTEST</h3>
-<p>iTEST 由各校部署，域名不同（常见 <code>itest-&lt;学校缩写&gt;.&lt;域名&gt;</code>），协议不是对外标准：</p>
-<ul><li>登录 = 网页表单 → 会话 cookie；</li><li>试卷 = 一次性令牌（页面里带），<strong>令牌与试卷绑定，重放会失效</strong>；</li><li>提交 = 整卷 JSON 一次交，没有分题接口。</li></ul>
-<p>本地项目里那版 .NET 重写走的就是「网页会话 + 令牌抽取 + 整卷提交」，可作实现参考，但<strong>不要照搬路径</strong>（各校部署版本不同）。</p>
+<h3>2.1 主站通知公告</h3>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>列表首页</td><td><code>https://www.haut.edu.cn/xwzx/tzgg.htm</code></td></tr><tr><td>翻页</td><td><code>https://www.haut.edu.cn/xwzx/tzgg/&lt;n&gt;.htm</code>（n 从 1 到 139，实测 1、2 均 200）</td></tr><tr><td>条目</td><td><code>&lt;a href=&quot;../info/&lt;栏目&gt;/&lt;id&gt;.htm&quot; title=&quot;标题&quot; class=&quot;con&quot;&gt;</code></td></tr><tr><td>日期</td><td>条目内 <code>div.date</code>，形如 <code>2025-03-25</code></td></tr><tr><td>编码</td><td><strong>GBK</strong>（<code>TextDecoder('gbk')</code> 解码；页面有 <code>charset</code> 声明时按声明走）</td></tr></tbody></table></div>
+<p>每页约 20 条，全量约 2800 条公告。</p>
+<h3>2.2 教务处（关键限制）</h3>
+<ul><li>首页 <code>https://jwc.haut.edu.cn/</code> 200，UTF-8，条目形如 <code>content.jsp?urltype=news.NewsContentUrl&amp;wbtreeid=1113&amp;wbnewsid=11061</code>。</li><li><strong>翻页 URL 全部不存在</strong>，实测都失败：</li></ul>
+<div class="md-table"><table><thead><tr><th>试过的</th><th>结果</th></tr></thead><tbody><tr><td><code>/1113/list.htm</code>、<code>/1113/list1.htm</code>、<code>/1113/list2.htm</code></td><td>404</td></tr><tr><td><code>/list.jsp?wbtreeid=1113</code></td><td>200 但只有 <strong>101 字节</strong>（空壳）</td></tr><tr><td><code>/list.jsp?urltype=news.NewsListUrl&amp;wbtreeid=1114</code></td><td>200 / 101 字节</td></tr><tr><td><code>/tzgg.htm</code>、<code>/index/tzgg.htm</code>、<code>/jwc/1113/list.htm</code></td><td>404</td></tr></tbody></table></div>
+<p>⇒ 教务处的公告只能从首页那十条拿，历史通知要靠必应或自建索引。</p>
+<h3>2.3 图书馆</h3>
+<p><code>https://lib.haut.edu.cn/</code> 200 / 44KB，首页有「开馆时间」「文献传递」等入口；列表页同样不是标准 <code>&lt;n&gt;.htm</code>，只取首页条目。</p>
 <h2>三、鉴权与签名</h2>
-<div class="md-table"><table><thead><tr><th>平台</th><th>关键点</th></tr></thead><tbody><tr><td>智慧树</td><td>cookie 里 <code>CASLOGC</code> 是主票据，<code>SERVERID</code> 决定落到哪台学习服务器；<code>uuid</code> 是业务层标识，缺了会回「请重新进入课程」</td></tr><tr><td>雨课堂</td><td><code>xtoken</code> 有有效期（社区记 7 天），过期要重新登录；<code>X-Client</code> 头区分 Web/APP</td></tr><tr><td>U 校园</td><td>包体 AES（key 随版本变，社区给过 2~3 个候选），外层 Base64；登录态另走 cookie</td></tr><tr><td>iTEST</td><td>只有会话 cookie + 页面令牌，没有签名参数</td></tr></tbody></table></div>
-<h2>四、接口清单（只列社区明确给出的）</h2>
-<h3>4.1 智慧树观看时长上报</h3>
-<pre><code>POST https://studyvideoh5.zhihuishu.com/studytime
-Cookie: ***
-{&quot;courseId&quot;:…,&quot;recruitId&quot;:…,&quot;chapterId&quot;:…,&quot;watchTime&quot;:…,&quot;uuid&quot;:&quot;…&quot;}</code></pre>
-<p><strong>未验证</strong>：字段名来自社区脚本，<code>watchTime</code> 单位（秒 / 毫秒）没确认；服务端是否按章节进度校验也没验。</p>
-<h3>4.2 雨课堂签到</h3>
-<pre><code>POST https://www.yuketang.cn/v1/lesson/checkin
-xtoken: &lt;登录后下发&gt;
-{&quot;lesson_id&quot;:…,&quot;type&quot;:…}</code></pre>
-<p><strong>未验证</strong>：<code>type</code> 的取值含义（普通签到 / 二维码 / 数字签到）社区没写全。</p>
-<h3>4.3 U 校园</h3>
-<p>社区（AutoUnipus 系）走的是「登录 → 拉课程 → 拉答案 → 填答案」四步，路径成组出现在 <code>/v3/</code> 下；<strong>因为 schema 已变，本篇只记调用顺序，不抄具体路径</strong>。</p>
+<p>校内站点<strong>全部匿名可读</strong>，无 cookie、无签名、无 Referer 校验（实测直接 <code>fetch</code> 即可）。</p>
+<p>唯一需要注意的是编码与 UA：不带 UA 也能取，但部分 WAF 对空 UA 更敏感，实现里固定了一个桌面 Chrome UA。</p>
+<h2>四、接口清单</h2>
+<h3>4.1 列表抓取（已验证）</h3>
+<pre><code>GET https://www.haut.edu.cn/xwzx/tzgg.htm          → 200, 93,075 字节, GBK
+GET https://www.haut.edu.cn/xwzx/tzgg/2.htm        → 200, 88,322 字节
+GET https://jwc.haut.edu.cn/                       → 200, 31,794 字节, UTF-8
+GET https://lib.haut.edu.cn/                       → 200, 44,204 字节</code></pre>
+<p>抽取规则（不写死选择器，换模板也不用改）：</p>
+<pre><code>/&lt;a\b([^&gt;]*)&gt;([\s\S]*?)&lt;\/a&gt;/gi   // 取 href 与 title 属性（无 title 时用去标签正文）
+标题长度 &gt;= 6、href 不是 javascript:/#/mailto:
+只保留 .htm/.html/.jsp/.php/.aspx 结尾
+日期 = 锚点后 600 字符内的第一个 20\d{2}[-/年.]\d{1,2}[-/月.]\d{1,2}</code></pre>
+<h3>4.2 必应（唯一可用引擎）</h3>
+<pre><code>GET https://cn.bing.com/search?q=&lt;urlencoded&gt;&amp;setlang=zh-CN&amp;count=10</code></pre>
+<ul><li>结果块：<code>&lt;li class=&quot;b_algo&quot;&gt;</code>，标题 <code>&lt;h2&gt;&lt;a href&gt;</code>，摘要 <code>&lt;p&gt;</code>。</li><li><strong><code>site:</code> 必须写在查询末尾</strong>：<code>宿舍 site:haut.edu.cn</code> 才有意义；写在前面返回 0 条（实测）。</li><li><strong>查询会被实体改写</strong>：本机实测 <code>河南工业大学 宿舍</code> 返回的全是「河南省」百科/政府页（标题里的查询词是对的）。⇒ 引擎这一路必须过一遍相关性过滤（标题/摘要含「河南工业大学|河工大|工大」或域名是 <code>haut.edu.cn</code>），并屏蔽百科、政府、地图类域名。</li></ul>
+<h3>4.3 公众号</h3>
+<pre><code>GET https://cn.bing.com/search?q=&lt;账号名或校名 关键词&gt; site:mp.weixin.qq.com</code></pre>
+<ul><li>搜狗微信 <code>https://weixin.sogou.com/weixin?type=2&amp;query=…</code> 实测 <strong>200 / 0 字节</strong>，不可用。</li><li>账号名单（页面 chips 同源）：工大校园墙、健康工大、工大心理健康、河南工业大学、河南工业大学宿妈。</li></ul>
+<h3>4.4 校园墙</h3>
+<p>没有原生接口，实现成三条查询 + 过滤：</p>
+<pre><code>&quot;河南工业大学&quot; 兜圈子 &lt;关键词&gt;
+&quot;河南工业大学&quot; 校园墙 &lt;关键词&gt;
+&quot;河南工业大学&quot; 树洞 &lt;关键词&gt;</code></pre>
+<p>过滤：域名命中 <code>baike/wikipedia/gov.cn/sohu/163/sina/zhihu</code> 一律丢；必须是 <code>haut.edu.cn</code> 或标题摘要提到工大。</p>
+<h3>4.5 聚合接口（本工具自己的协议）</h3>
+<pre><code>GET /api/search?q=宿舍&amp;sources=campus,bing,weixin,wall&amp;limit=8&amp;deep=1
+→ { ok, q, ms, groups:[{id,label,count,error}], items:[{cat,source,sourceLabel,title,url,snippet,date}], blocked:[…] }</code></pre>
+<ul><li><code>deep=1</code>：命中不足时抽查正文（每栏目最多 30 篇，页面缓存 30 分钟）。</li><li>合并：同 URL 去重，类别优先级 <code>campus &gt; wechat &gt; wall &gt; engine</code>。</li><li>单路异常不影响整体，会进 <code>groups[].error</code> 并在页面上显示成一条黄条。</li></ul>
 <h2>五、错误码与风控</h2>
-<div class="md-table"><table><thead><tr><th>现象</th><th>平台</th><th>含义</th></tr></thead><tbody><tr><td>跳回登录页</td><td>全部</td><td>cookie/票据失效；智慧树常见于 <code>SERVERID</code> 与课程服务器不匹配</td></tr><tr><td>「请重新进入课程」</td><td>智慧树</td><td><code>uuid</code> 过期或跨课程复用</td></tr><tr><td><code>401</code> / <code>token invalid</code></td><td>雨课堂</td><td><code>xtoken</code> 过期</td></tr><tr><td>提交成功但不计分</td><td>U 校园 / iTEST</td><td>服务端按「最后提交 + 令牌」判，重放被丢</td></tr><tr><td>频繁请求后强制验证码</td><td>智慧树</td><td>社区反馈，未量化阈值</td></tr></tbody></table></div>
-<h2>附录 A · 技术实现</h2>
-<h3>A.1 最小的「先登录再取一页」骨架</h3>
-<pre><code>// 只演示 cookie 复用，不含任何平台特化逻辑
-const jar = new Map();
-async function get(url, headers = {}) {
-  const r = await fetch(url, { headers: { ...headers, cookie: ***, v]) =&gt; `${k}=${v}`).join('; ') } });
-  for (const c of r.headers.getSetCookie?.() || []) {
-    const [kv] = c.split(';');
-    const i = kv.indexOf('=');
-    jar.set(kv.slice(0, i), kv.slice(i + 1));
-  }
-  return r;
-}</code></pre>
-<h3>A.2 参考仓库</h3>
-<div class="md-table"><table><thead><tr><th>仓库</th><th>覆盖</th><th>备注</th></tr></thead><tbody><tr><td><a href="https://github.com/luoyily/zhihuishu-tool" target="_blank" rel="noopener">luoyily/zhihuishu-tool</a></td><td>智慧树 / 知到 API</td><td>Python，作者自述「随缘维护」</td></tr><tr><td><a href="https://github.com/2422725977/yuketang-reverse" target="_blank" rel="noopener">2422725977/yuketang-reverse</a></td><td>雨课堂 1.3.6 逆向（签到/作业/成绩/作答）</td><td>附 Frida 脚本与 HTTP 重放</td></tr><tr><td><a href="https://github.com/hyhang915/AutoUnipus-plus" target="_blank" rel="noopener">hyhang915/AutoUnipus-plus</a></td><td>U 校园自动答题</td><td>明确警告 <code>/v3/answer/</code> schema 已变</td></tr><tr><td>本库 07-UnipusAI-Helper / iTEST 重写版</td><td>U 校园 AI 版、iTEST 网页流程</td><td>自己写的，行为可核对</td></tr></tbody></table></div>
+<div class="md-table"><table><thead><tr><th>现象</th><th>含义</th><th>处理</th></tr></thead><tbody><tr><td>列表页 200 但 101 字节</td><td>模板空壳（<code>list.jsp</code> 系）</td><td>该路径不存在，换首页</td></tr><tr><td>百度 302 / 3KB 页面</td><td>撞安全验证码</td><td>不接，或改用必应</td></tr><tr><td>搜狗 0 字节</td><td>反爬直接断流</td><td>不接</td></tr><tr><td>360 返回跳转链接</td><td>结果走 <code>so.com/link?m=</code></td><td>取不到真地址，不接</td></tr><tr><td>必应结果与查询词无关</td><td>实体改写</td><td>相关性过滤（4.2）</td></tr><tr><td>GBK 乱码</td><td>主站是 GBK</td><td><code>TextDecoder('gbk')</code></td></tr></tbody></table></div>
+<h2>六、抓取礼节（本工具的默认值）</h2>
+<ul><li>只抓列表页与少量正文，单页 12 秒超时，串行 + 缓存，不并发轰炸学校站。</li><li>不携带任何登录态；不绕验证码、不伪造 Referer。</li><li>结果只在本机页面上展示，不做二次聚合发布。</li></ul>
+<h2>七、技术实现</h2>
+<h3>7.1 目录</h3>
+<pre><code>server.js           路由：/api/search /api/sources /api/probe + 静态页
+sources/campus.js   列表抓取 + 正文抽查
+sources/bing.js     必应解析 + 相关性过滤
+sources/weixin.js   公众号（借必应）
+sources/wall.js     校园墙（借必应 + 过滤）
+sources/web.js      百度/搜狗/360 探针
+lib/http.js         取页 + GBK/UTF-8 自动解码
+lib/cache.js        TTL 缓存
+public/index.html   聚合搜索页</code></pre>
+<h3>7.2 前端要点</h3>
+<ul><li>类别 chips 至少留一个；切换即重查（会命中缓存）。</li><li>结果按类别分组，校内在前；标题与摘要里的关键词用 <code>&lt;mark&gt;</code> 高亮。</li><li>深色模式跟随系统（<code>prefers-color-scheme</code>），三档断点：480 / 620 / 900。</li></ul>
+<h2>八、阴性结论与待验</h2>
+<p><strong>阴性（试过、确实不通）</strong></p>
+<ol><li>百度 / 搜狗 / 搜狗微信 三家从本机网络均不可用（验证码或空响应）。</li><li>教务处的列表翻页 URL 不存在 —— 这是本篇最值得记住的一条，别再去猜 <code>list.htm</code>。</li><li>兜圈子、校园墙、树洞没有公开检索接口；狐友虽能读，但要三套签名 + 登录（01 篇）。</li><li>必应 <code>site:</code> 前置写法无效。</li></ol>
+<p><strong>待验 / 下一步计划（按收益排序）</strong></p>
+<div class="md-table"><table><thead><tr><th>步骤</th><th>做什么</th><th>解决什么</th></tr></thead><tbody><tr><td>1</td><td>把主站 140 页公告全量落 SQLite（约 2800 条，一次 10 分钟）</td><td>「宿舍/补考」这类词才能全文命中；现在只能抽查正文</td></tr><tr><td>2</td><td>教务处、图书馆、各学院站点建成同样的小索引</td><td>覆盖二级单位通知（目前只有首页十条）</td></tr><tr><td>3</td><td>公众号改用「文章链接采集」：从校内推文互相引用里扩种子，再离线索引</td><td>摆脱必应索引命中率</td></tr><tr><td>4</td><td>校园墙走 APP 侧（兜圈子/狐友）协议，按 01 篇的路子补</td><td>拿到时间线与搜索</td></tr><tr><td>5</td><td>增量：每天抓新增页，按 URL 去重</td><td>让检索接近实时</td></tr><tr><td>6</td><td>排序：时间衰减 + 关键词在标题权重 + 来源权重</td><td>现在只有「标题命中优先」</td></tr></tbody></table></div>
+<h2>附录 A · 关键实测记录</h2>
+<pre><code>www.haut.edu.cn            200  305,623 B
+jwc.haut.edu.cn            200   31,794 B
+lib.haut.edu.cn            200   44,204 B
+news.haut.edu.cn           000（连不上）
+yjs.haut.edu.cn            000（连不上）
+cn.bing.com/search         200  111,198 B（10 条 b_algo）
+www.baidu.com/s            302 → 安全验证码（3,298 B）
+weixin.sogou.com/weixin    200        0 B
+www.so.com/s               200  567,227 B（链接是跳转壳）</code></pre>
 <h2>附录 B · 经验与踩坑</h2>
-<ol><li><strong>这四个平台都没有「稳定的公开协议」</strong>：智慧树一年改两次学习页、雨课堂 APP 与 Web 是两套、U 校园 schema 漂移、iTEST 各校自建。任何一篇文档都会过期，<strong>唯一可靠的是当次抓包</strong>。</li><li><strong>别把「能登录」当「能提交」</strong>：四家的提交都在服务端二次校验（令牌、进度、考试状态），登录通了只说明鉴权对。</li><li><strong>智慧树的 <code>uuid</code> 不能跨课程</strong>，这是社区脚本最常见的失败原因。</li><li><strong>U 校园的 AES key 有多个候选</strong>：先试社区那份，失败就自己 hook（Frida 打 <code>Cipher.init</code>）。</li><li><strong>iTEST 的令牌一次性</strong>：抓包重放必失败，要么在页面上下文里执行，要么老老实实走 UI。</li></ol>
-<h2>附录 C · 阴性结论与待验</h2>
-<ul><li>没验到：智慧树 <code>watchTime</code> 的真实单位与校验方式（社区脚本互相矛盾）。</li><li>没验到：雨课堂签到 <code>type</code> 的全集。</li><li>没验到：U 校园当前版本（2026 秋）的 <code>/v3/</code> 路径是否还叫 <code>/v3/</code>。</li><li>阴性：这四家都<strong>没有</strong>可用的开放 API 文档；官方只给「教师端使用手册」，不给接口。</li><li>待验顺序：先雨课堂（路径最清晰）→ 智慧树（资料最厚）→ U 校园（schema 漂移）→ iTEST（各校不同，最后做）。</li></ul></article>
+<ol><li><strong>先探针再写代码</strong>：<code>/api/probe</code> 用 20 行解决「哪家能用」，比逐个试省一小时。</li><li><strong><code>site:</code> 放末尾</strong>，这条能省掉一小时的“为什么搜不到”。</li><li><strong>必应会做实体改写</strong>，不要拿它的第一页当“全网事实”。</li><li><strong>学校站编码不统一</strong>：主站 GBK、教务处 UTF-8，解码要按 <code>charset</code> 声明 + 字节回退。</li><li><strong>教务处没有列表页</strong>，别在 404 上耗时间；要历史通知就自建索引。</li><li><strong>抓取要有预算</strong>：列表页 + 正文抽查 + 缓存，这三件事决定它会不会把学校站拖慢。</li></ol>
+<h2>九、增补（2026-12-11 第二轮：内网 · 社交平台 · 卡片化界面）</h2>
+<p>这一轮把工具从「三个源 + 一页结果」扩到「八个入口 + 可配置界面」，并把每家平台的<strong>真实能力边界</strong>重新测了一遍。结论比上一轮更硬：<strong>能在服务端搜索的只有校内站与 B 站，其余六家只能给「站内直达」。</strong></p>
+<h3>9.1 各平台检索能力复测</h3>
+<div class="md-table"><table><thead><tr><th>平台</th><th>试的入口</th><th>实测</th><th>结论</th></tr></thead><tbody><tr><td>B 站</td><td><code>api.bilibili.com/x/web-interface/search/type</code></td><td>只带 UA+Referer → <strong>HTML 反爬页</strong>；带一枚自造 <code>buvid3</code> → <code>{&quot;code&quot;:0,…}</code>，20 条/页</td><td>✅ 唯一可用的原生检索</td></tr><tr><td>抖音</td><td><code>www.douyin.com/aweme/v1/web/general/search</code></td><td>需要 <code>X-Bogus</code> 签名，无签名一律空</td><td>❌ 站内直达</td></tr><tr><td>微博</td><td><code>m.weibo.cn/api/container/getIndex?containerid=100103type=1&amp;q=…</code></td><td><code>{&quot;ok&quot;:-100,&quot;url&quot;:&quot;passport.weibo.com/sso/signin…&quot;}</code></td><td>❌ 站内直达（要登录）</td></tr><tr><td>贴吧</td><td><code>/f/search/res</code>、<code>/mo/q/m?kw=</code></td><td>均 <strong>403「百度安全验证」</strong></td><td>❌ 站内直达</td></tr><tr><td>视频号</td><td>—</td><td>无公开检索接口（只能微信内搜）</td><td>❌ 站内直达</td></tr><tr><td>公众号</td><td>搜狗微信 <code>type=2/type=1</code></td><td><strong>200 但 0 字节</strong>；必应 <code>site:mp.weixin.qq.com</code> 被改写</td><td>❌ 站内直达</td></tr><tr><td>必应</td><td><code>cn.bing.com/search</code></td><td>「校名+关键词」被改写成省级实体（返回河南省百科/政府页）；<code>site:</code> 前置/后置/换 <code>www.bing.com</code> 全部无效</td><td>⚠️ 只在「校名+专有词」偶有命中</td></tr><tr><td>其他</td><td>DuckDuckGo <code>html.duckduckgo.com</code> / Mojeek / Google</td><td>000 / 403 / 000</td><td>❌</td></tr></tbody></table></div>
+<p><strong>反复验证过的一条</strong>：<code>site:</code> 在这条线路上<strong>不是「写得对不对」的问题，而是根本不生效</strong> —— 把 <code>site:haut.edu.cn</code> 放在前、放在后、换成 <code>www.bing.com/search?form=QBRE</code>，返回的仍是百科与政府页，页面里连一个 <code>haut.edu.cn</code> 链接都没有。所以「用必应代搜公众号 / 抖音」这条路整体作废。</p>
+<h3>9.2 内网 · 业务系统（只探活，不越墙）</h3>
+<div class="md-table"><table><thead><tr><th>系统</th><th>入口</th><th>实测</th><th>判定</th></tr></thead><tbody><tr><td>信息门户</td><td><code>portal.haut.edu.cn/portal-pc/index.html</code></td><td>200 / 28,635 B / 标题「河南工业大学」/ 有密码框</td><td>需校园网 + 登录</td></tr><tr><td>教学管理（教务）</td><td><code>jwglxt.haut.edu.cn/</code></td><td>301 → 200 / 19,645 B / 「教学管理信息服务平台」</td><td>需登录</td></tr><tr><td>一站式学生服务大厅</td><td><code>mapp.haut.edu.cn/haut/</code></td><td>200 / 19,840 B</td><td>需登录</td></tr><tr><td>图书馆</td><td><code>lib.haut.edu.cn</code></td><td>200 / 44,204 B</td><td>需登录</td></tr><tr><td>WebVPN</td><td><code>vpn.haut.edu.cn</code></td><td>200 / 7,424 B / 无标题</td><td>需登录</td></tr><tr><td>教务内网直连</td><td><code>http://172.18.156.126/</code></td><td><strong>500 / 452 B</strong>（端口通、应用报错）</td><td>需校园网</td></tr></tbody></table></div>
+<p>规范：这一路<strong>不登录、不带 Cookie、不抓登录后的内容</strong>；只报「通不通 / 要不要校园网 / 要不要登录 / 多大」，并给一条直达链接。判据优先级：<code>HTTP ≥ 400</code> → 打不开内容；页面里有 <code>type=password</code> 或 <code>统一身份认证|用户登录</code>，或状态码 401/403 → 需要登录；其余 → 匿名可读。</p>
+<h3>9.3 结果卡片与界面约定</h3>
+<ul><li>卡片：圆角 14px，标题（关键词高亮）+ 正文前 2 行（<code>-webkit-line-clamp:2</code>）+ 底部徽章（来源 / 类型 / 日期）+ 整卡可点、新标签页打开。</li><li>徽章配色按类别：校内蓝、内网橙、社交红、其余中性；类型徽章用虚线框（<code>站内直达</code> <code>系统状态</code> <code>不可达</code>）。</li><li>分组顺序固定：校内公告 → 内网系统 → 公众号 → 校园墙 → 社交平台 → 通用引擎；组内「标题含关键词」优先，其余按原始顺序。</li><li>筛选：类别 chips（带每类计数）+ 时间（0/30/180/365 天）+ 排序（相关/最新）。<strong>没有日期的条目（社交卡、系统卡）在时间筛选下保留</strong>，否则一勾时间就只剩校内。</li><li>设置：来源勾选、每源条数、正文抽查开关，存 <code>localStorage</code>（键 <code>hautsearch.settings.v1</code>），下次进页自动带上；<code>/?q=…</code> 可直接带查询。</li><li>深色：跟随 <code>prefers-color-scheme</code>，两套配色各 12 个变量。</li></ul>
+<h3>9.4 接口变化</h3>
+<pre><code>GET /api/search?q=转专业&amp;sources=campus,jwc,intranet,bili,platform&amp;limit=8&amp;since=365&amp;sort=time&amp;deep=1
+GET /api/sources     # 八个入口 + 五个公众号 + 六个内网系统
+GET /api/probe       # 校内 3 栏目 / 4 引擎 / B 站 / 5 平台 / 6 内网系统</code></pre>
+<p><code>items[].kind</code> 区分：<code>item</code> 正常条目、<code>link</code> 站内直达、<code>system</code> 系统状态、<code>down</code> 不可达、<code>note</code> 说明卡（必应被改写时用）。这样界面不用猜「为什么一条都没有」——空结果永远有一张卡说明原因。</p>
+<h3>9.5 进一步计划（按性价比排序）</h3>
+<div class="md-table"><table><thead><tr><th>#</th><th>做什么</th><th>解决什么</th><th>代价</th></tr></thead><tbody><tr><td>1</td><td>主站 140 页 + 教务处/图书馆/学院站落 SQLite，建正文字段</td><td>「补考」「重修」这类只在正文深处的词能命中；搜索从 3 秒降到几十毫秒</td><td>一次性 10~20 分钟抓取；每天增量 1 分钟</td></tr><tr><td>2</td><td>内网门户的<strong>匿名</strong>栏目页（信息公开、通知公告）单独建索引</td><td>门户里其实有大量公开内容，现在只能看到「需登录」一张卡</td><td>中</td></tr><tr><td>3</td><td>公众号种子扩链：从已知 5 个号的推文里抽外链，离线索引标题</td><td>摆脱必应（已失效）这条路</td><td>中；需要先拿到首批文章链接</td></tr><tr><td>4</td><td>校园墙走 App 侧协议（按 01 篇的签名路子）</td><td>拿到时间线而不是被索引的几条</td><td>高（需登录态，且涉及个人信息边界）</td></tr><tr><td>5</td><td>每日增量 + URL 去重 + 变更检测</td><td>接近实时</td><td>低</td></tr><tr><td>6</td><td>排序升级：BM25 + 时间衰减 + 来源权重（校内 &gt; 教务 &gt; 社交）</td><td>现在只有「标题命中 / 有日期」两条</td><td>低</td></tr><tr><td>7</td><td>平台直达卡细化：抖音给「话题页」、微博给「超话」、贴吧给「吧内搜索」</td><td>直达更准</td><td>低</td></tr><tr><td>8</td><td>结果导出（复制为 Markdown / 生成分享链接）</td><td>便于贴进群里</td><td>低</td></tr><tr><td>9</td><td>语音播报（复用明途那套 TTS 通道）</td><td>视障用户也能用</td><td>中</td></tr><tr><td>10</td><td>打包成单文件 exe / 桌面快捷方式</td><td>不用记 <code>node server.js</code></td><td>低</td></tr></tbody></table></div>
+<h2>附录 C · 第二轮实测记录（2026-12-11）</h2>
+<pre><code>api.bilibili.com/x/web-interface/search/type   无 Cookie → HTML 反爬页；带 buvid3 → code:0
+m.weibo.cn/api/container/getIndex?…            {&quot;ok&quot;:-100} → passport 登录
+tieba.baidu.com/f/search/res                   403  2,455 B（百度安全验证）
+tieba.baidu.com/mo/q/m?kw=…                    403  2,449 B
+weixin.sogou.com/weixin?type=2&amp;query=…         200      0 B
+html.duckduckgo.com/html/?q=…                  000（连不上）
+www.mojeek.com/search?q=…                      403    346 B
+www.google.com/search?q=…                      000
+cn.bing.com/search?q=…+site:haut.edu.cn        200，但结果里 0 个 haut.edu.cn 链接
+portal.haut.edu.cn/portal-pc/index.html        200 28,635 B
+jwglxt.haut.edu.cn/                            301 → 200 19,645 B
+mapp.haut.edu.cn/haut/                         200 19,840 B
+lib.haut.edu.cn                                200 44,204 B
+vpn.haut.edu.cn                                200  7,424 B
+http://172.18.156.126/                         500    452 B</code></pre>
+<p><strong>这一轮踩到的两个坑</strong></p>
+<ol><li><strong>缓存会把「空结果」钉死</strong>：正文抽查失败时把空串写进 30 分钟缓存，重启前「宿舍」永远是 0 条；改了源之后一定要重启进程再验，否则验的是旧缓存。</li><li><strong><code>site:</code> 的失效要先证伪再设计</strong>：一开始按「<code>site:</code> 放末尾才生效」写了三层兜底，实测发现这条线路上它根本不生效；如果先花 10 分钟做 A/B（前/后/换域名），能省掉后面两百行。</li></ol></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-10.html">← 上一篇</a>
     <a href="doc-haut-protocol-12.html">下一篇 →</a>
