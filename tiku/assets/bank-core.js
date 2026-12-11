@@ -793,7 +793,12 @@
   function stripTex(text) {
     var s = String(text == null ? '' : text).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g,
       function (_, a, b) {
-        return ' ' + texHtml(a != null ? a : b).replace(/<[^>]+>/g, '') + ' ';
+        var body = String(a != null ? a : b);
+        // 纯文本化之前先把分式写成 a/b、根号写成 √(…)，不然分子分母会粘成一串数字
+        body = body
+          .replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '$1/$2')
+          .replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)');
+        return ' ' + texHtml(body).replace(/<[^>]+>/g, '') + ' ';
       });
     return s.replace(/\s+/g, ' ').trim();
   }

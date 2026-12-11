@@ -134,6 +134,16 @@
       ok('bankFromJSON 也吃对象', C.bankFromJSON(b, b.name).questions.length === b.questions.length);
       eq('JSON 往返题数', j.questions.length, b.questions.length);
 
+      /* 6. LaTeX → HTML */
+      var th = C.texHtml('\\frac{\\sin 3x}{2x}');
+      ok('分式渲染成两层', th.indexOf('class="frac"') > 0 && th.indexOf('sin 3x') > 0, th);
+      ok('根号渲染', C.texHtml('\\sqrt[3]{x^2+1}').indexOf('class="sqrt"') > 0);
+      ok('上下标', C.texHtml('x_0^2').indexOf('<sub>0</sub>') > 0 && C.texHtml('x_0^2').indexOf('<sup>2</sup>') > 0);
+      ok('希腊字母与箭头', C.texHtml('\\Delta H\\to 0').indexOf('Δ') === 0 && C.texHtml('a\\to b').indexOf('→') > 0);
+      eq('mixHtml 非公式部分保留', C.mixHtml('当 $x=1$ 时'), '当 <span class="m">x=1</span> 时');
+      ok('mixHtml 转义尖括号', C.mixHtml('<b>').indexOf('&lt;b&gt;') === 0);
+      eq('stripTex 摘成纯文本', C.stripTex('$\\frac{1}{2}$ 分').replace(/\s+/g, ' '), '1/2 分');
+
       document.getElementById('out').textContent =
         'PASS ' + pass + ' / FAIL ' + fail + '\n' + log.join('\n');
     }, 80);
