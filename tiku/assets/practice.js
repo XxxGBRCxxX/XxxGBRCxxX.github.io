@@ -220,7 +220,6 @@
       '<span class="muted">已答 ' + doneN + '</span></div>' +
       '<article class="qcard">' +
       '<div class="qstem">' + M(q.stem) + '</div>' +
-      (q.latex && q.latex.length ? '<div class="latex">' + q.latex.map(function (x) { return '$' + esc(x) + '$'; }).join('　') + '</div>' : '') +
       body + fb +
       '</article>' +
       '<div class="quiz-foot">' +

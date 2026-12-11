@@ -194,8 +194,10 @@
       '<button class="btn pri" data-act="practice" data-bank="' + esc(b.id) + '">开始练习</button>' +
       '<button class="btn" data-act="recite" data-bank="' + esc(b.id) + '">背题</button>' +
       '<button class="btn" data-act="exam" data-bank="' + esc(b.id) + '">模拟考</button>' +
-      '<button class="btn ghost" data-act="editor" data-bank="' + esc(b.id) + '">编辑</button>' +
-      '<button class="btn ghost" data-act="bankMenu" data-bank="' + esc(b.id) + '">更多</button>' +
+      '</div>' +
+      '<div class="bank-acts sub">' +
+      '<button class="btn ghost sm" data-act="editor" data-bank="' + esc(b.id) + '">编辑题库</button>' +
+      '<button class="btn ghost sm" data-act="bankMenu" data-bank="' + esc(b.id) + '">更多</button>' +
       '</div></article>';
   }
 
@@ -236,6 +238,7 @@
       '<p class="hint">支持题库 JSON（本应用的格式，或学习通导出助手导出的 JSON）、纯文本 / Markdown。文件名会作为题库名。</p>' +
       '<input type="file" id="fileIn" accept=".json,.txt,.md,.csv,application/json,text/plain" multiple>' +
       '</div>' +
+      '<div class="canvas-2col">' +
       '<div class="card">' +
       '<h3>② 粘贴 JSON</h3>' +
       '<textarea id="pasteJson" class="area" rows="6" placeholder=\'{"name":"我的题库","questions":[{"type":"single","stem":"…","options":[{"key":"A","text":"…"}],"answer":["A"]}]}\'></textarea>' +
@@ -247,6 +250,7 @@
       '<p class="hint">认「1.」「（单选题）」「A.」「答案：」「解析：」这些行形态；认不出的会在导入后提示。</p>' +
       '<textarea id="pasteText" class="area" rows="8" placeholder="1.（单选题）极限 lim(x→0) sinx/x =（ ）&#10;A. 0&#10;B. 1&#10;C. ∞&#10;D. 不存在&#10;答案：B&#10;解析：重要极限"></textarea>' +
       '<div class="row"><button class="btn pri" data-act="importText">解析文本</button></div>' +
+      '</div>' +
       '</div>' +
       '<div class="card">' +
       '<h3>④ 让大模型把 Word 变成题库</h3>' +
@@ -509,10 +513,11 @@
       name: '示例题库 · 高数极限',
       subject: '数学',
       questions: [
-        { type: 'single', stem: 'lim(x→0) sinx/x = ?', options: [{ key: 'A', text: '0' }, { key: 'B', text: '1' }, { key: 'C', text: '∞' }, { key: 'D', text: '不存在' }], answer: ['B'], analysis: '第一个重要极限，等价无穷小 sinx ~ x。', score: 2 },
+        { type: 'single', stem: '$\\lim_{x\\to 0}\\frac{\\sin x}{x}$ =（ ）', options: [{ key: 'A', text: '$0$' }, { key: 'B', text: '$1$' }, { key: 'C', text: '$\\infty$' }, { key: 'D', text: '不存在' }], answer: ['B'], analysis: '第一个重要极限：等价无穷小 $\\sin x\\sim x$，所以比值为 1。', score: 2 },
         { type: 'multiple', stem: '下列函数在 x=0 处连续的是（多选）', options: [{ key: 'A', text: 'sinx' }, { key: 'B', text: '1/x' }, { key: 'C', text: 'x²' }, { key: 'D', text: '|x|' }], answer: ['A', 'C', 'D'], partial: '1/4', analysis: '1/x 在 0 处无定义。', score: 4 },
         { type: 'judge', stem: '函数在某点可导，则在该点必连续。', answer: '对', analysis: '可导 ⇒ 连续，反之不成立。', score: 2 },
-        { type: 'blank', stem: 'lim(x→∞) (1 + 1/x)^x = ______', blanks: [['e', 'E']], answer: ['e'], analysis: '第二个重要极限。', score: 2 },
+        { type: 'blank', stem: '$\\lim_{x\\to\\infty}\\left(1+\\frac{1}{x}\\right)^{x}=$ ______', blanks: [['e', 'E']], answer: ['e'], analysis: '第二个重要极限，值为 $\\mathrm{e}\\approx 2.718$。', score: 2 },
+        { type: 'single', stem: '$\\int_0^{\\pi}\\sin x\\,\\mathrm{d}x$ 的值是（ ）', options: [{ key: 'A', text: '$0$' }, { key: 'B', text: '$2$' }, { key: 'C', text: '$\\pi$' }, { key: 'D', text: '$-2$' }], answer: ['B'], analysis: '$[-\\cos x]_0^{\\pi}=-(\\cos\\pi-\\cos 0)=2$。', score: 2 },
         { type: 'short', stem: '叙述函数在一点连续的定义。', answer: ['极限存在', '函数值存在', '二者相等'], score: 5 }
       ]
     };
