@@ -160,7 +160,10 @@ lib.haut.edu.cn                                200 44,204 B
 vpn.haut.edu.cn                                200  7,424 B
 http://172.18.156.126/                         500    452 B</code></pre>
 <p><strong>这一轮踩到的两个坑</strong></p>
-<ol><li><strong>缓存会把「空结果」钉死</strong>：正文抽查失败时把空串写进 30 分钟缓存，重启前「宿舍」永远是 0 条；改了源之后一定要重启进程再验，否则验的是旧缓存。</li><li><strong><code>site:</code> 的失效要先证伪再设计</strong>：一开始按「<code>site:</code> 放末尾才生效」写了三层兜底，实测发现这条线路上它根本不生效；如果先花 10 分钟做 A/B（前/后/换域名），能省掉后面两百行。</li></ol></article>
+<ol><li><strong>缓存会把「空结果」钉死</strong>：正文抽查失败时把空串写进 30 分钟缓存，重启前「宿舍」永远是 0 条；改了源之后一定要重启进程再验，否则验的是旧缓存。</li><li><strong><code>site:</code> 的失效要先证伪再设计</strong>：一开始按「<code>site:</code> 放末尾才生效」写了三层兜底，实测发现这条线路上它根本不生效；如果先花 10 分钟做 A/B（前/后/换域名），能省掉后面两百行。</li></ol>
+<h2>十、实现进度（2026-12-12）</h2>
+<div class="md-table"><table><thead><tr><th>计划项</th><th>状态</th><th>落在哪</th></tr></thead><tbody><tr><td>主站 140 页公告</td><td>已抓</td><td><code>indexer.js</code> 抓 <code>xwzx/tzgg.htm</code> 共 140 页，1,879 条</td></tr><tr><td>教务处 / 图书馆 / 各学院站小索引</td><td>已抓</td><td>69 个站点（从 <code>www.haut.edu.cn/jgsz1.htm</code> 抽出的 75 个主机，有内容的 69 个），2,483 条</td></tr><tr><td>离线索引</td><td>已具备</td><td><code>data/docs.json</code>（0.59 MB）+ <code>data/state.json</code>（URL 去重表）</td></tr><tr><td>每日增量（URL 去重）</td><td>已具备</td><td><code>indexer.js --incremental</code> + <code>run-daily.bat</code>（schtasks 一行挂在注释里）</td></tr><tr><td>排序：时间衰减 + 标题权重 + 来源权重</td><td>已实现</td><td><code>lib/rank.js</code>：idf × 标题/来源命中 × 半衰期 240 天 × 来源权重；主站无日期时按列表页序号决胜，不编造日期</td></tr><tr><td>与已有协议结合</td><td>已接</td><td>校园墙 / B 站 / 公众号走 <code>sources/*</code>，社交侧只做跳转式检索（见 12 篇）</td></tr><tr><td>在线访问</td><td>已上线</td><td>&lt;https://XxxGBRCxxX.github.io/p/haut-search.html&gt;（静态页 + 浏览器端打分）</td></tr></tbody></table></div>
+<p><strong>已知短板</strong>：①只索引标题，正文要进原站；②主站列表不给日期（1,009/4,362 有日期），无日期的按最低新鲜度处理；③校园墙没有可复现接口，暂不入索引。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-10.html">← 上一篇</a>
     <a href="doc-haut-protocol-12.html">下一篇 →</a>
