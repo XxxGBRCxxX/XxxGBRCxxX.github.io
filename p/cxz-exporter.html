@@ -106,7 +106,7 @@ try{
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 11 项，按模块分组，逐条对应源码里的实现</p>
     
     <div class="feat-group">
       <h3 class="feat-group-h">主要功能<span>8</span></h3>
@@ -119,6 +119,21 @@ try{
         <div class="feature"><h4>正确答案绿字、我的答案蓝字、错题在题号前打 ※</h4><p>三个开关都能关掉</p></div>
         <div class="feature"><h4>对勾（完全正确）直接拿「我的答案」当正确答案</h4><p>半对与错不推定</p></div>
         <div class="feature"><h4>题图抓成字节嵌进 docx</h4><p>原图另存 zip 的 media/fig-N，拿不到也不影响导出</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">解析<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>填空题的答案从输入框里读</h4><p>已批阅页面的填空 / 简答答案常常是只读 input 或 contenteditable，innerText 读不到；现在直接取 value，占位提示会被丢掉。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">导出<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>导出设置搬进队列页</h4><p>我的答案 / 正确答案 / 解析 / 得分 / 错题标记 / LaTeX 六个开关与格式选择，和队列在同一页调完。</p></div>
+        <div class="feature"><h4>题库 JSON 一种新格式</h4><p>按刷题宝典的 schema 一题一条输出，可直接导入练习；设置记在 chrome.storage，下次打开还是上次那套。</p></div>
       </div>
     </div>
   </section>

@@ -73,21 +73,53 @@ try{
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 10 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 12 项，按模块分组，逐条对应源码里的实现</p>
     
     <div class="feat-group">
-      <h3 class="feat-group-h">主要功能<span>10</span></h3>
+      <h3 class="feat-group-h">题库管理<span>3</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
-        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4>题库即一个 JSON 文件</h4><p>导入后可命名、改名、删除、重新导入覆盖；同名再导入会问覆盖还是并存。</p></div>
+        <div class="feature"><h4>三种导入入口</h4><p>选 .json 文件、粘贴 JSON、直接选 .docx（浏览器里解 zip 抽 XML 读题）。</p></div>
+        <div class="feature"><h4>题库编辑器</h4><p>增删改题、改选项、勾正确选项、设分值、写解析；改完即生效，不用重新导入。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">练习与考试<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>随机抽题可按题型分配</h4><p>单选 10、判断 5、多选 3 这样分别设数量，总题数按设置来；也可以整份顺序刷。</p></div>
+        <div class="feature"><h4>两种判分时机</h4><p>练习模式选完立刻判对错并出解析；考试模式交卷后统一出分，可设限时，到点自动交卷。</p></div>
+        <div class="feature"><h4>背题模式</h4><p>先只看题，答案折叠着，点开才出，适合第一遍过概念。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">判分规则<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>五种题型与多答案</h4><p>单选 / 多选 / 判断 / 填空 / 简答；多选支持少选按 1/4 给分，填空按空判、一个空可写多个同义答案。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">学习记录<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>错题本与收藏</h4><p>判错自动进错题本，可只看错题继续刷；收藏单独成册。</p></div>
+        <div class="feature"><h4>统计与用时</h4><p>练习次数、累计题数、平均分、正确率，按题库分组 + 最近 20 次明细（含方式、题数、得分、用时）。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">编辑与导出<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>公式渲染</h4><p>题干 / 选项 / 解析里写 $\frac{\sin 3x}{2x}$ 这类 LaTeX，页面直接显示真分式、根号、上下标，不依赖第三方库。</p></div>
+        <div class="feature"><h4>Word 双向互转</h4><p>题库导出成排好版的 Word（页脚带页码）；排好版的 Word 也能直接导入成题库。</p></div>
+      </div>
+    </div>
+  
+    <div class="feat-group">
+      <h3 class="feat-group-h">其它<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>数据和记录不出本机</h4><p>全部存在 localStorage，没有账号与服务器；换设备就把 JSON 搬过去。</p></div>
       </div>
     </div>
   </section>
@@ -110,7 +142,7 @@ try{
     <div class="two-col">
       <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
         <p class="tech-arch">先想清楚数据长什么样，再写界面：题库 JSON 的字段是唯一契约，导入、导出、Word 互转、编辑器、统计都围着它转，所以后面加功能基本不用改老代码。</p>
-        
+        <ul class="tech-notes"><li>不引第三方库：LaTeX 渲染、docx 读写、zip 打包都是自己写的小实现，所以能 file:// 直接开、离线也能跑。</li></ul>
       </div>
       <div class="panel"><h3>参考的开源项目</h3><p class="refs-note">本项目为原创实现，未直接复用他人代码。</p></div>
       <div class="panel"><h3>引用的资源与服务</h3><ul><li>localStorage 容量与 quota 文档：https://developer.mozilla.org/docs/Web/API/Window/localStorage</li><li>OOXML（docx）包结构：Content_Types.xml + _rels/.rels + word/document.xml</li><li>ZIP 格式：PKZIP Appnote（本地头 0x04034b50 / 中央目录 0x02014b50 / EOCD 0x06054b50）</li></ul></div>
