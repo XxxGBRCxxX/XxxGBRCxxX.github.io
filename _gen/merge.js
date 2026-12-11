@@ -5,7 +5,7 @@ const OUT = 'D:/DeepSeek Works/site/_gen/projects.json';
 
 // 展示顺序 = 用户的 1~11 项
 const ORDER = ['english', 'steamhelper', 'haut-assistant', 'windows-cleaner', 'huyou-deepseek',
-  'unipus', 'itest', 'xuetangx', 'cx-listening', 'cxz-exporter', 'haut-protocol', 'mc-modpack', 'qqbot'];
+  'unipus', 'itest', 'xuetangx', 'cx-listening', 'cxz-exporter', 'haut-protocol', 'mc-modpack', 'qqbot', 'tiku'];
 
 // 覆盖/补充：仓库名、封面、标签、手工截图
 const MONO = {
@@ -17,7 +17,7 @@ const MONO = {
 const OVERRIDE = {
   'english': { repo: 'english-aggregator', tags: ['英语', '词典', '记忆'], homepage: 'http://www.littlegbrc.cn' },
   'steamhelper': { repo: 'steamhelper', version: 'v9.7.2', tags: ['Steam', '成就', '挂机'] },
-  'haut-assistant': { repo: 'haut-assistant', version: 'v9.31.0', tags: ['校园', '教务', 'Android'] },
+  'haut-assistant': { repo: 'haut-assistant', version: 'v9.60.0', tags: ['校园', '教务', 'Android'] },
   'windows-cleaner': { repo: 'windows-cleaner', version: 'v0.9.9', tags: ['Windows', '清理', '溯源'] },
   'huyou-deepseek': { repo: 'huyou-deepseek', tags: ['AI', '运营', '自动化'] },
   'unipus': { repo: 'unipus-helper', version: 'v3.9.18', tags: ['U校园', '刷课', 'AI'] },
@@ -35,10 +35,20 @@ const OVERRIDE = {
     ]
   },
   'cxz-exporter': {
-    repo: 'chaoxing-exporter', version: 'v1.0.1', tags: ['学习通', '题目导出', '导出'],
+    repo: 'chaoxing-exporter', version: 'v1.6.0', tags: ['学习通', '题目导出', '题库'],
     srcShots: [
       'tools/07-chaoxing-exporter/docs/screenshots/01-导出面板.png',
       'tools/07-chaoxing-exporter/docs/screenshots/02-弹窗.png'
+    ]
+  },
+  'tiku': {
+    repo: 'tiku', version: 'v1.0.0', tags: ['刷题', '题库', '离线'],
+    srcShots: [
+      'projects/11-tiku/docs/screenshots/01-bank.png',
+      'projects/11-tiku/docs/screenshots/02-practice.png',
+      'projects/11-tiku/docs/screenshots/03-result.png',
+      'projects/11-tiku/docs/screenshots/04-stats.png',
+      'projects/11-tiku/docs/screenshots/05-editor.png'
     ]
   },
   'haut-protocol': { repo: 'haut-protocol', tags: ['协议', '逆向', 'Python'] },
