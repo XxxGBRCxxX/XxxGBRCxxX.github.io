@@ -42,7 +42,7 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">10 / 10</span>
+    <span class="pill">10 / 12</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/09-%E9%A2%98%E5%BA%93%E6%A0%BC%E5%BC%8F.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/09-%E9%A2%98%E5%BA%93%E6%A0%BC%E5%BC%8F.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
@@ -107,10 +107,13 @@ try{
 <blockquote>导入报错就先检查是不是单个反斜杠。导出成 Word / 纯文本时，公式会自动降级成 <code>3/2</code>、<code>√x</code>、<code>x²</code> 这种能读的写法。</blockquote>
 <h2>兼容</h2>
 <ul><li>超星导出助手 v1.6.0 起的「题库 JSON」就是这个格式，可直接导入。</li><li><code>node tools/tiku-cli.js docx2bank &lt;file.docx&gt;</code> 能把排好版的 Word（题号 + 选项 + 答案/解析行）转成题库，</li></ul>
-<p>转不出的题会在报告里列出来，不会静默丢。</p></article>
+<p>转不出的题会在报告里列出来，不会静默丢。</p>
+<h2>附录 D · 兼容与对照（2026-12 检索，未实测）</h2>
+<div class="md-table"><table><thead><tr><th>形态</th><th>字段差异</th><th>迁移建议</th></tr></thead><tbody><tr><td>CSV（题干,选项A-D,答案）</td><td>无题型、无解析、选项固定四列</td><td>导入时按 <code>type</code> 猜：答案含字母组合且选项非空 → 单选/多选；纯文本 → 填空</td></tr><tr><td>Anki（<code>.apkg</code> / <code>notes</code> 表）</td><td>正反面模型，无「正确选项」概念</td><td>只搬题干与解析；答案要人工补</td></tr><tr><td>问卷星 / 超星导出的 Excel</td><td>列名不统一（&quot;正确答案&quot; / &quot;答案&quot; / &quot;Answer&quot;）</td><td>列名做同义词表，再落 <code>tiku.bank/1</code></td></tr></tbody></table></div>
+<p>结论：本格式刻意只保留「判分需要的字段」，导出到别的格式会丢题型细节；反向导入一律走上面的同义词表，不要按列序硬编码。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-8.html">← 上一篇</a>
-    <span></span>
+    <a href="doc-haut-protocol-10.html">下一篇 →</a>
   </div>
 <section class="stmt" id="stmt">
   <div class="wrap stmt-in">

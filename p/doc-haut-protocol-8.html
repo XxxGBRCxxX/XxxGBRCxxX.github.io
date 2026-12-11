@@ -42,7 +42,7 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">9 / 10</span>
+    <span class="pill">9 / 12</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8%E7%BA%A6%E5%AE%9A.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8%E7%BA%A6%E5%AE%9A.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
@@ -142,7 +142,10 @@ const mask = (s) =&gt; RULES.reduce((acc, [re, rep]) =&gt; acc.replace(re, rep),
 <ol><li><strong>两套并行实现要同步改</strong>。协议层（<code>haut_protocol/platforms/*.py</code>）与插件层（<code>main.py</code> 的 <code>pg_call</code> / <code>_PG_PATHS</code>）逻辑一致但代码分开，接口变了要改两处。下次大改胖乖功能时顺手收敛成一份。</li><li><strong>模块加载不能走缓存</strong>。<code>importlib</code> 每次重新 <code>exec_module</code>、不进 <code>sys.modules</code>：走缓存的话重装包后内存里还是旧代码，表现是日志说「Installed successfully」但跑的是老逻辑。11KB 的 py 文件一天加载两次，这点开销换「改完就生效」值得。</li><li><strong>按行号切代码很脆弱</strong>。用行号做结构化重排，每删一行后面全错位；改用结构标记（唯一字符串）定位，或先输出分界标记人工核对再动手。</li><li><strong>先记上再执行</strong>。定时任务、推送、重试计数都先落状态再干活，避免同一分钟内反复重试。</li><li><strong>签名错误优先怀疑编码</strong>。「先 URL 编码再签名」是最高频的错；验签名要用带汉字或空格的参数，纯数字 / 坐标编码前后长得一样，验不出问题。</li><li><strong>写完新协议要过一张清单</strong>：路径是抓包来的还是猜的（猜的要在 <code>PATHS</code> 里空着并注明）；失败分类分了没有（<code>connect</code> / <code>status</code> / <code>notjson</code> / <code>parse</code>）；token 放了几处；有没有「参数不正确 ≠ 路径不存在」这类陷阱；凭据存在哪一层；需不需要私聊；「未验」写清了没有。</li></ol>
 <h2>附录 C 阴性结论</h2>
 <div class="md-table"><table><thead><tr><th>曾经以为</th><th>实测</th></tr></thead><tbody><tr><td>一句「网络错误」够用</td><td>必须分 <code>connect</code> / <code>status</code> / <code>notjson</code> / <code>parse</code> 四类，否则用户会一直重试必败操作</td></tr><tr><td>默认走系统代理更稳</td><td>胖乖对代理敏感，走代理全回 HTML，看着像接口挂了；必须 <code>NONE</code></td></tr><tr><td><code>/登录</code> 被两个插件注册只是重复回复</td><td>输的那个可能已做副作用；要白名单 + 提前 <code>return</code></td></tr><tr><td>时间字段都叫 <code>at</code> / <code>time</code></td><td>狐友帖子时间在 <code>score</code>（毫秒）</td></tr><tr><td><code>100000</code> 就是真成功</td><td>上传接口回 <code>100000</code> 时 <code>data:{}</code> 可能是空图</td></tr><tr><td><code>udid</code> 换来换去更安全</td><td>会被判定成串设备，<code>300009</code> / <code>40110</code></td></tr><tr><td>改完文件 <code>import</code> 一下就生效</td><td>走 <code>sys.modules</code> 缓存时不生效，必须每次重新 <code>exec</code></td></tr></tbody></table></div>
-<p>未解 / 待验：B 站 WBI <code>mixinKey</code> 的刷新周期未量化（只知道过期回 <code>-352</code>）；狐友写接口哪些参数必须放 body 只验过一部分；面板是否也认 <code>Authorization</code> 头仍未知。</p></article>
+<p>未解 / 待验：B 站 WBI <code>mixinKey</code> 的刷新周期未量化（只知道过期回 <code>-352</code>）；狐友写接口哪些参数必须放 body 只验过一部分；面板是否也认 <code>Authorization</code> 头仍未知。</p>
+<h2>附录 D · 社区资料对照（2026-12 检索，未实测）</h2>
+<div class="md-table"><table><thead><tr><th>来源</th><th>工具 / 结论</th><th>与本篇的关系</th></tr></thead><tbody><tr><td><a href="https://mitmproxy.org/" target="_blank" rel="noopener">mitmproxy</a> + <code>mitmproxy</code> 的 <code>--set http2=false</code></td><td>透明代理抓包</td><td>A.1 的备选；HTTP/2 下改包容易踩 flow control，先降级再改</td></tr><tr><td>frida + <a href="https://github.com/sensepost/objection" target="_blank" rel="noopener">objection</a> 的 <code>android sslpinning disable</code></td><td>去证书固定（OkHttp / Conscrypt 两条路）</td><td>A.2 的一键版；对自写 pinning（本篇 01 狐友那种）仍要手改 <code>CertificatePinner</code></td></tr><tr><td>Magisk 模块 <code>movecert</code> / <code>AlwaysTrustUserCerts</code></td><td>用户证书搬进系统区</td><td>A.2 的免重打包方案，Android 14 起需配合 <code>Conscrypt</code> 补丁</td></tr><tr><td>JustTrustMe / 类似 Xposed 模块</td><td>全局信任</td><td>只对旧 TLS 栈有效，新 APP 基本失效，别当主力</td></tr></tbody></table></div>
+<p>结论：本篇的技术含量不在工具，在 4.5「说失败」的规矩与 3.2 的四态结果 —— 工具换十茬，这两条不变。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-7.html">← 上一篇</a>
     <a href="doc-haut-protocol-9.html">下一篇 →</a>

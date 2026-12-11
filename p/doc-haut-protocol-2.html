@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>02 学习通协议（7.0.4 · AES 登录 · 课程章节 · 签到路径） · 全平台协议文档库</title>
-<meta name="description" content="02 学习通协议（7.0.4 · AES 登录 · 课程章节 · 签到路径）">
-<meta property="og:title" content="02 学习通协议（7.0.4 · AES 登录 · 课程章节 · 签到路径） · 全平台协议文档库">
-<meta property="og:description" content="02 学习通协议（7.0.4 · AES 登录 · 课程章节 · 签到路径）">
+<title>02 学习通协议（7.0.x · AES 登录取 cookie · 公共参数 · 视频上报） · 全平台协议文档库</title>
+<meta name="description" content="02 学习通协议（7.0.x · AES 登录取 cookie · 公共参数 · 视频上报）">
+<meta property="og:title" content="02 学习通协议（7.0.x · AES 登录取 cookie · 公共参数 · 视频上报） · 全平台协议文档库">
+<meta property="og:description" content="02 学习通协议（7.0.x · AES 登录取 cookie · 公共参数 · 视频上报）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -42,7 +42,7 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">3 / 10</span>
+    <span class="pill">3 / 12</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/02-%E5%AD%A6%E4%B9%A0%E9%80%9A.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/02-%E5%AD%A6%E4%B9%A0%E9%80%9A.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
@@ -134,6 +134,28 @@ Cookie: ***</code></pre>
 <h3>5.3 风控</h3>
 <ul><li>登录：反爬靠 UA + <code>Referer</code>，不带就回上面那句&quot;暂时不能访问&quot;；实测 10 次内没遇到验证码。</li><li>业务接口：短时间大量请求会要验证码 —— <strong>旧资料说法，本次未复现</strong>。</li><li>教师端 <code>gotasksign</code> 页面<strong>不登录也能渲染骨架</strong>，鉴权多半在提交那一步 → &quot;能渲染 ≠ 有权限&quot;；签到页自带防作弊项（人脸识别、验证码、拍照、定位范围 100/300/500/1000/2000 米），服务端会校验，只改 <code>latitude</code>/<code>longitude</code> 过不去。</li></ul>
 <hr>
+<h2>六、7.0.x 参数体系（社区逆向对照，未实测）</h2>
+<p>本节全部来自公开逆向文章，<strong>本库没有复现</strong>，与第三、四章的本机实证分开记；照它实现前先按附录 B.5 的顺序打一遍，能通再改自己的代码。</p>
+<p>来源：&lt;https://yuuki.cool/posts/xvexitong/&gt;（2025-11，7.0.4，登录 / 公共参数 / 视频 / so 层）、&lt;https://www.cnblogs.com/montaro/p/16093567.html&gt;（2022，课程 tab 接口）。</p>
+<h3>6.1 发验证码</h3>
+<pre><code>POST https://passport2-api.chaoxing.com/api/sendcaptcha
+to=手机号&amp;countrycode=86&amp;time=毫秒时间戳&amp;enc=MD5(to + 盐 + time)</code></pre>
+<ul><li>盐 = <code>jsDyctOCnay7uotq</code>（APK <code>Keys.KEY_27</code>），MD5 输出小写十六进制。</li><li><code>time</code> 是<strong>毫秒</strong>，与 <code>enc</code> 里拼的必须是同一个值。</li></ul>
+<h3>6.2 验证码 / 密码登录</h3>
+<pre><code>POST https://passport2-api.chaoxing.com/v11/loginregister?cx_xxt_passport=json
+logininfo = Base64( AES-128-ECB/PKCS5( JSON({&quot;uname&quot;:手机号,&quot;code&quot;:验证码}) , key=&quot;z4ok6lu^oWp4_AES&quot; ) )
+countrycode=86&amp;loginType=2&amp;roleSelect=true&amp;entype=1</code></pre>
+<ul><li>密码登录：<code>code</code> 换成 AES 后的密码、<code>loginType=1</code>，其余不变。</li><li>回包 <code>{&quot;status&quot;:true,&quot;url&quot;:&quot;https://sso.chaoxing.com/apis/login/userLogin4Uname.do&quot;}</code>，<strong>必须再 GET 那个 url</strong> 才会落 <code>_uid</code>/<code>_d</code>/<code>vc3</code> —— 与本库 3.4 的结论一致。</li><li>2026-11 起评论区普遍反馈：登录前先出图片验证码，纯脚本登录要先过这一步。</li></ul>
+<h3>6.3 业务请求的公共参数（token 体系）</h3>
+<div class="md-table"><table><thead><tr><th>参数</th><th>值 / 算法</th></tr></thead><tbody><tr><td><code>token</code></td><td><code>4faa8662c59590c6f43ae9fe5b002b42</code>（写死）</td></tr><tr><td><code>_key</code></td><td><code>Z(AfY@XS</code>（写死，与 token 成对）</td></tr><tr><td><code>_c_0_</code></td><td>UUID 去横线</td></tr><tr><td><code>_time</code></td><td>毫秒</td></tr><tr><td><code>inf_enc</code></td><td>查询参数按参数名升序拼 <code>k=v&amp;k=v</code> 后取 MD5 小写</td></tr></tbody></table></div>
+<ul><li><strong><code>inf_enc</code> 是否把自身排除</strong>：原文没写清，示例串里带着自己（递归）。实践上按「排除 inf_enc 自身」实现，回 403/校验失败再换另一种。</li><li>UA 里还要带 <code>(schild:&lt;32位&gt;)</code>：<code>schild</code> 是 so 层 <code>cryptUserAgent</code> 算的加盐 MD5（固定盐 + 原 UA）。拿不到就直接照抄一台真机 UA，别自己瞎编。</li></ul>
+<h3>6.4 课程 tab：<code>analysis/course/tab</code></h3>
+<pre><code>enc = MD5(type + puid + &quot;qK`b3XjC&quot;).toUpperCase()
+sign ∈ task / chapters / more ；description = URLEncoder(任务/章节/更多)</code></pre>
+<h3>6.5 视频进度上报与 <code>cxcid</code></h3>
+<ul><li>退出视频时上报 <code>playingTime</code>、<code>clipTime</code>、<code>duration</code> 三个字段（社区的「刷课」入口就在这里），另带 <code>cxtime</code>、<code>cxcid</code>。</li><li><code>cxcid</code> = 用内置公钥 RSA 解服务器下发的 <code>clientId</code>（<code>libsecuritylib.so</code> 的 <code>decryptDeviceInfo</code>，标准 Base64 + 标准 RSA，公钥可直接照抄，不必真跑 so）。</li></ul>
+<h3>6.6 与本文档旧结论的差异</h3>
+<div class="md-table"><table><thead><tr><th>旧文</th><th>社区 7.0.x</th><th>处理</th></tr></thead><tbody><tr><td><code>enc</code> 算法未验证</td><td>tab / 业务用的是加盐 MD5，盐在 <code>Keys.KEY_20…KEY_27</code> 按用途分组</td><td>6.4 给出 tab 那条；其它接口的盐需逐个对</td></tr><tr><td>密码「看起来加密两遍」</td><td>AES 一次 + 外层 Base64</td><td>不冲突：Base64 不算第二层加密，本机实测那套仍以 3.2 为准</td></tr><tr><td>—</td><td>2026-11：大量页面转 WebView、登录加图片验证码</td><td>只靠 APP 接口的实现要准备 WebView 兜底</td></tr></tbody></table></div>
 <h2>附录 A · 技术实现</h2>
 <h3>A.1 加密片段</h3>
 <pre><code>const c = require('crypto');

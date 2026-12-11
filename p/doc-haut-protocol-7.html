@@ -42,7 +42,7 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">8 / 10</span>
+    <span class="pill">8 / 12</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-QQ%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E6%A0%A1%E5%9B%AD%E8%B5%84%E8%AE%AF.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-QQ%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E6%A0%A1%E5%9B%AD%E8%B5%84%E8%AE%AF.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
@@ -147,7 +147,10 @@ curl -s &quot;https://api.open-meteo.com/v1/forecast?latitude=***&amp;longitude=
 <ol><li><strong>免令牌探针要单独留</strong>。所有接口挂鉴权时，令牌过期与面板宕机在插件侧一样，排障全靠猜。</li><li><strong><code>base_url</code> 是面板地址，不是狐友 token</strong>。两者都叫「地址 / 令牌」，配错一次 401 到怀疑人生。</li><li><strong>图片接口别套 JSON 解析</strong>。<code>.png</code> 回字节，<code>json.loads</code> 只会抛异常。</li><li><strong>两条消息而不是一条长文</strong>。拆开才有「天气挂了新闻照发」。</li><li><strong>农历节日不写公式</strong>。春节 / 端午 / 中秋的公历日期每年变，硬算会错；内置表只放近几年，过期查不到就<strong>不猜</strong>。</li><li><strong>推送目标两处合并</strong>：配置里手填 <code>daily_push_targets</code>，加上 <code>/推送 这里</code> 让 bot 自己记进 <code>push_targets.json</code>。</li></ol>
 <h2>附录 C · 阴性结论与待验</h2>
 <div class="md-table"><table><thead><tr><th>曾经以为</th><th>实测</th></tr></thead><tbody><tr><td>面板可用 <code>Authorization</code> 头鉴权</td><td>文档与实现只有 query <code>token</code></td></tr><tr><td>面板回包有统一 <code>{code,data}</code> 信封</td><td>裸 JSON，鉴权错靠 HTTP 状态码</td></tr><tr><td><code>/api/ping</code> 也要令牌</td><td>免令牌，专门给健康检查</td></tr><tr><td>天气与新闻合成一条推送</td><td>拆两条，各自失败互不牵连</td></tr><tr><td>标题取 <code>innerText</code> 就够</td><td>日期与零宽字符都在里面，必须清</td></tr></tbody></table></div>
-<p>待验：面板是否也认 <code>Authorization</code> 头（插件只用 query，没试过头）；<code>/api/hot/today</code> 有无分页参数（当前只取前 10）；教务处列表页的分页规则（只抓了首页）。</p></article>
+<p>待验：面板是否也认 <code>Authorization</code> 头（插件只用 query，没试过头）；<code>/api/hot/today</code> 有无分页参数（当前只取前 10）；教务处列表页的分页规则（只抓了首页）。</p>
+<h2>附录 D · 社区资料对照（2026-12 检索，未实测）</h2>
+<div class="md-table"><table><thead><tr><th>来源</th><th>内容</th><th>与本篇的关系</th></tr></thead><tbody><tr><td><a href="https://github.com/botuniverse/onebot-11" target="_blank" rel="noopener">OneBot 11 标准</a></td><td>事件上报 / API 调用 / 消息段的<strong>规范定义</strong>（<code>post_type</code>、<code>message_type</code>、CQ 码与数组段）</td><td>本篇 4.2 的「插件 → 面板」是自己定的内部契约；要接到通用生态（NapCat / LLOneBot / Lagrange）就按 OneBot 11 的字段名对齐，否则换实现就得重写</td></tr><tr><td>AstrBot 文档</td><td>插件 manifest、指令注册、<code>context.send</code></td><td>与本篇 3.3 一致；新版面板多了 <code>/api/plugin/*</code> 与 WebSocket 事件流，本篇 4.1 的探针只覆盖到 HTTP</td></tr><tr><td>和风天气 / WMO 码表</td><td>天气码 → 中文</td><td>本篇 4.3.2 的映射表与 WMO 4677 一致，可直接比对</td></tr></tbody></table></div>
+<p>结论：这一篇的「协议」其实是<strong>三种东西</strong>（自家面板 HTTP、插件内部契约、OneBot 生态标准），三者混在一起最容易出错；补验时先把 4.2 的字段名与 OneBot 11 逐字对齐。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-6.html">← 上一篇</a>
     <a href="doc-haut-protocol-8.html">下一篇 →</a>

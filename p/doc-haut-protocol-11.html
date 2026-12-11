@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST） · 全平台协议文档库</title>
+<meta name="description" content="10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST）">
+<meta property="og:title" content="10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST） · 全平台协议文档库">
+<meta property="og:description" content="10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">12 / 12</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/10-%E5%9C%A8%E7%BA%BF%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/10-%E5%9C%A8%E7%BA%BF%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md" target="_blank" rel="noopener">下载 .md</a>
+  </div>
+  <article class="md-body"><h1>在线学习平台 协议（智慧树 / 雨课堂 / U 校园 / iTEST）</h1>
+<blockquote>这一篇是<strong>新增的社区资料汇编</strong>：四个平台本库都没有自己抓包复现，内容全部来自公开仓库与官方站点，标了来源、也标了「没验」，照它实现前先按附录 B 的顺序自己打一遍。</blockquote>
+<blockquote>与本库其它篇的关系：这四家做的是「课程 / 作业 / 考试 / 听力」，与 02 学习通 同一类业务，鉴权形态各不相同 —— 智慧树是 cookie、雨课堂是 xtoken、U 校园是 AES 包体、iTEST 是网页会话。</blockquote>
+<h2>一、平台概览</h2>
+<div class="md-table"><table><thead><tr><th>平台</th><th>域名</th><th>鉴权</th><th>客户端</th><th>本库状态</th></tr></thead><tbody><tr><td>智慧树 / 知到</td><td><code>passport.zhihuishu.com</code>、<code>onlineweb.zhihuishu.com</code>、<code>studyh5.zhihuishu.com</code></td><td>cookie（<code>CASLOGC</code> / <code>SERVERID</code>）+ <code>uuid</code></td><td>Android / Web</td><td>未实测，社区资料</td></tr><tr><td>雨课堂 / 学堂在线</td><td><code>www.yuketang.cn</code>、<code>www.xuetangx.com</code></td><td><code>xtoken</code> 头 + cookie</td><td>Android <code>com.xuetangx.ykt</code></td><td>未实测，社区资料</td></tr><tr><td>U 校园（Unipus）</td><td><code>u.unipus.cn</code>（旧）/ <code>uai.unipus.cn</code>（AI 版）</td><td>登录后 cookie + 包体 AES</td><td>网页 / APP</td><td>未实测，本地项目已跑通登录与提交（见 07-UnipusAI-Helper）</td></tr><tr><td>iTEST</td><td>各校独立域名（<code>itest-xxx</code>）</td><td>网页会话 + 考试令牌</td><td>网页</td><td>未实测，本地项目用 .NET 重写版跑通</td></tr></tbody></table></div>
+<h2>二、域名与基础约定</h2>
+<h3>2.1 智慧树</h3>
+<div class="md-table"><table><thead><tr><th>路径</th><th>作用</th><th>来源</th></tr></thead><tbody><tr><td><code>POST passport.zhihuishu.com/passport/loginV2</code></td><td>账号密码登录（返回 <code>uuid</code> 与跳转票据）</td><td>社区</td></tr><tr><td><code>GET studyh5.zhihuishu.com/studyVideo?courseId=&amp;recruitId=</code></td><td>学习页入口</td><td>社区</td></tr><tr><td><code>POST studyvideoh5.zhihuishu.com/studytime</code></td><td>上报观看时长</td><td>社区</td></tr><tr><td><code>GET onlineweb.zhihuishu.com/onlinesweb/…</code></td><td>课程 / 成绩列表（Web 侧）</td><td>社区</td></tr></tbody></table></div>
+<p>要点：<code>uuid</code> 是学习页的会话标识，<strong>每个课程各自一份</strong>，不要跨课程复用；<code>recruitId</code> 是选课批次，同一门课不同学期不同。</p>
+<h3>2.2 雨课堂</h3>
+<div class="md-table"><table><thead><tr><th>路径</th><th>作用</th><th>来源</th></tr></thead><tbody><tr><td><code>POST www.yuketang.cn/api/v3/user/login</code></td><td>网页登录</td><td>社区</td></tr><tr><td><code>GET /v1/lesson/list</code></td><td>课程 / 课堂列表</td><td>社区逆向（1.3.6）</td></tr><tr><td><code>POST /v1/lesson/checkin</code></td><td>签到</td><td>社区逆向</td></tr><tr><td><code>GET /v1/lesson/homework</code></td><td>作业</td><td>社区逆向</td></tr></tbody></table></div>
+<p>要点：APP 走 <code>xtoken</code> 头（登录后由服务端下发），网页走 cookie；两套别混。</p>
+<h3>2.3 U 校园</h3>
+<div class="md-table"><table><thead><tr><th>路径</th><th>作用</th><th>来源</th></tr></thead><tbody><tr><td><code>POST u.unipus.cn/v3/login</code></td><td>登录（包体 AES）</td><td>社区</td></tr><tr><td><code>GET /v3/content/…</code></td><td>课程内容</td><td>社区（schema 已变，见下）</td></tr><tr><td><code>GET /v3/answer/…</code></td><td>答案接口</td><td>社区（<strong>schema 与老文档不一致</strong>）</td></tr><tr><td><code>uai.unipus.cn</code></td><td>AI 版（对话 / 作文批改）</td><td>本地项目 07 已用</td></tr></tbody></table></div>
+<p>要点：社区明确记录「老版 <code>/v3/answer/</code>、<code>/v3/content/</code> 的 schema 与老文档不一致，且 AES key 有多个候选」——<strong>这正是本库不把 U 校园写成「已打通」的原因</strong>，实现时以自己抓到的为准。</p>
+<h3>2.4 iTEST</h3>
+<p>iTEST 由各校部署，域名不同（常见 <code>itest-&lt;学校缩写&gt;.&lt;域名&gt;</code>），协议不是对外标准：</p>
+<ul><li>登录 = 网页表单 → 会话 cookie；</li><li>试卷 = 一次性令牌（页面里带），<strong>令牌与试卷绑定，重放会失效</strong>；</li><li>提交 = 整卷 JSON 一次交，没有分题接口。</li></ul>
+<p>本地项目里那版 .NET 重写走的就是「网页会话 + 令牌抽取 + 整卷提交」，可作实现参考，但<strong>不要照搬路径</strong>（各校部署版本不同）。</p>
+<h2>三、鉴权与签名</h2>
+<div class="md-table"><table><thead><tr><th>平台</th><th>关键点</th></tr></thead><tbody><tr><td>智慧树</td><td>cookie 里 <code>CASLOGC</code> 是主票据，<code>SERVERID</code> 决定落到哪台学习服务器；<code>uuid</code> 是业务层标识，缺了会回「请重新进入课程」</td></tr><tr><td>雨课堂</td><td><code>xtoken</code> 有有效期（社区记 7 天），过期要重新登录；<code>X-Client</code> 头区分 Web/APP</td></tr><tr><td>U 校园</td><td>包体 AES（key 随版本变，社区给过 2~3 个候选），外层 Base64；登录态另走 cookie</td></tr><tr><td>iTEST</td><td>只有会话 cookie + 页面令牌，没有签名参数</td></tr></tbody></table></div>
+<h2>四、接口清单（只列社区明确给出的）</h2>
+<h3>4.1 智慧树观看时长上报</h3>
+<pre><code>POST https://studyvideoh5.zhihuishu.com/studytime
+Cookie: ***
+{&quot;courseId&quot;:…,&quot;recruitId&quot;:…,&quot;chapterId&quot;:…,&quot;watchTime&quot;:…,&quot;uuid&quot;:&quot;…&quot;}</code></pre>
+<p><strong>未验证</strong>：字段名来自社区脚本，<code>watchTime</code> 单位（秒 / 毫秒）没确认；服务端是否按章节进度校验也没验。</p>
+<h3>4.2 雨课堂签到</h3>
+<pre><code>POST https://www.yuketang.cn/v1/lesson/checkin
+xtoken: &lt;登录后下发&gt;
+{&quot;lesson_id&quot;:…,&quot;type&quot;:…}</code></pre>
+<p><strong>未验证</strong>：<code>type</code> 的取值含义（普通签到 / 二维码 / 数字签到）社区没写全。</p>
+<h3>4.3 U 校园</h3>
+<p>社区（AutoUnipus 系）走的是「登录 → 拉课程 → 拉答案 → 填答案」四步，路径成组出现在 <code>/v3/</code> 下；<strong>因为 schema 已变，本篇只记调用顺序，不抄具体路径</strong>。</p>
+<h2>五、错误码与风控</h2>
+<div class="md-table"><table><thead><tr><th>现象</th><th>平台</th><th>含义</th></tr></thead><tbody><tr><td>跳回登录页</td><td>全部</td><td>cookie/票据失效；智慧树常见于 <code>SERVERID</code> 与课程服务器不匹配</td></tr><tr><td>「请重新进入课程」</td><td>智慧树</td><td><code>uuid</code> 过期或跨课程复用</td></tr><tr><td><code>401</code> / <code>token invalid</code></td><td>雨课堂</td><td><code>xtoken</code> 过期</td></tr><tr><td>提交成功但不计分</td><td>U 校园 / iTEST</td><td>服务端按「最后提交 + 令牌」判，重放被丢</td></tr><tr><td>频繁请求后强制验证码</td><td>智慧树</td><td>社区反馈，未量化阈值</td></tr></tbody></table></div>
+<h2>附录 A · 技术实现</h2>
+<h3>A.1 最小的「先登录再取一页」骨架</h3>
+<pre><code>// 只演示 cookie 复用，不含任何平台特化逻辑
+const jar = new Map();
+async function get(url, headers = {}) {
+  const r = await fetch(url, { headers: { ...headers, cookie: ***, v]) =&gt; `${k}=${v}`).join('; ') } });
+  for (const c of r.headers.getSetCookie?.() || []) {
+    const [kv] = c.split(';');
+    const i = kv.indexOf('=');
+    jar.set(kv.slice(0, i), kv.slice(i + 1));
+  }
+  return r;
+}</code></pre>
+<h3>A.2 参考仓库</h3>
+<div class="md-table"><table><thead><tr><th>仓库</th><th>覆盖</th><th>备注</th></tr></thead><tbody><tr><td><a href="https://github.com/luoyily/zhihuishu-tool" target="_blank" rel="noopener">luoyily/zhihuishu-tool</a></td><td>智慧树 / 知到 API</td><td>Python，作者自述「随缘维护」</td></tr><tr><td><a href="https://github.com/2422725977/yuketang-reverse" target="_blank" rel="noopener">2422725977/yuketang-reverse</a></td><td>雨课堂 1.3.6 逆向（签到/作业/成绩/作答）</td><td>附 Frida 脚本与 HTTP 重放</td></tr><tr><td><a href="https://github.com/hyhang915/AutoUnipus-plus" target="_blank" rel="noopener">hyhang915/AutoUnipus-plus</a></td><td>U 校园自动答题</td><td>明确警告 <code>/v3/answer/</code> schema 已变</td></tr><tr><td>本库 07-UnipusAI-Helper / iTEST 重写版</td><td>U 校园 AI 版、iTEST 网页流程</td><td>自己写的，行为可核对</td></tr></tbody></table></div>
+<h2>附录 B · 经验与踩坑</h2>
+<ol><li><strong>这四个平台都没有「稳定的公开协议」</strong>：智慧树一年改两次学习页、雨课堂 APP 与 Web 是两套、U 校园 schema 漂移、iTEST 各校自建。任何一篇文档都会过期，<strong>唯一可靠的是当次抓包</strong>。</li><li><strong>别把「能登录」当「能提交」</strong>：四家的提交都在服务端二次校验（令牌、进度、考试状态），登录通了只说明鉴权对。</li><li><strong>智慧树的 <code>uuid</code> 不能跨课程</strong>，这是社区脚本最常见的失败原因。</li><li><strong>U 校园的 AES key 有多个候选</strong>：先试社区那份，失败就自己 hook（Frida 打 <code>Cipher.init</code>）。</li><li><strong>iTEST 的令牌一次性</strong>：抓包重放必失败，要么在页面上下文里执行，要么老老实实走 UI。</li></ol>
+<h2>附录 C · 阴性结论与待验</h2>
+<ul><li>没验到：智慧树 <code>watchTime</code> 的真实单位与校验方式（社区脚本互相矛盾）。</li><li>没验到：雨课堂签到 <code>type</code> 的全集。</li><li>没验到：U 校园当前版本（2026 秋）的 <code>/v3/</code> 路径是否还叫 <code>/v3/</code>。</li><li>阴性：这四家都<strong>没有</strong>可用的开放 API 文档；官方只给「教师端使用手册」，不给接口。</li><li>待验顺序：先雨课堂（路径最清晰）→ 智慧树（资料最厚）→ U 校园（schema 漂移）→ iTEST（各校不同，最后做）。</li></ul></article>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-10.html">← 上一篇</a>
+    <span></span>
+  </div>
+<section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+<section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+</body></html>

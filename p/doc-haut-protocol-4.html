@@ -42,7 +42,7 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">5 / 10</span>
+    <span class="pill">5 / 12</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
@@ -119,7 +119,10 @@ val data  = mid.optJSONObject(&quot;data&quot;) ?: return Fail</code></pre>
 <h2>附录 B · 经验与踩坑</h2>
 <ol><li><strong>先 <code>getbindroom</code> 再 <code>h5_getstuindexpage</code></strong>。<code>roomverify</code> 每次绑定变化都会变，不要硬编码。</li><li><strong><code>customercode</code> 小写</strong>。参数名与取值都按小写写；大写在某些学校回 <code>code_ = 55</code>。</li><li><strong>不要用 <code>code_</code> 判成功</strong>。无效学号、非法 <code>cmd</code> 都回 <code>code_ = 0</code>。</li><li><strong><code>body</code> 里可能还有一层</strong>。学校不同，<code>data</code> 有时直接是对象，有时又包一层字符串。</li><li><strong>房间名不要原样入库</strong>。<code>{楼栋}#{房间}</code> 能定位到具体寝室，落库前打码。</li><li><strong>余额语义要按学校区分</strong>。预付费是剩余，后付费是已出账，混淆会把「欠费」显示成「有余额」。</li><li><strong>GET 405 不是接口挂了</strong>。这个 Servlet 只挂 POST。</li></ol>
 <h2>附录 C · 阴性结论与待验</h2>
-<ul><li>曾把参数名写成 <code>customerCode</code>，实测按小写 <code>customercode</code> 通。</li><li>曾以为要登录或要密码，实测只要学号，服务端压根不要密码。</li><li>曾用 <code>getroominfo</code> 查余额，实测该 <code>method</code> 不存在，正确的是 <code>h5_getstuindexpage</code> + <code>command=JBSWaterElecService</code>。</li><li>曾以为 <code>code_ == 0</code> 即成功，实测无效学号也回 0，判据改为解析 <code>body</code>。</li><li>待验：其它学校的 <code>customercode</code> 取值表。</li><li>待验：<code>timestamp</code> 是否参与时效校验、窗口多大。</li><li>待验：换学号配同一 <code>roomverify</code> 是否可越权读到别人房间。</li><li>待验：近 7 天 / 近 3 月数组的实际长度与缺失位补 <code>0</code> 还是省略。</li></ul></article>
+<ul><li>曾把参数名写成 <code>customerCode</code>，实测按小写 <code>customercode</code> 通。</li><li>曾以为要登录或要密码，实测只要学号，服务端压根不要密码。</li><li>曾用 <code>getroominfo</code> 查余额，实测该 <code>method</code> 不存在，正确的是 <code>h5_getstuindexpage</code> + <code>command=JBSWaterElecService</code>。</li><li>曾以为 <code>code_ == 0</code> 即成功，实测无效学号也回 0，判据改为解析 <code>body</code>。</li><li>待验：其它学校的 <code>customercode</code> 取值表。</li><li>待验：<code>timestamp</code> 是否参与时效校验、窗口多大。</li><li>待验：换学号配同一 <code>roomverify</code> 是否可越权读到别人房间。</li><li>待验：近 7 天 / 近 3 月数组的实际长度与缺失位补 <code>0</code> 还是省略。</li></ul>
+<h2>附录 D · 社区资料对照（2026-12 检索，未实测）</h2>
+<div class="md-table"><table><thead><tr><th>来源</th><th>内容</th><th>与本篇的关系</th></tr></thead><tbody><tr><td><a href="https://github.com/zuwei522/perfect-campus_electricity-alert" target="_blank" rel="noopener">zuwei522/perfect-campus_electricity-alert</a></td><td>低电费提醒脚本：<code>getbindroom</code> → 余额判定 → Qmsg 酱推送</td><td>与本篇 4.1/4.2 完全同路，可当「别人也这么调」的旁证；它自己也记了「偶尔抽风、页面进不去」</td></tr><tr><td>各校后勤公告</td><td>缴费渠道与宿舍编号规则</td><td>解释 2.2 学校代码为什么必须按校填</td></tr></tbody></table></div>
+<p>结论：完美校园是这批平台里<strong>最容易复现</strong>的一个（无登录、无签名）；补验方向是 4.3 里「余额」与「剩余电量」在欠费态下会不会互换。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-3.html">← 上一篇</a>
     <a href="doc-haut-protocol-5.html">下一篇 →</a>

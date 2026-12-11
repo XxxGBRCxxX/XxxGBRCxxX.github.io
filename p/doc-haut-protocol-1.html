@@ -42,7 +42,7 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">2 / 10</span>
+    <span class="pill">2 / 12</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E7%8B%90%E5%8F%8B.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E7%8B%90%E5%8F%8B.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
@@ -218,7 +218,10 @@ openssl x509 -inform PEM -subject_hash_old -noout -in ca.pem       # → &lt;has
 <p>阴性（试过不行，别重复）：</p>
 <ul><li>Reqable 能抓但请求头不落盘；mitmproxy 起得来但 App 零流量；<code>settings put global http_proxy</code> 无效。</li><li>用户 CA 不生效（信任锚只有 <code>system</code>）；<code>disable-verity</code> 在 USER build 上不可用，只能 tmpfs 覆盖 cacerts。</li><li><code>op-ol.sns.sohu.com</code> 回 502（尽管 Web 配置里写着它是 <code>opApiBaseUrl</code>）。</li><li><code>/v8/login/sms/send</code>、<code>/v8/login/mobile</code> 在 cs-ol 上是 <code>200002</code>（那是 passport 的活）。</li><li><code>tstm.passport.sohu.com/i/login/{appid}</code> 回 400（缺 challenge）；<code>v4.passport</code> 要 pagetoken + 页面 cookie。</li><li><code>api.passport.sohu.com/client/api_key</code> 之类下发接口 403（nginx 层就挡）；mmkv 里也找不到 key，只有空占位。</li><li>纯协议读接口不计曝光（连读 6 次 Δ=0）；H5 分享页真加载也只报 <code>P_FEED_DETAIL_H5</code>；浏览器里构造埋点被 CORS 挡掉、请求没发出。</li><li><code>feedIdList</code> 用逗号串形态 +0。</li><li>点赞数拿不到：<code>/v7/feeds/show</code>、<code>/v8/feeds/show</code>、<code>/feeds/show</code>、<code>/v7/feeds/detail</code>、<code>POST /v6/feeds/show</code> 全是 <code>200002</code> 或空 <code>data</code>。</li><li>按昵称搜索（<code>/v8/search/user</code>、<code>/v8/search/all</code> 带签名仍 <code>200002</code>）；举报类 <code>/v8/report/*</code> 一律 <code>200002</code>。</li><li>私信发送：<code>csmsg-ol</code> 下 <code>/v6/messages/{send,list,conversation,show,create,history,unread}</code> 全「路径不存在」。</li><li>扫码登录：<code>/v8/login/qrcode/{status,query,check,result,scan,login,poll,ticket,info,state,verify}</code> 全 <code>200002</code>。</li><li>把 <code>.so</code> 里的 <code>a5cc407db200df5a8b06542c3da91787</code> 当网关盐用 → <code>400001</code>（它是 native 的 XOR 密钥，不是盐）。</li><li>用 <code>/v1/zzz</code> 当 oracle 盲猜 App 盐 → 始终 <code>400001</code>，静态猜盐行不通，必须反汇编 XOR。</li><li>曾经以为「0.5 / 0.3 秒整批丢」是限速，第二次未复现，真因是当时的 IP 级限流。</li></ul>
 <p>待验：</p>
-<ul><li>拿到同源会话后 <code>/v8/comment/text</code> 是否仍 <code>300009</code>（通过则评论 / 点赞 / 图片评论全开）。</li><li>登录响应里 <code>token / passportId / userId / gid</code> 的确切字段名。</li><li><code>/330000/v8/circle/user/exist</code> 带不带 <code>/330000/</code> 前缀哪个对。</li><li><code>dynamic_pic</code> 吃文件名、图片 ID 还是上传返回值（与 <code>uploadFromFeed</code> 的 <code>data.files</code> 对不上就传不通）。</li><li>登录态下 <code>/comment/fast/list/v20</code> 是否回真表情表；树洞匿名发帖是否显示匿名区昵称。</li><li>发帖字数 / 配图数 / 连发折叠阈值；私信发送路径；扫码登录的轮询地址。</li><li>曝光落账延迟是否有更长尾；批量刷量在 T+1 是否被清洗。</li></ul></article>
+<ul><li>拿到同源会话后 <code>/v8/comment/text</code> 是否仍 <code>300009</code>（通过则评论 / 点赞 / 图片评论全开）。</li><li>登录响应里 <code>token / passportId / userId / gid</code> 的确切字段名。</li><li><code>/330000/v8/circle/user/exist</code> 带不带 <code>/330000/</code> 前缀哪个对。</li><li><code>dynamic_pic</code> 吃文件名、图片 ID 还是上传返回值（与 <code>uploadFromFeed</code> 的 <code>data.files</code> 对不上就传不通）。</li><li>登录态下 <code>/comment/fast/list/v20</code> 是否回真表情表；树洞匿名发帖是否显示匿名区昵称。</li><li>发帖字数 / 配图数 / 连发折叠阈值；私信发送路径；扫码登录的轮询地址。</li><li>曝光落账延迟是否有更长尾；批量刷量在 T+1 是否被清洗。</li></ul>
+<h2>附录 D · 社区资料对照（2026-12 检索，未实测）</h2>
+<div class="md-table"><table><thead><tr><th>来源</th><th>内容</th><th>与本篇的关系</th></tr></thead><tbody><tr><td>搜狐开放平台（open.sohu.com）文档</td><td>站外应用 OAuth 与内容接口</td><td>只覆盖「站外授权」那条路，与 APP 的 330009/330000/110502 三套签名不是一回事，别混用</td></tr><tr><td>社区狐友抓包笔记（散见博客）</td><td>多停在登录与信息流两层</td><td>与本篇 4.1 一致；发帖/评论的 <code>S-PID</code> 派生没有公开实现，本篇附录 A 是唯一出处</td></tr></tbody></table></div>
+<p>结论：狐友没有成型的开源客户端可对照，本篇仍以自有抓包为准；补验时优先验 4.6（曝光埋点）与 110502 那套签名的 <code>nonce</code> 是否服务端去重。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-0.html">← 上一篇</a>
     <a href="doc-haut-protocol-2.html">下一篇 →</a>
