@@ -197,6 +197,10 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
 
   fetch(DATA + 'docs.json').then(function (r) { return r.json(); }).then(function (docs) {
     state.docs = docs || [];
+    var p0 = new URLSearchParams(location.search);
+    if (p0.get('q')) { state.q = p0.get('q'); var qi = $('q'); if (qi) qi.value = state.q; }
+    if (p0.get('ch')) state.ch = p0.get('ch');
+    if (state.q) state.limit = 60;
     return fetch(DATA + 'meta.json').then(function (r) { return r.json(); }).catch(function () { return {}; });
   }).then(function (meta) {
     var sites = meta.sites || new Set(state.docs.map(function (d) { return d.s; })).size;
