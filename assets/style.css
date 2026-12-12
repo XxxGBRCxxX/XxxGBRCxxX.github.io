@@ -1438,3 +1438,27 @@ html.social-lock, html.social-lock body { overflow: hidden; }
   .dh-stats { gap: 8px; }
   .dh-stat { padding: 4px 10px; }
 }
+
+/* 文档页：在线 curl 调试 */
+.api-console { margin: 28px 0 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+.api-console > summary { cursor: pointer; padding: 14px 16px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; list-style: none; }
+.api-console > summary::-webkit-details-marker { display: none; }
+.api-console > summary::before { content: "▸"; color: var(--muted); }
+.api-console[open] > summary::before { content: "▾"; }
+.api-console[open] > summary { border-bottom: 1px solid var(--line); }
+.api-sub { color: var(--muted); font-size: 13px; }
+.api-quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; }
+.api-chip { font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px dashed var(--line); background: var(--card-2); color: var(--muted); cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.api-chip:hover { color: var(--text); border-color: var(--brand); }
+.api-row { display: flex; gap: 8px; padding: 12px 16px 0; }
+.api-console select, .api-console input, .api-console textarea { font: inherit; font-size: 13px; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.api-method { flex: 0 0 96px; }
+.api-url { flex: 1 1 auto; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.api-console textarea { display: block; width: calc(100% - 32px); margin: 8px 16px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+.api-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 16px 0; }
+.api-hint { color: var(--muted); font-size: 12px; }
+.api-out { margin: 12px 16px 0; padding: 12px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; max-height: 340px; overflow: auto; color: var(--muted); }
+.api-out:empty { display: none; }
+.api-out.ok { border-color: #7cb305; }
+.api-out.bad { border-color: #d4380d; }
+.api-note { margin: 10px 16px 14px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }

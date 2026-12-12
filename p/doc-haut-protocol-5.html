@@ -43,7 +43,7 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">6 / 13</span>
+    <span class="pill">6 / 15</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/05-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/05-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
@@ -160,6 +160,7 @@ adb shell &quot;mount --bind /data/local/tmp/cacerts /system/etc/security/cacert
 <h2>附录 D · 社区资料对照（2026-12 检索，未实测）</h2>
 <div class="md-table"><table><thead><tr><th>来源</th><th>内容</th><th>与本篇的关系</th></tr></thead><tbody><tr><td><a href="https://github.com/Inonvation/light-life" target="_blank" rel="noopener">Inonvation/light-life</a></td><td>Kotlin + Compose 的「开水/热水」客户端，仓库里带胖乖、趣智、教务多家的逆向文档，<strong>含趣智水控的蓝牙帧协议与签名</strong></td><td>本篇 4.6 的「开锁指令」可与之对照：胖乖是 HTTP 下发，趣智是蓝牙帧，别把两家的帧格式混用</td></tr><tr><td>社区 U 净/胖乖抓包贴</td><td>多停在 token 与门店列表</td><td>与 3.1、4.2 一致</td></tr></tbody></table></div>
 <p>结论：本篇 4.5（下单/支付）仍是唯一没抓全的一段；对照 light-life 时注意它写的是<strong>趣智</strong>的分支，不是胖乖的。</p></article>
+  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="https://userapi.qiekj.com" data-method="GET" title="https://userapi.qiekj.com">userapi.qiekj.com</button><button type="button" class="api-chip" data-url="https://h5user.qiekj.com" data-method="GET" title="https://h5user.qiekj.com">h5user.qiekj.com</button><button type="button" class="api-chip" data-url="https://status.qiekj.com" data-method="GET" title="https://status.qiekj.com">status.qiekj.com</button><button type="button" class="api-chip" data-url="https://h5.qiekj.com" data-method="GET" title="https://h5.qiekj.com">h5.qiekj.com</button><button type="button" class="api-chip" data-url="https://userapi.qiekj.com/&amp;quot" data-method="GET" title="https://userapi.qiekj.com/&amp;quot">userapi.qiekj.com/&amp;quot</button><button type="button" class="api-chip" data-url="https://github.com/Inonvation/light-life" data-method="GET" title="https://github.com/Inonvation/light-life">github.com/Inonvation/light-life</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-4.html">← 上一篇</a>
     <a href="doc-haut-protocol-6.html">下一篇 →</a>
@@ -359,6 +360,86 @@ adb shell &quot;mount --bind /data/local/tmp/cacerts /system/etc/security/cacert
   btn.addEventListener('click', open);
   m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+<script>
+(function(){
+  var box = document.querySelector('.api-console');
+  if (!box) return;
+  var q = function (s) { return box.querySelector(s); };
+  var out = q('.api-out');
+  var hint = q('.api-hint');
+  function curlOf() {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    var hs = q('.api-headers').value.trim();
+    var body = q('.api-body').value;
+    var parts = ['curl -i -X ' + method + " '" + url + "'"];
+    hs.split(/\n+/).forEach(function (l) {
+      l = l.trim();
+      if (l) parts.push("-H '" + l.replace(/'/g, "'\\''") + "'");
+    });
+    if (method !== 'GET' && method !== 'HEAD' && body.trim()) {
+      parts.push("--data-raw '" + body.replace(/'/g, "'\\''") + "'");
+    }
+    return parts.join(String.fromCharCode(32, 92, 10, 32, 32));
+  }
+  function say(text, cls) {
+    out.className = 'api-out' + (cls ? ' ' + cls : '');
+    out.textContent = text;
+  }
+  q('.api-curl').addEventListener('click', function () {
+    var c = curlOf();
+    say(c);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c).then(function () { hint.textContent = '命令已复制'; },
+        function () { hint.textContent = '复制失败，请手动选中上面的命令'; });
+    }
+  });
+  q('.api-clear').addEventListener('click', function () {
+    q('.api-url').value = ''; q('.api-headers').value = ''; q('.api-body').value = '';
+    say(''); hint.textContent = '';
+  });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-url]');
+    if (!b) return;
+    q('.api-url').value = b.getAttribute('data-url');
+    q('.api-method').value = b.getAttribute('data-method') || 'GET';
+    hint.textContent = '已填入：' + b.getAttribute('data-url');
+  });
+  q('.api-send').addEventListener('click', function () {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    if (!url) { say('先填一个地址'); return; }
+    var headers = {};
+    q('.api-headers').value.split(/\n+/).forEach(function (l) {
+      var i = l.indexOf(':'); if (i > 0) headers[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+    });
+    var init = { method: method, mode: 'cors', credentials: 'omit', headers: headers };
+    if (method !== 'GET' && method !== 'HEAD' && q('.api-body').value.trim()) init.body = q('.api-body').value;
+    var ctrl = new AbortController();
+    init.signal = ctrl.signal;
+    var t0 = performance.now();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    say('发送中…');
+    fetch(url, init).then(function (res) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      var ct = res.headers.get('content-type') || '';
+      return res.text().then(function (txt) {
+        var head = method + ' ' + url + '\n→ ' + res.status + ' ' + (res.statusText || '') + ' · ' + ms + ' ms · ' + txt.length + ' 字节 · ' + ct + '\n\n';
+        say(head + (txt.length > 4000 ? txt.slice(0, 4000) + '\n…（只显示前 4000 字）' : txt), res.ok ? 'ok' : 'bad');
+      });
+    }).catch(function (e) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      if (e && e.name === 'AbortError') { say('超时：15 秒没有回包（' + url + '）', 'bad'); return; }
+      say('浏览器侧没拿到回包（' + ms + ' ms）：' + (e && e.message ? e.message : e) + '\n\n' +
+        '这多半是被 CORS 拦住了 —— 对面没给 Access-Control-Allow-Origin，或者这个自定义头没在 Allow-Headers 里。' +
+        '浏览器出于安全不告诉页面真正的失败原因，所以这里只能报「没拿到」。\n' +
+        '办法：点「复制 curl」，把命令贴到终端里跑；服务器之间没有同源限制。', 'bad');
+    });
+  });
 })();
 </script>
 </body></html>

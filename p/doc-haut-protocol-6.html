@@ -43,7 +43,7 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">7 / 13</span>
+    <span class="pill">7 / 15</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/06-%E6%95%99%E5%8A%A1%E4%B8%8E%E6%A0%A1%E5%9B%ADAI.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/06-%E6%95%99%E5%8A%A1%E4%B8%8E%E6%A0%A1%E5%9B%ADAI.md" target="_blank" rel="noopener">下载 .md</a>
   </div>
@@ -198,6 +198,7 @@ Content-Type: application/json
 <h2>附录 D · 社区资料对照（2026-12 检索，未实测）</h2>
 <div class="md-table"><table><thead><tr><th>来源</th><th>内容</th><th>与本篇的关系</th></tr></thead><tbody><tr><td><a href="https://github.com/Letki/QZAPI_Archive" target="_blank" rel="noopener">Letki/QZAPI_Archive</a></td><td>强智教务自带 JSON API 的存档（智校园 APP 抓包），换域名即可用于别的学校</td><td>与本篇 4.1 同一套 <code>app.aspx</code> 家族；它把「课表/成绩/考试/空教室」的 <code>dataType</code> 列全了，可对照补齐 4.1.3、4.1.4</td></tr><tr><td>正方（ZF）系课表解析（多校开源脚本）</td><td><code>xskbcx</code> 页面表格 / <code>kbList</code> JSON 两种形态</td><td>本篇 A.1 只写了 HTML 表格那条，遇到 JSON 形态按 <code>kbList[]</code> 取 <code>kcmc/xqjcdd/zcd</code></td></tr><tr><td><a href="https://docs.dify.ai/" target="_blank" rel="noopener">Dify 官方文档</a></td><td><code>/v1/chat-messages</code>、<code>/v1/files/upload</code>、<code>/v1/conversations</code>、<code>/v1/parameters</code></td><td>本篇 4.3 只用了前两个；补验时先 <code>GET /v1/parameters</code> 拿必填输入变量，能省掉一堆 400</td></tr></tbody></table></div>
 <p>结论：教务线社区资料最厚，<strong>优先补验 4.1.3 成绩的 <code>dataType</code> 与学期参数</strong>；校园 AI 线按 Dify 官方文档对齐，别照社区旧版（v0.x 路径不同）。</p></article>
+  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="https://jwglxt.haut.edu.cn" data-method="GET" title="https://jwglxt.haut.edu.cn">jwglxt.haut.edu.cn</button><button type="button" class="api-chip" data-url="https://libspace.haut.edu.cn/meta-local/opac" data-method="GET" title="https://libspace.haut.edu.cn/meta-local/opac">libspace.haut.edu.cn/meta-local/opac</button><button type="button" class="api-chip" data-url="https://libspace.haut.edu.cn/meta-local/opac/cas/rosetta" data-method="GET" title="https://libspace.haut.edu.cn/meta-local/opac/cas/rosetta">libspace.haut.edu.cn/meta-local/opac/cas/roset</button><button type="button" class="api-chip" data-url="https://libspace.haut.edu.cn/space/searchList" data-method="GET" title="https://libspace.haut.edu.cn/space/searchList">libspace.haut.edu.cn/space/searchList</button><button type="button" class="api-chip" data-url="https://wslib.haut.edu.cn/index" data-method="GET" title="https://wslib.haut.edu.cn/index">wslib.haut.edu.cn/index</button><button type="button" class="api-chip" data-url="https://rflib.haut.edu.cn/tsdw/GotoFlash.aspx" data-method="GET" title="https://rflib.haut.edu.cn/tsdw/GotoFlash.aspx">rflib.haut.edu.cn/tsdw/GotoFlash.aspx</button><button type="button" class="api-chip" data-url="https://webvpn.haut.edu.cn/webvpn/" data-method="GET" title="https://webvpn.haut.edu.cn/webvpn/">webvpn.haut.edu.cn/webvpn/</button><button type="button" class="api-chip" data-url="https://mapp.haut.edu.cn" data-method="GET" title="https://mapp.haut.edu.cn">mapp.haut.edu.cn</button><button type="button" class="api-chip" data-url="https://chat.haut.edu.cn" data-method="GET" title="https://chat.haut.edu.cn">chat.haut.edu.cn</button><button type="button" class="api-chip" data-url="https://chat.haut.edu.cn/console/api/auth/cas/callback" data-method="GET" title="https://chat.haut.edu.cn/console/api/auth/cas/callback">chat.haut.edu.cn/console/api/auth/cas/callback</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-5.html">← 上一篇</a>
     <a href="doc-haut-protocol-7.html">下一篇 →</a>
@@ -397,6 +398,86 @@ Content-Type: application/json
   btn.addEventListener('click', open);
   m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+<script>
+(function(){
+  var box = document.querySelector('.api-console');
+  if (!box) return;
+  var q = function (s) { return box.querySelector(s); };
+  var out = q('.api-out');
+  var hint = q('.api-hint');
+  function curlOf() {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    var hs = q('.api-headers').value.trim();
+    var body = q('.api-body').value;
+    var parts = ['curl -i -X ' + method + " '" + url + "'"];
+    hs.split(/\n+/).forEach(function (l) {
+      l = l.trim();
+      if (l) parts.push("-H '" + l.replace(/'/g, "'\\''") + "'");
+    });
+    if (method !== 'GET' && method !== 'HEAD' && body.trim()) {
+      parts.push("--data-raw '" + body.replace(/'/g, "'\\''") + "'");
+    }
+    return parts.join(String.fromCharCode(32, 92, 10, 32, 32));
+  }
+  function say(text, cls) {
+    out.className = 'api-out' + (cls ? ' ' + cls : '');
+    out.textContent = text;
+  }
+  q('.api-curl').addEventListener('click', function () {
+    var c = curlOf();
+    say(c);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c).then(function () { hint.textContent = '命令已复制'; },
+        function () { hint.textContent = '复制失败，请手动选中上面的命令'; });
+    }
+  });
+  q('.api-clear').addEventListener('click', function () {
+    q('.api-url').value = ''; q('.api-headers').value = ''; q('.api-body').value = '';
+    say(''); hint.textContent = '';
+  });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-url]');
+    if (!b) return;
+    q('.api-url').value = b.getAttribute('data-url');
+    q('.api-method').value = b.getAttribute('data-method') || 'GET';
+    hint.textContent = '已填入：' + b.getAttribute('data-url');
+  });
+  q('.api-send').addEventListener('click', function () {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    if (!url) { say('先填一个地址'); return; }
+    var headers = {};
+    q('.api-headers').value.split(/\n+/).forEach(function (l) {
+      var i = l.indexOf(':'); if (i > 0) headers[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+    });
+    var init = { method: method, mode: 'cors', credentials: 'omit', headers: headers };
+    if (method !== 'GET' && method !== 'HEAD' && q('.api-body').value.trim()) init.body = q('.api-body').value;
+    var ctrl = new AbortController();
+    init.signal = ctrl.signal;
+    var t0 = performance.now();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    say('发送中…');
+    fetch(url, init).then(function (res) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      var ct = res.headers.get('content-type') || '';
+      return res.text().then(function (txt) {
+        var head = method + ' ' + url + '\n→ ' + res.status + ' ' + (res.statusText || '') + ' · ' + ms + ' ms · ' + txt.length + ' 字节 · ' + ct + '\n\n';
+        say(head + (txt.length > 4000 ? txt.slice(0, 4000) + '\n…（只显示前 4000 字）' : txt), res.ok ? 'ok' : 'bad');
+      });
+    }).catch(function (e) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      if (e && e.name === 'AbortError') { say('超时：15 秒没有回包（' + url + '）', 'bad'); return; }
+      say('浏览器侧没拿到回包（' + ms + ' ms）：' + (e && e.message ? e.message : e) + '\n\n' +
+        '这多半是被 CORS 拦住了 —— 对面没给 Access-Control-Allow-Origin，或者这个自定义头没在 Allow-Headers 里。' +
+        '浏览器出于安全不告诉页面真正的失败原因，所以这里只能报「没拿到」。\n' +
+        '办法：点「复制 curl」，把命令贴到终端里跑；服务器之间没有同源限制。', 'bad');
+    });
+  });
 })();
 </script>
 </body></html>
