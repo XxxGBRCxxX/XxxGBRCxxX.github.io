@@ -8,6 +8,8 @@
   const FLOOR = 0.18;
   const TITLE_BOOST = 3;
   const SRC_BOOST = 1.2;
+  const KEY_BOOST = 2.2;      // 校订目录的 keywords 命中：比来源名可信，比标题弱一档
+  const SERVICE_BOOST = 1.15; // 线上服务条目是常青的，不该被时间衰减压死
   const BIGRAM_BOOST = 0.8;   // 整词没中、但两个字的片段中了
 
   // 问句里的语气词与空词：去掉不影响命中，留着只会让「哪里的食堂好吃」整串匹配失败
@@ -40,7 +42,20 @@
     '报修': ['报修', '维修', '后勤', '水电'],
     '图书馆': ['图书馆', '借阅', '开馆', '数据库'],
     '课表': ['课表', '课程表', '选课', '教务'],
-    '成绩': ['成绩', '查询', '教务']
+    '成绩': ['成绩', '查询', '教务'],
+    // 校内线上服务：这些词在公告标题里几乎不出现，只在校订目录的 keywords 里，
+    // 没有它们时用户搜「学工」「学生服务」会一条都搜不到
+    '学工': ['学工', '学生工作', '学工系统', '学生服务', '学生工作平台'],
+    '学生服务': ['学生服务', '学工', '学生工作', '办事大厅', '线上服务'],
+    '线上服务': ['线上服务', '办事大厅', '学工', '门户', '一网通办'],
+    '教务': ['教务', '选课', '成绩', '考试', '课表', '培养方案'],
+    '邮箱': ['邮箱', '邮件', 'edu 邮箱', '学生邮箱'],
+    '一卡通': ['一卡通', '校园卡', '消费', '充值', '食堂刷卡'],
+    '校园卡': ['校园卡', '一卡通', '充值', '消费', '食堂'],
+    '档案': ['档案', '派遣', '三方', '就业', '户口'],
+    '报修': ['报修', '维修', '后勤', '水电', '宿舍维修'],
+    '证明': ['证明', '开具', '盖章', '在读证明', '成绩单'],
+    '评奖': ['评奖', '评优', '奖学金', '荣誉称号', '综测']
   };
 
   const norm = (s) => String(s == null ? '' : s).toLowerCase()
@@ -104,7 +119,7 @@
     const N = docs.length || 1;
     const hay = new Map();
     const hayOf = (d) => {
-      if (!hay.has(d)) hay.set(d, norm(d.t) + ' ' + norm(d.ch) + ' ' + norm(d.s));
+      if (!hay.has(d)) hay.set(d, norm(d.t) + ' ' + norm(d.ch) + ' ' + norm(d.s) + ' ' + norm(d.k || '') + ' ' + norm(d.note || ''));
       return hay.get(d);
     };
 
@@ -120,12 +135,14 @@
     const hits = [];
     for (const d of docs) {
       const title = norm(d.t);
+      const keys = norm(d.k || '');
       const src = norm(d.ch) + ' ' + norm(d.s);
       const h = hayOf(d);
       let score = 0, covered = 0, groups = termsRaw.length;
       for (const t of termsRaw) {
         let s = 0;
         if (title.includes(t)) s = TITLE_BOOST;
+        else if (keys.includes(t)) s = KEY_BOOST;
         else if (src.includes(t)) s = SRC_BOOST;
         if (!s) {
           // 片段兜底：只在标题里找两字片段（「请假」变成「请假条」这种）
@@ -147,8 +164,13 @@
       if (!covered) continue;
       const cover = covered === groups ? 1.35 : covered / groups;
       const w = Math.min(10, Math.max(1, d.w || 5));
-      score *= cover * (0.6 + 0.4 * decay(d.d, now)) * (0.7 + 0.3 * (w / 10));
-      hits.push(Object.assign({}, d, { score: Math.round(score * 1000) / 1000, hot: decay(d.d, now) }));
+      // 校内线上服务（kind=service）没有发布日期，时间衰减会把它们压到地板以下；
+      // 这类条目是「常青入口」，衰减固定按 1 算，再给小一档加成
+      const isSvc = d.kind === 'service';
+      const fresh = isSvc ? 1 : decay(d.d, now);
+      score *= cover * (0.6 + 0.4 * fresh) * (0.7 + 0.3 * (w / 10));
+      if (isSvc) score *= SERVICE_BOOST;
+      hits.push(Object.assign({}, d, { score: Math.round(score * 1000) / 1000, hot: isSvc ? 1 : decay(d.d, now) }));
     }
     hits.sort((a, b) => b.score - a.score
       || ((a.p || 9999) - (b.p || 9999))

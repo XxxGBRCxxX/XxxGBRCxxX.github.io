@@ -163,7 +163,27 @@ http://172.18.156.126/                         500    452 B</code></pre>
 <ol><li><strong>缓存会把「空结果」钉死</strong>：正文抽查失败时把空串写进 30 分钟缓存，重启前「宿舍」永远是 0 条；改了源之后一定要重启进程再验，否则验的是旧缓存。</li><li><strong><code>site:</code> 的失效要先证伪再设计</strong>：一开始按「<code>site:</code> 放末尾才生效」写了三层兜底，实测发现这条线路上它根本不生效；如果先花 10 分钟做 A/B（前/后/换域名），能省掉后面两百行。</li></ol>
 <h2>十、实现进度（2026-12-12）</h2>
 <div class="md-table"><table><thead><tr><th>计划项</th><th>状态</th><th>落在哪</th></tr></thead><tbody><tr><td>主站 140 页公告</td><td>已抓</td><td><code>indexer.js</code> 抓 <code>xwzx/tzgg.htm</code> 共 140 页，1,879 条</td></tr><tr><td>教务处 / 图书馆 / 各学院站小索引</td><td>已抓</td><td>69 个站点（从 <code>www.haut.edu.cn/jgsz1.htm</code> 抽出的 75 个主机，有内容的 69 个），2,483 条</td></tr><tr><td>离线索引</td><td>已具备</td><td><code>data/docs.json</code>（0.59 MB）+ <code>data/state.json</code>（URL 去重表）</td></tr><tr><td>每日增量（URL 去重）</td><td>已具备</td><td><code>indexer.js --incremental</code> + <code>run-daily.bat</code>（schtasks 一行挂在注释里）</td></tr><tr><td>排序：时间衰减 + 标题权重 + 来源权重</td><td>已实现</td><td><code>lib/rank.js</code>：idf × 标题/来源命中 × 半衰期 240 天 × 来源权重；主站无日期时按列表页序号决胜，不编造日期</td></tr><tr><td>与已有协议结合</td><td>已接</td><td>校园墙 / B 站 / 公众号走 <code>sources/*</code>，社交侧只做跳转式检索（见 12 篇）</td></tr><tr><td>在线访问</td><td>已上线</td><td>&lt;https://XxxGBRCxxX.github.io/p/haut-search.html&gt;（静态页 + 浏览器端打分）</td></tr></tbody></table></div>
-<p><strong>已知短板</strong>：①只索引标题，正文要进原站；②主站列表不给日期（1,009/4,362 有日期），无日期的按最低新鲜度处理；③校园墙没有可复现接口，暂不入索引。</p></article>
+<p><strong>已知短板</strong>：①只索引标题，正文要进原站；②主站列表不给日期（1,009/4,362 有日期），无日期的按最低新鲜度处理；③校园墙没有可复现接口，暂不入索引。</p>
+<h2>十一、办事大厅登录态（2026-12-12 实测）</h2>
+<p>ehall 的业务接口都认 <code>X-Id-Token</code>（RS512 JWT，约 30 天），这个头只在 CAS 登录跳转后由前端带上：</p>
+<pre><code>GET https://mycas.haut.edu.cn/cas/login?service=https%3A%2F%2Fehall.haut.edu.cn%2Fmain.html
+  → 302 …/cas/login?…&amp;ticket=ST-…
+  → 302 https://ehall.haut.edu.cn/main.html?redirect=true&amp;ticket=eyJ***.***.***…
+  → 之后每个 portal-service 请求带 X-Id-Token: &lt;JWT&gt;</code></pre>
+<p>JWT 里直接放着身份（<code>ATTR_accountName</code> 学号、<code>ATTR_name</code> 姓名、<code>ATTR_organizationName</code> 学院、<code>exp</code> 过期时间），</p>
+<p><strong>不验签就能解</strong>——所以 token 等于登录态，不能外贴。</p>
+<h3>能拿到什么</h3>
+<div class="md-table"><table><thead><tr><th>接口</th><th>条件</th><th>返回</th></tr></thead><tbody><tr><td><code>/portalApi/api/open/service/showPublicService</code></td><td>匿名</td><td>2 项（游客应用）</td></tr><tr><td><code>/portalApi/api/open/service/showHotService</code></td><td>匿名</td><td>20 项（热门，含「请假记录」）</td></tr><tr><td><code>/v2/service/showAll?type=1,2,3,4&amp;showPublic=false</code></td><td><strong>X-Id-Token</strong></td><td>该账号可见 <strong>17 项</strong>（学生请假、节假日离返校、校外住宿申请、体质健康免试…）</td></tr><tr><td>同上 <code>&amp;recommend=true</code></td><td>X-Id-Token</td><td>1 项（只回推荐位）</td></tr></tbody></table></div>
+<ul><li><strong>138 项全量没有端点</strong>：<code>showAllService / servicePage / showServicePage / getAllService / queryService / showServiceList / allService / searchService / serviceSearch / search</code> 全 404；</li></ul>
+<p><code>/v1/service/list</code> 存在但只收 POST 且要权限（<code>没有访问权限01</code>）。</p>
+<ul><li>服务按<strong>账号角色</strong>下发：游客 2 项、学生 17 项；总数 138 由 <code>getServiceCount</code> 报，但没有「列全部」的接口。</li><li>SPA 路由 <code>#/ServiceSearch</code>、<code>#/Search</code>、<code>#/ServiceList</code> 都要权限（回「您暂无权限访问」），检索框在登录后首页里，走 SPA 内部状态而非独立搜索接口。</li></ul>
+<h3>本仓库怎么用</h3>
+<pre><code>node ehall-login.js --uid 学号 --pwd 密码   # 无头 Edge 走一遍 CAS，抓 X-Id-Token → config/.ehall.json（600、已 gitignore）
+node indexer.js --incremental              # 有 token 就顺带索引那 17 项（条目备注「登录可见」）
+node login.js --uid … --pwd …              # mapp 门户会话（另一条线，给 /api/intranet 用）
+node server.js --port=8791                 # 静态页读 /api/intranet 显示「已登录」</code></pre>
+<p><strong>跨域限制</strong>：<code>XxxGBRCxxX.github.io</code> 拿不到 <code>*.haut.edu.cn</code> 的 Cookie，所以「在网页里直接查内网」只能走<strong>本机桥</strong>（127.0.0.1:8791）；</p>
+<p>检索页上那两个按钮（统一认证登录 / 内网桥状态）就是为这条路径准备的。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-10.html">← 上一篇</a>
     <a href="doc-haut-protocol-12.html">下一篇 →</a>

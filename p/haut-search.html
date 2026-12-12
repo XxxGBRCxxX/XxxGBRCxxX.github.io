@@ -71,6 +71,23 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
 .hot-q>span{margin-right:2px}
 .hot-q button{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:3px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
 .hot-q button:hover{color:var(--accent);border-color:var(--accent)}
+.svc-badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mute);margin-left:6px}
+.svc-badge.lock{color:#c0851a;border-color:#c0851a55}
+.mine{margin-top:14px}
+.mine h2{font-size:14.5px;margin:0 0 6px}
+.mine p{color:var(--mute);font-size:12.5px;line-height:1.7;margin:0 0 10px}
+.mine .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mine input{flex:1 1 240px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-family:inherit;font-size:13px}
+.mine .st{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.6}
+.mine .st.ok{color:#2e7d32}
+.mine .st.bad{color:#c62828}
+.mine .cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
+.mine .cards2 a{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 11px;text-decoration:none;color:inherit}
+.mine .cards2 a:hover{border-color:var(--accent)}
+.mine .cards2 b{font-size:13.5px;font-weight:600;display:block}
+.mine .cards2 span{font-size:11.5px;color:var(--mute);display:block;margin-top:3px;line-height:1.5}
+html,body{max-width:100%;overflow-x:hidden}
+.wrap{max-width:100%}
 </style>
 </head>
 <body>
@@ -87,7 +104,7 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
     <a class="btn" id="shQQ" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">QQ 群问问题</a>
     <a class="btn" href="../index.html#projects">回项目页</a>
   </div>
-  <div class="sub">主站公告 + 教务处 + 图书馆 + 各学院站点的标题索引，在浏览器里打分排序，不登录、不上传查询。</div>
+  <div class="sub">主站公告 + 教务处 + 图书馆 + 各学院站点的标题索引，再加<b>校内线上服务目录</b>（学工/教务/门户/VPN/邮箱…）。排序在浏览器里跑，查询不上传；登录是可选的那一步，票据只留在你自己这台浏览器。</div>
 
   <div class="box">
     <div class="searchbar">
@@ -106,9 +123,26 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
       <button type="button" data-w="请假">请假</button>
       <button type="button" data-w="食堂">食堂</button>
       <button type="button" data-w="报修">报修</button>
+      <button type="button" data-w="学工">学工</button>
+      <button type="button" data-w="请假">请假</button>
+      <button type="button" data-w="学生服务">学生服务</button>
     </div>
     <div class="stats" id="stats">索引加载中…</div>
     <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="box mine">
+    <h2>用我自己的账号查（可选，只在你浏览器里跑）</h2>
+    <p>办事大厅有 37 项服务按账号下发，「学生请假 / 离返校 / 校外住宿」这些登录后才出现。下面这一步不经过我的服务器：
+      你在本机登录一次，把地址栏里的 <code>ticket=</code> 那串贴进来，页面直接用你的身份去问办事大厅，结果只存你自己浏览器。</p>
+    <div class="row">
+      <a class="btn" href="https://mycas.haut.edu.cn/cas/login?service=https%3A%2F%2Fehall.haut.edu.cn%2Fmain.html" target="_blank" rel="noopener">① 登录统一认证</a>
+      <input id="tk" type="password" placeholder="② 粘贴地址栏 ticket= 后面那串（eyJ 开头）" autocomplete="off" spellcheck="false">
+      <button class="btn" id="tkGo" type="button">查看我的服务</button>
+      <button class="btn" id="tkClear" type="button">清除</button>
+    </div>
+    <div class="st" id="tkState">未登录：现在只能看到公开的 24 项。</div>
+    <div class="cards2" id="mySvc"></div>
   </div>
 
   <div class="list" id="list"></div>
@@ -235,6 +269,10 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
     var cnt = {};
     state.docs.forEach(function (d) { var k = d.ch || '其他'; cnt[k] = (cnt[k] || 0) + 1; });
     var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 14);
+    // 服务类两个频道钉在最后：条数少（17/37），按条数排永远挤不进前 14，可用户找的正是它们
+    ['办事大厅', '校内线上服务', '我的服务'].forEach(function (k) {
+      if (cnt[k] && keys.indexOf(k) < 0) keys.push(k);
+    });
     var box = $('chips'); box.innerHTML = '';
     var all = document.createElement('button');
     all.className = 'chip on'; all.textContent = '全部 ' + state.docs.length;
@@ -318,13 +356,19 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
       return;
     }
     list.innerHTML = rows.map(function (d) {
+      var badge = d.kind === 'service'
+        ? '<span class="svc-badge' + (d.needLogin ? ' lock' : '') + '">' + (d.needLogin ? '要登录' : '公开') + '</span>'
+        : '';
+      var note = d.note ? '<span>' + esc(d.note) + '</span>' : '';
       return '<div class="item">' +
-        '<h3><a href="' + esc(d.u) + '" target="_blank" rel="noopener">' + esc(d.t) + '</a></h3>' +
+        '<h3><a href="' + esc(d.srcUrl || d.u) + '" target="_blank" rel="noopener">' + esc(d.t) + '</a>' + badge + '</h3>' +
         '<div class="meta"><span class="tag">' + esc(d.ch || '其他') + '</span>' +
+        (d.sys ? '<span>' + esc(d.sys) + '</span>' : '') +
         '<span>' + esc(d.s || '') + '</span><span>' + fmtDate(d.d) + '</span>' +
         (d.d ? '<span class="hot">' + daysAgo(d.d) + '</span>' : '') +
         (d.score ? '<span>相关度 ' + d.score + '</span>' : '') +
-        '<button class="copy-mini" type="button">复制</button></div></div>';
+        '<button class="copy-mini" type="button">复制</button></div>' +
+        (note ? '<div class="meta">' + note + '</div>' : '') + '</div>';
     }).join('');
     $('more').hidden = rows.length < state.limit;
     paintTpl(q);
@@ -375,6 +419,103 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
   };
   $('sort').onchange = function (e) { state.sort = e.target.value; render(); };
   $('more').onclick = function () { state.limit += 30; render(); };
+
+  // ---- 用我自己的账号：token 只留在这台浏览器（localStorage），页面直接问办事大厅 ----
+  // 办事大厅的 CORS 预检实测允许 x-id-token（Access-Control-Allow-Headers: x-id-token），
+  // 所以这一步不需要我的服务器中转：请求从你浏览器直接发到 haut.edu.cn。
+  (function () {
+    var API = 'https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&showPublic=false';
+    var KEY_T = 'hs-token', KEY_L = 'hs-mine';
+    var input = $('tk'), stateEl = $('tkState'), box = $('mySvc');
+    if (!input || !stateEl || !box) return;
+
+    function b64url(s) {
+      s = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      return decodeURIComponent(escape(atob(s)));
+    }
+    function claim(tok) {
+      try {
+        var p = tok.split('.');
+        if (p.length !== 3) return null;
+        var o = JSON.parse(b64url(p[1]));
+        return { uid: o.ATTR_accountName || '', name: o.ATTR_name || '', exp: Number(o.exp || 0) * 1000 };
+      } catch (e) { return null; }
+    }
+    function say(kind, text) { stateEl.className = 'st ' + (kind || ''); stateEl.textContent = text; }
+
+    function paint(list) {
+      if (!list || !list.length) { box.innerHTML = ''; return; }
+      box.innerHTML = list.map(function (s) {
+        var t = s.serviceName || s.t || '未命名';
+        var u = s.serviceUrl || s.u || '';
+        var dep = s.serviceDepartmentName || '';
+        var desc = s.serviceDesc || '';
+        var tag = s.needLocalNetWork ? '校内网' : (s.useVpn ? '需 VPN' : '');
+        return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><b>' + esc(t) + '</b><span>' +
+          esc((dep ? dep + ' · ' : '') + (tag ? '[' + tag + '] ' : '') + (desc || '在线办理')).slice(0, 90) + '</span></a>';
+      }).join('');
+    }
+
+    function merge(list) {
+      // 把「我的服务」并进检索池：标题进 title、备注进 note，频道统一叫「我的服务」
+      var have = {};
+      state.docs.forEach(function (d) { have[d.u] = 1; });
+      var add = list.filter(function (s) { return s.serviceUrl && !have[s.serviceUrl]; }).map(function (s) {
+        return {
+          u: s.serviceUrl, t: s.serviceName, s: '办事大厅', ch: '我的服务', w: 9,
+          kind: 'service', needLogin: true, sys: s.serviceDepartmentName || '办事大厅',
+          note: s.needLocalNetWork ? '要校内网' : (s.useVpn ? '要连 VPN' : (s.serviceDesc || '登录可见'))
+        };
+      });
+      if (!add.length) return;
+      state.docs = add.concat(state.docs);
+      buildChips(); render();
+    }
+
+    function load(tok, quiet) {
+      var c = claim(tok);
+      if (!c || !c.uid) { say('bad', '这串不像登录票据（应该 eyJ 开头、两三个点）；再回办事大厅地址栏确认一次。'); return; }
+      if (c.exp && c.exp < Date.now()) { say('bad', '这张票已过期（' + new Date(c.exp).toLocaleString() + '），重新登录一次。'); return; }
+      say('', '正在用你的身份查询…');
+      fetch(API, { headers: { 'X-Id-Token': tok } }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || j.code !== 0 || !Array.isArray(j.data)) {
+          say('bad', '办事大厅回绝了：' + ((j && j.message) || '没有权限。票据过期或复制不全。'));
+          return;
+        }
+        var who = (c.name || '你').replace(/(.).*(.)/, '$1**$2');
+        say('ok', '已登录 ' + who + (c.uid ? '（' + c.uid + '）' : '') + ' · 你可见 ' + j.data.length +
+          ' 项服务' + (c.exp ? ' · 票据有效到 ' + new Date(c.exp).toLocaleString() : '') + '（只存在这台浏览器）');
+        paint(j.data);
+        merge(j.data);
+        try { localStorage.setItem(KEY_T, tok); localStorage.setItem(KEY_L, JSON.stringify(j.data)); } catch (e) {}
+      }).catch(function (e) {
+        say('bad', '请求没发出去：' + e.message + '（浏览器拦跨域或断网；换个网络再试）');
+      });
+    }
+
+    $('tkGo').onclick = function () {
+      var v = String(input.value || '').trim().replace(/^.*ticket=/, '').split('&')[0];
+      if (!v) { say('bad', '先贴票据：登录后地址栏里 ticket= 后面那串。'); return; }
+      input.value = '';            // 贴完就清掉，别留在页面上
+      load(v);
+    };
+    $('tkClear').onclick = function () {
+      try { localStorage.removeItem(KEY_T); localStorage.removeItem(KEY_L); } catch (e) {}
+      box.innerHTML = ''; say('', '已清除本机的登录票据（办事大厅那边不退登，要退登请去 mycas 点退出）。');
+      state.docs = state.docs.filter(function (d) { return d.ch !== '我的服务'; });
+      buildChips(); render();
+    };
+
+    // 回来时若上次存过票且没过期，静默刷新一次（不弹任何提示）
+    try {
+      var tok0 = localStorage.getItem(KEY_T);
+      var cached = JSON.parse(localStorage.getItem(KEY_L) || '[]');
+      if (cached && cached.length) { paint(cached); merge(cached); }
+      if (tok0 && claim(tok0) && (claim(tok0).exp || 0) * 1 > Date.now()) load(tok0, true);
+      else if (cached && cached.length) say('', '用的是上次的缓存结果；票可能已过期，过期了就重新登录一次。');
+    } catch (e) {}
+  })();
 })();
 
   // 内网桥：本机跑着 tools/10-haut-search 时显示登录态；没跑就明说没跑。
