@@ -140,8 +140,8 @@
         for (const it of P) {
           if (it.v === t) continue;
           if (!expandOne(t).includes(it.v)) continue;
-          if (title.includes(it.v)) { score += TITLE_BOOST * it.w * idf(t) * 0.9; covered++; break; }
-          if (src.includes(it.v)) { score += SRC_BOOST * it.w * idf(t) * 0.9; covered++; break; }
+          // 同义词只在标题里认：来源名（「后勤服务中心」）太宽，认了会把整站都算命中
+          if (title.includes(it.v)) { score += TITLE_BOOST * 0.4 * it.w * idf(t); covered += 0.5; break; }
         }
       }
       if (!covered) continue;
