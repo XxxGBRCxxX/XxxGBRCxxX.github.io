@@ -160,6 +160,15 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
       <a class="dcard" href="https://itestcloud.unipus.cn/" target="_blank" rel="noopener"><b>iTEST</b><span>英语测试</span></a>
     </div></div>
 
+    <div class="cat"><h2>社交媒体与校园墙</h2><div class="cards">
+      <a class="dcard" data-tpl="https://search.bilibili.com/all?keyword={q}" target="_blank" rel="noopener"><i>视频</i><b>B 站</b><span>按关键词搜视频与专栏</span></a>
+      <a class="dcard" data-tpl="https://www.douyin.com/search/{q}?type=general" target="_blank" rel="noopener"><i>视频</i><b>抖音</b><span>需要 X-Bogus 签名，站内搜</span></a>
+      <a class="dcard" data-tpl="https://www.kuaishou.com/search/video?searchKey={q}" target="_blank" rel="noopener"><i>视频</i><b>快手</b><span>要登录态，站内搜</span></a>
+      <a class="dcard" data-tpl="https://s.weibo.com/weibo?q={q}" target="_blank" rel="noopener"><i>社交</i><b>微博</b><span>搜索接口要登录（ok:-100）</span></a>
+      <a class="dcard" data-tpl="https://www.baidu.com/s?wd={q}%20%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><i>网页</i><b>百度</b><span>服务端回验证页，站内搜</span></a>
+      <a class="dcard" data-tpl="https://huyou.sohu.com/search?keyword={q}" target="_blank" rel="noopener"><i>校园</i><b>狐友</b><span>要三套签名 + 登录（协议 01）</span></a>
+      <a class="dcard" data-tpl="https://www.douquanzi.com/search?keyword={q}" target="_blank" rel="noopener"><i>校园</i><b>兜圈子</b><span>校园墙 App，无公开检索</span></a>
+    </div></div>
     <div class="cat"><h2>站外检索</h2><div class="cards">
       <a class="dcard" href="https://search.bilibili.com/all?keyword=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><b>B 站</b><span>校园视频 · 课程录播</span></a>
       <a class="dcard" href="https://weixin.sogou.com/weixin?type=2&query=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><b>公众号推文</b><span>搜狗微信检索</span></a>
@@ -308,6 +317,13 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
         '<button class="copy-mini" type="button">复制</button></div></div>';
     }).join('');
     $('more').hidden = rows.length < state.limit;
+    paintTpl(q);
+  }
+  function paintTpl(q) {
+    var v = encodeURIComponent(q || '');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tpl]'), function (a) {
+      a.href = a.dataset.tpl.replace('{q}', v);
+    });
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-w]');
