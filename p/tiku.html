@@ -75,7 +75,7 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>tiku-1.7.0.zip</strong>
+          <strong>tiku-1.9.0.zip</strong>
           <span>约 4.2 MB（含五科复习讲义与题库）</span>
         </div>
         <div class="dl-meta">
@@ -113,13 +113,14 @@ try{
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 20 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 23 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="0">
-      <h3 class="feat-group-h">题库管理<span>3</span></h3>
+      <h3 class="feat-group-h">题库管理<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>题库即一个 JSON 文件</h4><p>导入后可命名、改名、删除、重新导入覆盖；同名再导入会问覆盖还是并存。</p></div>
         <div class="feature"><h4>三种导入入口</h4><p>选 .json 文件、粘贴 JSON、直接选 .docx（浏览器里解 zip 抽 XML 读题）。</p></div>
         <div class="feature"><h4>题库编辑器</h4><p>增删改题、改选项、勾正确选项、设分值、写解析；改完即生效，不用重新导入。</p></div>
+        <div class="feature"><h4>题库体检</h4><p>逐条列出会算错或导不出去的问题并带题号：题干空、选择题不足两个选项、答案不在选项里、单选给了多个答案、判断题答案认不出、填空答案空白；另标 id 重复、分值非正数。只报不改。</p></div>
       </div>
       
     </div>
@@ -188,7 +189,15 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 20 项功能（还有 1 项）</button>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">刷题与记错<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>错题速刷</h4><p>题库卡上多一颗「错题速刷 N」（有错题才出现），一下直接进这套错题的练习。</p></div>
+        <div class="feature"><h4>错题按知识点归堆</h4><p>错题本里每份题库把错题按知识点排队（极限 3、导数 2），点一下只刷这一类；没打标签的题标「未标 N 题」。</p></div>
+      </div>
+      
+    </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 23 项功能（还有 1 项）</button>
   </section>
 
   <section class="section" id="shots">
