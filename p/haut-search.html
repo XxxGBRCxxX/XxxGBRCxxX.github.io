@@ -62,6 +62,14 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
 .dcard i{position:absolute;top:9px;right:10px;font-size:11px;color:var(--mute);font-style:normal;background:var(--chip);border-radius:6px;padding:1px 6px}
 .copy-mini{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:6px;font-size:11.5px;padding:1px 7px;cursor:pointer;margin-left:6px}
 .copy-mini:hover{color:var(--accent);border-color:var(--accent)}
+.empty p{color:var(--muted,#8a94a6);margin:8px 0 14px;line-height:1.7;font-size:13.5px}
+.fall-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fall-row>span{font-size:12.5px;color:var(--muted,#8a94a6)}
+.fall-row a.chip{text-decoration:none}
+.hot-q{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.hot-q>span{margin-right:2px}
+.hot-q button{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:3px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.hot-q button:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -87,6 +95,16 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
         <option value="rel">按相关度</option>
         <option value="new">按时间</option>
       </select>
+    </div>
+    <div class="hot-q" id="hotq"><span>常搜</span>
+      <button type="button" data-w="四六级">四六级</button>
+      <button type="button" data-w="放假">放假</button>
+      <button type="button" data-w="奖学金">奖学金</button>
+      <button type="button" data-w="选课">选课</button>
+      <button type="button" data-w="校园跑">校园跑</button>
+      <button type="button" data-w="请假">请假</button>
+      <button type="button" data-w="食堂">食堂</button>
+      <button type="button" data-w="报修">报修</button>
     </div>
     <div class="stats" id="stats">索引加载中…</div>
     <div class="chips" id="chips"></div>
@@ -215,6 +233,47 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
     return state.ch ? state.docs.filter(function (d) { return (d.ch || '其他') === state.ch; }) : state.docs;
   }
 
+
+  // 零结果兜底：给换词建议 + 直达办事入口（索引只覆盖公告标题，办事指南类内容本来就不在公告里）
+  var SUGGEST = {
+    '校园跑': ['阳光跑', '乐跑', '体测', '跑操', '体育'],
+    '跑步': ['校园跑', '体测', '体育'],
+    '四六级': ['四六级', 'CET', '大学英语', '外语'],
+    '请假': ['销假', '考勤', '离校', '请假条'],
+    '食堂': ['餐饮', '后勤', '餐厅'],
+    '好吃': ['食堂', '餐饮', '美食'],
+    '放假': ['假期', '寒假', '暑假', '国庆'],
+    '宿舍': ['公寓', '后勤', '住宿'],
+    '报修': ['维修', '后勤', '水电']
+  };
+  var OFFICE = [
+    ['教务处', 'https://jwc.haut.edu.cn/'],
+    ['学工部', 'http://xgb.haut.edu.cn/'],
+    ['体育学院', 'http://pe.haut.edu.cn/'],
+    ['后勤中心', 'https://hqc.haut.edu.cn/'],
+    ['图书馆', 'https://lib.haut.edu.cn/']
+  ];
+  function emptyHtml(q) {
+    var key = Object.keys(SUGGEST).filter(function (k) { return q.indexOf(k) >= 0; })[0];
+    var words = key ? SUGGEST[key] : [];
+    var bing = 'https://cn.bing.com/search?q=' + encodeURIComponent('site:haut.edu.cn ' + q);
+    var baidu = 'https://www.baidu.com/s?wd=' + encodeURIComponent(q + ' 河南工业大学');
+    var html = '<div class="empty"><b>没有匹配「' + esc(q) + '」的公告标题</b>' +
+      '<p>索引的是 69 个站点的<strong>公告标题</strong>；请假流程、体测标准这类内容写在学生手册与办事指南里，通常不在公告里出现。</p>';
+    if (words.length) {
+      html += '<div class="fall-row"><span>换个说法：</span>' + words.map(function (w) {
+        return '<button class="chip" type="button" data-w="' + esc(w) + '">' + esc(w) + '</button>';
+      }).join('') + '</div>';
+    }
+    html += '<div class="fall-row"><span>去站外找：</span>' +
+      '<a class="chip" href="' + bing + '" target="_blank" rel="noopener">必应站内检索</a>' +
+      '<a class="chip" href="' + baidu + '" target="_blank" rel="noopener">百度</a></div>' +
+      '<div class="fall-row"><span>直接去：</span>' + OFFICE.map(function (o) {
+        return '<a class="chip" href="' + o[1] + '" target="_blank" rel="noopener">' + o[0] + '</a>';
+      }).join('') + '</div></div>';
+    return html;
+  }
+
   function render() {
     var list = $('list'), q = state.q.trim();
     var docs = pool();
@@ -229,8 +288,9 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
       rows = [];
     }
     if (!rows.length) {
-      list.innerHTML = '<div class="empty">' + (q ? '没有匹配「' + esc(q) + '」的条目。换个说法试试，或点下面的入口直接去站内。' : '索引是空的，先跑一次抓取。') + '</div>';
       $('more').hidden = true;
+      if (!q) { list.innerHTML = '<div class="empty">索引是空的，先跑一次抓取。</div>'; return; }
+      list.innerHTML = emptyHtml(q);
       return;
     }
     list.innerHTML = rows.map(function (d) {
@@ -244,6 +304,11 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
     }).join('');
     $('more').hidden = rows.length < state.limit;
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-w]');
+    if (!b) return;
+    var input = $('q'); input.value = b.dataset.w; state.q = b.dataset.w; state.limit = 40; render();
+  });
 
 
   // 分享：优先系统分享面板，退回复制
