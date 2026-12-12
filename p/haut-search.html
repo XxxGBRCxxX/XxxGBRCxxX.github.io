@@ -169,6 +169,16 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
       <a class="dcard" data-tpl="https://huyou.sohu.com/search?keyword={q}" target="_blank" rel="noopener"><i>校园</i><b>狐友</b><span>要三套签名 + 登录（协议 01）</span></a>
       <a class="dcard" data-tpl="https://www.douquanzi.com/search?keyword={q}" target="_blank" rel="noopener"><i>校园</i><b>兜圈子</b><span>校园墙 App，无公开检索</span></a>
     </div></div>
+    <div class="cat"><h2>校内（要登录）</h2>
+      <div class="note" style="margin:-6px 0 10px">教务、办事大厅、学工这些**登录后**才有内容。跨域拿不到你的 Cookie，所以两条路：①直接去学校站（下面按钮）；②在本机跑 <code>tools/10-haut-search</code>（<code>node login.js</code> 存会话 → <code>node server.js</code>），本页会自动读到「已登录」状态与内网条目。</div>
+      <div class="cards">
+        <a class="dcard" href="https://mycas.haut.edu.cn/cas/login?service=https%3A%2F%2Fehall.haut.edu.cn%2Fmain.html" target="_blank" rel="noopener"><i>登录</i><b>统一认证 / 办事大厅</b><span>一次登录，办事大厅、OA 都能进</span></a>
+        <a class="dcard" href="https://jwgl.haut.edu.cn/" target="_blank" rel="noopener"><i>教务</i><b>教务系统</b><span>选课、成绩、考试安排</span></a>
+        <a class="dcard" href="https://xgxt.haut.edu.cn/xsxt/" target="_blank" rel="noopener"><i>学工</i><b>学工系统</b><span>奖助、请假、宿舍</span></a>
+        <a class="dcard" href="https://portal.haut.edu.cn/portal-pc/pc/haut/user.html" target="_blank" rel="noopener"><i>门户</i><b>个人数据中心</b><span>一卡通、课表、待办</span></a>
+      </div>
+      <div class="note" id="intranetState">本机内网桥：检测中…</div>
+    </div>
     <div class="cat"><h2>站外检索</h2><div class="cards">
       <a class="dcard" href="https://search.bilibili.com/all?keyword=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><b>B 站</b><span>校园视频 · 课程录播</span></a>
       <a class="dcard" href="https://weixin.sogou.com/weixin?type=2&query=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><b>公众号推文</b><span>搜狗微信检索</span></a>
@@ -366,6 +376,19 @@ h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
   $('sort').onchange = function (e) { state.sort = e.target.value; render(); };
   $('more').onclick = function () { state.limit += 30; render(); };
 })();
+
+  // 内网桥：本机跑着 tools/10-haut-search 时显示登录态；没跑就明说没跑。
+  (function () {
+    var el = document.getElementById('intranetState');
+    if (!el) return;
+    var idle = function () { el.textContent = '本机内网桥：没检测到（想查登录后内容就先在本机跑 node server.js）'; };
+    var timer = setTimeout(idle, 2500);
+    fetch('http://127.0.0.1:8791/api/intranet').then(function (r) { return r.json(); }).then(function (d) {
+      clearTimeout(timer);
+      if (d && d.loggedIn) el.textContent = '本机内网桥：已登录' + (d.user ? '（' + d.user + '）' : '') + (d.todo != null ? '，待办 ' + d.todo + ' 项' : '') + ' · ' + (d.note || '');
+      else el.textContent = '本机内网桥：在跑，但还没登录 —— ' + ((d && d.note) || '跑 node login.js');
+    }).catch(function () { clearTimeout(timer); idle(); });
+  })();
 </script>
 </body>
 </html>
