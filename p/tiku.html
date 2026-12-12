@@ -113,25 +113,28 @@ try{
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 23 项，按模块分组，逐条对应源码里的实现</p>
-    <div class="feat-group" data-extra="0">
-      <h3 class="feat-group-h">题库管理<span>4</span></h3>
+    <p class="sub">共 27 项，按模块分组，逐条对应源码里的实现</p>
+    <div class="feat-group" data-extra="1">
+      <h3 class="feat-group-h">题库管理<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>题库即一个 JSON 文件</h4><p>导入后可命名、改名、删除、重新导入覆盖；同名再导入会问覆盖还是并存。</p></div>
         <div class="feature"><h4>三种导入入口</h4><p>选 .json 文件、粘贴 JSON、直接选 .docx（浏览器里解 zip 抽 XML 读题）。</p></div>
         <div class="feature"><h4>题库编辑器</h4><p>增删改题、改选项、勾正确选项、设分值、写解析；改完即生效，不用重新导入。</p></div>
         <div class="feature"><h4>题库体检</h4><p>逐条列出会算错或导不出去的问题并带题号：题干空、选择题不足两个选项、答案不在选项里、单选给了多个答案、判断题答案认不出、填空答案空白；另标 id 重复、分值非正数。只报不改。</p></div>
+        <div class="feature feat-extra" hidden><h4>整理题库</h4><p>旧版导入的题库和内置版重复时，一键列出「旧名 n 题 → 用内置的新名」并删掉重复的那份，练习统计不动。</p></div>
       </div>
-      
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
-  <div class="feat-group" data-extra="0">
-      <h3 class="feat-group-h">练习与考试<span>3</span></h3>
+  <div class="feat-group" data-extra="1">
+      <h3 class="feat-group-h">练习与考试<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>随机抽题可按题型分配</h4><p>单选 10、判断 5、多选 3 这样分别设数量，总题数按设置来；也可以整份顺序刷。</p></div>
         <div class="feature"><h4>两种判分时机</h4><p>练习模式选完立刻判对错并出解析；考试模式交卷后统一出分，可设限时，到点自动交卷。</p></div>
         <div class="feature"><h4>背题模式</h4><p>先只看题，答案折叠着，点开才出，适合第一遍过概念。</p></div>
+        <div class="feature"><h4>刷到一半能先走</h4><p>退出时可选「暂时退出」：题号、答案、剩余时间存本机，题库卡上出现「继续上次」，限时接着剩下的时间走，交卷即清。</p></div>
+        <div class="feature feat-extra" hidden><h4>抽题更讲道理</h4><p>题干重复的只取一道；多题型一起抽按题量等比例分配名额；每个题型内部再按章节均衡取，种子照旧可复现。</p></div>
       </div>
-      
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
   <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">判分规则<span>1</span></h3>
@@ -197,7 +200,14 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 23 项功能（还有 1 项）</button>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">题库与内容<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>人工智能 700 题（十讲作业）</h4><p>内置 AI 题库换成《人工智能与大数据 十讲作业》的 700 题：十讲各 70 题、单选 500 + 判断 200，按讲分章、12 个知识点。</p></div>
+      </div>
+      
+    </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 27 项功能（还有 3 项）</button>
   </section>
 
   <section class="section" id="shots">
@@ -219,8 +229,11 @@ try{
       <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/13.png" alt="刷题宝典 界面截图 13" loading="lazy"></div>
       <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/14.png" alt="刷题宝典 界面截图 14" loading="lazy"></div>
       <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/15.png" alt="刷题宝典 界面截图 15" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/16.png" alt="刷题宝典 界面截图 16" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/17.png" alt="刷题宝典 界面截图 17" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/tiku/18.png" alt="刷题宝典 界面截图 18" loading="lazy"></div>
     </div>
-    <button class="more-btn wide" type="button" id="shotsMore">展开全部 15 张截图</button>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 18 张截图</button>
   </section>
 
   <section class="section">
