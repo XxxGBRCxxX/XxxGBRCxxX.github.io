@@ -76,7 +76,7 @@ try{
       <div class="dl-main">
         <div class="dl-lead">
           <strong>UnipusAI-Helper-3.9.18-algo-win64.zip</strong>
-          <span>103,300,326 字节 / 98.5 MB</span>
+          <span>103,366,037 字节 / 98.6 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v3.9.18</span>
@@ -89,7 +89,7 @@ try{
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>ba557726fde714ce748f8b4196b177c2f7c2d981f8f45a058aafa3a9c9583246</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>e18bdfe9890f7d5c92a21f4ab24c1f9458cf8ffd4b8a38b5c4e201b351e39ac9</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -107,7 +107,7 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在主程序里的取答案、对答案、排顺序、算时长、控正确率收敛成十二个纯函数模块，补上官方答案接口、提交回读、题库检索、听力排序与课时调度，再接回原程序。成品是免安装的 exe，登录后扫描单元、勾选任务就能跑，算法层缺席时自动退回上游逻辑并如实显示状态。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：算法层与打包可用：303 条单测、7 段端到端自检与冻结包自检全绿。启动顺序已改成「先出界面、后连浏览器」——以前是先把 Edge 连好才建窗口，Edge 报 tab crashed 要重试、或 Selenium 要联网下 driver 时窗口就永远不出现（这就是「配置填完了主界面不出来」的真因）；现在实测窗口 1.6–2.1 秒出现，浏览器在后台连，连不上只在状态栏写「需要检查」+ 原因，点「重启浏览器」重试即可。不足是主观题仍靠跳过、听力依赖 FFmpeg；真账号跑完一个单元还没验。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：算法层与打包可用：362 条单测、7 段端到端自检与冻结包自检全绿；协议层（内容解密/答案接口/提交端点与限流码）整理成 docs/协议文档/13-U校园.md。启动顺序已改成「先出界面、后连浏览器」，实测窗口 1.6–2.1 秒出现，连不上只在状态栏写原因。不足是主观题仍靠跳过、听力依赖 FFmpeg；真账号跑完一个单元还没验。</p>
     </div>
   </section>
 
