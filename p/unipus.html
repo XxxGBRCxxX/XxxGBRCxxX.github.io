@@ -76,7 +76,7 @@ try{
       <div class="dl-main">
         <div class="dl-lead">
           <strong>UnipusAI-Helper-3.9.23-algo-win64.zip</strong>
-          <span>103,226,942 字节 / 98.4 MB</span>
+          <span>103,202,090 字节 / 98.4 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v3.9.23</span>
@@ -89,7 +89,7 @@ try{
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>52b24e5722a9e83c82174f0df99e5374ce4c6efa32a2a4fa1e32392a2542e317</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>84f33cd7a0a7f53f74f7f294b542cfdbdf414831a8ee344d74ab520a226c141f</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -107,7 +107,7 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在主程序里的取答案、对答案、排顺序、算时长、控正确率收敛成十二个纯函数模块，补上官方答案接口、提交回读、题库检索、听力排序与课时调度，再接回原程序。成品是免安装的 exe，登录后扫描单元、勾选任务就能跑，算法层缺席时自动退回上游逻辑并如实显示状态。 出包后每项都报完成度与剩余时间，提交间隔会随平台反应自动收窄或回退。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：界面已改成左侧边栏三页（课程任务 / 运行日志 / 关于），关于页带项目地址卡；顺手修掉两个会让人误判的环境坑：把 SE_CACHE_PATH 锁在程序目录会让 Edge 起不来（实测 cannot create default profile directory，同一份驱动走 Selenium Manager 默认可拉起），Git-Bash 的 /tmp 也不再交给浏览器当 profile 目录。算法层 18 模块 436 条单测，打包版自检 7/7（含降级路径 7/7）。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：界面改成侧边栏三页（课程任务 / 运行日志 / 配置）并新增关于页与项目地址卡；运行模式新增无头与档案复用、cookie 导入；协议层补齐广播长轮询、Socket.IO 两条通道与提交回执；算法包 18 模块 436 条自测、上游 391 条全绿。</p>
     </div>
   </section>
 
