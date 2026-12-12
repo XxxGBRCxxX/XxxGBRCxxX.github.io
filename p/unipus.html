@@ -113,13 +113,20 @@ try{
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 28 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 29 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">安装与启动<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>免安装启动</h4><p>双击 exe 就能用，旁边的依赖目录必须一起保留；首次启动会拉起 Edge 打开登录页，随后进主界面。</p></div>
         <div class="feature"><h4>运行库与 FFmpeg 提示</h4><p>缺 VC++ 运行库会提示装 2015 至 2022 的 x64 版；听力转写需要 FFmpeg，没装会问要不要自动下载。</p></div>
         <div class="feature"><h4>命令行自检</h4><p>带自检参数会跑密码学、取答案、对齐、决策、回读、正确率与调度七段；加降级参数可验证退回上游那条路。</p></div>
+      </div>
+      
+    </div>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">运行模式<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>无头运行模式</h4><p>设置 automation_mode 或环境变量 UNIPUS_HEADLESS=1 就不开浏览器窗口跑（冻结包实测认这个开关）；UNIPUS_PROFILE_DIR 复用固定档案保留登录态；scripts/export_cookies.py 从运行中的 Edge 走 CDP 导 cookie，启动时 Network.setCookie 注入；登录失败不再静默——无表单、主页 25 秒未就绪、被弹回 SSO 各有提示。</p></div>
       </div>
       
     </div>
