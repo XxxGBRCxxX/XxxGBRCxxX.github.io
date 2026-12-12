@@ -183,7 +183,27 @@ node indexer.js --incremental              # 有 token 就顺带索引那 17 项
 node login.js --uid … --pwd …              # mapp 门户会话（另一条线，给 /api/intranet 用）
 node server.js --port=8791                 # 静态页读 /api/intranet 显示「已登录」</code></pre>
 <p><strong>跨域限制</strong>：<code>XxxGBRCxxX.github.io</code> 拿不到 <code>*.haut.edu.cn</code> 的 Cookie，所以「在网页里直接查内网」只能走<strong>本机桥</strong>（127.0.0.1:8791）；</p>
-<p>检索页上那两个按钮（统一认证登录 / 内网桥状态）就是为这条路径准备的。</p></article>
+<p>检索页上那两个按钮（统一认证登录 / 内网桥状态）就是为这条路径准备的。</p>
+<h2>十二、校内线上服务目录与前端直连（2026-12-12）</h2>
+<h3>入口盘点（逐个探测，只记活着的）</h3>
+<div class="md-table"><table><thead><tr><th>主机</th><th>结果</th><th>说明</th></tr></thead><tbody><tr><td>ehall.haut.edu.cn</td><td>200</td><td>办事大厅（37 项，按账号下发）</td></tr><tr><td>xgxt.haut.edu.cn</td><td>302→<code>/xsfw/sys/xggzptapp/index.do</code></td><td>学工平台（请假/评优/困难认定/勤工助学）</td></tr><tr><td>oa.haut.edu.cn</td><td>302→CAS</td><td>网上办事（教职工流程）</td></tr><tr><td>portal.haut.edu.cn</td><td>200</td><td>一站式门户（课表/一卡通/待办）</td></tr><tr><td>vpn.haut.edu.cn</td><td>200</td><td>校外访问内网系统</td></tr><tr><td>mail.haut.edu.cn</td><td>200</td><td>校园邮箱</td></tr><tr><td>lib.haut.edu.cn</td><td>200</td><td>图书馆（馆藏公开、借阅要登录）</td></tr><tr><td>app.haut.edu.cn</td><td>200</td><td>门户移动端</td></tr><tr><td>jwgl.haut.edu.cn</td><td>DNS 不解析</td><td><strong>只在校园网/VPN 内</strong>，校外必须先去 vpn</td></tr><tr><td>job / ykt / ecard / pay / sports / xinli / psych / my</td><td>不解析</td><td>不要编它们的地址</td></tr></tbody></table></div>
+<p><code>config/services.json</code> 里 17 条就是按这张表写的；<code>needLogin</code> 依据实测（登录后才有内容）。</p>
+<h3>前端直连（不经过服务器）</h3>
+<pre><code>OPTIONS https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false
+Origin: https://XxxGBRCxxX.github.io
+Access-Control-Request-Headers: x-id-token
+→ 200
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Headers: x-id-token
+Access-Control-Max-Age: 1800</code></pre>
+<p>⇒ 页面可以带用户自己的 <code>X-Id-Token</code> 直接问，<strong>token 不必经过任何第三方服务器</strong>。</p>
+<p>配合「用户从地址栏 ticket= 复制 JWT」这一步，就实现了「每个访问者用自己的账号看自己那 17 项」，</p>
+<p>而站点本身仍是纯静态（GitHub Pages 之上没有任何后端能看到票据）。</p>
+<h3>排序的两条修正</h3>
+<ol><li><strong>关键词权重</strong>：服务条目的 <code>keywords</code> 命中记 2.2，高于「来源名命中」（1.2）、低于「标题命中」（3.0）。</li></ol>
+<p>否则搜「学工」「学生服务」——这些词在公告标题里几乎不出现——永远搜不到学工平台入口。</p>
+<ol><li><strong>常青条目不衰减</strong>：<code>kind='service'</code> 的条目没有发布日期，时间衰减会把它们压到 0.18 地板，</li></ol>
+<p>被四年前的旧通知压过去。现在 <code>hot=1</code>，再乘 1.15。</p></article>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-10.html">← 上一篇</a>
     <a href="doc-haut-protocol-12.html">下一篇 →</a>

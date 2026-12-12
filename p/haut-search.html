@@ -1,535 +1,492 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>河工大站内检索 · 明途</title>
-<meta name="description" content="河南工业大学主站公告、教务处、图书馆与各学院站点标题的离线索引，浏览器内检索，不需要登录。">
-<style>
-:root{--bg:#f5f6f8;--card:#fff;--fg:#1b1f24;--mute:#6b7380;--line:#e3e6ea;--accent:#3b6ea5;--accent2:#2f5b88;--chip:#eef1f5;--hot:#b45309}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1216;--card:#161a20;--fg:#e6e9ee;--mute:#98a2b3;--line:#252b34;--accent:#7aa7d6;--accent2:#9dbde3;--chip:#1e242d;--hot:#f0b27a}}
-:root[data-theme=dark]{--bg:#0f1216;--card:#161a20;--fg:#e6e9ee;--mute:#98a2b3;--line:#252b34;--accent:#7aa7d6;--accent2:#9dbde3;--chip:#1e242d;--hot:#f0b27a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 64px}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.top a.back{color:var(--mute);text-decoration:none;font-size:14px}
-.top .sp{flex:1}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:9px;padding:7px 12px;font-size:14px;cursor:pointer}
-.btn:hover{border-color:var(--accent)}
-h1{font-size:clamp(20px,3.4vw,26px);margin:6px 0 4px}
-.sub{color:var(--mute);font-size:14px;margin-bottom:16px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.searchbar{display:flex;gap:8px;flex-wrap:wrap}
-.searchbar input{flex:1;min-width:220px;background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--fg);font-size:16px}
-.searchbar input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.searchbar select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px}
-.stats{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin:10px 0 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 2px 2px;margin-top:10px}
-.chip{white-space:nowrap;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.list{margin-top:14px;display:flex;flex-direction:column;gap:10px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.item h3{margin:0 0 6px;font-size:16.5px;font-weight:600;line-height:1.45}
-.item h3 a{text-decoration:none;color:var(--fg)}
-.item h3 a:hover{color:var(--accent);text-decoration:underline}
-.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:12.5px;align-items:center}
-.tag{background:var(--chip);border-radius:6px;padding:1px 7px}
-.hot{color:var(--hot);font-size:12px}
-.empty{color:var(--mute);text-align:center;padding:34px 10px}
-.more{display:block;margin:16px auto 0}
-.links{margin-top:22px}
-.links h2{font-size:15px;color:var(--mute);font-weight:600;margin:0 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;text-decoration:none;color:var(--fg);font-size:14px}
-.grid a small{display:block;color:var(--mute);font-size:12px}
-.note{margin-top:20px;color:var(--mute);font-size:12.5px;line-height:1.8}
-.qr{margin-top:26px;text-align:center;color:var(--mute);font-size:12.5px}
-@media (max-width:600px){.wrap{padding:12px 10px 48px}.item{padding:11px 12px}}
-
-.share{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.share .btn{font-size:13px;padding:6px 11px}
-.share .btn.ok{border-color:var(--accent);color:var(--accent)}
-.cat{margin-top:22px}
-.cat h2{font-size:15px;color:var(--mute);font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.cat h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.dcard{display:flex;flex-direction:column;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-decoration:none;color:var(--fg);position:relative}
-.dcard:hover{border-color:var(--accent);transform:translateY(-1px)}
-.dcard b{font-size:14.5px;font-weight:600}
-.dcard span{color:var(--mute);font-size:12.5px;line-height:1.5}
-.dcard i{position:absolute;top:9px;right:10px;font-size:11px;color:var(--mute);font-style:normal;background:var(--chip);border-radius:6px;padding:1px 6px}
-.copy-mini{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:6px;font-size:11.5px;padding:1px 7px;cursor:pointer;margin-left:6px}
-.copy-mini:hover{color:var(--accent);border-color:var(--accent)}
-.empty p{color:var(--muted,#8a94a6);margin:8px 0 14px;line-height:1.7;font-size:13.5px}
-.fall-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.fall-row>span{font-size:12.5px;color:var(--muted,#8a94a6)}
-.fall-row a.chip{text-decoration:none}
-.more[hidden]{display:none!important}
-.hot-q{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--mute)}
-.hot-q>span{margin-right:2px}
-.hot-q button{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:3px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
-.hot-q button:hover{color:var(--accent);border-color:var(--accent)}
-.svc-badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mute);margin-left:6px}
-.svc-badge.lock{color:#c0851a;border-color:#c0851a55}
-.mine{margin-top:14px}
-.mine h2{font-size:14.5px;margin:0 0 6px}
-.mine p{color:var(--mute);font-size:12.5px;line-height:1.7;margin:0 0 10px}
-.mine .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.mine input{flex:1 1 240px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-family:inherit;font-size:13px}
-.mine .st{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.6}
-.mine .st.ok{color:#2e7d32}
-.mine .st.bad{color:#c62828}
-.mine .cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
-.mine .cards2 a{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 11px;text-decoration:none;color:inherit}
-.mine .cards2 a:hover{border-color:var(--accent)}
-.mine .cards2 b{font-size:13.5px;font-weight:600;display:block}
-.mine .cards2 span{font-size:11.5px;color:var(--mute);display:block;margin-top:3px;line-height:1.5}
-html,body{max-width:100%;overflow-x:hidden}
-.wrap{max-width:100%}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>河工大站内检索 · XxxGBRCxxX</title>
+<meta name="description" content="把河南工业大学 70 个站点（主站公告 1880 条、教务处、图书馆、各学院、党委学工部…）的标题抓成一份索引，共 5,725 条，打开网页就能搜，排序在本地跑、查询不上传。另收办事大厅 37 项在线服务与 17 条校内入口（学工、门户、VPN、邮箱、图书馆），支持你用自己的账号登录后直接看到自己那 17 项：票据只留在自己浏览器，不经过任何服务器。">
+<meta property="og:title" content="河工大站内检索 · XxxGBRCxxX">
+<meta property="og:description" content="把河南工业大学 70 个站点（主站公告 1880 条、教务处、图书馆、各学院、党委学工部…）的标题抓成一份索引，共 5,725 条，打开网页就能搜，排序在本地跑、查询不上传。另收办事大厅 37 项在线服务与 17 条校内入口（学工、门户、VPN、邮箱、图书馆），支持你用自己的账号登录后直接看到自己那 17 项：票据只留在自己浏览器，不经过任何服务器。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <a class="back" href="../index.html">← 我的项目</a>
-    <span class="sp"></span>
-    <button class="btn" id="themeBtn" type="button">深色</button>
-  </div>
-  <h1>河工大站内检索</h1>
-  <div class="share" id="shareBar">
-    <button class="btn" id="shCopy" type="button">复制本页链接</button>
-    <button class="btn" id="shSys" type="button">分享到…</button>
-    <a class="btn" id="shQQ" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">QQ 群问问题</a>
-    <a class="btn" href="../index.html#projects">回项目页</a>
-  </div>
-  <div class="sub">主站公告 + 教务处 + 图书馆 + 各学院站点的标题索引，再加<b>校内线上服务目录</b>（学工/教务/门户/VPN/邮箱…）。排序在浏览器里跑，查询不上传；登录是可选的那一步，票据只留在你自己这台浏览器。</div>
-
-  <div class="box">
-    <div class="searchbar">
-      <input id="q" type="search" placeholder="搜索：选课、四六级、奖学金、图书馆开放时间…" autocomplete="off">
-      <select id="sort" aria-label="排序">
-        <option value="rel">按相关度</option>
-        <option value="new">按时间</option>
-      </select>
-    </div>
-    <div class="hot-q" id="hotq"><span>常搜</span>
-      <button type="button" data-w="四六级">四六级</button>
-      <button type="button" data-w="放假">放假</button>
-      <button type="button" data-w="奖学金">奖学金</button>
-      <button type="button" data-w="选课">选课</button>
-      <button type="button" data-w="校园跑">校园跑</button>
-      <button type="button" data-w="请假">请假</button>
-      <button type="button" data-w="食堂">食堂</button>
-      <button type="button" data-w="报修">报修</button>
-      <button type="button" data-w="学工">学工</button>
-      <button type="button" data-w="请假">请假</button>
-      <button type="button" data-w="学生服务">学生服务</button>
-    </div>
-    <div class="stats" id="stats">索引加载中…</div>
-    <div class="chips" id="chips"></div>
-  </div>
-
-  <div class="box mine">
-    <h2>用我自己的账号查（可选，只在你浏览器里跑）</h2>
-    <p>办事大厅有 37 项服务按账号下发，「学生请假 / 离返校 / 校外住宿」这些登录后才出现。下面这一步不经过我的服务器：
-      你在本机登录一次，把地址栏里的 <code>ticket=</code> 那串贴进来，页面直接用你的身份去问办事大厅，结果只存你自己浏览器。</p>
-    <div class="row">
-      <a class="btn" href="https://mycas.haut.edu.cn/cas/login?service=https%3A%2F%2Fehall.haut.edu.cn%2Fmain.html" target="_blank" rel="noopener">① 登录统一认证</a>
-      <input id="tk" type="password" placeholder="② 粘贴地址栏 ticket= 后面那串（eyJ 开头）" autocomplete="off" spellcheck="false">
-      <button class="btn" id="tkGo" type="button">查看我的服务</button>
-      <button class="btn" id="tkClear" type="button">清除</button>
-    </div>
-    <div class="st" id="tkState">未登录：现在只能看到公开的 24 项。</div>
-    <div class="cards2" id="mySvc"></div>
-  </div>
-
-  <div class="list" id="list"></div>
-  <button class="btn more" id="more" type="button" hidden>再显示 30 条</button>
-
-  <div class="links">
-    <div class="cat"><h2>教务与学工</h2><div class="cards">
-      <a class="dcard" href="https://jwgl.haut.edu.cn/" target="_blank" rel="noopener"><i>常用</i><b>教务系统</b><span>选课 · 成绩 · 考试安排</span></a>
-      <a class="dcard" href="https://jwc.haut.edu.cn/" target="_blank" rel="noopener"><b>教务处</b><span>通知 · 培养方案 · 文件下载</span></a>
-      <a class="dcard" href="https://ehall.haut.edu.cn/" target="_blank" rel="noopener"><b>网上办事大厅</b><span>证明打印 · 审批 · 一网通办</span></a>
-      <a class="dcard" href="https://gradstu.haut.edu.cn/" target="_blank" rel="noopener"><b>研究生院</b><span>招生 · 培养 · 学位</span></a>
-      <a class="dcard" href="https://job.haut.edu.cn/" target="_blank" rel="noopener"><b>就业创业</b><span>招聘 · 宣讲会 · 三方</span></a>
-    </div></div>
-
-    <div class="cat"><h2>图书馆与资源</h2><div class="cards">
-      <a class="dcard" href="https://lib.haut.edu.cn/" target="_blank" rel="noopener"><i>常用</i><b>图书馆</b><span>借阅 · 开馆时间 · 座位</span></a>
-      <a class="dcard" href="http://lib.haut.edu.cn/gk/kgsj.htm" target="_blank" rel="noopener"><b>开馆时间</b><span>按校区与楼层查</span></a>
-      <a class="dcard" href="http://zyzx.haut.edu.cn/" target="_blank" rel="noopener"><b>数字资源中心</b><span>数据库 · 文献传递</span></a>
-      <a class="dcard" href="https://dag.haut.edu.cn/" target="_blank" rel="noopener"><b>档案馆</b><span>成绩单 · 学历证明</span></a>
-    </div></div>
-
-    <div class="cat"><h2>学院速达</h2><div class="cards">
-      <a class="dcard" href="http://lysp.haut.edu.cn/" target="_blank" rel="noopener"><b>粮油食品学院</b><span>通知 · 就业 · 实验室</span></a>
-      <a class="dcard" href="http://cee.haut.edu.cn/" target="_blank" rel="noopener"><b>电气工程学院</b><span>通知 · 师资 · 实验中心</span></a>
-      <a class="dcard" href="http://computer.haut.edu.cn/" target="_blank" rel="noopener"><b>信息科学与工程学院</b><span>通知 · 竞赛 · 就业</span></a>
-      <a class="dcard" href="http://hxhgyhjxy.haut.edu.cn/" target="_blank" rel="noopener"><b>化学化工学院</b><span>通知 · 科研 · 实验室</span></a>
-      <a class="dcard" href="http://jdxy.haut.edu.cn/" target="_blank" rel="noopener"><b>机电工程学院</b><span>通知 · 实训 · 竞赛</span></a>
-      <a class="dcard" href="http://design.haut.edu.cn/" target="_blank" rel="noopener"><b>设计艺术学院</b><span>展讯 · 毕设 · 课程</span></a>
-      <a class="dcard" href="http://economics.haut.edu.cn/" target="_blank" rel="noopener"><b>经济贸易学院</b><span>通知 · 学术 · 就业</span></a>
-      <a class="dcard" href="http://glxy.haut.edu.cn/" target="_blank" rel="noopener"><b>管理学院</b><span>通知 · MBA · 案例</span></a>
-      <a class="dcard" href="http://sfl.haut.edu.cn/" target="_blank" rel="noopener"><b>外语学院</b><span>四六级 · 竞赛 · 交换</span></a>
-      <a class="dcard" href="http://mse.haut.edu.cn/" target="_blank" rel="noopener"><b>材料科学与工程学院</b><span>通知 · 科研平台</span></a>
-      <a class="dcard" href="http://hjgc.haut.edu.cn/" target="_blank" rel="noopener"><b>环境工程学院</b><span>通知 · 实验室 · 就业</span></a>
-      <a class="dcard" href="https://www.haut.edu.cn/jgsz1.htm" target="_blank" rel="noopener"><b>全部 75 个站点</b><span>学院 · 处室 · 直属单位总表</span></a>
-    </div></div>
-
-    <div class="cat"><h2>生活与后勤</h2><div class="cards">
-      <a class="dcard" href="http://hqjt.haut.edu.cn/" target="_blank" rel="noopener"><b>后勤服务中心</b><span>宿舍 · 水电 · 报修</span></a>
-      <a class="dcard" href="http://hospital.haut.edu.cn/" target="_blank" rel="noopener"><b>校医院</b><span>门诊 · 体检 · 医保</span></a>
-      <a class="dcard" href="http://bwc.haut.edu.cn/" target="_blank" rel="noopener"><b>保卫处</b><span>户籍 · 车辆 · 报警</span></a>
-      <a class="dcard" href="http://cwc.haut.edu.cn/" target="_blank" rel="noopener"><b>财务处</b><span>缴费 · 报销 · 发票</span></a>
-    </div></div>
-
-    <div class="cat"><h2>学习平台</h2><div class="cards">
-      <a class="dcard" href="https://mooc1.chaoxing.com/" target="_blank" rel="noopener"><b>超星学习通</b><span>网课 · 章节测验</span></a>
-      <a class="dcard" href="https://www.zhihuishu.com/" target="_blank" rel="noopener"><b>智慧树</b><span>共享课 · 见面课</span></a>
-      <a class="dcard" href="https://www.xuetangx.com/" target="_blank" rel="noopener"><b>学堂在线</b><span>慕课 · 雨课堂</span></a>
-      <a class="dcard" href="https://ucloud.unipus.cn/" target="_blank" rel="noopener"><b>U 校园</b><span>视听说 · 作业</span></a>
-      <a class="dcard" href="https://itestcloud.unipus.cn/" target="_blank" rel="noopener"><b>iTEST</b><span>英语测试</span></a>
-    </div></div>
-
-    <div class="cat"><h2>社交媒体与校园墙</h2><div class="cards">
-      <a class="dcard" data-tpl="https://search.bilibili.com/all?keyword={q}" target="_blank" rel="noopener"><i>视频</i><b>B 站</b><span>按关键词搜视频与专栏</span></a>
-      <a class="dcard" data-tpl="https://www.douyin.com/search/{q}?type=general" target="_blank" rel="noopener"><i>视频</i><b>抖音</b><span>需要 X-Bogus 签名，站内搜</span></a>
-      <a class="dcard" data-tpl="https://www.kuaishou.com/search/video?searchKey={q}" target="_blank" rel="noopener"><i>视频</i><b>快手</b><span>要登录态，站内搜</span></a>
-      <a class="dcard" data-tpl="https://s.weibo.com/weibo?q={q}" target="_blank" rel="noopener"><i>社交</i><b>微博</b><span>搜索接口要登录（ok:-100）</span></a>
-      <a class="dcard" data-tpl="https://www.baidu.com/s?wd={q}%20%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><i>网页</i><b>百度</b><span>服务端回验证页，站内搜</span></a>
-      <a class="dcard" data-tpl="https://huyou.sohu.com/search?keyword={q}" target="_blank" rel="noopener"><i>校园</i><b>狐友</b><span>要三套签名 + 登录（协议 01）</span></a>
-      <a class="dcard" data-tpl="https://www.douquanzi.com/search?keyword={q}" target="_blank" rel="noopener"><i>校园</i><b>兜圈子</b><span>校园墙 App，无公开检索</span></a>
-    </div></div>
-    <div class="cat"><h2>校内（要登录）</h2>
-      <div class="note" style="margin:-6px 0 10px">教务、办事大厅、学工这些**登录后**才有内容。跨域拿不到你的 Cookie，所以两条路：①直接去学校站（下面按钮）；②在本机跑 <code>tools/10-haut-search</code>（<code>node login.js</code> 存会话 → <code>node server.js</code>），本页会自动读到「已登录」状态与内网条目。</div>
-      <div class="cards">
-        <a class="dcard" href="https://mycas.haut.edu.cn/cas/login?service=https%3A%2F%2Fehall.haut.edu.cn%2Fmain.html" target="_blank" rel="noopener"><i>登录</i><b>统一认证 / 办事大厅</b><span>一次登录，办事大厅、OA 都能进</span></a>
-        <a class="dcard" href="https://jwgl.haut.edu.cn/" target="_blank" rel="noopener"><i>教务</i><b>教务系统</b><span>选课、成绩、考试安排</span></a>
-        <a class="dcard" href="https://xgxt.haut.edu.cn/xsxt/" target="_blank" rel="noopener"><i>学工</i><b>学工系统</b><span>奖助、请假、宿舍</span></a>
-        <a class="dcard" href="https://portal.haut.edu.cn/portal-pc/pc/haut/user.html" target="_blank" rel="noopener"><i>门户</i><b>个人数据中心</b><span>一卡通、课表、待办</span></a>
+<header class="topbar"><div class="wrap topbar-in">
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <a class="m-keep" href="../p/haut-search.html"><span class="lbl">站内检索</span><span class="lbl-s">检索</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>河工大站内检索</h1>
+        <p class="lede">70 个校内站点的标题索引 + 办事大厅服务，在浏览器里排</p>
+        <div class="meta-list">
+          <span class="pill brand">电脑软件</span>
+          
+          <span class="pill">Web</span><span class="pill">Windows</span>
+          <span class="pill">Node.js</span><span class="pill">JavaScript</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="haut-search" data-slug="haut-search">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-search" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/haut-search/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          <a class="btn btn-ghost" href="p/haut-search.html" target="_blank" rel="noopener">在线用一下 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+          <button class="btn btn-ghost" type="button" id="pgShare" data-slug="haut-search">分享 / 复制链接</button>
+        </div>
       </div>
-      <div class="note" id="intranetState">本机内网桥：检测中…</div>
+      <div class="cover-frame"><img src="../assets/shots/haut-search/01.png" alt="河工大站内检索 封面"></div>
     </div>
-    <div class="cat"><h2>站外检索</h2><div class="cards">
-      <a class="dcard" href="https://search.bilibili.com/all?keyword=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><b>B 站</b><span>校园视频 · 课程录播</span></a>
-      <a class="dcard" href="https://weixin.sogou.com/weixin?type=2&query=%E6%B2%B3%E5%8D%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6" target="_blank" rel="noopener"><b>公众号推文</b><span>搜狗微信检索</span></a>
-      <a class="dcard" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><b>GitHub</b><span>源码与协议文档</span></a>
-    </div></div>
+  </section>
+
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">把河南工业大学 70 个站点（主站公告 1880 条、教务处、图书馆、各学院、党委学工部…）的标题抓成一份索引，共 5,725 条，打开网页就能搜，排序在本地跑、查询不上传。另收办事大厅 37 项在线服务与 17 条校内入口（学工、门户、VPN、邮箱、图书馆），支持你用自己的账号登录后直接看到自己那 17 项：票据只留在自己浏览器，不经过任何服务器。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：索引 5,725 条 / 70 站点；办事大厅 37 项 + 校内入口 17 条；登录直连实测可见 17 项（学生账号）；自检 10/10。未验：教师/研究生角色下的服务口径、学工平台的服务列表接口。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 8 项，按模块分组，逐条对应源码里的实现</p>
+    <div class="feat-group" data-extra="4">
+      <h3 class="feat-group-h">主要功能<span>8</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature feat-extra" hidden><h4></h4><p></p></div>
+        <div class="feature feat-extra" hidden><h4></h4><p></p></div>
+        <div class="feature feat-extra" hidden><h4></h4><p></p></div>
+        <div class="feature feat-extra" hidden><h4></h4><p></p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
+    </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 8 项功能（还有 4 项）</button>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots" id="shotsGrid">
+      <div class="shot"><img src="../assets/shots/haut-search/01.png" alt="河工大站内检索 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/haut-search/02.png" alt="河工大站内检索 界面截图 2" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/haut-search/03.png" alt="河工大站内检索 界面截图 3" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/haut-search/04.png" alt="河工大站内检索 界面截图 4" loading="lazy"></div>
+    </div>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 4 张截图</button>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">Node.js</span><span class="tag">JavaScript</span></div>
+        <p class="tech-arch">先摸清「能拿到什么」再写页面：138 项服务没有全量端点就直说，教务只在校园网就标出来；轮到登录，也是先打 OPTIONS 预检、确认放行 x-id-token 之后才敢让页面直连——不做「看起来能点、点了没用」的按钮。</p>
+        
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><p class="refs-note">本项目为原创实现，未直接复用他人代码。</p></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li>主站：https://www.haut.edu.cn（公告列表 /tzgg.htm）</li><li>办事大厅：https://ehall.haut.edu.cn（portal-service showAll / showPublicService / showHotService）</li><li>统一认证：https://mycas.haut.edu.cn/cas/login</li><li>学工平台：https://xgxt.haut.edu.cn/xsfw/sys/xggzptapp/index.do</li><li>站点：https://XxxGBRCxxX.github.io/p/haut-search.html</li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib" href="tiku.html"><span>← 上一个项目</span><b>刷题宝典</b></a>
+    <a class="sib next ghost" href="../index.html"><span>已经最后一个 →</span><b>看看全部</b></a>
+  </nav>
+
+  <section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
   </div>
-  <div class="note" id="note"></div>
-  <div class="qr">数据由本地抓取器生成，按 URL 去重、每日增量更新；只索引标题，正文请点进原站看。</div>
-</div>
-<script src="../assets/rank.js"></script>
+</section>
+  <section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+  </div>
+</main>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
 <script>
-(function () {
-  var DATA = '../data/hs/';
-  var state = { docs: [], q: '', ch: '', sort: 'rel', limit: 30 };
-  var $ = function (id) { return document.getElementById(id); };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var fmtDate = function (d) { return d ? d.slice(0, 10) : '日期未标'; };
-  var daysAgo = function (d) {
-    var t = Date.parse(d || ''); if (!t) return '';
-    var n = Math.round((Date.now() - t) / 86400000);
-    return n <= 0 ? '今天' : n === 1 ? '昨天' : n < 30 ? n + ' 天前' : n < 365 ? Math.round(n / 30) + ' 个月前' : Math.round(n / 365) + ' 年前';
-  };
-
-  function theme() {
-    var cur = localStorage.getItem('hs-theme') || 'auto';
-    if (cur === 'auto') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', cur);
-    $('themeBtn').textContent = cur === 'dark' ? '浅色' : cur === 'light' ? '跟随系统' : '深色';
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
   }
-  $('themeBtn').onclick = function () {
-    var cur = localStorage.getItem('hs-theme') || 'auto';
-    var next = cur === 'auto' ? 'dark' : cur === 'dark' ? 'light' : 'auto';
-    localStorage.setItem('hs-theme', next); theme();
-  };
-  theme();
-
-  fetch(DATA + 'docs.json').then(function (r) { return r.json(); }).then(function (docs) {
-    state.docs = docs || [];
-    var p0 = new URLSearchParams(location.search);
-    if (p0.get('q')) { state.q = p0.get('q'); var qi = $('q'); if (qi) qi.value = state.q; }
-    if (p0.get('ch')) state.ch = p0.get('ch');
-    if (state.q) state.limit = 60;
-    return fetch(DATA + 'meta.json').then(function (r) { return r.json(); }).catch(function () { return {}; });
-  }).then(function (meta) {
-    var sites = meta.sites || new Set(state.docs.map(function (d) { return d.s; })).size;
-    $('stats').innerHTML = '共 <b>' + state.docs.length + '</b> 条 · ' + sites + ' 个站点 · 更新于 ' + (meta.generatedAt || '').slice(0, 10);
-    $('note').textContent = meta.total ? ('本次索引覆盖主站 ' + meta.main + ' 条公告与 ' + Object.keys(meta.bySite || {}).length + ' 个二级站点。') : '';
-    buildChips(); render();
-  }).catch(function (e) {
-    $('stats').textContent = '索引没加载出来：' + e.message;
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
   });
-
-  function buildChips() {
-    var cnt = {};
-    state.docs.forEach(function (d) { var k = d.ch || '其他'; cnt[k] = (cnt[k] || 0) + 1; });
-    var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 14);
-    // 服务类两个频道钉在最后：条数少（17/37），按条数排永远挤不进前 14，可用户找的正是它们
-    ['办事大厅', '校内线上服务', '我的服务'].forEach(function (k) {
-      if (cnt[k] && keys.indexOf(k) < 0) keys.push(k);
-    });
-    var box = $('chips'); box.innerHTML = '';
-    var all = document.createElement('button');
-    all.className = 'chip on'; all.textContent = '全部 ' + state.docs.length;
-    all.onclick = function () { state.ch = ''; paintChips(); render(); };
-    box.appendChild(all);
-    keys.forEach(function (k) {
-      var b = document.createElement('button');
-      b.className = 'chip'; b.dataset.ch = k; b.textContent = k + ' ' + cnt[k];
-      b.onclick = function () { state.ch = k; paintChips(); render(); };
-      box.appendChild(b);
-    });
-  }
-  function paintChips() {
-    Array.prototype.forEach.call($('chips').children, function (el, i) {
-      el.classList.toggle('on', i === 0 ? !state.ch : el.dataset.ch === state.ch);
-    });
-  }
-
-  function pool() {
-    return state.ch ? state.docs.filter(function (d) { return (d.ch || '其他') === state.ch; }) : state.docs;
-  }
-
-
-  // 零结果兜底：给换词建议 + 直达办事入口（索引只覆盖公告标题，办事指南类内容本来就不在公告里）
-  var SUGGEST = {
-    '校园跑': ['阳光跑', '乐跑', '体测', '跑操', '体育'],
-    '跑步': ['校园跑', '体测', '体育'],
-    '四六级': ['四六级', 'CET', '大学英语', '外语'],
-    '请假': ['销假', '考勤', '离校', '请假条'],
-    '食堂': ['餐饮', '后勤', '餐厅'],
-    '好吃': ['食堂', '餐饮', '美食'],
-    '放假': ['假期', '寒假', '暑假', '国庆'],
-    '宿舍': ['公寓', '后勤', '住宿'],
-    '报修': ['维修', '后勤', '水电']
-  };
-  var OFFICE = [
-    ['教务处', 'https://jwc.haut.edu.cn/'],
-    ['学工部', 'http://xgb.haut.edu.cn/'],
-    ['体育学院', 'http://pe.haut.edu.cn/'],
-    ['后勤中心', 'https://hqc.haut.edu.cn/'],
-    ['图书馆', 'https://lib.haut.edu.cn/']
-  ];
-  function emptyHtml(q) {
-    var key = Object.keys(SUGGEST).filter(function (k) { return q.indexOf(k) >= 0; })[0];
-    var words = key ? SUGGEST[key] : [];
-    var bing = 'https://cn.bing.com/search?q=' + encodeURIComponent('site:haut.edu.cn ' + q);
-    var baidu = 'https://www.baidu.com/s?wd=' + encodeURIComponent(q + ' 河南工业大学');
-    var html = '<div class="empty"><b>没有匹配「' + esc(q) + '」的公告标题</b>' +
-      '<p>索引的是 69 个站点的<strong>公告标题</strong>；请假流程、体测标准这类内容写在学生手册与办事指南里，通常不在公告里出现。</p>';
-    if (words.length) {
-      html += '<div class="fall-row"><span>换个说法：</span>' + words.map(function (w) {
-        return '<button class="chip" type="button" data-w="' + esc(w) + '">' + esc(w) + '</button>';
-      }).join('') + '</div>';
-    }
-    html += '<div class="fall-row"><span>去站外找：</span>' +
-      '<a class="chip" href="' + bing + '" target="_blank" rel="noopener">必应站内检索</a>' +
-      '<a class="chip" href="' + baidu + '" target="_blank" rel="noopener">百度</a></div>' +
-      '<div class="fall-row"><span>直接去：</span>' + OFFICE.map(function (o) {
-        return '<a class="chip" href="' + o[1] + '" target="_blank" rel="noopener">' + o[0] + '</a>';
-      }).join('') + '</div></div>';
-    return html;
-  }
-
-  function render() {
-    var list = $('list'), q = state.q.trim();
-    var docs = pool();
-    var rows;
-    if (!q) {
-      rows = docs.slice().sort(function (a, b) { return (b.d || '').localeCompare(a.d || ''); }).slice(0, state.limit)
-        .map(function (d) { return Object.assign({ score: 0 }, d); });
-    } else if (window.Rank) {
-      rows = window.Rank.rank(docs, q, { limit: state.limit });
-      if (state.sort === 'new') rows.sort(function (a, b) { return (b.d || '').localeCompare(a.d || ''); });
-    } else {
-      rows = [];
-    }
-    if (!rows.length) {
-      $('more').hidden = true;
-      if (!q) { list.innerHTML = '<div class="empty">索引是空的，先跑一次抓取。</div>'; return; }
-      list.innerHTML = emptyHtml(q);
-      return;
-    }
-    list.innerHTML = rows.map(function (d) {
-      var badge = d.kind === 'service'
-        ? '<span class="svc-badge' + (d.needLogin ? ' lock' : '') + '">' + (d.needLogin ? '要登录' : '公开') + '</span>'
-        : '';
-      var note = d.note ? '<span>' + esc(d.note) + '</span>' : '';
-      return '<div class="item">' +
-        '<h3><a href="' + esc(d.srcUrl || d.u) + '" target="_blank" rel="noopener">' + esc(d.t) + '</a>' + badge + '</h3>' +
-        '<div class="meta"><span class="tag">' + esc(d.ch || '其他') + '</span>' +
-        (d.sys ? '<span>' + esc(d.sys) + '</span>' : '') +
-        '<span>' + esc(d.s || '') + '</span><span>' + fmtDate(d.d) + '</span>' +
-        (d.d ? '<span class="hot">' + daysAgo(d.d) + '</span>' : '') +
-        (d.score ? '<span>相关度 ' + d.score + '</span>' : '') +
-        '<button class="copy-mini" type="button">复制</button></div>' +
-        (note ? '<div class="meta">' + note + '</div>' : '') + '</div>';
-    }).join('');
-    $('more').hidden = rows.length < state.limit;
-    paintTpl(q);
-  }
-  function paintTpl(q) {
-    var v = encodeURIComponent(q || '');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-tpl]'), function (a) {
-      a.href = a.dataset.tpl.replace('{q}', v);
-    });
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-w]');
-    if (!b) return;
-    var input = $('q'); input.value = b.dataset.w; state.q = b.dataset.w; state.limit = 40; render();
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
   });
-
-
-  // 分享：优先系统分享面板，退回复制
-  (function(){
-    var u = location.href.split('#')[0];
-    var txt = '河工大站内检索 · ' + document.title;
-    function flash(btn, t){ var o = btn.textContent; btn.textContent = t; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = o; btn.classList.remove('ok'); }, 1500); }
-    function copy(v, btn){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(function(){ flash(btn, '已复制'); }, function(){ window.prompt('复制这个链接：', v); }); else window.prompt('复制这个链接：', v); }
-    var c = document.getElementById('shCopy'); if (c) c.onclick = function(){ copy(u, c); };
-    var sys = document.getElementById('shSys');
-    if (sys) sys.onclick = function(){
-      if (navigator.share) navigator.share({ title: document.title, text: txt, url: u }).catch(function(){});
-      else copy(u, sys);
-    };
-  })();
-
-  // 每条结果右侧一个「复制」小按钮（事件委托，不重新绑）
-  document.getElementById('list').addEventListener('click', function(e){
-    var b = e.target.closest('.copy-mini'); if (!b) return;
-    e.preventDefault();
-    var a = b.parentNode.querySelector('a');
-    if (!a) return;
-    var t = b.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(a.href).then(function(){ b.textContent = '已复制'; setTimeout(function(){ b.textContent = t; }, 1200); }, function(){ window.prompt('复制这个链接：', a.href); });
-    else window.prompt('复制这个链接：', a.href);
-  });
-
-  var timer;
-  $('q').oninput = function (e) {
-    clearTimeout(timer);
-    var v = e.target.value;
-    timer = setTimeout(function () { state.q = v; state.limit = 30; render(); }, 160);
-  };
-  $('sort').onchange = function (e) { state.sort = e.target.value; render(); };
-  $('more').onclick = function () { state.limit += 30; render(); };
-
-  // ---- 用我自己的账号：token 只留在这台浏览器（localStorage），页面直接问办事大厅 ----
-  // 办事大厅的 CORS 预检实测允许 x-id-token（Access-Control-Allow-Headers: x-id-token），
-  // 所以这一步不需要我的服务器中转：请求从你浏览器直接发到 haut.edu.cn。
-  (function () {
-    var API = 'https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&showPublic=false';
-    var KEY_T = 'hs-token', KEY_L = 'hs-mine';
-    var input = $('tk'), stateEl = $('tkState'), box = $('mySvc');
-    if (!input || !stateEl || !box) return;
-
-    function b64url(s) {
-      s = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
-      while (s.length % 4) s += '=';
-      return decodeURIComponent(escape(atob(s)));
-    }
-    function claim(tok) {
-      try {
-        var p = tok.split('.');
-        if (p.length !== 3) return null;
-        var o = JSON.parse(b64url(p[1]));
-        return { uid: o.ATTR_accountName || '', name: o.ATTR_name || '', exp: Number(o.exp || 0) * 1000 };
-      } catch (e) { return null; }
-    }
-    function say(kind, text) { stateEl.className = 'st ' + (kind || ''); stateEl.textContent = text; }
-
-    function paint(list) {
-      if (!list || !list.length) { box.innerHTML = ''; return; }
-      box.innerHTML = list.map(function (s) {
-        var t = s.serviceName || s.t || '未命名';
-        var u = s.serviceUrl || s.u || '';
-        var dep = s.serviceDepartmentName || '';
-        var desc = s.serviceDesc || '';
-        var tag = s.needLocalNetWork ? '校内网' : (s.useVpn ? '需 VPN' : '');
-        return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><b>' + esc(t) + '</b><span>' +
-          esc((dep ? dep + ' · ' : '') + (tag ? '[' + tag + '] ' : '') + (desc || '在线办理')).slice(0, 90) + '</span></a>';
-      }).join('');
-    }
-
-    function merge(list) {
-      // 把「我的服务」并进检索池：标题进 title、备注进 note，频道统一叫「我的服务」
-      var have = {};
-      state.docs.forEach(function (d) { have[d.u] = 1; });
-      var add = list.filter(function (s) { return s.serviceUrl && !have[s.serviceUrl]; }).map(function (s) {
-        return {
-          u: s.serviceUrl, t: s.serviceName, s: '办事大厅', ch: '我的服务', w: 9,
-          kind: 'service', needLogin: true, sys: s.serviceDepartmentName || '办事大厅',
-          note: s.needLocalNetWork ? '要校内网' : (s.useVpn ? '要连 VPN' : (s.serviceDesc || '登录可见'))
-        };
-      });
-      if (!add.length) return;
-      state.docs = add.concat(state.docs);
-      buildChips(); render();
-    }
-
-    function load(tok, quiet) {
-      var c = claim(tok);
-      if (!c || !c.uid) { say('bad', '这串不像登录票据（应该 eyJ 开头、两三个点）；再回办事大厅地址栏确认一次。'); return; }
-      if (c.exp && c.exp < Date.now()) { say('bad', '这张票已过期（' + new Date(c.exp).toLocaleString() + '），重新登录一次。'); return; }
-      say('', '正在用你的身份查询…');
-      fetch(API, { headers: { 'X-Id-Token': tok } }).then(function (r) { return r.json(); }).then(function (j) {
-        if (!j || j.code !== 0 || !Array.isArray(j.data)) {
-          say('bad', '办事大厅回绝了：' + ((j && j.message) || '没有权限。票据过期或复制不全。'));
-          return;
-        }
-        var who = (c.name || '你').replace(/(.).*(.)/, '$1**$2');
-        say('ok', '已登录 ' + who + (c.uid ? '（' + c.uid + '）' : '') + ' · 你可见 ' + j.data.length +
-          ' 项服务' + (c.exp ? ' · 票据有效到 ' + new Date(c.exp).toLocaleString() : '') + '（只存在这台浏览器）');
-        paint(j.data);
-        merge(j.data);
-        try { localStorage.setItem(KEY_T, tok); localStorage.setItem(KEY_L, JSON.stringify(j.data)); } catch (e) {}
-      }).catch(function (e) {
-        say('bad', '请求没发出去：' + e.message + '（浏览器拦跨域或断网；换个网络再试）');
-      });
-    }
-
-    $('tkGo').onclick = function () {
-      var v = String(input.value || '').trim().replace(/^.*ticket=/, '').split('&')[0];
-      if (!v) { say('bad', '先贴票据：登录后地址栏里 ticket= 后面那串。'); return; }
-      input.value = '';            // 贴完就清掉，别留在页面上
-      load(v);
-    };
-    $('tkClear').onclick = function () {
-      try { localStorage.removeItem(KEY_T); localStorage.removeItem(KEY_L); } catch (e) {}
-      box.innerHTML = ''; say('', '已清除本机的登录票据（办事大厅那边不退登，要退登请去 mycas 点退出）。');
-      state.docs = state.docs.filter(function (d) { return d.ch !== '我的服务'; });
-      buildChips(); render();
-    };
-
-    // 回来时若上次存过票且没过期，静默刷新一次（不弹任何提示）
-    try {
-      var tok0 = localStorage.getItem(KEY_T);
-      var cached = JSON.parse(localStorage.getItem(KEY_L) || '[]');
-      if (cached && cached.length) { paint(cached); merge(cached); }
-      if (tok0 && claim(tok0) && (claim(tok0).exp || 0) * 1 > Date.now()) load(tok0, true);
-      else if (cached && cached.length) say('', '用的是上次的缓存结果；票可能已过期，过期了就重新登录一次。');
-    } catch (e) {}
-  })();
 })();
-
-  // 内网桥：本机跑着 tools/10-haut-search 时显示登录态；没跑就明说没跑。
-  (function () {
-    var el = document.getElementById('intranetState');
-    if (!el) return;
-    var idle = function () { el.textContent = '本机内网桥：没检测到（想查登录后内容就先在本机跑 node server.js）'; };
-    var timer = setTimeout(idle, 2500);
-    fetch('http://127.0.0.1:8791/api/intranet').then(function (r) { return r.json(); }).then(function (d) {
-      clearTimeout(timer);
-      if (d && d.loggedIn) el.textContent = '本机内网桥：已登录' + (d.user ? '（' + d.user + '）' : '') + (d.todo != null ? '，待办 ' + d.todo + ' 项' : '') + ' · ' + (d.note || '');
-      else el.textContent = '本机内网桥：在跑，但还没登录 —— ' + ((d && d.note) || '跑 node login.js');
-    }).catch(function () { clearTimeout(timer); idle(); });
-  })();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
-</body>
-</html>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
+})();
+</script>
+<script>
+(function(){
+  var go = document.getElementById('dlGo');
+  if (!go) return;
+  var base = go.getAttribute('data-base') || '';
+  var nodes = [].slice.call(document.querySelectorAll('.dl-node'));
+  var hint = document.getElementById('dlHint');
+  var KEY = 'yg-dl-mirror';
+  function apply(prefix, name){
+    go.href = (prefix || '') + base;
+    nodes.forEach(function(n){ n.classList.toggle('is-on', (n.getAttribute('data-prefix') || '') === prefix); });
+    if (hint && name) hint.textContent = '当前线路：' + name + '。换线路不会改变文件，只是换入口。';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null) {
+    var hit = nodes.filter(function(n){ return (n.getAttribute('data-prefix') || '') === saved; })[0];
+    if (hit) apply(saved, hit.querySelector('b').textContent);
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var p = n.getAttribute('data-prefix') || '';
+      apply(p, n.querySelector('b').textContent);
+      try { localStorage.setItem(KEY, p); } catch (e) {}
+    });
+  });
+  var copy = document.getElementById('dlCopy');
+  if (copy) copy.addEventListener('click', function(){
+    var url = go.href;
+    var done = function(){ var t = copy.textContent; copy.textContent = '已复制'; setTimeout(function(){ copy.textContent = t; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('复制这个链接：', url); });
+    else window.prompt('复制这个链接：', url);
+  });
+  var test = document.getElementById('dlTest');
+  if (test) test.addEventListener('click', function(){
+    test.disabled = true; test.textContent = '测速中…';
+    var left = nodes.length, best = null, bestMs = Infinity;
+    function allDone(){
+      test.disabled = false; test.textContent = '⚡ 测速';
+      if (best) { best.click(); if (hint) hint.textContent = '已切到最快的 ' + best.querySelector('b').textContent + '（首字节 ≈' + bestMs + 'ms）。'; }
+      else if (hint) hint.textContent = '这几条都没响应：把链接复制到浏览器手动试，或换个网络再测。';
+    }
+    nodes.forEach(function(n){
+      var prefix = n.getAttribute('data-prefix') || '';
+      var url = prefix + base;
+      var tag = n.querySelector('i');
+      if (!tag) { tag = document.createElement('i'); n.appendChild(tag); }
+      tag.textContent = '测试中'; tag.className = '';
+      var t0 = performance.now(), settled = false;
+      var ctl = new AbortController();
+      function settle(ok, why){
+        if (settled) return; settled = true; clearTimeout(timer);
+        var ms = Math.round(performance.now() - t0);
+        if (ok) {
+          tag.textContent = '≈' + ms + 'ms'; tag.className = 'ok';
+          if (ms < bestMs) { bestMs = ms; best = n; }
+        } else { tag.textContent = why || '无响应'; tag.className = 'bad'; }
+        if (--left === 0) allDone();
+      }
+      var timer = setTimeout(function(){ try { ctl.abort(); } catch (e) {} settle(false, '超时'); }, 8000);
+      fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
+        .then(function(){ settle(true); try { ctl.abort(); } catch (e) {} })
+        .catch(function(){ settle(false, '无响应'); });
+    });
+  });
+  if (/MicroMessenger|QQ\//i.test(navigator.userAgent)) {
+    var t = document.querySelector('.dl-hint');
+    if (t) t.textContent = '你在微信 / QQ 里打开的：这两个内置浏览器会拦 .apk 下载，点右上角「···」→ 在浏览器中打开，或先复制链接。';
+  }
+})();
+</script>
+</body></html>
