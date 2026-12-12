@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>河工大站内检索 · 5,725 条标题离线可搜</title>
+<meta name="description" content="河南工业大学 70 个站点的标题索引，打开网页就能搜；排序在浏览器里跑，查询不上传。">
+<style>
+:root{--bg:#fff;--fg:#14181f;--muted:#5d6775;--line:#e5e9f0;--card:#fff;--accent:#2563eb;--soft:#f4f7fb;--warn:#b45309}
+html[data-theme="dark"]{--bg:#0f1319;--fg:#e8edf5;--muted:#96a1b2;--line:#25303d;--card:#151b23;--accent:#6ea8fe;--soft:#1a222c;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.top h1{font-size:20px;margin:0}
+.top .back{font-size:13px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.search{display:flex;gap:10px;flex-wrap:wrap}
+input[type=search]{flex:1 1 240px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:15px}
+input[type=search]:focus{outline:2px solid var(--accent);outline-offset:1px}
+button{padding:11px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;font-size:15px;cursor:pointer}
+button.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--fg);font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip .n{opacity:.7;margin-left:6px;font-size:12px}
+#status{color:var(--muted);font-size:13.5px;margin:6px 0 10px;min-height:20px}
+#status b{color:var(--fg)}
+.row{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t a{font-weight:600}
+.row .meta{color:var(--muted);font-size:12.5px;margin-top:2px;display:flex;gap:10px;flex-wrap:wrap}
+.row .go{font-size:12.5px;color:var(--muted);white-space:nowrap}
+em{font-style:normal;background:rgba(37,99,235,.16);border-radius:3px;padding:0 2px}
+.empty{color:var(--muted);padding:18px 0}
+.foot{color:var(--muted);font-size:12.5px;line-height:1.8}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>河工大站内检索</h1>
+    <div class="back"><a href="../index.html">← 回项目主页</a> · <a href="../p/haut-search.html">项目详情</a></div>
+  </div>
+
+  <div class="box">
+    <div class="search">
+      <input id="q" type="search" placeholder="搜标题：请假、奖学金、四六级、图书馆开放时间…" autocomplete="off">
+      <button id="go">搜索</button>
+      <button id="theme" class="ghost" title="切换浅色/深色">◐</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="status">正在加载索引…</div>
+  <div id="results"></div>
+
+  <div class="box foot">
+    <p>索引是<strong>标题级</strong>快照（不是全文检索）：正文里的词搜不到，点进原站才看得到全文。排序在浏览器里算，<strong>查询不上传</strong>。</p>
+    <p>个人办事大厅那 17 项（学工、门户、VPN…）要登录才能看，网页端不带凭据；本地跑 <code>node server.js</code> 才能用自己账号查。</p>
+    <p id="stamp"></p>
+  </div>
+</div>
+
+<script src="./rank.js"></script>
+<script>
+(function () {
+  var DOCS = [], META = null, CAT = 'all', LIST = [], SHOWN = 0, PAGE = 30;
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var CHS = [];
+
+  function mark(text, q) {
+    var t = esc(text);
+    if (!q) return t;
+    var terms = (window.Rank && Rank.terms(q)) || [];
+    terms.forEach(function (w) {
+      if (!w) return;
+      var safe = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      t = t.replace(new RegExp(safe, 'gi'), function (m) { return '<em>' + m + '</em>'; });
+    });
+    return t;
+  }
+
+  function chips() {
+    var counts = {};
+    DOCS.forEach(function (d) { counts[d.ch] = (counts[d.ch] || 0) + 1; });
+    var html = '<button class="chip" data-cat="all" aria-pressed="' + (CAT === 'all') + '">全部<span class="n">' + DOCS.length + '</span></button>';
+    CHS.forEach(function (c) {
+      html += '<button class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (CAT === c) + '">' + esc(c) + '<span class="n">' + (counts[c] || 0) + '</span></button>';
+    });
+    $('#chips').innerHTML = html;
+  }
+
+  function paintMore() {
+    var rest = LIST.slice(SHOWN, SHOWN + PAGE);
+    if (!rest.length) return;
+    var html = rest.map(function (it) {
+      var q = $('#q').value.trim();
+      return '<div class="row"><div class="t"><a href="' + esc(it.u) + '" target="_blank" rel="noopener">' + mark(it.t, q) + '</a>' +
+        '<div class="meta"><span class="tag">' + esc(it.ch) + '</span><span>' + esc(it.s || '') + '</span>' +
+        (it.d ? '<span>' + esc(it.d) + '</span>' : '') + '</div></div>' +
+        '<div class="go">原站 ↗</div></div>';
+    }).join('');
+    var box = $('#moreBox') || (function () {
+      var d = document.createElement('div'); d.id = 'moreBox'; $('#results').appendChild(d); return d;
+    })();
+    box.insertAdjacentHTML('beforeend', html);
+    SHOWN += rest.length;
+    if (SHOWN < LIST.length) {
+      $('#more').textContent = '再显示 ' + Math.min(PAGE, LIST.length - SHOWN) + ' 条（还有 ' + (LIST.length - SHOWN) + ' 条）';
+      $('#more').hidden = false;
+    } else {
+      $('#more').hidden = true;
+    }
+  }
+
+  function paint() {
+    var q = $('#q').value.trim();
+    var all = LIST.filter(function (it) { return CAT === 'all' || it.ch === CAT; });
+    if (!q) {
+      $('#status').innerHTML = '索引 <b>' + DOCS.length + '</b> 条，覆盖 <b>' + CHS.length + '</b> 个来源。输入关键词开始搜。';
+    } else {
+      $('#status').innerHTML = '「<b>' + esc(q) + '</b>」命中 <b>' + all.length + '</b> 条' + (CAT === 'all' ? '' : '（只看「' + esc(CAT) + '」）');
+    }
+    if (!all.length) {
+      $('#results').innerHTML = q ? '<div class="empty">没有命中。换个说法试试：把「怎么申请奖学金」写成「奖学金」。</div>' : '';
+      return;
+    }
+    LIST = all;
+    SHOWN = 0;
+    $('#results').innerHTML = '';
+    var bar = document.createElement('div');
+    bar.innerHTML = '<button id="more" class="ghost" hidden></button>';
+    $('#results').appendChild(bar);
+    paintMore();
+    $('#more').addEventListener('click', paintMore);
+  }
+
+  function run() {
+    var q = $('#q').value.trim();
+    if (!q) { LIST = []; paint(); return; }
+    var t0 = performance.now();
+    LIST = Rank.rank(DOCS, q, { limit: 400 });
+    paint();
+    var ms = Math.round(performance.now() - t0);
+    $('#status').innerHTML += ' <span style="opacity:.6">· ' + ms + ' ms</span>';
+  }
+
+  function boot() {
+    document.documentElement.setAttribute('data-theme',
+      (localStorage.getItem('hs-theme') === 'dark') ? 'dark' : 'light');
+    fetch('./docs.json').then(function (r) { return r.json(); }).then(function (d) {
+      DOCS = d.items || d;
+      var seen = {};
+      DOCS.forEach(function (x) { if (x.ch && !seen[x.ch]) { seen[x.ch] = 1; CHS.push(x.ch); } });
+      return fetch('./meta.json').then(function (r) { return r.json(); }).catch(function () { return null; });
+    }).then(function (m) {
+      META = m;
+      chips();
+      var g = META && META.generatedAt ? new Date(META.generatedAt) : null;
+      $('#stamp').textContent = g ? ('索引生成于 ' + g.toLocaleString('zh-CN') + '（每日增量更新）') : '';
+      $('#status').textContent = '加载完成';
+      paint();
+      var pre = new URLSearchParams(location.search).get('q');
+      if (pre) { $('#q').value = pre; run(); }
+    }).catch(function (e) {
+      $('#status').textContent = '索引没加载出来：' + e.message + '（试试刷新）';
+    });
+
+    $('#go').addEventListener('click', run);
+    $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+    $('#chips').addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      CAT = b.getAttribute('data-cat');
+      chips();
+      paint();
+    });
+    $('#theme').addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      localStorage.setItem('hs-theme', cur);
+    });
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
