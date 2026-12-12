@@ -1,9 +1,10 @@
 @echo off
 chcp 65001 >nul
 setlocal
-set ROOT=D:\DeepSeek Works
+REM 改成你自己的工作区根目录
+set ROOT=<工作区根目录>
 cd /d "%ROOT%"
-set NODE=C:\Users\xxxgb\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe
+set NODE=node
 set SITE_DST=%ROOT%\_work\github-stage\XxxGBRCxxX.github.io
 
 echo [1/5] reconcile dist/ -> _work\site_meta\*.json (size + sha256 + date)
