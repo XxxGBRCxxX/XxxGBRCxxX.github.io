@@ -3900,7 +3900,7 @@
         }
       ],
       "vibe": "功能由人按真实痛点点名，AI 写 Compose 界面、解析逻辑与单测，人上真账号走查并在交接文档里记门禁数字与「还没验到什么」，红了先判断哪边错。",
-      "status": "Alpha 9.71：校内检索与刷题宝典改成应用内的页，索引一次拉全量、本机搜索，判分也在本机。单测 4134 项全过，lint 仍 5 条既有 error。",
+      "status": "Alpha 9.72：校内检索空着不输时按新的在前排，题库标题不再被截断。单测 4138 项全过，lint 仍 5 条既有 error。",
       "repo": "haut-assistant",
       "version": "v9.60.0",
       "mono": "",
@@ -3913,15 +3913,15 @@
       "homepage": "",
       "download": {
         "release": false,
-        "tag": "v9.71.0",
-        "name": "haut-assistant-9.71.0.apk",
-        "href": "https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-9.71.0.apk",
+        "tag": "v9.72.0",
+        "name": "haut-assistant-9.72.0.apk",
+        "href": "https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-9.72.0.apk",
         "size": "28,376,848 字节 / 27.1 MB",
         "sha256": "0d9870b10a395b46d95b12cbedd194570678f8c4af6e48e89b10f977bb1b9d09",
         "note": "Android 8.0 以上直接安装；装在手机上就是那颗悬浮球助手。",
         "bytes": 28376848,
         "updated": "2026-12-13",
-        "source": "交付产物/projects/04-工大小助手/软件本体/haut-assistant-9.71.0.apk"
+        "source": "交付产物/projects/04-工大小助手/软件本体/haut-assistant-9.72.0.apk"
       },
       "changelog": null,
       "srcShots": [
