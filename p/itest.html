@@ -75,21 +75,21 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>ItestStudio-2.0.2-win-x64.zip</strong>
-          <span>84,426,823 字节 / 80.5 MB</span>
+          <strong>ItestStudio-2.1.0-win-x64.zip</strong>
+          <span>84,367,234 字节 / 80.5 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v2.0.0</span>
-          <span class="dl-updated">更新于 2026-12-09</span>
+          <span class="dl-updated">更新于 2026-12-13</span>
         </div>
         <p class="dl-note">解压后双击 ItestStudio.exe（或 启动.bat）。第一次启动会自己装运行环境：没 Python 就自动下载安装，再建虚拟环境装依赖，进度写在日志里；机器上要有 .NET 8 桌面运行时。也可以先跑 install.bat 只装环境。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.0.2-win-x64.zip" data-base="https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.0.2-win-x64.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.1.0-win-x64.zip" data-base="https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.1.0-win-x64.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>8c9aae894beaa3e299bb9bf660ea7f42a05fd1f68c8463a7e01630919dba4548</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>e5a294ec4dc762bb36ed2fa994d65e2ef9d462ef5902b7f974befd4bf4683bb6</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -107,6 +107,12 @@ try{
     <h2>更新日志</h2>
     <p class="sub">每一版改了什么，都是真跑过才写上来</p>
     <ul class="log"><li class="log-row">
+        <div class="log-head">
+          <span class="log-ver">2.1.0</span>
+          <span class="log-date">2026-12-13</span>
+        </div>
+        <ul class="log-items"><li>协议层按 iTEST 2026 真实结构重写：一次扫全卷（3 个大题 / 25 题），不再靠翻页读题</li><li>入口链路补全五步：拦截弹层 → 核对信息 → 键盘检查 → 耳机试听 → 开始考试，带「考试冲突」再确认</li><li>修好「读题 0 道」的根因：页面脚本是箭头函数，Selenium 当函数体执行后返回 undefined</li><li>听力两级录音都转（大题 Directions + 材料级正文），3 MB 新闻原文实测 13.6 秒 / 3691 字符</li><li>答案定位从 qid 改成 (qid, subindex)，同段材料里的小题不再互相覆盖；答题卡按小题核对</li><li>新增关键词兜底：没配模型也能出答案，但日志明写是猜的</li><li>实测整卷 25 题写入、答题卡 25/25、95 秒；自检 54 项全过；真模型准确率暂无数据</li></ul>
+      </li><li class="log-row">
         <div class="log-head">
           <span class="log-ver">2.0.2 · 修复版</span>
           <span class="log-date">2026-12-08</span>
@@ -131,7 +137,7 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">iTEST Studio 2.0 是 iTEST 云平台的自动作答工具：界面负责学号登录、读卷选卷与交卷，Python 后端用 Selenium 接管浏览器，逐页读题、剥掉答题卡与倒计时后交给大模型，只要一份「题号到答案」的对应关系，填法由程序自己生成；听力先整段录音再转写，每页按答题卡核对，缺题最多补问 4 轮，答案在本地缓存。另附两套旧实现。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：GUI 与 Studio 2.0 都能从登录跑到交卷，题型覆盖九类；不足是不支持口语录音、附件上传与拖拽匹配，听力识别率一般，且仓库内没有可引用截图。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：协议层按 iTEST 2026 重写后能量到整卷 25 题（实测全填、答题卡 25/25）；不足是不支持口语录音、附件上传与拖拽匹配，听力识别率一般，真模型准确率还没数据。</p>
     </div>
   </section>
 
