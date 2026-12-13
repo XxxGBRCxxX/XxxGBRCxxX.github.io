@@ -3900,7 +3900,7 @@
         }
       ],
       "vibe": "功能由人按真实痛点点名，AI 写 Compose 界面、解析逻辑与单测，人上真账号走查并在交接文档里记门禁数字与「还没验到什么」，红了先判断哪边错。",
-      "status": "Alpha 9.70：学工统一认证可在应用内用保存的学号密码登录（补 lt）；课程进度页按章节可见。单测 4111 项全过，lint 仍 5 条既有 error。",
+      "status": "Alpha 9.71：校内检索与刷题宝典改成应用内的页，索引一次拉全量、本机搜索，判分也在本机。单测 4134 项全过，lint 仍 5 条既有 error。",
       "repo": "haut-assistant",
       "version": "v9.60.0",
       "mono": "",
@@ -3913,15 +3913,15 @@
       "homepage": "",
       "download": {
         "release": false,
-        "tag": "v9.70.0",
-        "name": "haut-assistant-9.70.0.apk",
-        "href": "https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-9.70.0.apk",
+        "tag": "v9.71.0",
+        "name": "haut-assistant-9.71.0.apk",
+        "href": "https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-9.71.0.apk",
         "size": "28,376,848 字节 / 27.1 MB",
         "sha256": "0d9870b10a395b46d95b12cbedd194570678f8c4af6e48e89b10f977bb1b9d09",
         "note": "Android 8.0 以上直接安装；装在手机上就是那颗悬浮球助手。",
         "bytes": 28376848,
         "updated": "2026-12-13",
-        "source": "交付产物/projects/04-工大小助手/软件本体/haut-assistant-9.70.0.apk"
+        "source": "交付产物/projects/04-工大小助手/软件本体/haut-assistant-9.71.0.apk"
       },
       "changelog": null,
       "srcShots": [
@@ -5596,7 +5596,7 @@
         }
       ],
       "vibe": "典型的 Vibe Coding 迭代产物：先把上游脚本在本机跑通，再让模型按真实报错一条条加兜底，答题卡核对、答案缓存、日志剥 ANSI 都是踩坑后补的。",
-      "status": "GUI 与 Studio 2.0 都能从登录跑到交卷，题型覆盖九类；不足是不支持口语录音、附件上传与拖拽匹配，听力识别率一般，且仓库内没有可引用截图。",
+      "status": "协议层按 iTEST 2026 重写后能量到整卷 25 题（实测全填、答题卡 25/25）；不足是不支持口语录音、附件上传与拖拽匹配，听力识别率一般，真模型准确率还没数据。",
       "repo": "itest-helper",
       "version": "v2.0.0",
       "mono": "iT",
@@ -5608,16 +5608,29 @@
       "homepage": "",
       "download": {
         "release": false,
-        "tag": "v2.0.2",
-        "name": "ItestStudio-2.0.2-win-x64.zip",
-        "href": "https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.0.2-win-x64.zip",
-        "size": "84,426,823 字节 / 80.5 MB",
-        "sha256": "8c9aae894beaa3e299bb9bf660ea7f42a05fd1f68c8463a7e01630919dba4548",
+        "tag": "v2.1.0",
+        "name": "ItestStudio-2.1.0-win-x64.zip",
+        "href": "https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.1.0-win-x64.zip",
+        "size": "84,367,234 字节 / 80.5 MB",
+        "sha256": "e5a294ec4dc762bb36ed2fa994d65e2ef9d462ef5902b7f974befd4bf4683bb6",
         "note": "解压后双击 ItestStudio.exe（或 启动.bat）。第一次启动会自己装运行环境：没 Python 就自动下载安装，再建虚拟环境装依赖，进度写在日志里；机器上要有 .NET 8 桌面运行时。也可以先跑 install.bat 只装环境。",
-        "bytes": 84426823,
-        "updated": "2026-12-09"
+        "bytes": 84367234,
+        "updated": "2026-12-13"
       },
       "changelog": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-13",
+          "items": [
+            "协议层按 iTEST 2026 真实结构重写：一次扫全卷（3 个大题 / 25 题），不再靠翻页读题",
+            "入口链路补全五步：拦截弹层 → 核对信息 → 键盘检查 → 耳机试听 → 开始考试，带「考试冲突」再确认",
+            "修好「读题 0 道」的根因：页面脚本是箭头函数，Selenium 当函数体执行后返回 undefined",
+            "听力两级录音都转（大题 Directions + 材料级正文），3 MB 新闻原文实测 13.6 秒 / 3691 字符",
+            "答案定位从 qid 改成 (qid, subindex)，同段材料里的小题不再互相覆盖；答题卡按小题核对",
+            "新增关键词兜底：没配模型也能出答案，但日志明写是猜的",
+            "实测整卷 25 题写入、答题卡 25/25、95 秒；自检 54 项全过；真模型准确率暂无数据"
+          ]
+        },
         {
           "version": "2.0.2 · 修复版",
           "date": "2026-12-08",
