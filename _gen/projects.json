@@ -3793,7 +3793,7 @@
         "请求直接从手机发往学校系统，不经第三方中转，账号密码不出本机。",
         "一个账号一套会话，Cookie 按路径最长优先，漏挂就全发不出去。",
         "AI 侧不止会聊：工具调用、先计划后执行、定时任务与通话转写都接进来了。",
-        "单测 4010 项、292 个测试类，解析与绩点这类纯逻辑层都能脱离设备跑。",
+        "单测 4091 项、302 个测试类，解析与绩点这类纯逻辑层都能脱离设备跑。",
         "9.31 起输入区可按住说话，松手转文字发出，AI 正忙时自动排队。"
       ],
       "sourceNote": "",
@@ -3900,7 +3900,7 @@
         }
       ],
       "vibe": "功能由人按真实痛点点名，AI 写 Compose 界面、解析逻辑与单测，人上真账号走查并在交接文档里记门禁数字与「还没验到什么」，红了先判断哪边错。",
-      "status": "Alpha 9.57：闪动校园协议基线对齐到 8.8.1（代码早已是这一档，改的是文档与界面标注），跑步页「协议诊断」不再写旧版本号。单测 4008 项全过，lint 仍 5 条既有 error。",
+      "status": "Alpha 9.70：学工统一认证可在应用内用保存的学号密码登录（补 lt）；课程进度页按章节可见。单测 4111 项全过，lint 仍 5 条既有 error。",
       "repo": "haut-assistant",
       "version": "v9.60.0",
       "mono": "",
@@ -3913,15 +3913,15 @@
       "homepage": "",
       "download": {
         "release": false,
-        "tag": "v9.60.0",
-        "name": "haut-assistant-9.60.0.apk",
-        "href": "https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-9.60.0.apk",
-        "size": "28,327,692 字节 / 27.0 MB",
-        "sha256": "cbc456dd2fd0b59b99e8945213c25f30897c50429f0094fddc1f2b7256a10c42",
+        "tag": "v9.70.0",
+        "name": "haut-assistant-9.70.0.apk",
+        "href": "https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-9.70.0.apk",
+        "size": "28,376,848 字节 / 27.1 MB",
+        "sha256": "0d9870b10a395b46d95b12cbedd194570678f8c4af6e48e89b10f977bb1b9d09",
         "note": "Android 8.0 以上直接安装；装在手机上就是那颗悬浮球助手。",
-        "bytes": 28327692,
-        "updated": "2026-12-11",
-        "source": "交付产物/projects/04-工大小助手/软件本体/haut-assistant-9.60.0.apk"
+        "bytes": 28376848,
+        "updated": "2026-12-13",
+        "source": "交付产物/projects/04-工大小助手/软件本体/haut-assistant-9.70.0.apk"
       },
       "changelog": null,
       "srcShots": [
@@ -4743,7 +4743,7 @@
       "slug": "unipus",
       "name": "U校园助手",
       "tagline": "把刷课算法拆成能测的纯函数包",
-      "summary": "U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在主程序里的取答案、对答案、排顺序、算时长、控正确率收敛成十二个纯函数模块，补上官方答案接口、提交回读、题库检索、听力排序与课时调度，再接回原程序。成品是免安装的 exe，登录后扫描单元、勾选任务就能跑，算法层缺席时自动退回上游逻辑并如实显示状态。",
+      "summary": "U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在主程序里的取答案、对答案、排顺序、算时长、控正确率收敛成十二个纯函数模块，补上官方答案接口、提交回读、题库检索、听力排序与课时调度，再接回原程序。成品是免安装的 exe，登录后扫描单元、勾选任务就能跑，算法层缺席时自动退回上游逻辑并如实显示状态。 出包后每项都报完成度与剩余时间，提交间隔会随平台反应自动收窄或回退。",
       "category": "tool",
       "platform": [
         "Web",
@@ -4774,6 +4774,11 @@
           "desc": "带自检参数会跑密码学、取答案、对齐、决策、回读、正确率与调度七段；加降级参数可验证退回上游那条路。"
         },
         {
+          "group": "运行模式",
+          "title": "无头运行模式",
+          "desc": "设置 automation_mode 或环境变量 UNIPUS_HEADLESS=1 就不开浏览器窗口跑（冻结包实测认这个开关）；UNIPUS_PROFILE_DIR 复用固定档案保留登录态；scripts/export_cookies.py 从运行中的 Edge 走 CDP 导 cookie，启动时 Network.setCookie 注入；登录失败不再静默——无表单、主页 25 秒未就绪、被弹回 SSO 各有提示。"
+        },
+        {
           "group": "登录与配置",
           "title": "账号登录",
           "desc": "配置页可以填账号密码，也可以在 Edge 里手动登录后由程序接管会话，两种方式都不需要装额外浏览器插件。"
@@ -4787,6 +4792,11 @@
           "group": "登录与配置",
           "title": "扫描与任务勾选",
           "desc": "可以扫描全部单元或只扫当前单元，列出可执行任务，勾选后点开始处理；也能只处理指定第几页。"
+        },
+        {
+          "group": "登录与配置",
+          "title": "界面改版与项目地址",
+          "desc": "主界面改成左侧边栏三页（课程任务 / 运行日志 / 关于），Ctrl+1..4 切页；关于页新增项目地址卡，能一键复制或在浏览器打开本仓库。"
         },
         {
           "group": "官方答案接口",
@@ -4822,6 +4832,21 @@
           "group": "提交回读",
           "title": "提交即判分",
           "desc": "把答案提交上去再读回判题结果，用对错标记反推哪些题对、哪些错，一次提交能解出多道题的答案。"
+        },
+        {
+          "group": "视频与录音",
+          "title": "视频速通（默认关）",
+          "desc": "config.json 里 video_seek_mode 打开后，软件在播放器里按 1 秒/120ms 顶着 currentTime 走，182 秒的视频约 22 秒过完；打点帧由播放器自己发出（实测 11 帧盖满 182 秒），软件不伪造、也不直连 socket（会被拒），任何异常立刻回落实时播放。"
+        },
+        {
+          "group": "效率与节流",
+          "title": "完成度与剩余时间",
+          "desc": "每处理完一项就报一行「完成度 37/169（21.9%），失败/中断 2 项，按最近每项 24 秒估，还需约 52 分 48 秒」。平台已完成算完成、出错不算；剩余时间只取最近十项的耗时，一项没跑完或全都不到 1 秒就只说完成度、不给剩余时间。"
+        },
+        {
+          "group": "效率与节流",
+          "title": "自适应节流",
+          "desc": "连续 5 次提交被平台正常接收后，底座间隔自动收窄 20%（30 秒 → 24 秒，下限 12 秒）；任何一次 600001/600002 限流立刻清零并回到原间隔。收窄绝不比原间隔更慢，日志里写明「已收窄」。"
         },
         {
           "group": "提交回读",
@@ -4877,6 +4902,16 @@
           "group": "交付与合规",
           "title": "开源合规",
           "desc": "上游与参考实现多是 AGPL 一类的开源项目，二次分发要保留来源与许可说明，方便别人接着改。"
+        },
+        {
+          "group": "自动化",
+          "title": "无头运行与登录态复用",
+          "desc": "UNIPUS_HEADLESS=1（或配置 automation_mode=headless）就不开浏览器窗口跑；UNIPUS_PROFILE_DIR 复用档案保留登录态，scripts/export_cookies.py 走 CDP 从运行中的 Edge 导 cookie，启动时注入。登录失败不再静默：没有登录表单、主页超时、被弹回 SSO 三种情况各自给一句能照做的提示。"
+        },
+        {
+          "group": "自动化",
+          "title": "无人值守多轮续跑",
+          "desc": "--auto=all --auto-rounds=N：扫到未完成任务就开跑，跑完一轮重新扫描接力。本轮 0 新增、没有待处理或到轮数上限就停，原因原话进日志。实测一门课 122 项：第 1 轮 35 分钟完成 33 项（27%），续跑只选剩下 89 项，视频转写缓存命中不重复识别。"
         }
       ],
       "featuresAll": [
@@ -4896,6 +4931,11 @@
           "desc": "带自检参数会跑密码学、取答案、对齐、决策、回读、正确率与调度七段；加降级参数可验证退回上游那条路。"
         },
         {
+          "group": "运行模式",
+          "title": "无头运行模式",
+          "desc": "设置 automation_mode 或环境变量 UNIPUS_HEADLESS=1 就不开浏览器窗口跑（冻结包实测认这个开关）；UNIPUS_PROFILE_DIR 复用固定档案保留登录态；scripts/export_cookies.py 从运行中的 Edge 走 CDP 导 cookie，启动时 Network.setCookie 注入；登录失败不再静默——无表单、主页 25 秒未就绪、被弹回 SSO 各有提示。"
+        },
+        {
           "group": "登录与配置",
           "title": "账号登录",
           "desc": "配置页可以填账号密码，也可以在 Edge 里手动登录后由程序接管会话，两种方式都不需要装额外浏览器插件。"
@@ -4909,6 +4949,11 @@
           "group": "登录与配置",
           "title": "扫描与任务勾选",
           "desc": "可以扫描全部单元或只扫当前单元，列出可执行任务，勾选后点开始处理；也能只处理指定第几页。"
+        },
+        {
+          "group": "登录与配置",
+          "title": "界面改版与项目地址",
+          "desc": "主界面改成左侧边栏三页（课程任务 / 运行日志 / 关于），Ctrl+1..4 切页；关于页新增项目地址卡，能一键复制或在浏览器打开本仓库。"
         },
         {
           "group": "官方答案接口",
@@ -4944,6 +4989,21 @@
           "group": "提交回读",
           "title": "提交即判分",
           "desc": "把答案提交上去再读回判题结果，用对错标记反推哪些题对、哪些错，一次提交能解出多道题的答案。"
+        },
+        {
+          "group": "视频与录音",
+          "title": "视频速通（默认关）",
+          "desc": "config.json 里 video_seek_mode 打开后，软件在播放器里按 1 秒/120ms 顶着 currentTime 走，182 秒的视频约 22 秒过完；打点帧由播放器自己发出（实测 11 帧盖满 182 秒），软件不伪造、也不直连 socket（会被拒），任何异常立刻回落实时播放。"
+        },
+        {
+          "group": "效率与节流",
+          "title": "完成度与剩余时间",
+          "desc": "每处理完一项就报一行「完成度 37/169（21.9%），失败/中断 2 项，按最近每项 24 秒估，还需约 52 分 48 秒」。平台已完成算完成、出错不算；剩余时间只取最近十项的耗时，一项没跑完或全都不到 1 秒就只说完成度、不给剩余时间。"
+        },
+        {
+          "group": "效率与节流",
+          "title": "自适应节流",
+          "desc": "连续 5 次提交被平台正常接收后，底座间隔自动收窄 20%（30 秒 → 24 秒，下限 12 秒）；任何一次 600001/600002 限流立刻清零并回到原间隔。收窄绝不比原间隔更慢，日志里写明「已收窄」。"
         },
         {
           "group": "提交回读",
@@ -4999,6 +5059,16 @@
           "group": "交付与合规",
           "title": "开源合规",
           "desc": "上游与参考实现多是 AGPL 一类的开源项目，二次分发要保留来源与许可说明，方便别人接着改。"
+        },
+        {
+          "group": "自动化",
+          "title": "无头运行与登录态复用",
+          "desc": "UNIPUS_HEADLESS=1（或配置 automation_mode=headless）就不开浏览器窗口跑；UNIPUS_PROFILE_DIR 复用档案保留登录态，scripts/export_cookies.py 走 CDP 从运行中的 Edge 导 cookie，启动时注入。登录失败不再静默：没有登录表单、主页超时、被弹回 SSO 三种情况各自给一句能照做的提示。"
+        },
+        {
+          "group": "自动化",
+          "title": "无人值守多轮续跑",
+          "desc": "--auto=all --auto-rounds=N：扫到未完成任务就开跑，跑完一轮重新扫描接力。本轮 0 新增、没有待处理或到轮数上限就停，原因原话进日志。实测一门课 122 项：第 1 轮 35 分钟完成 33 项（27%），续跑只选剩下 89 项，视频转写缓存命中不重复识别。"
         }
       ],
       "tech": {
@@ -5020,10 +5090,15 @@
         ]
       },
       "highlights": [
-        "算法层 12 模块约 6900 行，303 条单测全绿，缺席即退回上游逻辑",
+        "窗口先出、浏览器后台连：连不上也不影响界面（实测 1.6–2.1 秒出窗）",
+        "无头模式：不用打开浏览器窗口也能跑（冻结包实测），档案与 cookie 可跨次复用",
+        "界面改版：左侧边栏三页 + 关于页项目地址卡（复制地址 / 在浏览器打开）",
+        "两条环境坑已修：驱动缓存锁进程序目录会让 Edge 起不来；Git-Bash 的 /tmp 不再当 profile 目录",
+        "协议层闸门：占位符不再当锁，先把平台进度读上来再开工（修 0/169）",
         "内置 Python 运行时，Windows x64 解压即用，不用另装环境",
         "AI 接口留空也能跑：客观题走官方答案，主观题跳过不硬凑",
-        "AES-128-ECB 用纯标准库实现，FIPS-197 向量对照通过"
+        "AES-128-ECB 用纯标准库实现，FIPS-197 向量对照通过",
+        "算法层 18 模块、436 条单测全绿，另含协议客户端、提交节流、完成度估算、视频打点与录音链；缺席即退回上游逻辑"
       ],
       "sourceNote": "",
       "refs": [
@@ -5089,9 +5164,9 @@
         }
       ],
       "vibe": "算法层几乎全由 Vibe Coding 推出来：先让模型读九个参考仓库的答案解密与提交逻辑，再逐条落成纯函数加单测，每条阈值都标出处。",
-      "status": "算法层与打包可用：303 条单测、7 段端到端自检与冻结包自检全绿。不足是主观题仍靠跳过、听力依赖 FFmpeg。本机实测：Edge 158 起 webview 时 tab crashed，程序自动转兼容模式后停在「正在智能轮询登录状态」，未登录时「扫描全部单元」无响应、日志不新增，所以任务列表与处理过程没拍进截图（现有 4 张都是真实界面）。",
+      "status": "v3.9.23：界面改侧边栏三页并加关于页项目地址卡；无头/无人值守（--auto、--auto-rounds 多轮续跑、cookie 导入、档案复用）；协议层补提交回执与两条 Socket.IO 通道；算法包 18 模块 436 条自测、上游 437 条全绿。",
       "repo": "unipus-helper",
-      "version": "v3.9.18",
+      "version": "v3.9.23",
       "mono": "",
       "tags": [
         "U校园",
@@ -5102,21 +5177,20 @@
       "homepage": "",
       "download": {
         "release": false,
-        "tag": "v3.9.18",
-        "name": "UnipusAI-Helper-3.9.18-algo-win64.zip",
-        "href": "https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.18-algo-win64.zip",
-        "size": "103,289,561 字节 / 98.5 MB",
-        "sha256": "74dba007f73d62ea1c68b37edeb8c546947de8370c22c48800ab81a4ae599c4f",
-        "note": "解压后双击 UnipusAI-Helper.exe；算法层与界面同包，首次运行按提示填模型 Key。",
-        "bytes": 103289561,
-        "updated": "2026-12-08"
+        "tag": "v3.9.23",
+        "name": "UnipusAI-Helper-3.9.23-algo-win64.zip",
+        "href": "https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.23-algo-win64.zip",
+        "size": "103,447,086 字节 / 98.7 MB",
+        "sha256": "0148291c1d77d6bdd12d84a42058c6bf29311b244137dc67dd24b55df34043e6",
+        "bytes": 103447086,
+        "updated": "2026-12-12"
       },
       "changelog": null,
       "srcShots": [
         "projects/07-unipus-helper/docs/screenshots/01-课程任务.png",
         "projects/07-unipus-helper/docs/screenshots/02-运行日志.png",
-        "projects/07-unipus-helper/docs/screenshots/03-配置-连接与模型.png",
-        "projects/07-unipus-helper/docs/screenshots/04-配置-TTS与高级.png"
+        "projects/07-unipus-helper/docs/screenshots/03-关于-项目地址.png",
+        "projects/07-unipus-helper/docs/screenshots/04-配置.png"
       ]
     },
     {
@@ -6577,7 +6651,7 @@
         }
       ],
       "vibe": "是拿着保存下来的真实考试页一轮轮改出来的：先把 DOM 结构和音频地址摸清再动笔，页面一改版就先补一条诊断命令，整个仓库没有一行是从模板抄来的。",
-      "status": "v1.10.0",
+      "status": "v1.11.0",
       "repo": "cx-listening-helper",
       "version": "v1.7.3",
       "mono": "",
@@ -6588,7 +6662,16 @@
       ],
       "docs": [],
       "homepage": "",
-      "download": "cx-listening-helper-1.10.0.zip",
+      "download": {
+        "release": false,
+        "tag": "v1.11.0",
+        "name": "cx-listening-helper-1.11.0.zip",
+        "href": "https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-helper-1.11.0.zip",
+        "size": "104,737 字节 / 0.1 MB",
+        "sha256": "be0fec21895ed55ed841d6d90fa3a65cfad3a5960627d947fb96a076cc11ff7f",
+        "bytes": 104737,
+        "updated": "2026-12-12"
+      },
       "changelog": null,
       "srcShots": [
         "_work/shots-tmp/cx-home.png",
@@ -6758,7 +6841,7 @@
         }
       ],
       "vibe": "和听力插件同一套做法：先把真实页面结构摸清楚再动笔，解析规则按「行」写而不是按 class 写，所以三种页面共用一份代码；打包与文档格式全部自己实现，不引任何第三方库。",
-      "status": "v1.6.0：能导出考试 / 作业 / 自测整页，填空题的输入框答案也能带走；导出设置挪进了队列页，并且多了一种「题库 JSON」格式（可直接喂给刷题宝典）。",
+      "status": "v1.12.0",
       "repo": "chaoxing-exporter",
       "version": "v1.6.0",
       "mono": "",
@@ -6771,14 +6854,14 @@
       "homepage": "",
       "download": {
         "release": false,
-        "name": "chaoxing-exporter-1.6.0.zip",
-        "href": "https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.6.0.zip",
-        "size": "49,850 字节 / 0.0 MB",
-        "bytes": 49850,
-        "sha256": "dfd6f673fcc076babad7e2bdc464f3bb263ec05b00aac04959f5e6f363073d7f",
-        "updated": "2026-12-11",
+        "name": "chaoxing-exporter-1.12.0.zip",
+        "href": "https://github.com/XxxGBRCxxX/chaoxing-exporter/raw/main/dist/chaoxing-exporter-1.12.0.zip",
+        "size": "51,953 字节 / 0.0 MB",
+        "bytes": 51953,
+        "sha256": "9e2df4b5c6cc09ae05580367e3f6427229e858c14cc9001e72b5dd388cccad45",
+        "updated": "2026-12-12",
         "note": "解压得到扩展目录，Chrome / Edge 打开 chrome://extensions 开「开发者模式」→「加载已解压的扩展程序」选这个目录。",
-        "tag": "v1.6.0"
+        "tag": "v1.12.0"
       },
       "changelog": null,
       "srcShots": [
@@ -6790,7 +6873,7 @@
       "slug": "haut-protocol",
       "name": "全平台协议文档库",
       "tagline": "校园平台协议的自写实现与文档库",
-      "summary": "把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边还整理了一份 38 篇的协议文档库，覆盖十个平台的接口、错误码与抓包复现。",
+      "summary": "把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边还整理了一份 26 篇的协议文档库（散稿 13 篇 + 整合版 13 篇），覆盖十个平台的接口、错误码与抓包复现（U 校园另有一篇单平台深挖）。每篇文档页自带 curl 式调试台（浏览器直发 + 一键复制 curl），并补齐 U 校园深挖与实测抓包两篇。",
       "category": "tool",
       "platform": [
         "Windows",
@@ -6892,7 +6975,12 @@
         {
           "group": "协议文档库",
           "title": "四套子文档",
-          "desc": "docs 下 38 篇：按平台写的散稿 01 到 10、全平台整合版八平台加错误码与附录、面向机器人插件的插件协议、狐友单平台深挖的 v2 十篇。"
+          "desc": "docs 下 26 篇（散稿 01–13 共 13 篇 + 整合 13 篇，含 09 题库文件格式、13 U 校园）：按平台写的散稿 01 到 13、全平台整合版八平台加错误码与附录、面向机器人插件的插件协议、狐友单平台深挖的 v2 十篇。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "U 校园深挖",
+          "desc": "单平台一篇：SSO cookie 鉴权、内容 AES-128-ECB 双令牌解密、答案接口、限流码 600001/600002 的冷却模型、老/新两个提交端点的请求体逐字样例，以及九个开源实现的差分表。"
         },
         {
           "group": "协议文档库",
@@ -6913,6 +7001,11 @@
           "group": "协议文档库",
           "title": "抓包附录",
           "desc": "Charles 与 mitmproxy 的抓包环境、Android 7 以上证书要装进系统信任区或用可调试包、签名怎么复现、以及踩过的常见坑。"
+        },
+        {
+          "group": "文档与调试",
+          "title": "文档页在线调试",
+          "desc": "每篇文档末尾带一个 curl 式调试台：自动列出本篇出现的地址，填请求头就能在浏览器里直接发，看清状态码、耗时、字节数与回包前 4000 字；被 CORS 拦下的点「复制 curl」到终端跑。"
         }
       ],
       "featuresAll": [
@@ -7004,7 +7097,12 @@
         {
           "group": "协议文档库",
           "title": "四套子文档",
-          "desc": "docs 下 38 篇：按平台写的散稿 01 到 10、全平台整合版八平台加错误码与附录、面向机器人插件的插件协议、狐友单平台深挖的 v2 十篇。"
+          "desc": "docs 下 26 篇（散稿 01–13 共 13 篇 + 整合 13 篇，含 09 题库文件格式、13 U 校园）：按平台写的散稿 01 到 13、全平台整合版八平台加错误码与附录、面向机器人插件的插件协议、狐友单平台深挖的 v2 十篇。"
+        },
+        {
+          "group": "协议文档库",
+          "title": "U 校园深挖",
+          "desc": "单平台一篇：SSO cookie 鉴权、内容 AES-128-ECB 双令牌解密、答案接口、限流码 600001/600002 的冷却模型、老/新两个提交端点的请求体逐字样例，以及九个开源实现的差分表。"
         },
         {
           "group": "协议文档库",
@@ -7025,6 +7123,11 @@
           "group": "协议文档库",
           "title": "抓包附录",
           "desc": "Charles 与 mitmproxy 的抓包环境、Android 7 以上证书要装进系统信任区或用可调试包、签名怎么复现、以及踩过的常见坑。"
+        },
+        {
+          "group": "文档与调试",
+          "title": "文档页在线调试",
+          "desc": "每篇文档末尾带一个 curl 式调试台：自动列出本篇出现的地址，填请求头就能在浏览器里直接发，看清状态码、耗时、字节数与回包前 4000 字；被 CORS 拦下的点「复制 curl」到终端跑。"
         }
       ],
       "tech": {
@@ -7123,7 +7226,7 @@
           "group": "平台"
         },
         {
-          "name": "02 学习通协议（7.0.4 · AES 登录 · 课程章节 · 签到路径）",
+          "name": "02 学习通协议（7.0.x · AES 登录取 cookie · 公共参数 · 视频上报）",
           "path": "docs/协议文档/02-学习通.md",
           "group": "平台"
         },
@@ -7156,6 +7259,36 @@
           "name": "08 跨平台通用约定（抓包 · 证书 · 错误码 · 复现顺序）",
           "path": "docs/协议文档/08-跨平台通用约定.md",
           "group": "通用"
+        },
+        {
+          "name": "09 题库文件格式（tiku.bank/1 · 字段表 · 判分规则 · 最小示例）",
+          "path": "docs/协议文档/09-题库格式.md",
+          "group": "数据格式"
+        },
+        {
+          "name": "10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST）",
+          "path": "docs/协议文档/10-在线学习平台.md",
+          "group": "平台"
+        },
+        {
+          "name": "11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙）",
+          "path": "docs/协议文档/11-工大信息聚合检索.md",
+          "group": "工大信息"
+        },
+        {
+          "name": "12 社交平台与校园 App 接口（B 站接口合集 · 校园墙怎么摸 · 差分验签）",
+          "path": "docs/协议文档/12-社交平台与校园App接口.md",
+          "group": "工大信息"
+        },
+        {
+          "name": "U 校园 · 单平台深挖",
+          "path": "docs/协议文档/13-U校园.md",
+          "group": "平台深挖"
+        },
+        {
+          "name": "U 校园 · 实测抓包记录",
+          "path": "docs/协议文档/14-U校园实测抓包.md",
+          "group": "实测记录"
         }
       ],
       "homepage": "",
@@ -7721,6 +7854,76 @@
           "title": "GitHub 开源 + 在线版",
           "desc": "源码在 XxxGBRCxxX/tiku，Pages 上有一份同款在线版；离线把 app/index.html 双击开也能用，数据都在浏览器本地。",
           "group": "其它"
+        },
+        {
+          "title": "文档阅读（五科讲义）",
+          "desc": "内置高数 / 英语 / 化学 / 思政 / AI 五份复习讲义，像电子书一样按页翻，目录按「章 → 知识点」两级列出、可搜索跳转，字号可调。",
+          "group": "阅读"
+        },
+        {
+          "title": "讲义也能自己导入",
+          "desc": "支持 .docx / .md / 讲义 JSON：在浏览器里解 zip 抽 XML 直接读，导入后可改名、删除，阅读进度自动记住。",
+          "group": "阅读"
+        },
+        {
+          "title": "讲义与题库同源",
+          "desc": "docs/review/*.md 一份源文，同时产出 Word 讲义、阅读数据与题库，改一处三处同步，不用担心版本对不上。",
+          "group": "阅读"
+        },
+        {
+          "title": "题库首页就是卡片",
+          "desc": "内置的五科和本机题库排成同一套卡片：题型分布、章数、知识点、错题收藏都在卡上，按「开始练习」就自动载入并开练，不会再出现「点一下载入」这种半成品列表。",
+          "group": "题库"
+        },
+        {
+          "title": "题量可以摇",
+          "desc": "每种题型后面一颗骰子，在 0 ~ 该类上限之间随机取一个数；还有「四类随机」一键让四种题各摇一次。",
+          "group": "练习"
+        },
+        {
+          "title": "课程包一键导入",
+          "desc": "把讲义（.md / .docx）和题库（.json）打进同一个 zip，导入后讲义进书架、题库进列表，两个同时到位。",
+          "group": "阅读"
+        },
+        {
+          "title": "讲义带颜色标记",
+          "desc": "正文里写【重点】【易错】【易混】【记忆】【拓展】，自动变成彩色标签，整段还带一条同色左边条，扫一眼就知道哪段该背。",
+          "group": "阅读"
+        },
+        {
+          "title": "错题速刷",
+          "desc": "题库卡上多一颗「错题速刷 N」（有错题才出现），一下直接进这套错题的练习。",
+          "group": "刷题与记错"
+        },
+        {
+          "title": "错题按知识点归堆",
+          "desc": "错题本里每份题库把错题按知识点排队（极限 3、导数 2），点一下只刷这一类；没打标签的题标「未标 N 题」。",
+          "group": "刷题与记错"
+        },
+        {
+          "title": "题库体检",
+          "desc": "逐条列出会算错或导不出去的问题并带题号：题干空、选择题不足两个选项、答案不在选项里、单选给了多个答案、判断题答案认不出、填空答案空白；另标 id 重复、分值非正数。只报不改。",
+          "group": "题库管理"
+        },
+        {
+          "title": "人工智能 700 题（十讲作业）",
+          "desc": "内置 AI 题库换成《人工智能与大数据 十讲作业》的 700 题：十讲各 70 题、单选 500 + 判断 200，按讲分章、12 个知识点。",
+          "group": "题库与内容"
+        },
+        {
+          "title": "刷到一半能先走",
+          "desc": "退出时可选「暂时退出」：题号、答案、剩余时间存本机，题库卡上出现「继续上次」，限时接着剩下的时间走，交卷即清。",
+          "group": "练习与考试"
+        },
+        {
+          "title": "整理题库",
+          "desc": "旧版导入的题库和内置版重复时，一键列出「旧名 n 题 → 用内置的新名」并删掉重复的那份，练习统计不动。",
+          "group": "题库管理"
+        },
+        {
+          "title": "抽题更讲道理",
+          "desc": "题干重复的只取一道；多题型一起抽按题量等比例分配名额；每个题型内部再按章节均衡取，种子照旧可复现。",
+          "group": "练习与考试"
         }
       ],
       "featuresAll": [
@@ -7788,6 +7991,76 @@
           "title": "GitHub 开源 + 在线版",
           "desc": "源码在 XxxGBRCxxX/tiku，Pages 上有一份同款在线版；离线把 app/index.html 双击开也能用，数据都在浏览器本地。",
           "group": "其它"
+        },
+        {
+          "title": "文档阅读（五科讲义）",
+          "desc": "内置高数 / 英语 / 化学 / 思政 / AI 五份复习讲义，像电子书一样按页翻，目录按「章 → 知识点」两级列出、可搜索跳转，字号可调。",
+          "group": "阅读"
+        },
+        {
+          "title": "讲义也能自己导入",
+          "desc": "支持 .docx / .md / 讲义 JSON：在浏览器里解 zip 抽 XML 直接读，导入后可改名、删除，阅读进度自动记住。",
+          "group": "阅读"
+        },
+        {
+          "title": "讲义与题库同源",
+          "desc": "docs/review/*.md 一份源文，同时产出 Word 讲义、阅读数据与题库，改一处三处同步，不用担心版本对不上。",
+          "group": "阅读"
+        },
+        {
+          "title": "题库首页就是卡片",
+          "desc": "内置的五科和本机题库排成同一套卡片：题型分布、章数、知识点、错题收藏都在卡上，按「开始练习」就自动载入并开练，不会再出现「点一下载入」这种半成品列表。",
+          "group": "题库"
+        },
+        {
+          "title": "题量可以摇",
+          "desc": "每种题型后面一颗骰子，在 0 ~ 该类上限之间随机取一个数；还有「四类随机」一键让四种题各摇一次。",
+          "group": "练习"
+        },
+        {
+          "title": "课程包一键导入",
+          "desc": "把讲义（.md / .docx）和题库（.json）打进同一个 zip，导入后讲义进书架、题库进列表，两个同时到位。",
+          "group": "阅读"
+        },
+        {
+          "title": "讲义带颜色标记",
+          "desc": "正文里写【重点】【易错】【易混】【记忆】【拓展】，自动变成彩色标签，整段还带一条同色左边条，扫一眼就知道哪段该背。",
+          "group": "阅读"
+        },
+        {
+          "title": "错题速刷",
+          "desc": "题库卡上多一颗「错题速刷 N」（有错题才出现），一下直接进这套错题的练习。",
+          "group": "刷题与记错"
+        },
+        {
+          "title": "错题按知识点归堆",
+          "desc": "错题本里每份题库把错题按知识点排队（极限 3、导数 2），点一下只刷这一类；没打标签的题标「未标 N 题」。",
+          "group": "刷题与记错"
+        },
+        {
+          "title": "题库体检",
+          "desc": "逐条列出会算错或导不出去的问题并带题号：题干空、选择题不足两个选项、答案不在选项里、单选给了多个答案、判断题答案认不出、填空答案空白；另标 id 重复、分值非正数。只报不改。",
+          "group": "题库管理"
+        },
+        {
+          "title": "人工智能 700 题（十讲作业）",
+          "desc": "内置 AI 题库换成《人工智能与大数据 十讲作业》的 700 题：十讲各 70 题、单选 500 + 判断 200，按讲分章、12 个知识点。",
+          "group": "题库与内容"
+        },
+        {
+          "title": "刷到一半能先走",
+          "desc": "退出时可选「暂时退出」：题号、答案、剩余时间存本机，题库卡上出现「继续上次」，限时接着剩下的时间走，交卷即清。",
+          "group": "练习与考试"
+        },
+        {
+          "title": "整理题库",
+          "desc": "旧版导入的题库和内置版重复时，一键列出「旧名 n 题 → 用内置的新名」并删掉重复的那份，练习统计不动。",
+          "group": "题库管理"
+        },
+        {
+          "title": "抽题更讲道理",
+          "desc": "题干重复的只取一道；多题型一起抽按题量等比例分配名额；每个题型内部再按章节均衡取，种子照旧可复现。",
+          "group": "练习与考试"
         }
       ],
       "tech": {
@@ -7805,7 +8078,8 @@
         "数据只在 localStorage：没有账号、没有服务器、也没有「同步失败」",
         "不依赖任何第三方库：LaTeX 渲染、docx 读写、zip 打包都是自己写的",
         "题库格式简单到可以手写，也可以让任意大模型按提示词直接生成",
-        "和超星导出助手共用同一套题库格式，导出的题可以直接进来练"
+        "和超星导出助手共用同一套题库格式，导出的题可以直接进来练",
+        "离线阅读器与题库共用一套讲义源（docs/review/*.md），改一处三处同时更新"
       ],
       "sourceNote": "",
       "refs": [],
@@ -7821,9 +8095,9 @@
         }
       ],
       "vibe": "先想清楚数据长什么样，再写界面：题库 JSON 的字段是唯一契约，导入、导出、Word 互转、编辑器、统计都围着它转，所以后面加功能基本不用改老代码。",
-      "status": "v1.0.0：题库导入/编辑、五种题型、练习与模拟考、错题与收藏、统计、Word 互转、公式渲染全部可用；自检 36 项全过。不足是没有账号与云同步，换设备得自己搬 JSON。",
+      "status": "v1.9.1：新增马克思主义政治经济学（讲义 12 章 + 附录、24 道计算例题、180 题题库），内置题库增至六科 1171 题；数学每章 6 道、化学每章 4 道常考例题（含拉格朗日中值定理证不等式）；阅读器的文档行改成整行可点、内置讲义支持下载 md；自检 95 项全过。不足仍是没有账号与云同步，换设备得自己搬。",
       "repo": "tiku",
-      "version": "v1.0.0",
+      "version": "v1.9.1",
       "mono": "",
       "tags": [
         "刷题",
@@ -7834,18 +8108,129 @@
       "homepage": "https://XxxGBRCxxX.github.io/tiku/",
       "download": {
         "release": false,
-        "name": "tiku-1.0.0.zip",
+        "name": "tiku-1.9.0.zip",
         "href": "https://github.com/XxxGBRCxxX/tiku/archive/refs/heads/main.zip",
-        "size": "约 3.5 MB（含五科复习讲义与题库）",
+        "size": "约 4.2 MB（含五科复习讲义与题库）",
         "note": "源码 + 题库 + 复习讲义；解压后直接用浏览器打开 app/index.html，或者在线用 https://XxxGBRCxxX.github.io/tiku/。"
       },
       "changelog": null,
       "srcShots": [
         "projects/11-tiku/docs/screenshots/01-bank.png",
+        "projects/11-tiku/docs/screenshots/18-ai700.png",
+        "projects/11-tiku/docs/screenshots/17-pause.png",
+        "projects/11-tiku/docs/screenshots/16-tidy.png",
+        "projects/11-tiku/docs/screenshots/13-doc-mark.png",
+        "projects/11-tiku/docs/screenshots/15-marx-doc.png",
+        "projects/11-tiku/docs/screenshots/09-read-list.png",
         "projects/11-tiku/docs/screenshots/02-practice.png",
+        "projects/11-tiku/docs/screenshots/12-config.png",
+        "projects/11-tiku/docs/screenshots/10-read-page.png",
+        "projects/11-tiku/docs/screenshots/07-chapter-filter.png",
+        "projects/11-tiku/docs/screenshots/08-seed.png",
         "projects/11-tiku/docs/screenshots/03-result.png",
+        "projects/11-tiku/docs/screenshots/11-read-toc.png",
         "projects/11-tiku/docs/screenshots/04-stats.png",
-        "projects/11-tiku/docs/screenshots/05-editor.png"
+        "projects/11-tiku/docs/screenshots/05-editor.png",
+        "projects/11-tiku/docs/screenshots/06-builtin.png",
+        "projects/11-tiku/docs/screenshots/14-marx-builtin.png"
+      ]
+    },
+    {
+      "slug": "haut-search",
+      "name": "河工大站内检索",
+      "tagline": "70 个校内站点的标题索引 + 办事大厅服务，在浏览器里排",
+      "summary": "把河南工业大学 70 个站点（主站公告 1880 条、教务处、图书馆、各学院、党委学工部…）的标题抓成一份索引，共 5,725 条，打开网页就能搜，排序在本地跑、查询不上传。另收办事大厅 37 项在线服务与 17 条校内入口（学工、门户、VPN、邮箱、图书馆），支持你用自己的账号登录后直接看到自己那 17 项：票据只留在自己浏览器，不经过任何服务器。",
+      "category": "tool",
+      "platform": [
+        "Web",
+        "Windows"
+      ],
+      "stack": [
+        "Node.js",
+        "JavaScript"
+      ],
+      "features": [
+        {
+          "t": "70 个站点、5,725 条标题",
+          "d": "主站公告 141 页 + 75 个二级站点；只抓标题与日期，不搬全文，速度快也不吃对方带宽。"
+        },
+        {
+          "t": "浏览器里打分",
+          "d": "idf + 时间衰减 + 来源权重，问句先去掉「哪里/怎么/好吃」这类空词，再按同义词与两字片段兜底。"
+        },
+        {
+          "t": "办事大厅服务可搜",
+          "d": "37 项在线服务（学生请假、离返校、校外住宿、勤工助学…）与 17 条系统入口并进同一份索引，带「要登录」标记。"
+        },
+        {
+          "t": "用我自己的账号",
+          "d": "登录一次，把地址栏 ticket= 那串贴进来，页面直接拿你的身份问办事大厅，看到你账号下发的 17 项；票据只写 localStorage。"
+        },
+        {
+          "t": "零结果不糊弄",
+          "d": "搜不到时给换词建议、站外检索与六个办事入口，并明说「索引只覆盖公告标题，办事指南本来就不在公告里」。"
+        },
+        {
+          "t": "深色与手机",
+          "d": "跟随系统 / 手动切换三态主题；手机端单列、chips 横向滚动，不横向溢出。"
+        },
+        {
+          "t": "自己也能跑",
+          "d": "node indexer.js 抓一遍（约 2 分钟）→ node server.js 起本地检索；run-daily.bat 可挂计划任务每天增量。"
+        },
+        {
+          "t": "抓不到的就说抓不到",
+          "d": "教务 jwgl 只在校园网 DNS 解析、138 项服务没有全量端点、SPA 搜索路由无权限——这些都写进文档，不编接口。"
+        }
+      ],
+      "featuresAll": [],
+      "tech": null,
+      "highlights": [
+        "查询不出浏览器：没有后端、没有日志、没有第三方统计",
+        "服务条目按账号下发，页面显示的是「你自己能看到的那些」",
+        "跨域预检实测放行 x-id-token，所以登录不必经过第三方服务器"
+      ],
+      "sourceNote": "",
+      "refs": [],
+      "resources": [
+        {
+          "name": "在线检索（打开就能搜）：https://XxxGBRCxxX.github.io/hs/"
+        },
+        {
+          "name": "主站：https://www.haut.edu.cn（公告列表 /tzgg.htm）"
+        },
+        {
+          "name": "办事大厅：https://ehall.haut.edu.cn（portal-service showAll / showPublicService / showHotService）"
+        },
+        {
+          "name": "统一认证：https://mycas.haut.edu.cn/cas/login"
+        },
+        {
+          "name": "学工平台：https://xgxt.haut.edu.cn/xsfw/sys/xggzptapp/index.do"
+        },
+        {
+          "name": "站点：https://XxxGBRCxxX.github.io/p/haut-search.html"
+        }
+      ],
+      "vibe": "先摸清「能拿到什么」再写页面：138 项服务没有全量端点就直说，教务只在校园网就标出来；轮到登录，也是先打 OPTIONS 预检、确认放行 x-id-token 之后才敢让页面直连——不做「看起来能点、点了没用」的按钮。",
+      "status": "索引 5,725 条 / 70 站点；办事大厅 37 项 + 校内入口 17 条；登录直连实测可见 17 项（学生账号）；自检 10/10。未验：教师/研究生角色下的服务口径、学工平台的服务列表接口。",
+      "repo": "haut-search",
+      "version": "",
+      "mono": "",
+      "tags": [
+        "校园",
+        "检索",
+        "Node.js"
+      ],
+      "docs": [],
+      "homepage": "",
+      "download": [],
+      "changelog": null,
+      "srcShots": [
+        "tools/10-haut-search/docs/screenshots/01-检索学工.png",
+        "tools/10-haut-search/docs/screenshots/02-我的账号17项.png",
+        "tools/10-haut-search/docs/screenshots/03-手机端.png",
+        "tools/10-haut-search/docs/screenshots/04-请假检索.png"
       ]
     }
   ]
