@@ -42,7 +42,7 @@ try{
         <div class="meta-list">
           <span class="pill brand">Node.js</span>
           <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.0.1</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.0.2</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -57,7 +57,7 @@ try{
     <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
     <div class="panel">
       <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.0.1）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理 18 项自检全绿（假上游，不联网）。不做图片输入与 function calling——工大那边没有这两个能力。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.0.2）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理 18 项自检全绿（假上游，不联网）。v1.0.2 补了 <code>/v1/models/&lt;id&gt;</code>、把上游 usage 透出、请求里带 <code>tools</code> 时只警告一次（工大 AI 不做函数调用）。不做图片输入与 function calling——工大那边没有这两个能力。</p>
     </div>
   </section>
 
@@ -97,6 +97,7 @@ try{
         <tr><td style="padding:6px 0;white-space:nowrap">API 地址</td><td><code>http://127.0.0.1:8790/v1</code></td></tr>
         <tr><td style="padding:6px 0;white-space:nowrap">API 协议</td><td>OpenAI Chat Completions</td></tr>
         <tr><td style="padding:6px 0;white-space:nowrap">API 密钥</td><td>随便写（如 <code>sk-local</code>；没设 <code>PROXY_KEY</code> 就不校验）</td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">客户端报 No API key</td><td>这不是桥的问题：DSH 这类客户端「没有 Key 就不发请求」。把密钥框填成 <code>sk-local</code> 保存即可，桥不看这个值</td></tr>
         <tr><td style="padding:6px 0;white-space:nowrap">模型 ID</td><td><code>haut-ai</code>（模型目录留空也能手动加）</td></tr>
       </table>
     </div>
