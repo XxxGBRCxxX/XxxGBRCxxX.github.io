@@ -42,7 +42,7 @@ try{
         <div class="meta-list">
           <span class="pill brand">Node.js</span>
           <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.20.0</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.24.0</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -57,7 +57,7 @@ try{
     <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
     <div class="panel">
       <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.20.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.24.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。**真上游实测（1.24.0）**：文本垫片流式 / 非流式都在 3.5–4 秒内回 <code>tool_calls</code>，坏 JSON 触发一次修复重试后拿回正确调用；四个变体的 <code>tools</code> 探针证明学校 Dify 是 9 节点固定工作流、忽略 <code>tools</code> / <code>tool_choice</code> / <code>response_format</code>，原生 function calling 走不通，文本协议垫片仍是主路。
 
 <b>v1.1.0 的重点是「工具调用」</b>：上游 Dify 版没有 function calling，而 DSH 的插件、skill、MCP 全靠工具调用，所以桥加了一层文本协议垫片——把 <code>tools</code> 写成清单塞进 prompt，模型只回一个 <code>```tool {"tool":"…","arguments":{…}}</code> 代码块，桥再翻回 OpenAI 的 <code>tool_calls</code>；流式时先憋住开头判断是正文还是工具块，不会把 JSON 漏进正文。真账号实测三件事：<code>file_list</code> → 回 <code>{"path":"/tmp"}</code>；把工具结果回传 → 模型用中文总结「有两个文件」；<code>tool_choice: required</code> + <code>get_weather</code> → 回 <code>{"city":"郑州"}</code> 而不是直接答天气。代价是不能再复用 Dify 的服务端会话（整轮对话每轮重发），会话状态交给客户端。
 
@@ -76,6 +76,12 @@ try{
       <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.18.0 对齐官方语义</b>：<code>stream</code> 不写就是 <b>false</b>（以前默认流式，curl 一打就拿到 SSE）；补 <code>system_fingerprint</code>（<code>fp_haut_1_18_0</code>，非流式/每个流式块/usage 尾块/缓存路径/completions 五处都带）；<code>reasoning_effort</code> 非 medium 时进 <code>x-haut-ignored-params</code>。自检 <b>154 项全绿</b>。真跑：不写 stream 回 <code>application/json</code>。
       <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.19.0 修掉「工具调用显示两遍」</b>：流式正文到一半才出现的 ```json 工具围栏以前会漏进 <code>content</code>（真机截图里的重复代码块）。现在正文一遇 ``` 就扣住，收尾按段判定 —— 能解成工具调用的整段丢掉，普通代码块原样补回、顺序不乱；「先说一句话再调工具」也能正常发出 tool_calls。自检 <b>158 项全绿</b>。
       <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.20.0 补第二种长相</b>：裸写的一行 JSON（<code>{"tool":...}</code> / <code>{"tool_calls":[...]}</code>、没有围栏）也会被扣住，收尾时文本段与围栏段一样判 <code>parseToolCall</code>，能解成工具调用的都不进正文；普通 <code>{"a":1}</code> 照旧保留。自检 <b>159 项全绿</b>。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.20.1 是「改完没重启」</b>：1.19/1.20 改的是文件，而 8790 上跑的还是 16:14 起的旧进程（代码 16:29 才改完），所以截图里依旧漏。重启后真上游重验：流式 1 工具 → <code>content</code> 为空 + <code>tool_calls</code> 正常；非流式 → <code>finish_reason:"tool_calls"</code>、<code>content:null</code>。顺带堵住五个通路：反引号被拆成两个增量、客户端没声明 tools、重试继承上一轮半截缓冲、缓存把扣下的围栏又翻出来、非流式完全不剔；日志新增「工具 N 个 / 无工具（按纯文本走）」。自检 <b>174 项全绿</b>。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.20.3–v1.20.4 是「模型把 JSON 写坏」</b>：模型吐的工具围栏里多一个 <code>)</code>（<code>…storage };\n"})}</code>），严格 <code>JSON.parse</code> 一失败，整段围栏就被当正文放出去 —— 现象是正文里出现一串带 <code>\n</code> 的代码，紧跟「已写入文件」。现在 <code>tryParseLoose()</code> 四段兜底（原样 / 去掉字符串外的 <code>(</code> <code>)</code> / 去尾逗号 / 两者叠加），字符串里的内容一个字不动，四种都失败才放弃；同一份抓包：改前 <code>content</code> 3666 字全是围栏，改后 <code>content</code> 空、<code>tool_args</code> 2906 字完整。另修思考块吞围栏（先到围栏就切、400 字兜底改按行）。顺带提速只做「少喂字」：工具清单预算统一 5000 字、说明档位 <code>[40,24,0]</code>、工具结果留 2500 字，实测提示词 <b>30998 → 25440 字</b>（清单 ≈10000 → 2801 字）。自检 <b>204 项全绿</b>。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.22.0 是「认原生 &lt;tool_call&gt; 标签 + 加固手写块」</b>：新增 <code>&lt;tool_call&gt;…&lt;/tool_call&gt;</code> / <code>&lt;function_call&gt;…&lt;/function_call&gt;</code> 解析（整段 JSON / 首行工具名+JSON / <code>name({…})</code> 三种芯，流式标签拆片也扣得住、没带 tools 时从正文剔除）；<code>[[tool]]</code> 手写块修五处（只认行首、名字带反引号/冒号能洗掉、<code>key = value</code> 去空格、多行 JSON 参数续行、漏写 <code>[[/tool]]</code> 不再吃下一块）；宽容 JSON 补字符串内裸控制字符与 BOM/零宽字符。selftest <b>270 项全绿</b>（本批 +20）。票过期，本批离线验证，真上游未测。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.24.0 是「原生工具的瘦身与回流 + 解析器 fuzz」</b>：<code>HAUT_NATIVE_TOOLS=1</code> 时工具清单过 <code>slimNativeTools</code>（五档裁说明、剥 <code>$schema</code>、超预算从尾部丢工具，预算 <code>HAUT_NATIVE_TOOL_CHARS</code> 默认 24000）；新 <code>src/native.mjs</code> 能从 OpenAI 流式分片 / 非流式 / Dify <code>tool_call</code> 事件拼回原生调用并统一走校验与记账（<code>nativeCalls</code> / <code>nativeTrimmed</code>）；<code>renderTools</code> 加 16 条 LRU memo；新 <code>fuzz_tools.mjs</code> 随机分片测三道缓冲，修掉围栏行首 <code>{</code>、单字符标记漏出、<code>atLineStart</code> 缺失致同块扣两次三个真 bug。selftest <b>340 项全绿</b>（+16）。<b>真上游实测</b>：非流式 / 流式 <code>file_list</code> 都在 3.5–4 秒回 <code>tool_calls</code>；截断 JSON → <code>parseFail=1</code> → <code>repairRetries=1</code> → 正确调用；<code>probe_tools.mjs</code> 四个变体结论是学校 Dify 工作流忽略 <code>tools</code>，原生 function calling 走不通，文本协议垫片仍是主路。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.23.0 是「调用可靠性 + 观测 + 提速」</b>：解析失败先计数（<code>parseFail</code>）并在当轮带修复提示重试一次（<code>repairQueryOf</code> / <code>repairTry</code>）；工具名归一化（<code>functions.</code> / <code>mcp__</code> / 连字符 / 大小写）唯一近似才接受；<code>tool_choice</code> 指定名字/required 没照做会计 <code>forceMiss</code> 并点名；单条工具结果进正文前硬上限（头 20% 尾 80%，中间省略标字数）；最近用过的工具排序加权；<code>/v1/responses</code>、<code>/v1/completions</code> 改进程内直调；<code>/api/stats</code> 拆细（写法命中、修复次数、首字 p50/p90、按模型分账）、<code>HAUT_LOG_FILE</code> 按天落盘、<code>/api/status</code> 加票龄/最后成功时刻/登录退避；<code>HAUT_NATIVE_TOOLS=1</code> 灰度把 <code>tools</code> 发上游 + <code>probe_tools.mjs</code> 探针；<code>fixtures/</code> 真语料回放、<code>bench.mjs</code> 基准。selftest <b>324 项全绿</b>（本批 +54）。票过期，本批离线验证，真上游未测。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.20.5 是「模型名可改 + 流式加固 + 少等一轮」</b>：模型名不再写死，默认 <code>HAUT-DeepSeek-V4.1Flash</code>，网页控制台填一行就换（<code>GET/POST /api/config</code>，落 <code>prefs.json</code>，重启还在；客户端写 <code>haut-ai</code> 之类的别名照样认）。流式三条：连上就先发 <code>: connected</code> 与空 role 帧（界面不用干等模型第一个字），工具轮每 6 秒补一行 <code>: ping</code> 心跳（客户端不再判流中断），客户端自己断开不再记 error。另修一个现场抓到的真 bug：模型只写 <code>【思考】</code> 不写 <code>【/思考】</code> 时，回答会整段被塞进 <code>reasoning_content</code>、正文 0 字 —— 现在只有「开了头又收过尾」才算思考块。提速只做「少等」：工具清单按名字排序（前缀稳定）、要调工具的那一轮思考块只要一句、工具参数分片 24→160 字。实测首字 <b>2.5 秒</b>。自检 <b>226 项全绿</b>。</p>
 </p>
 </p>
 </p>
@@ -112,7 +118,7 @@ try{
       <div class="feature"><h4>网页控制台</h4><p>亮/暗色单页：状态卡、登录表单、日志窗（1.5 秒轮询），密码框不回显也不保存。</p></div>
       <div class="feature"><h4>代理日志</h4><p>环形 500 条，票自动打码；每条带时间、等级与原因，失败时说清是票过期、上游 4xx 还是连不上。</p></div>
       <div class="feature"><h4>一键启动</h4><p><code>start.bat</code> 先 <code>where node</code>，找不到再试 DSH 运行时与系统安装路径；起服务前自动打开控制台。</p></div>
-      <div class="feature"><h4>自检</h4><p><code>node selftest.mjs</code> 起假 Dify + 假票跑 18 项断言，不联网、不需要真账号。</p></div>
+      <div class="feature"><h4>自检</h4><p><code>node selftest.mjs</code> 起假 Dify + 假票跑 324 项断言，不联网、不需要真账号。</p></div>
     </div>
   </section>
 
