@@ -157,6 +157,32 @@ Content-Type: application/json
 {&quot;model&quot;:&quot;&lt;模型名&gt;&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;你好&quot;}],&quot;stream&quot;:true,&quot;temperature&quot;:0.7}</code></pre>
 <p>非流式取 <code>choices[0].message.content</code>；流式逐行 <code>data: {...}</code> 取 <code>choices[0].delta.content</code>，以 <code>data: [DONE]</code> 结束。</p>
 <p>两个前缀都在时优先 <code>/v1</code>，<code>/chat/completions</code> 只作旧部署兜底。</p>
+<h4>4.3.5 网页控制台口（<code>/api/chat-messages</code>，2026-12-14 实测）</h4>
+<p>Android 助手与本地桥走的是控制台登录后的这一套（<code>/v1</code> 那套要应用 API Key，控制台票不是 API Key）：</p>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th></tr></thead><tbody><tr><td>发消息（流式）</td><td><code>POST https://chat.haut.edu.cn/api/chat-messages</code></td></tr><tr><td>上传文件</td><td><code>POST https://chat.haut.edu.cn/api/files/upload</code></td></tr><tr><td>会话列表</td><td><code>GET /api/conversations?limit=…</code></td></tr></tbody></table></div>
+<p>请求头（另有 <code>Content-Type: application/json</code>、<code>Accept: text/event-stream</code>、<code>Accept-Encoding: identity</code>）：</p>
+<div class="md-table"><table><thead><tr><th>头</th><th>值</th></tr></thead><tbody><tr><td><code>X-App-Code</code></td><td>站点应用码（网页地址 <code>/chat/&lt;app-code&gt;</code> 那一段，随应用而异）</td></tr><tr><td><code>Referer</code></td><td><code>https://chat.haut.edu.cn/chat/&lt;app-code&gt;</code></td></tr><tr><td><code>Origin</code></td><td><code>https://chat.haut.edu.cn</code></td></tr><tr><td><code>Authorization</code></td><td><code>Bearer &lt;控制台票&gt;</code>（console 侧 JWT）</td></tr><tr><td><code>authorizationother</code></td><td><code>Bearer &lt;网页票&gt;</code>（Web 侧 JWT）</td></tr><tr><td><code>Cookie</code></td><td>该域的会话 cookie</td></tr></tbody></table></div>
+<p>两张票分别放两个头：只放一张（尤其只放网页票）会被网关的业务代码节点判成空串，回 400。</p>
+<p>请求体：</p>
+<pre><code>{
+  &quot;response_mode&quot;: &quot;streaming&quot;,
+  &quot;conversation_id&quot;: &quot;&quot;,
+  &quot;query&quot;: &quot;&lt;问题&gt;&quot;,
+  &quot;inputs&quot;: {&quot;online&quot;: &quot;否&quot;},
+  &quot;parent_message_id&quot;: null,
+  &quot;teaching_task_ids&quot;: &quot;&quot;,
+  &quot;files&quot;: []
+}</code></pre>
+<ul><li><code>inputs.online</code> 只认 <code>是</code> / <code>否</code>；多塞别的字段会被拆包节点拒掉；</li><li><code>teaching_task_ids</code> 是学校网关自己加的字段，不带会回 500；</li><li>续聊带 <code>conversation_id</code>，<code>parent_message_id</code> 传上一轮的 <code>message_id</code>（新会话为 null）；</li><li><code>files[]</code> 的 <code>type</code> 按类型（图片 <code>image</code>、其它 <code>document</code>），<code>transfer_method: local_file</code>，<code>url</code> 填上传回的 file id。</li></ul>
+<p>回包 SSE 事件（<code>data: {...}</code> 一行一 JSON，<code>answer</code> 是增量，按到达顺序拼接）：</p>
+<div class="md-table"><table><thead><tr><th>event</th><th>带什么</th></tr></thead><tbody><tr><td><code>message</code> / <code>agent_message</code></td><td><code>answer</code>（增量）、<code>conversation_id</code>、<code>message_id</code>、<code>task_id</code></td></tr><tr><td><code>agent_thought</code></td><td><code>thought</code>（模型思考）、<code>tool</code>、<code>tool_input</code>、<code>observation</code></td></tr><tr><td><code>node_started</code> / <code>node_finished</code></td><td><code>data.title</code>（工作流节点名）</td></tr><tr><td><code>message_end</code></td><td><code>metadata</code>（用量、<code>retriever_resources</code> 检索来源）</td></tr><tr><td><code>error</code></td><td><code>message</code>（原样给人看）</td></tr></tbody></table></div>
+<h5>思考块约定（模型把思考写在正文里）</h5>
+<p>这台部署的模型<strong>没有独立的 reasoning 通道</strong>：提示里约定「回答开头先写 <code>【思考】…【/思考】</code>」后，</p>
+<p>模型会在 <code>answer</code> 正文开头写一段 <code>【思考】…</code>，实测三种形状：</p>
+<ol><li><code>【思考】一句思考【/思考】</code> 换行后接正文（有收尾）；</li><li><code>【思考】一句思考</code> 换行后接正文（<strong>没有收尾</strong>，单行思考）；</li><li><code>【思考】第一行</code> 换行 <code>第二行</code> 再空一行接正文（多行思考，与正文用空行分隔）。</li></ol>
+<p>客户端按同一套规则把思考从正文里拆出来：有收尾标记就切到收尾；没收尾时依次看工具块、空行、单换行，</p>
+<p>都没有就原样当正文（宁可不显示思考，不吞正文）。流式收字要在分片边界上扣住可能是开头标记前半截的字，</p>
+<p>收尾后吃掉正文开头的空白。</p>
 <h2>五、错误码与风控</h2>
 <div class="md-table"><table><thead><tr><th>现象</th><th>平台</th><th>含义</th><th>处置</th></tr></thead><tbody><tr><td>302 → CAS 登录页</td><td>教务</td><td>会话失效</td><td>重登，别重试原请求</td></tr><tr><td><code>901</code></td><td>教务</td><td>考试接口用了 POST</td><td>改 GET + <code>doType=query</code></td></tr><tr><td>回 HTML 而非 JSON</td><td>教务</td><td>缺 <code>gnmkdm</code> / 没带 cookie / UA 空</td><td>补参数与 cookie</td></tr><tr><td>课表 <code>kbList</code> 空</td><td>教务</td><td><code>xqm</code> 错（3/12）或该学期没排课</td><td>先查学期列表</td></tr><tr><td><code>login_slogin</code> / <code>loginForm</code></td><td>CAS</td><td>登录未通过</td><td>重新 GET 登录页取新 <code>execution</code></td></tr><tr><td>401</td><td>Dify</td><td>key 失效 / 没带 Bearer</td><td>换 <code>{apiKey}</code></td></tr><tr><td><code>400 text is required</code></td><td>Dify</td><td><code>inputs</code> 缺 <code>text</code></td><td>补字段重发</td></tr><tr><td>404</td><td>Dify</td><td><code>/v1</code> 与 <code>/chat</code> 前缀不对</td><td>按部署版本选</td></tr><tr><td>空回复</td><td>Dify</td><td>模型名错 / 不支持流式</td><td>换模型或关流式</td></tr></tbody></table></div>
 <p>风控面：</p>
