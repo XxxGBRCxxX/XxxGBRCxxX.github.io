@@ -23,6 +23,9 @@ input[type=search]:focus{outline:2px solid var(--accent);outline-offset:1px}
 button{padding:11px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;font-size:15px;cursor:pointer}
 button.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vpnrow{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;opacity:.85}
+.vpnrow input{width:16px;height:16px}
+.vpnrow .hint{opacity:.65}
 .chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--fg);font-size:13px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip .n{opacity:.7;margin-left:6px;font-size:12px}
@@ -54,6 +57,10 @@ em{font-style:normal;background:rgba(37,99,235,.16);border-radius:3px;padding:0 
       <button id="theme" class="ghost" title="切换浅色/深色">◐</button>
     </div>
     <div class="chips" id="chips"></div>
+    <label class="vpnrow"><input type="checkbox" id="vpn">
+      <span>校外用 WebVPN 打开</span>
+      <span class="hint">（只改写 haut.edu.cn 的站内链接，编码是学校那套；要先用浏览器登过 WebVPN）</span>
+    </label>
   </div>
 
   <div id="status">正在加载索引…</div>
@@ -86,6 +93,26 @@ em{font-style:normal;background:rgba(37,99,235,.16);border-radius:3px;padding:0 
     return t;
   }
 
+  // ---- WebVPN（校外打开站内页）----
+  // 学校那套编码：每个字符的 charCode 加上固定密钥对应位的 charCode，写成「.数字.数字…」再整体做 Base64。
+  // 实测密钥全局固定，所以地址可以离线拼，不必先问服务器。
+  var VPN_KEY = '0b1cb319285fffc4bb476a5a035af054';
+  function vpnSeg(s) {
+    var n = [];
+    for (var i = 0; i < s.length; i++) n.push(s.charCodeAt(i) + VPN_KEY.charCodeAt(i % 32));
+    return btoa('.' + n.join('.'));
+  }
+  function vpnOn() { var c = $('#vpn'); return !!(c && c.checked); }
+  // 只有校内域名才需要走代理；站外链接（公众号、GitHub 之类）原样给。
+  function vpnUrl(u) {
+    var x;
+    try { x = new URL(u); } catch (e) { return u; }
+    if (!/(^|\.)haut\.edu\.cn$/i.test(x.hostname)) return u;
+    return 'https://webvpn.haut.edu.cn/webvpn/' + vpnSeg('https') + '/' + vpnSeg(x.host) + '/' +
+      x.pathname.slice(1) + (x.search || '');
+  }
+  function hrefOf(u) { return vpnOn() ? vpnUrl(u) : u; }
+
   function chips() {
     var counts = {};
     DOCS.forEach(function (d) { counts[d.ch] = (counts[d.ch] || 0) + 1; });
@@ -101,7 +128,7 @@ em{font-style:normal;background:rgba(37,99,235,.16);border-radius:3px;padding:0 
     if (!rest.length) return;
     var html = rest.map(function (it) {
       var q = $('#q').value.trim();
-      return '<div class="row"><div class="t"><a href="' + esc(it.u) + '" target="_blank" rel="noopener">' + mark(it.t, q) + '</a>' +
+      return '<div class="row"><div class="t"><a href="' + esc(hrefOf(it.u)) + '" target="_blank" rel="noopener">' + mark(it.t, q) + '</a>' +
         '<div class="meta"><span class="tag">' + esc(it.ch) + '</span><span>' + esc(it.s || '') + '</span>' +
         (it.d ? '<span>' + esc(it.d) + '</span>' : '') + '</div></div>' +
         '<div class="go">原站 ↗</div></div>';
@@ -173,6 +200,12 @@ em{font-style:normal;background:rgba(37,99,235,.16);border-radius:3px;padding:0 
     });
 
     $('#go').addEventListener('click', run);
+    var vpn = $('#vpn');
+    vpn.checked = localStorage.getItem('hs-vpn') === '1';
+    vpn.addEventListener('change', function () {
+      localStorage.setItem('hs-vpn', vpn.checked ? '1' : '0');
+      if (LIST.length) paint(); else paint();
+    });
     $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
     $('#chips').addEventListener('click', function (e) {
       var b = e.target.closest('.chip');
