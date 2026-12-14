@@ -42,7 +42,7 @@ try{
         <div class="meta-list">
           <span class="pill brand">Node.js</span>
           <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.0.2</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.1.0</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -57,7 +57,9 @@ try{
     <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
     <div class="panel">
       <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.0.2）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理 18 项自检全绿（假上游，不联网）。v1.0.2 补了 <code>/v1/models/&lt;id&gt;</code>、把上游 usage 透出、请求里带 <code>tools</code> 时只警告一次（工大 AI 不做函数调用）。不做图片输入与 function calling——工大那边没有这两个能力。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.1.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
+
+<b>v1.1.0 的重点是「工具调用」</b>：上游 Dify 版没有 function calling，而 DSH 的插件、skill、MCP 全靠工具调用，所以桥加了一层文本协议垫片——把 <code>tools</code> 写成清单塞进 prompt，模型只回一个 <code>```tool {"tool":"…","arguments":{…}}</code> 代码块，桥再翻回 OpenAI 的 <code>tool_calls</code>；流式时先憋住开头判断是正文还是工具块，不会把 JSON 漏进正文。真账号实测三件事：<code>file_list</code> → 回 <code>{"path":"/tmp"}</code>；把工具结果回传 → 模型用中文总结「有两个文件」；<code>tool_choice: required</code> + <code>get_weather</code> → 回 <code>{"city":"郑州"}</code> 而不是直接答天气。代价是不能再复用 Dify 的服务端会话（整轮对话每轮重发），会话状态交给客户端。</p>
     </div>
   </section>
 
@@ -106,7 +108,7 @@ try{
   <section class="section">
     <h2>已知边界</h2>
     <div class="panel">
-      <p style="margin:0;color:var(--muted)">不支持图片/文件输入与 function calling；页面要验证码或滑块时自动登录会明确失败，需要浏览器登录后手动粘票（README 有写）；票过期时接口回 401、桥会清票并让你重登（不会把上游原文直接怼给用户）；端口默认只绑 <code>127.0.0.1</code>，默认不校验 Key，别随手暴露到公网。文档里的学号、用户 UUID 与应用码都已换成占位符。</p>
+      <p style="margin:0;color:var(--muted)">不支持图片/文件输入；function calling 由文本协议垫片模拟（模型不按格式回时退化成普通回答）；页面要验证码或滑块时自动登录会明确失败，需要浏览器登录后手动粘票（README 有写）；票过期时接口回 401、桥会清票并让你重登（不会把上游原文直接怼给用户）；端口默认只绑 <code>127.0.0.1</code>，默认不校验 Key，别随手暴露到公网。文档里的学号、用户 UUID 与应用码都已换成占位符。</p>
     </div>
   </section>
 </main>
