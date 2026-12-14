@@ -42,7 +42,7 @@ try{
         <div class="meta-list">
           <span class="pill brand">Node.js</span>
           <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.1.1</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.5.0</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -57,11 +57,13 @@ try{
     <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
     <div class="panel">
       <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.1.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.5.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
 
 <b>v1.1.0 的重点是「工具调用」</b>：上游 Dify 版没有 function calling，而 DSH 的插件、skill、MCP 全靠工具调用，所以桥加了一层文本协议垫片——把 <code>tools</code> 写成清单塞进 prompt，模型只回一个 <code>```tool {"tool":"…","arguments":{…}}</code> 代码块，桥再翻回 OpenAI 的 <code>tool_calls</code>；流式时先憋住开头判断是正文还是工具块，不会把 JSON 漏进正文。真账号实测三件事：<code>file_list</code> → 回 <code>{"path":"/tmp"}</code>；把工具结果回传 → 模型用中文总结「有两个文件」；<code>tool_choice: required</code> + <code>get_weather</code> → 回 <code>{"city":"郑州"}</code> 而不是直接答天气。代价是不能再复用 Dify 的服务端会话（整轮对话每轮重发），会话状态交给客户端。
 
-<b>v1.1.1 加了两道闸</b>：上下文超过 <code>HAUT_MAX_QUERY</code>（默认 32000 字）先保「系统提示 + 最近几轮」，从中间丢；上游回 <code>rerank / PluginInvokeError / Run failed / 400</code> 或干脆回空内容时，自动换「系统提示 + 最后一条用户消息」精简重试一次，两次都不行就明确报错。实测 19 万字的请求截到 32k 后 200 正常回答。<code>start.bat</code> 多了 <code>kill</code>；端口被 <code>node.exe</code> 占着且 <code>/health</code> 不通时，脚本会自己判定旧桥并杀掉再起。</p>
+<b>v1.1.1 加了两道闸</b>：上下文超过 <code>HAUT_MAX_QUERY</code>（默认 32000 字）先保「系统提示 + 最近几轮」，从中间丢；上游回 <code>rerank / PluginInvokeError / Run failed / 400</code> 或干脆回空内容时，自动换「系统提示 + 最后一条用户消息」精简重试一次，两次都不行就明确报错。实测 19 万字的请求截到 32k 后 200 正常回答。<code>start.bat</code> 多了 <code>kill</code>；端口被 <code>node.exe</code> 占着且 <code>/health</code> 不通时，脚本会自己判定旧桥并杀掉再起。
+
+<b>v1.5.0 补的是「上游不听话的时候」</b>：连接 20 秒没有响应头就退避重试（<code>HAUT_MAX_RETRIES</code> 次），429/502/503/504 先看上游的 <code>Retry-After</code>（秒数与 HTTP 日期都认），没有就 600ms 起步的指数退避加确定性抖动；401/403 不重试，照旧清票让人重登；一次请求超过 180 秒主动收线，客户端先断开就把上游一起撤掉；同时在飞超过 4 条时如实回 429 <code>rate_limit_error</code> 而不是排队——排队只会把超时堆到客户端头上。<code>/api/status</code> 多报 <code>gate</code>（在飞/峰值/拒单/上限）与 <code>plan</code>（超时与重试），判据全在纯逻辑 <code>src/netguard.mjs</code> 里，自检 75 项全绿。</p>
     </div>
   </section>
 
