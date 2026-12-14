@@ -20,15 +20,47 @@ const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
 
-const CAT_LABEL = {
-  app: '成品应用',
-  tool: '工具 / 插件',
-  doc: '协议文档',
-  modpack: '游戏整合包',
-  web: '网站 / 服务'
+/* ---------- 分类：按「跑在什么上」分，而不是按仓库类型分 ---------- */
+const CAT_DEF = [
+  { id: 'android', label: '手机软件' },
+  { id: 'desktop', label: '电脑软件' },
+  { id: 'extension', label: 'Edge 拓展' },
+  { id: 'web', label: '网页工具' },
+  { id: 'plugin', label: '插件 / 机器人' },
+  { id: 'modpack', label: '游戏整合包' },
+  { id: 'doc', label: '协议文档' },
+  { id: 'netease', label: '网易' }
+];
+const CAT_ORDER = CAT_DEF.map(c => c.id);
+const CAT_LABEL = CAT_DEF.reduce((m, c) => (m[c.id] = c.label, m), {});
+
+/* 显式映射：同一项目可能同时是 Web + Windows，这里定的是"主页上按什么归类" */
+const CAT_BY_SLUG = {
+  english: 'web',
+  steamhelper: 'desktop',
+  'haut-assistant': 'android',
+  'windows-cleaner': 'desktop',
+  'huyou-deepseek': 'desktop',
+  unipus: 'desktop',
+  itest: 'desktop',
+  xuetangx: 'desktop',
+  'cx-listening': 'extension',
+  'cxz-exporter': 'extension',
+  'haut-protocol': 'doc',
+  'mc-modpack': 'modpack',
+  qqbot: 'plugin',
+  tiku: 'android'
 };
 
-const CAT_ORDER = ['app', 'tool', 'modpack', 'doc', 'web'];
+function catOf(p) {
+  if (CAT_BY_SLUG[p.slug]) return CAT_BY_SLUG[p.slug];
+  if (p.category === 'doc') return 'doc';
+  const pf = (p.platform || []).join(',');
+  if (/Chrome|Edge|拓展|Extension/i.test(pf)) return 'extension';
+  if (/Android|iOS/i.test(pf)) return 'android';
+  if (/Windows|Linux|macOS/i.test(pf)) return 'desktop';
+  return 'web';
+}
 
 /* ---------- 截图拷贝 ---------- */
 function copyShots() {
@@ -80,12 +112,13 @@ try{
 
 function topbar(root) {
   return `<header class="topbar"><div class="wrap topbar-in">
-  <a class="logo" href="${root}index.html"><span class="logo-mark">Y</span><span>${esc(SITE_META.owner)}<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>${esc(SITE_META.owner)}<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
   <nav class="topnav">
     <a class="m-keep" href="${root}index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
     <a class="m-keep" href="${root}recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="${root}software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="${root}sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <a class="m-keep" href="${root}p/haut-search.html"><span class="lbl">站内检索</span><span class="lbl-s">检索</span></a>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
     <a class="gh-btn" href="${esc(SITE_META.github)}" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
   </nav>
@@ -163,8 +196,45 @@ function promoModal(root) {
 </div>`;
 }
 
+/* ---------- 联系方式弹窗（点左上角头像） ---------- */
+const SOCIAL = [
+  { id: 'qq', name: 'QQ', handle: '1463570262', href: 'https://wpa.qq.com/msgrd?v=3&uin=1463570262&site=qq&menu=yes', note: '点开直接发起会话，或复制号加好友', copy: true },
+  { id: 'github', name: 'GitHub', handle: '@XxxGBRCxxX', href: 'https://github.com/XxxGBRCxxX', note: '所有源码与 Release 都在这里' },
+  { id: 'bilibili', name: '哔哩哔哩', handle: 'XxxGBRCxxX', href: 'https://search.bilibili.com/all?keyword=XxxGBRCxxX', note: '按昵称搜索（同名较多，认准头像是这个）' },
+  { id: 'douyin', name: '抖音', handle: 'XxxGBRCxxX', href: 'https://www.douyin.com/search/XxxGBRCxxX', note: '按昵称搜索' },
+  { id: 'x', name: 'X', handle: '@XxxGBRCxxX', href: 'https://x.com/XxxGBRCxxX', note: '偶尔发点折腾记录' }
+];
+
+function socialModal() {
+  const rows = SOCIAL.map(s => `<li class="soc-row">
+      <a class="soc-link" href="${esc(s.href)}" target="_blank" rel="noopener">
+        <span class="soc-name">${esc(s.name)}</span>
+        <span class="soc-handle">${esc(s.handle)}</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">${esc(s.note)}${s.copy ? '' : ''}</p>
+    </li>`).join('\n    ');
+  return `<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    ${rows}
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div>`;
+}
+
 function footer(root) {
-  return `${promoModal(root)}<footer class="wrap">
+  return `${socialModal()}${promoModal(root)}<footer class="wrap">
   <div>© ${new Date().getFullYear()} ${esc(SITE_META.owner)} · 项目与文档索引</div>
   <div><a href="${root}recommend.html">推荐</a> · <a href="${root}software.html">软件清单</a> · <a href="${root}index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="${esc(SITE_META.github)}" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
@@ -229,6 +299,28 @@ function footer(root) {
     if (e.key === 'Escape' && !m.hidden) close();
   });
 })();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>`;
 }
 
@@ -283,27 +375,29 @@ function buildIndex() {
   const fileTotalText = fileTotal ? fileTotal.toLocaleString('en-US') : '—';
   const repoTotal = PROJECTS.filter(p => p.repo).length;
 
+  const catCount = {};
+  PROJECTS.forEach(p => { const c = catOf(p); catCount[c] = (catCount[c] || 0) + 1; });
   const chips = ['<button class="chip on" data-cat="all">全部 <span style="color:var(--dim)">' + total + '</span></button>']
-    .concat(CAT_ORDER.filter(c => PROJECTS.some(p => p.category === c)).map(c => {
-      const n = PROJECTS.filter(p => p.category === c).length;
-      return `<button class="chip" data-cat="${c}">${CAT_LABEL[c]} <span style="color:var(--dim)">${n}</span></button>`;
-    })).join('');
+    .concat(CAT_DEF.filter(c => catCount[c.id]).map(c =>
+      `<button class="chip" data-cat="${c.id}">${c.label} <span style="color:var(--dim)">${catCount[c.id]}</span></button>`
+    )).join('');
 
   const cards = PROJECTS.map(p => {
     const cover = p.shots && p.shots.length
       ? `<div class="card-cover"><img src="${p.shots[0]}" alt="${esc(p.name)} 预览" loading="lazy"></div>`
       : `<div class="card-cover ph"><b>${esc(p.mono || p.name.slice(0, 2))}</b><small>${esc(p.name)}</small></div>`;
-    return `<a class="card" href="p/${p.slug}.html" data-cat="${p.category}"
+    return `<a class="card" href="p/${p.slug}.html" data-cat="${catOf(p)}"
       data-key="${esc([p.name, p.tagline, p.summary, (p.stack || []).join(' '), (p.platform || []).join(' '), (p.features || []).map(f => f.title + ' ' + f.desc).join(' '), (p.tags || []).join(' ')].join(' ').toLowerCase())}">
       <div class="card-cover-wrap">${cover}${p.download && dlUrl(p)
         ? `<button class="card-dl" type="button" data-full="${esc(dlUrl(p))}" title="走当前线路直接下载">↓ 下载</button>` : ''}</div>
       <div class="card-body">
-        <div class="card-head"><span class="card-title">${esc(p.name)}</span><span class="card-tag">${CAT_LABEL[p.category] || p.category}</span></div>
+        <div class="card-head"><span class="card-title">${esc(p.name)}</span><span class="card-tag">${CAT_LABEL[catOf(p)]}</span></div>
         <div class="card-desc">${esc(p.tagline)}</div>
         <div class="card-foot">
           ${(p.platform || []).slice(0, 3).map(x => `<span class="pill">${esc(x)}</span>`).join('')}
           ${(p.stack || []).slice(0, 2).map(x => `<span class="pill brand">${esc(x)}</span>`).join('')}
           ${p.version ? `<span class="card-ver">${esc(p.version)}</span>` : ''}
+          ${p.repo ? `<span class="card-dlcount" data-repo="${esc(p.repo)}" title="Release 累计下载">↓ —</span>` : ''}
           <span class="arrow">→</span>
         </div>
       </div>
@@ -323,6 +417,7 @@ ${mcBand('')}
       <div class="stat"><b>${total}</b><span>个项目</span></div>
       <div class="stat"><b>${repoTotal}</b><span>个仓库</span></div>
       <div class="stat"><b>${fileTotalText}</b><span>个项目文件</span></div>
+      <div class="stat"><b id="dlTotal">—</b><span>Release 累计下载</span></div>
       <div class="stat stat-views"><b id="viewsToday">—</b><span>今日浏览 · 累计 <img class="hits" src="https://hits.sh/xxxgbrcxxx.github.io.svg?label=%E6%80%BB%E8%A7%88&color=5b8cff" alt="累计浏览量" loading="lazy"></span></div>
     </div>
   </div></section>
@@ -388,8 +483,62 @@ ${footer('')}
     });
   });
   apply();
+
+  /* 每个项目拉一次 Release 累计下载：串行 + 30 分钟缓存，避免一次打满接口配额 */
+  var badges = [].slice.call(document.querySelectorAll('.card-dlcount'));
+  var totalEl = document.getElementById('dlTotal');
+  function fmt(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + 'k'; return Math.round(n / 1000) + 'k'; }
+  function cached(repo){
+    try { var v = JSON.parse(localStorage.getItem('yg-dl-' + repo) || 'null'); if (v && Date.now() - v.t < 30 * 60 * 1000) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(repo, v){ try { localStorage.setItem('yg-dl-' + repo, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+  var sum = 0, known = 0;
+  function bump(){
+    if (known && totalEl) totalEl.textContent = fmt(sum);
+    badges.forEach(function(b){
+      var r = b.getAttribute('data-repo'), c = cached(r);
+      if (c !== null) b.textContent = '↓ ' + fmt(c);
+    });
+  }
+  bump();
+  var i = 0;
+  function step(){
+    if (i >= badges.length) return;
+    var b = badges[i++], repo = b.getAttribute('data-repo'), c = cached(repo);
+    if (c !== null) { sum += c; known++; bump(); setTimeout(step, 60); return; }
+    fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(list){
+        var n = 0;
+        (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+        save(repo, n); sum += n; known++;
+        b.textContent = '↓ ' + fmt(n); bump();
+      })
+      .catch(function(){ b.textContent = '↓ —'; })
+      .then(function(){ setTimeout(step, 250); });
+  }
+  if (badges.length && 'requestIdleCallback' in window) requestIdleCallback(step); else setTimeout(step, 1200);
 })();
 </script>
+
+  <script>
+  (function(){
+    var b = document.getElementById('pgShare');
+    if (!b) return;
+    b.addEventListener('click', function(){
+      var u = location.href.split('#')[0];
+      var name = document.querySelector('.detail-hero h1');
+      var text = (name ? name.textContent.trim() : document.title) + ' · ' + u;
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: text, url: u }).catch(function(){});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u).then(function(){ var t = b.textContent; b.textContent = '已复制'; setTimeout(function(){ b.textContent = t; }, 1500); },
+          function(){ window.prompt('复制这个链接：', u); });
+      } else { window.prompt('复制这个链接：', u); }
+    });
+  })();
+  </script>
 </body></html>`;
 }
 
@@ -688,6 +837,121 @@ function mdToHtml(src) {
   return out.join('\n');
 }
 
+
+/* ---------- 文档页：在线 curl 调试 ---------- */
+const CONSOLE_JS = `
+(function(){
+  var box = document.querySelector('.api-console');
+  if (!box) return;
+  var q = function (s) { return box.querySelector(s); };
+  var out = q('.api-out');
+  var hint = q('.api-hint');
+  function curlOf() {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    var hs = q('.api-headers').value.trim();
+    var body = q('.api-body').value;
+    var parts = ['curl -i -X ' + method + " '" + url + "'"];
+    hs.split(/\\n+/).forEach(function (l) {
+      l = l.trim();
+      if (l) parts.push("-H '" + l.replace(/'/g, "'\\\\''") + "'");
+    });
+    if (method !== 'GET' && method !== 'HEAD' && body.trim()) {
+      parts.push("--data-raw '" + body.replace(/'/g, "'\\\\''") + "'");
+    }
+    return parts.join(String.fromCharCode(32, 92, 10, 32, 32));
+  }
+  function say(text, cls) {
+    out.className = 'api-out' + (cls ? ' ' + cls : '');
+    out.textContent = text;
+  }
+  q('.api-curl').addEventListener('click', function () {
+    var c = curlOf();
+    say(c);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c).then(function () { hint.textContent = '命令已复制'; },
+        function () { hint.textContent = '复制失败，请手动选中上面的命令'; });
+    }
+  });
+  q('.api-clear').addEventListener('click', function () {
+    q('.api-url').value = ''; q('.api-headers').value = ''; q('.api-body').value = '';
+    say(''); hint.textContent = '';
+  });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-url]');
+    if (!b) return;
+    q('.api-url').value = b.getAttribute('data-url');
+    q('.api-method').value = b.getAttribute('data-method') || 'GET';
+    hint.textContent = '已填入：' + b.getAttribute('data-url');
+  });
+  q('.api-send').addEventListener('click', function () {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    if (!url) { say('先填一个地址'); return; }
+    var headers = {};
+    q('.api-headers').value.split(/\\n+/).forEach(function (l) {
+      var i = l.indexOf(':'); if (i > 0) headers[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+    });
+    var init = { method: method, mode: 'cors', credentials: 'omit', headers: headers };
+    if (method !== 'GET' && method !== 'HEAD' && q('.api-body').value.trim()) init.body = q('.api-body').value;
+    var ctrl = new AbortController();
+    init.signal = ctrl.signal;
+    var t0 = performance.now();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    say('发送中…');
+    fetch(url, init).then(function (res) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      var ct = res.headers.get('content-type') || '';
+      return res.text().then(function (txt) {
+        var head = method + ' ' + url + '\\n→ ' + res.status + ' ' + (res.statusText || '') + ' · ' + ms + ' ms · ' + txt.length + ' 字节 · ' + ct + '\\n\\n';
+        say(head + (txt.length > 4000 ? txt.slice(0, 4000) + '\\n…（只显示前 4000 字）' : txt), res.ok ? 'ok' : 'bad');
+      });
+    }).catch(function (e) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      if (e && e.name === 'AbortError') { say('超时：15 秒没有回包（' + url + '）', 'bad'); return; }
+      say('浏览器侧没拿到回包（' + ms + ' ms）：' + (e && e.message ? e.message : e) + '\\n\\n' +
+        '这多半是被 CORS 拦住了 —— 对面没给 Access-Control-Allow-Origin，或者这个自定义头没在 Allow-Headers 里。' +
+        '浏览器出于安全不告诉页面真正的失败原因，所以这里只能报「没拿到」。\\n' +
+        '办法：点「复制 curl」，把命令贴到终端里跑；服务器之间没有同源限制。', 'bad');
+    });
+  });
+})();
+`;
+
+function apiConsole(body) {
+  const found = [];
+  const re = /href="(https?:\/\/[^"]+)"|(https?:\/\/[^\s"'<>)\]]+)/g;
+  let m;
+  while ((m = re.exec(body)) && found.length < 40) {
+    let u = (m[1] || m[2] || '').replace(/&amp;/g, '&').replace(/[.,;]+$/, '');
+    if (!u) continue;
+    if (/\.(png|jpe?g|gif|webp|svg|md)(\?|$)/i.test(u)) continue;
+    if (/&lt;|&gt;|%3C|%3E/.test(u)) continue;
+    if (u.length > 200) continue;
+    if (found.indexOf(u) >= 0) continue;
+    found.push(u);
+  }
+  const quick = found.slice(0, 10).map((u) => {
+    const short = u.replace('https://', '').slice(0, 46);
+    return '<button type="button" class="api-chip" data-url="' + esc(u) + '" data-method="GET" title="' + esc(u) + '">' + esc(short) + '</button>';
+  }).join('');
+  return '<details class="api-console" id="try">' +
+    '<summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary>' +
+    '<div class="api-quick">' + (quick || '<span class="api-hint">这篇没有可点的地址，手动填吧</span>') + '</div>' +
+    '<div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select>' +
+    '<input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div>' +
+    '<textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea>' +
+    '<textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea>' +
+    '<div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button>' +
+    '<button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button>' +
+    '<button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div>' +
+    '<pre class="api-out" aria-live="polite"></pre>' +
+    '<p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p>' +
+    '</details>';
+}
+
 function docPage(p, d, idx, total) {
   const src = path.join(ROOT_DIR, SRC_DIR[p.slug] || '', d.path);
   let body = '';
@@ -704,8 +968,10 @@ ${mcBand('../')}
     <span class="pill">${idx + 1} / ${total}</span>
     <a class="btn btn-ghost btn-sm" href="${esc(ghLink)}" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="${esc(ghLink.replace('/blob/', '/raw/'))}" target="_blank" rel="noopener">下载 .md</a>
+    <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
   </div>
   <article class="md-body">${body}</article>
+  ${apiConsole(body)}
   <div class="doc-bar doc-nav">
     ${idx > 0 ? `<a href="doc-${p.slug}-${idx - 1}.html">← 上一篇</a>` : '<span></span>'}
     ${idx < total - 1 ? `<a href="doc-${p.slug}-${idx + 1}.html">下一篇 →</a>` : '<span></span>'}
@@ -714,6 +980,7 @@ ${stmtBand('../')}
 </main>
 ${qqBand('../')}
 ${footer('../')}
+<script>${CONSOLE_JS}</script>
 </body></html>`;
 }
 
@@ -798,6 +1065,73 @@ function changelogPanel(p) {
 `;
 }
 
+const DETAIL_JS = `<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
+})();
+</script>`;
+
 const DL_JS = `<script>
 (function(){
   var go = document.getElementById('dlGo');
@@ -881,16 +1215,30 @@ function buildDetail(p, idx) {
     if (!hit) { hit = { name: g, items: [] }; groups.push(hit); }
     hit.items.push(f);
   });
-  const feats = groups.map(g => `
-    <div class="feat-group">
+  /* 功能介绍折叠：每组先给 4 条，多出来的收进「展开」，长页面不再一屏看不到底 */
+  const FEAT_BASE = 4;
+  let featTotal = 0, featHidden = 0;
+  const feats = groups.map(g => {
+    featTotal += g.items.length;
+    const extra = Math.max(0, g.items.length - FEAT_BASE);
+    featHidden += extra;
+    const cells = g.items.map((f, i) => `<div class="feature${i >= FEAT_BASE ? ' feat-extra' : ''}"${i >= FEAT_BASE ? ' hidden' : ''}><h4>${esc(f.title)}</h4><p>${esc(maskSensitive(f.desc))}</p></div>`).join('\n        ');
+    return `<div class="feat-group" data-extra="${extra}">
       <h3 class="feat-group-h">${esc(g.name)}<span>${g.items.length}</span></h3>
       <div class="feature-grid">
-        ${g.items.map(f => `<div class="feature"><h4>${esc(f.title)}</h4><p>${esc(maskSensitive(f.desc))}</p></div>`).join('\n        ')}
+        ${cells}
       </div>
-    </div>`).join('\n  ');
+      ${extra ? `<button class="more-btn" type="button" data-group-more>展开这一组（还有 ${extra} 项）</button>` : ''}
+    </div>`;
+  }).join('\n  ');
 
-  const shots = (p.shots || []).map((s, i) =>
-    `<div class="shot"><img src="../${s}" alt="${esc(p.name)} 界面截图 ${i + 1}" loading="lazy"></div>`).join('\n      ');
+  const SHOT_BASE = 3;
+  const shotAll = (p.shots || []);
+  const shots = shotAll.map((s, i) =>
+    `<div class="shot${i >= SHOT_BASE ? ' shot-extra' : ''}"${i >= SHOT_BASE ? ' hidden' : ''}><img src="../${s}" alt="${esc(p.name)} 界面截图 ${i + 1}" loading="lazy"></div>`).join('\n      ');
+  const shotMore = shotAll.length > SHOT_BASE
+    ? `<button class="more-btn wide" type="button" id="shotsMore">展开全部 ${shotAll.length} 张截图</button>`
+    : '';
 
   const refs = (p.refs || []).length
     ? `<div class="panel"><h3>参考的开源项目</h3>${p.sourceNote ? `<p class="refs-note">${esc(p.sourceNote)}</p>` : ''}<ul>${p.refs.map(r =>
@@ -918,8 +1266,10 @@ function buildDetail(p, idx) {
     ? `<a class="btn btn-primary" href="${esc(SITE_META.github)}/${esc(p.repo)}" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
        <a class="btn btn-ghost" href="https://github.com/${OWNER}/${esc(p.repo)}/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>`
     : `<span class="btn btn-ghost" style="cursor:default">仓库整理中</span>`;
-  const homeBtn = p.homepage
-    ? `<a class="btn btn-ghost" href="${esc(p.homepage)}" target="_blank" rel="noopener">在线用一下 ↗</a>`
+  // 站内相对路径（p/xxx.html）会从 /p/ 页面里再拼一层变成 /p/p/xxx.html —— 一律不当外链用
+  const homeHref = p.homepage && !/^p\//.test(p.homepage) ? p.homepage : '';
+  const homeBtn = homeHref
+    ? `<a class="btn btn-ghost" href="${esc(homeHref)}" target="_blank" rel="noopener">在线用一下 ↗</a>`
     : '';
 
   return `${head(`${p.name} · ${SITE_META.owner}`, p.summary, "../")}
@@ -934,15 +1284,21 @@ ${mcBand('../')}
         <h1>${esc(p.name)}</h1>
         <p class="lede">${esc(p.tagline)}</p>
         <div class="meta-list">
-          <span class="pill brand">${CAT_LABEL[p.category] || p.category}</span>
+          <span class="pill brand">${CAT_LABEL[catOf(p)]}</span>
           ${p.version ? `<span class="pill ver">${esc(p.version)}</span>` : ''}
           ${(p.platform || []).map(x => `<span class="pill">${esc(x)}</span>`).join('')}
           ${(p.stack || []).map(x => `<span class="pill">${esc(x)}</span>`).join('')}
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="${esc(p.repo || '')}" data-slug="${esc(p.slug)}">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          ${p.version ? `<span class="dh-stat"><b>${esc(p.version)}</b><i>当前版本</i></span>` : ''}
         </div>
         <div class="cta-row">
           ${ghBtn}
           ${homeBtn}
           <a class="btn btn-ghost" href="#shots">看界面截图</a>
+          <button class="btn btn-ghost" type="button" id="pgShare" data-slug="${esc(p.slug)}">分享 / 复制链接</button>
         </div>
       </div>
       ${cover ? `<div class="cover-frame"><img src="../${cover}" alt="${esc(p.name)} 封面"></div>` : ''}
@@ -960,14 +1316,16 @@ ${p.download ? downloadPanel(p) + '\n\n' : '\n'}${changelogPanel(p)}  <section c
     <h2>完整功能</h2>
     <p class="sub">共 ${featList.length} 项，按模块分组，逐条对应源码里的实现</p>
     ${feats || '<div class="empty"><b>功能清单整理中</b>先看仓库 README</div>'}
+    ${featHidden ? `<button class="more-btn wide" type="button" id="featsMore">展开全部 ${featTotal} 项功能（还有 ${featHidden} 项）</button>` : ''}
   </section>
 
   <section class="section" id="shots">
     <h2>界面截图</h2>
     <p class="sub">点任意一张放大查看</p>
-    <div class="shots">
+    <div class="shots" id="shotsGrid">
       ${shots || '<div class="empty" style="grid-column:1/-1"><b>该项目是命令行 / 协议类工具</b>没有图形界面可截，功能与用法见上方说明与仓库 README</div>'}
     </div>
+    ${shotMore}
   </section>
 
   <section class="section">
@@ -1000,6 +1358,7 @@ ${p.download ? downloadPanel(p) + '\n\n' : '\n'}${changelogPanel(p)}  <section c
 </main>
 ${footer('../')}
 ${lightboxJs()}
+${DETAIL_JS}
 ${p.download ? DL_JS + '\n' : ''}</body></html>`;
 }
 

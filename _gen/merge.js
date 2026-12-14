@@ -21,7 +21,7 @@ const OVERRIDE = {
   'windows-cleaner': { repo: 'windows-cleaner', version: 'v0.9.9', tags: ['Windows', '清理', '溯源'] },
   'huyou-deepseek': { repo: 'huyou-deepseek', tags: ['AI', '运营', '自动化'] },
   'unipus': { repo: 'unipus-helper', version: 'v3.9.18', tags: ['U校园', '刷课', 'AI'] },
-  'itest': { repo: 'itest-helper', version: 'v2.0.0', tags: ['iTEST', '自动答题'] },
+  'itest': { repo: 'itest-helper', version: 'v2.1.0', tags: ['iTEST', '自动答题'] },
   'xuetangx': { repo: 'xuetangx-helper', tags: ['学堂在线', '刷课'] },
   'cx-listening': {
     repo: 'cx-listening-helper', version: 'v1.7.3', tags: ['学习通', '听力', 'ASR'],

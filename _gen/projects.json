@@ -2999,7 +2999,7 @@
       "slug": "haut-assistant",
       "name": "工大小助手",
       "tagline": "河工大学生的教务与校园助手，带一个会动手的 AI",
-      "summary": "河南工业大学在校生的第三方教务与校园助手，Android 原生应用，Kotlin + Compose，当前 Alpha 9.31。课表、成绩、抢课、教务十六个页面、图书馆约座与签到、学习通签到、校园跑、场馆、宿舍水电、快递、校园网与消息中心都在一部手机里，另有一个真能动手的 AI：点屏幕、读写文件、跑 Python、接 MCP。请求直连学校系统，账号密码用 Keystore 加密存在本机。",
+      "summary": "河南工业大学在校生的第三方教务与校园助手，Android 原生应用，Kotlin + Compose，当前 Alpha 9.78。课表、成绩、抢课、教务十六个页面、图书馆约座与签到、学习通签到、校园跑、场馆、宿舍水电、快递、校园网与消息中心都在一部手机里，另有一个真能动手的 AI：点屏幕、读写文件、跑 Python、接 MCP。请求直连学校系统，账号密码用 Keystore 加密存在本机。",
       "category": "app",
       "platform": [
         "Android"
@@ -3113,7 +3113,7 @@
         {
           "group": "教务查询",
           "title": "请假与违纪",
-          "desc": "先走协议读表，读不到就切官方网页；原生页一个写请求都没有，提交动作永远只在网页那一层发生。"
+          "desc": "请假、离校、纪律三条先走协议读表（纪律用学校自己的查询接口，空记录也敢说没有），读不到就切官方网页；原生页一个写请求都没有，提交动作永远只在网页那一层发生。"
         },
         {
           "group": "成绩与学业",
@@ -3485,7 +3485,7 @@
         {
           "group": "教务查询",
           "title": "请假与违纪",
-          "desc": "先走协议读表，读不到就切官方网页；原生页一个写请求都没有，提交动作永远只在网页那一层发生。"
+          "desc": "请假、离校、纪律三条先走协议读表（纪律用学校自己的查询接口，空记录也敢说没有），读不到就切官方网页；原生页一个写请求都没有，提交动作永远只在网页那一层发生。"
         },
         {
           "group": "成绩与学业",
@@ -3900,7 +3900,7 @@
         }
       ],
       "vibe": "功能由人按真实痛点点名，AI 写 Compose 界面、解析逻辑与单测，人上真账号走查并在交接文档里记门禁数字与「还没验到什么」，红了先判断哪边错。",
-      "status": "Alpha 9.73：题干里的公式整理成可读文本，分数与根号都补了该有的括号。单测 4144 项全过，lint 仍 5 条既有 error。",
+      "status": "Alpha 9.78.15：失败卡片上终于有按钮了，而且按失败类别给 —— 登录态没了给「去登录」、协议对不上给「看协议账本」，这两类不给「重试」（给重试等于让人点十次一样的结果）。单测 4344 项全过，lint 仍 5 条既有 error。 Alpha 9.78.14：四个平台的失败话术统一到一处判 —— 登录态失效、被拒、空包、字段变了、网络三类各说各的，「字段变了」绝不说成「0 条」、「登录态没了」绝不说成「网络不行」；协议文档第 10 篇补齐失败分类表，并加一条单测钉住「账本里打过的端点文档里必须都有」。单测 4336 项全过，lint 仍 5 条既有 error。 Alpha 9.78.13：协议层有了可复核的账本 —— 新「协议与端点」页把每个平台每条接口标成已验通 / 只验到一半 / 被拒绝 / 走不通 / 没打过，并单独列出「这些一律不要说成能用」的那几条；页面全离线，不发一个请求。单测 4325 项全过，lint 仍 5 条既有 error。 Alpha 9.78.12：进过的每门课的课程 ID 都留着 —— 课程页多一排可点的标签，来回看两门课不用再进网页（小本子最多 10 条，坏记录一律丢、同一个 ID 再进只是提到最前）。单测 4318 项全过，lint 仍 5 条既有 error。 Alpha 9.78.11：U校园 的课程 ID 不再要用户从地址栏手抄了 —— 内嵌网页里进一次课程，就把地址里那串 `courseResourceId`（以及页面自己请求体里带的）自动记下来，回到课程页直接读。采集是只读的：只在 `*.unipus.cn` 页面上挂一个钩子，包住 `XMLHttpRequest` 与 `fetch` 扫一遍字符串，不改请求、不加头、不重放，认不出就不猜。单测 4292 项全过，lint 仍 5 条既有 error。 Alpha 9.78.9：U校园 的课程列表按实测口径改了：真域名是 `ucloud.unipus.cn`（旧文档写的 `ucontent` 实测 404），且必须带登录票据、`u-app-id`/`u-openid`/`u-platform` 三个头与一门课的 `courseResourceId`；页面因此多了一个课程 ID 输入框，粘一次就记住，没有 ID 时明说「这一步省不掉」。同一批把 iTEST 与学堂在线的实测也收了口：iTEST 走 SSO 能拿到票但换票接口 500、学堂在线的「我的课程」要登录态（403），两家继续走内嵌官方页，不编假接口。单测 4272 项全过，lint 仍 5 条既有 error。 9.78.8：学习平台三家（ITEST / U校园 / 学堂在线）终于有入口了 —— 它们原来定义好了却没有任何界面引用；内嵌页的「自家域名」从写死三个后缀改成每页自己声明，登录跳 sso.unipus.cn 不再被踢去浏览器；学习通的 Cookie 也不再白送给外研社与学堂在线。页顶可一键复制手机号与密码，60 秒后自动清剪贴板。单测 4245 项全过，lint 仍 5 条既有 error。 9.78.8 把 U校园 的课程列表改成原生读（`/api/tla/courseStudy/courseList`，实测协议），一门课一行，没登录与真没课在界面上分得开。",
       "repo": "haut-assistant",
       "version": "v9.60.0",
       "mono": "",
@@ -3913,15 +3913,15 @@
       "homepage": "",
       "download": {
         "release": false,
-        "tag": "v9.73.0",
-        "name": "haut-assistant-9.73.0.apk",
-        "href": "https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-9.73.0.apk",
+        "tag": "v9.68.0",
+        "name": "haut-assistant-9.68.0.apk",
+        "href": "https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-9.68.0.apk",
         "size": "28,376,848 字节 / 27.1 MB",
         "sha256": "0d9870b10a395b46d95b12cbedd194570678f8c4af6e48e89b10f977bb1b9d09",
         "note": "Android 8.0 以上直接安装；装在手机上就是那颗悬浮球助手。",
         "bytes": 28376848,
         "updated": "2026-12-13",
-        "source": "交付产物/projects/04-工大小助手/软件本体/haut-assistant-9.73.0.apk"
+        "source": "交付产物/projects/04-工大小助手/软件本体/haut-assistant-9.68.0.apk"
       },
       "changelog": null,
       "srcShots": [
@@ -5166,7 +5166,7 @@
       "vibe": "算法层几乎全由 Vibe Coding 推出来：先让模型读九个参考仓库的答案解密与提交逻辑，再逐条落成纯函数加单测，每条阈值都标出处。",
       "status": "v3.9.23：界面改侧边栏三页并加关于页项目地址卡；无头/无人值守（--auto、--auto-rounds 多轮续跑、cookie 导入、档案复用）；协议层补提交回执与两条 Socket.IO 通道；算法包 18 模块 436 条自测、上游 437 条全绿。",
       "repo": "unipus-helper",
-      "version": "v3.9.23",
+      "version": "v3.9.18",
       "mono": "",
       "tags": [
         "U校园",
@@ -5598,7 +5598,7 @@
       "vibe": "典型的 Vibe Coding 迭代产物：先把上游脚本在本机跑通，再让模型按真实报错一条条加兜底，答题卡核对、答案缓存、日志剥 ANSI 都是踩坑后补的。",
       "status": "协议层按 iTEST 2026 重写后能量到整卷 25 题（实测全填、答题卡 25/25）；不足是不支持口语录音、附件上传与拖拽匹配，听力识别率一般，真模型准确率还没数据。",
       "repo": "itest-helper",
-      "version": "v2.0.0",
+      "version": "v2.1.0",
       "mono": "iT",
       "tags": [
         "iTEST",
@@ -8110,7 +8110,7 @@
       "vibe": "先想清楚数据长什么样，再写界面：题库 JSON 的字段是唯一契约，导入、导出、Word 互转、编辑器、统计都围着它转，所以后面加功能基本不用改老代码。",
       "status": "v1.9.1：新增马克思主义政治经济学（讲义 12 章 + 附录、24 道计算例题、180 题题库），内置题库增至六科 1171 题；数学每章 6 道、化学每章 4 道常考例题（含拉格朗日中值定理证不等式）；阅读器的文档行改成整行可点、内置讲义支持下载 md；自检 95 项全过。不足仍是没有账号与云同步，换设备得自己搬。",
       "repo": "tiku",
-      "version": "v1.9.1",
+      "version": "v1.0.0",
       "mono": "",
       "tags": [
         "刷题",
@@ -8129,121 +8129,10 @@
       "changelog": null,
       "srcShots": [
         "projects/11-tiku/docs/screenshots/01-bank.png",
-        "projects/11-tiku/docs/screenshots/18-ai700.png",
-        "projects/11-tiku/docs/screenshots/17-pause.png",
-        "projects/11-tiku/docs/screenshots/16-tidy.png",
-        "projects/11-tiku/docs/screenshots/13-doc-mark.png",
-        "projects/11-tiku/docs/screenshots/15-marx-doc.png",
-        "projects/11-tiku/docs/screenshots/09-read-list.png",
         "projects/11-tiku/docs/screenshots/02-practice.png",
-        "projects/11-tiku/docs/screenshots/12-config.png",
-        "projects/11-tiku/docs/screenshots/10-read-page.png",
-        "projects/11-tiku/docs/screenshots/07-chapter-filter.png",
-        "projects/11-tiku/docs/screenshots/08-seed.png",
         "projects/11-tiku/docs/screenshots/03-result.png",
-        "projects/11-tiku/docs/screenshots/11-read-toc.png",
         "projects/11-tiku/docs/screenshots/04-stats.png",
-        "projects/11-tiku/docs/screenshots/05-editor.png",
-        "projects/11-tiku/docs/screenshots/06-builtin.png",
-        "projects/11-tiku/docs/screenshots/14-marx-builtin.png"
-      ]
-    },
-    {
-      "slug": "haut-search",
-      "name": "河工大站内检索",
-      "tagline": "70 个校内站点的标题索引 + 办事大厅服务，在浏览器里排",
-      "summary": "把河南工业大学 70 个站点（主站公告 1880 条、教务处、图书馆、各学院、党委学工部…）的标题抓成一份索引，共 5,725 条，打开网页就能搜，排序在本地跑、查询不上传。另收办事大厅 37 项在线服务与 17 条校内入口（学工、门户、VPN、邮箱、图书馆），支持你用自己的账号登录后直接看到自己那 17 项：票据只留在自己浏览器，不经过任何服务器。",
-      "category": "tool",
-      "platform": [
-        "Web",
-        "Windows"
-      ],
-      "stack": [
-        "Node.js",
-        "JavaScript"
-      ],
-      "features": [
-        {
-          "t": "70 个站点、5,725 条标题",
-          "d": "主站公告 141 页 + 75 个二级站点；只抓标题与日期，不搬全文，速度快也不吃对方带宽。"
-        },
-        {
-          "t": "浏览器里打分",
-          "d": "idf + 时间衰减 + 来源权重，问句先去掉「哪里/怎么/好吃」这类空词，再按同义词与两字片段兜底。"
-        },
-        {
-          "t": "办事大厅服务可搜",
-          "d": "37 项在线服务（学生请假、离返校、校外住宿、勤工助学…）与 17 条系统入口并进同一份索引，带「要登录」标记。"
-        },
-        {
-          "t": "用我自己的账号",
-          "d": "登录一次，把地址栏 ticket= 那串贴进来，页面直接拿你的身份问办事大厅，看到你账号下发的 17 项；票据只写 localStorage。"
-        },
-        {
-          "t": "零结果不糊弄",
-          "d": "搜不到时给换词建议、站外检索与六个办事入口，并明说「索引只覆盖公告标题，办事指南本来就不在公告里」。"
-        },
-        {
-          "t": "深色与手机",
-          "d": "跟随系统 / 手动切换三态主题；手机端单列、chips 横向滚动，不横向溢出。"
-        },
-        {
-          "t": "自己也能跑",
-          "d": "node indexer.js 抓一遍（约 2 分钟）→ node server.js 起本地检索；run-daily.bat 可挂计划任务每天增量。"
-        },
-        {
-          "t": "抓不到的就说抓不到",
-          "d": "教务 jwgl 只在校园网 DNS 解析、138 项服务没有全量端点、SPA 搜索路由无权限——这些都写进文档，不编接口。"
-        }
-      ],
-      "featuresAll": [],
-      "tech": null,
-      "highlights": [
-        "查询不出浏览器：没有后端、没有日志、没有第三方统计",
-        "服务条目按账号下发，页面显示的是「你自己能看到的那些」",
-        "跨域预检实测放行 x-id-token，所以登录不必经过第三方服务器"
-      ],
-      "sourceNote": "",
-      "refs": [],
-      "resources": [
-        {
-          "name": "在线检索（打开就能搜）：https://XxxGBRCxxX.github.io/hs/"
-        },
-        {
-          "name": "主站：https://www.haut.edu.cn（公告列表 /tzgg.htm）"
-        },
-        {
-          "name": "办事大厅：https://ehall.haut.edu.cn（portal-service showAll / showPublicService / showHotService）"
-        },
-        {
-          "name": "统一认证：https://mycas.haut.edu.cn/cas/login"
-        },
-        {
-          "name": "学工平台：https://xgxt.haut.edu.cn/xsfw/sys/xggzptapp/index.do"
-        },
-        {
-          "name": "站点：https://XxxGBRCxxX.github.io/p/haut-search.html"
-        }
-      ],
-      "vibe": "先摸清「能拿到什么」再写页面：138 项服务没有全量端点就直说，教务只在校园网就标出来；轮到登录，也是先打 OPTIONS 预检、确认放行 x-id-token 之后才敢让页面直连——不做「看起来能点、点了没用」的按钮。",
-      "status": "索引 5,725 条 / 70 站点；办事大厅 37 项 + 校内入口 17 条；登录直连实测可见 17 项（学生账号）；自检 10/10。未验：教师/研究生角色下的服务口径、学工平台的服务列表接口。",
-      "repo": "haut-search",
-      "version": "",
-      "mono": "",
-      "tags": [
-        "校园",
-        "检索",
-        "Node.js"
-      ],
-      "docs": [],
-      "homepage": "",
-      "download": [],
-      "changelog": null,
-      "srcShots": [
-        "tools/10-haut-search/docs/screenshots/01-检索学工.png",
-        "tools/10-haut-search/docs/screenshots/02-我的账号17项.png",
-        "tools/10-haut-search/docs/screenshots/03-手机端.png",
-        "tools/10-haut-search/docs/screenshots/04-请假检索.png"
+        "projects/11-tiku/docs/screenshots/05-editor.png"
       ]
     }
   ]
