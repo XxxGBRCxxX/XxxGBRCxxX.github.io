@@ -42,7 +42,7 @@ try{
         <div class="meta-list">
           <span class="pill brand">Node.js</span>
           <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.0.1</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -57,7 +57,7 @@ try{
     <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
     <div class="panel">
       <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：登录链路（CAS 四跳 + 应用码 + passport 换票）已实测通过；代理 18 项自检全绿（假上游，不联网）；控制台支持登录、状态、日志轮询。不做图片输入与 function calling——工大那边没有这两个能力。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.0.1）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理 18 项自检全绿（假上游，不联网）。不做图片输入与 function calling——工大那边没有这两个能力。</p>
     </div>
   </section>
 
@@ -67,7 +67,7 @@ try{
     <div class="panel">
       <ol style="margin:0;padding-left:20px;color:var(--muted);line-height:1.9">
         <li>双击 <code>start.bat</code>（会自动找 Node、打开控制台、再起服务）。</li>
-        <li>在 <code>http://127.0.0.1:8790/</code> 填学号与统一认证密码，点「登录并取票」。</li>
+        <li>在 <code>http://127.0.0.1:8790/</code> 填学号与统一认证密码，点「登录并取票」；状态卡会显示账号、应用码、OpenAI 地址、模型、<b>端口</b>与版本。</li>
         <li>客户端里填 Base URL <code>http://127.0.0.1:8790/v1</code>、模型 <code>haut-ai</code>，Key 随便填。</li>
       </ol>
     </div>
@@ -89,9 +89,23 @@ try{
   </section>
 
   <section class="section">
+    <h2>接到客户端里</h2>
+    <p class="sub">对着「自定义模型 API / 第三方模型提供商」这张表填</p>
+    <div class="panel">
+      <table style="width:100%;border-collapse:collapse;color:var(--muted);font-size:14px">
+        <tr><td style="padding:6px 10px 6px 0;white-space:nowrap">Provider ID</td><td><code>haut-bridge</code>（小写开头，随便起）</td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">API 地址</td><td><code>http://127.0.0.1:8790/v1</code></td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">API 协议</td><td>OpenAI Chat Completions</td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">API 密钥</td><td>随便写（如 <code>sk-local</code>；没设 <code>PROXY_KEY</code> 就不校验）</td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">模型 ID</td><td><code>haut-ai</code>（模型目录留空也能手动加）</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
     <h2>已知边界</h2>
     <div class="panel">
-      <p style="margin:0;color:var(--muted)">不支持图片/文件输入与 function calling；页面要验证码或滑块时自动登录会明确失败，需要浏览器登录后手动粘票（README 有写）；票会过期，过期后接口回 401 并在日志里说明；默认不校验 Key，别把端口暴露到公网。</p>
+      <p style="margin:0;color:var(--muted)">不支持图片/文件输入与 function calling；页面要验证码或滑块时自动登录会明确失败，需要浏览器登录后手动粘票（README 有写）；票过期时接口回 401、桥会清票并让你重登（不会把上游原文直接怼给用户）；端口默认只绑 <code>127.0.0.1</code>，默认不校验 Key，别随手暴露到公网。文档里的学号、用户 UUID 与应用码都已换成占位符。</p>
     </div>
   </section>
 </main>
