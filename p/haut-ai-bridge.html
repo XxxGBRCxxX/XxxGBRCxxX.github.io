@@ -42,7 +42,7 @@ try{
         <div class="meta-list">
           <span class="pill brand">Node.js</span>
           <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.19.0</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.20.0</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -57,7 +57,7 @@ try{
     <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
     <div class="panel">
       <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.19.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.20.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
 
 <b>v1.1.0 的重点是「工具调用」</b>：上游 Dify 版没有 function calling，而 DSH 的插件、skill、MCP 全靠工具调用，所以桥加了一层文本协议垫片——把 <code>tools</code> 写成清单塞进 prompt，模型只回一个 <code>```tool {"tool":"…","arguments":{…}}</code> 代码块，桥再翻回 OpenAI 的 <code>tool_calls</code>；流式时先憋住开头判断是正文还是工具块，不会把 JSON 漏进正文。真账号实测三件事：<code>file_list</code> → 回 <code>{"path":"/tmp"}</code>；把工具结果回传 → 模型用中文总结「有两个文件」；<code>tool_choice: required</code> + <code>get_weather</code> → 回 <code>{"city":"郑州"}</code> 而不是直接答天气。代价是不能再复用 Dify 的服务端会话（整轮对话每轮重发），会话状态交给客户端。
 
@@ -74,7 +74,9 @@ try{
       <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.16.0 让 <code>/v1/responses</code> 的 input 完整起来</b>：<code>[{role, content}]</code> 的 parts 支持 <code>input_text</code> / <code>input_image</code>（data URL 或 http，走上传进上游 files）/ <code>input_file</code>；<code>function_call</code> → assistant tool_calls、<code>function_call_output</code> → tool 消息，多轮工具来回能接。只给 <code>file_id</code> 的一律 <b>400</b> 并说明「桥里没有 OpenAI 文件库」。自检 <b>145 项全绿</b>；真跑：file_id 400 带原因、input 数组 401（放行了，卡在没有票）。
       <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.17.0 把「接受了但做不到」的摊开说</b>：每个 chat 响应带 <code>x-haut-ignored-params</code> 头（<code>top_p / presence_penalty / frequency_penalty / seed / logit_bias</code> 里非默认值才点名）；<code>/v1/embeddings</code>、<code>/v1/audio/*</code>、<code>/v1/images/*</code> 六条路由从 404 改 <b>501</b> + 原因（<code>error.type: unsupported_endpoint</code>）。自检 <b>151 项全绿</b>，三条 501 真跑命中。
       <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.18.0 对齐官方语义</b>：<code>stream</code> 不写就是 <b>false</b>（以前默认流式，curl 一打就拿到 SSE）；补 <code>system_fingerprint</code>（<code>fp_haut_1_18_0</code>，非流式/每个流式块/usage 尾块/缓存路径/completions 五处都带）；<code>reasoning_effort</code> 非 medium 时进 <code>x-haut-ignored-params</code>。自检 <b>154 项全绿</b>。真跑：不写 stream 回 <code>application/json</code>。
-      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.19.0 修掉「工具调用显示两遍」</b>：流式正文到一半才出现的 ```json 工具围栏以前会漏进 <code>content</code>（真机截图里的重复代码块）。现在正文一遇 ``` 就扣住，收尾按段判定 —— 能解成工具调用的整段丢掉，普通代码块原样补回、顺序不乱；「先说一句话再调工具」也能正常发出 tool_calls。自检 <b>158 项全绿</b>。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.19.0 修掉「工具调用显示两遍」</b>：流式正文到一半才出现的 ```json 工具围栏以前会漏进 <code>content</code>（真机截图里的重复代码块）。现在正文一遇 ``` 就扣住，收尾按段判定 —— 能解成工具调用的整段丢掉，普通代码块原样补回、顺序不乱；「先说一句话再调工具」也能正常发出 tool_calls。自检 <b>158 项全绿</b>。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.20.0 补第二种长相</b>：裸写的一行 JSON（<code>{"tool":...}</code> / <code>{"tool_calls":[...]}</code>、没有围栏）也会被扣住，收尾时文本段与围栏段一样判 <code>parseToolCall</code>，能解成工具调用的都不进正文；普通 <code>{"a":1}</code> 照旧保留。自检 <b>159 项全绿</b>。</p>
+</p>
 </p>
 </p>
 </p>
