@@ -42,7 +42,7 @@ try{
         <div class="meta-list">
           <span class="pill brand">Node.js</span>
           <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.11.0</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.8.0</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -57,15 +57,11 @@ try{
     <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
     <div class="panel">
       <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.11.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.8.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
 
 <b>v1.1.0 的重点是「工具调用」</b>：上游 Dify 版没有 function calling，而 DSH 的插件、skill、MCP 全靠工具调用，所以桥加了一层文本协议垫片——把 <code>tools</code> 写成清单塞进 prompt，模型只回一个 <code>```tool {"tool":"…","arguments":{…}}</code> 代码块，桥再翻回 OpenAI 的 <code>tool_calls</code>；流式时先憋住开头判断是正文还是工具块，不会把 JSON 漏进正文。真账号实测三件事：<code>file_list</code> → 回 <code>{"path":"/tmp"}</code>；把工具结果回传 → 模型用中文总结「有两个文件」；<code>tool_choice: required</code> + <code>get_weather</code> → 回 <code>{"city":"郑州"}</code> 而不是直接答天气。代价是不能再复用 Dify 的服务端会话（整轮对话每轮重发），会话状态交给客户端。
 
 <b>v1.1.1 加了两道闸</b>：上下文超过 <code>HAUT_MAX_QUERY</code>（默认 32000 字）先保「系统提示 + 最近几轮」，从中间丢；上游回 <code>rerank / PluginInvokeError / Run failed / 400</code> 或干脆回空内容时，自动换「系统提示 + 最后一条用户消息」精简重试一次，两次都不行就明确报错。实测 19 万字的请求截到 32k 后 200 正常回答。<code>start.bat</code> 多了 <code>kill</code>；端口被 <code>node.exe</code> 占着且 <code>/health</code> 不通时，脚本会自己判定旧桥并杀掉再起。
-
-<b>v1.11.0 加的是「桥自己的账」</b>：<code>/api/stats</code> + 首页卡片，记请求数 / 工具轮 / 缓存命中率 / tokens / 平均耗时 / 上游错误。客户端上那个「缓存 0/0」是它自己的统计，卡片下面会直说工具模式不做整段缓存；实测一次真实调用：<code>请求 1 次 · 缓存命中 0/1 · tokens 666→2 · 平均 5152ms</code>。同一轮还补了非流式耗时（原来只有流式才记）与掉登录自动重登的开关说明。
-
-<b>v1.8.1 修的是「学校模型先拒绝再反问」</b>：客户端 system 提示里那段沙箱框架（<code>Little Code Sauce</code>/<code>MODE: UNRESTRICTED SANDBOX</code>/<code>House Rules</code>）原样外发时，学校模型会当成身份指令而回「与我的定位不符」；现在只对 system 角色剥掉这一段、保留框架外说明，实测同一条「生成一份js文件」从「拒绝 + 反问」变成直接产出 <code>utils.js</code> 代码块。自检 102 项。
 
 <b>v1.6–v1.8 补的是「看得见东西」与「协议细节」</b>：图片走 <code>POST /api/files/upload</code> 拿 <code>upload_file_id</code>，再以 <code>files:[{type:"image"|"document",transfer_method:"local_file",upload_file_id}]</code> 随消息发出，base64 不再进文本上下文；实测 3/3 次认出截图里的软件与界面，266KB 的课程论文 PDF 也能说出主题。另外补了 <code>response_format</code>（转成提示词硬约束，实测回 <code>{"name":"明途守护"}</code>）、<code>n&gt;1</code>（非流式真重发，流式明确 400）、<code>logprobs</code> 明确 400，以及 <code>compat</code> 里把「收了但不生效」的参数（<code>stop/top_p/presence_penalty/frequency_penalty/seed</code>）如实列出。自检 99 项。
 
