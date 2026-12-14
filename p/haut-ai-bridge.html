@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>工大 AI 桥 · XxxGBRCxxX</title>
+<meta name="description" content="工大 AI 桥：用统一身份认证登录取票，把河南工业大学的工大 AI（Dify）包装成 OpenAI 兼容接口，自带网页控制台与代理日志；零依赖 Node.js，一条 start.bat 起服务。">
+<meta property="og:title" content="工大 AI 桥 · XxxGBRCxxX">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>工大 AI 桥</h1>
+        <p class="lede">统一认证登录 · OpenAI 兼容反代 · 网页控制台与代理日志</p>
+        <div class="meta-list">
+          <span class="pill brand">Node.js</span>
+          <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/haut-ai-bridge/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
+    <div class="panel">
+      <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：登录链路（CAS 四跳 + 应用码 + passport 换票）已实测通过；代理 18 项自检全绿（假上游，不联网）；控制台支持登录、状态、日志轮询。不做图片输入与 function calling——工大那边没有这两个能力。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>怎么用</h2>
+    <p class="sub">三步，Windows 上双击就完事</p>
+    <div class="panel">
+      <ol style="margin:0;padding-left:20px;color:var(--muted);line-height:1.9">
+        <li>双击 <code>start.bat</code>（会自动找 Node、打开控制台、再起服务）。</li>
+        <li>在 <code>http://127.0.0.1:8790/</code> 填学号与统一认证密码，点「登录并取票」。</li>
+        <li>客户端里填 Base URL <code>http://127.0.0.1:8790/v1</code>、模型 <code>haut-ai</code>，Key 随便填。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>功能</h2>
+    <p class="sub">8 项，逐条对应源码</p>
+    <div class="feature-grid">
+      <div class="feature"><h4>统一认证登录</h4><p>抠 <code>lt/execution</code>、按 <code>{gilight}_</code> + Base64 编码密码、跟四跳拿票；密码不落盘、不进日志。</p></div>
+      <div class="feature"><h4>应用码与换票</h4><p>从 <code>/chat/&lt;code&gt;</code> 取应用码，再用 passport 把登录票换成 Web 票（带 <code>X-App-Code</code>）。</p></div>
+      <div class="feature"><h4>OpenAI 兼容</h4><p><code>/v1/chat/completions</code> 流式与非流式、<code>/v1/models</code>；<code>agent_thought</code> 翻成 <code>reasoning_content</code>。</p></div>
+      <div class="feature"><h4>会话复用</h4><p>按 <code>user</code> 记 <code>conversation_id</code>，只有「最后一条 user、上一条 assistant」时复用；history 里的 system 压进 query。</p></div>
+      <div class="feature"><h4>网页控制台</h4><p>亮/暗色单页：状态卡、登录表单、日志窗（1.5 秒轮询），密码框不回显也不保存。</p></div>
+      <div class="feature"><h4>代理日志</h4><p>环形 500 条，票自动打码；每条带时间、等级与原因，失败时说清是票过期、上游 4xx 还是连不上。</p></div>
+      <div class="feature"><h4>一键启动</h4><p><code>start.bat</code> 先 <code>where node</code>，找不到再试 DSH 运行时与系统安装路径；起服务前自动打开控制台。</p></div>
+      <div class="feature"><h4>自检</h4><p><code>node selftest.mjs</code> 起假 Dify + 假票跑 18 项断言，不联网、不需要真账号。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>已知边界</h2>
+    <div class="panel">
+      <p style="margin:0;color:var(--muted)">不支持图片/文件输入与 function calling；页面要验证码或滑块时自动登录会明确失败，需要浏览器登录后手动粘票（README 有写）；票会过期，过期后接口回 401 并在日志里说明；默认不校验 Key，别把端口暴露到公网。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" style="padding:26px 0 60px;color:var(--dim);font-size:13px">
+  <div>© XxxGBRCxxX · <a href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">haut-ai-bridge</a></div>
+</footer>
+
+<script>
+(function(){
+  var b = document.getElementById('themeBtn');
+  if (b) b.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', cur);
+    try { localStorage.setItem('yg-theme', cur); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
