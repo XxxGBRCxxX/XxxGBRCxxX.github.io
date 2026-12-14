@@ -42,7 +42,7 @@ try{
         <div class="meta-list">
           <span class="pill brand">Node.js</span>
           <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.13.0</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.14.0</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -57,7 +57,7 @@ try{
     <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
     <div class="panel">
       <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.13.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.14.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。
 
 <b>v1.1.0 的重点是「工具调用」</b>：上游 Dify 版没有 function calling，而 DSH 的插件、skill、MCP 全靠工具调用，所以桥加了一层文本协议垫片——把 <code>tools</code> 写成清单塞进 prompt，模型只回一个 <code>```tool {"tool":"…","arguments":{…}}</code> 代码块，桥再翻回 OpenAI 的 <code>tool_calls</code>；流式时先憋住开头判断是正文还是工具块，不会把 JSON 漏进正文。真账号实测三件事：<code>file_list</code> → 回 <code>{"path":"/tmp"}</code>；把工具结果回传 → 模型用中文总结「有两个文件」；<code>tool_choice: required</code> + <code>get_weather</code> → 回 <code>{"city":"郑州"}</code> 而不是直接答天气。代价是不能再复用 Dify 的服务端会话（整轮对话每轮重发），会话状态交给客户端。
 
@@ -68,7 +68,9 @@ try{
 <b>v1.5.0 补的是「上游不听话的时候」</b>：连接 20 秒没有响应头就退避重试（<code>HAUT_MAX_RETRIES</code> 次），429/502/503/504 先看上游的 <code>Retry-After</code>（秒数与 HTTP 日期都认），没有就 600ms 起步的指数退避加确定性抖动；401/403 不重试，照旧清票让人重登；一次请求超过 180 秒主动收线，客户端先断开就把上游一起撤掉；同时在飞超过 4 条时如实回 429 <code>rate_limit_error</code> 而不是排队——排队只会把超时堆到客户端头上。<code>/api/status</code> 多报 <code>gate</code>（在飞/峰值/拒单/上限）与 <code>plan</code>（超时与重试），判据全在纯逻辑 <code>src/netguard.mjs</code> 里，自检 75 项全绿。
       <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.11.0 加的是「桥自己的账」</b>：<code>/api/stats</code> + 首页一张卡片，记请求数 / 工具轮 / 缓存命中率 / tokens / 平均耗时 / 上游错误 / 被限流。客户端上那个「缓存 0/0」是它自己的统计；卡片下面会直说工具模式下每一轮上下文都不同、桥不做整段缓存。实测一次真实调用：<code>请求 1 次 · 缓存命中 0/1 · tokens 666→2 · 平均 5152ms</code>。同一轮还修了非流式请求不计入平均耗时的问题。
       <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.12.0 补齐兼容面</b>：<code>stop</code> 真生效（非流式命中就砍，多个序列取最靠前）· 多工具调用全部收下（<code>parallel_tool_calls:false</code> 只留第一个）· CORS + <code>OPTIONS</code> 204 · <code>x-request-id</code> 原样回 · <code>/v1/completions</code> 旧版补全 · <code>/v1/models</code> 同时给 <code>context_length</code>。真机实测：OPTIONS 204、<code>context_length 32000</code>、<code>completions → text_completion「收到」</code>、<code>stop:["智能"]</code> 把回答砍在「于一体的」处。自检 117 项全绿。
-      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.13.0 把「没做」的三条做了两条</b>：流式 <code>stop</code> 真截断（留 maxStopLen-1 回看窗口，跨分片也砍，实测 <code>stop:["的"]</code> 砍在「为特色」）· 工具调用改成增量 delta（先 id+name、参数每 24 字符一包，实测 2 包拼出 <code>{"path":"/tmp"}</code>）· 新增最小可用的 <code>/v1/responses</code>（instructions/input/usage/output_text，非流式）。<b>logprobs 仍回 400</b>：上游不给 token 概率，编一个就是假数据，这条不用「兼容」糊过去。自检 126 项全绿。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.13.0 把「没做」的三条做了两条</b>：流式 <code>stop</code> 真截断（留 maxStopLen-1 回看窗口，跨分片也砍，实测 <code>stop:["的"]</code> 砍在「为特色」）· 工具调用改成增量 delta（先 id+name、参数每 24 字符一包，实测 2 包拼出 <code>{"path":"/tmp"}</code>）· 新增最小可用的 <code>/v1/responses</code>（instructions/input/usage/output_text，非流式）。<b>logprobs 仍回 400</b>：上游不给 token 概率，编一个就是假数据，这条不用「兼容」糊过去。自检 126 项全绿。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.14.0 给 /v1/responses 加了流式</b>：<code>response.created → in_progress → output_item.added → content_part.added → N×output_text.delta → output_text.done → content_part.done → output_item.done → completed</code>；工具调用也有 <code>function_call</code> 的 added / arguments.delta / arguments.done 一整套。真机实测一次流式：3 个 delta、拼出「宜早睡，养精蓄锐。」、<code>usage {"input_tokens":682,"output_tokens":9}</code>、<code>status completed</code>。自检 135 项全绿。</p>
+</p>
 </p>
 </p>
 </p>
