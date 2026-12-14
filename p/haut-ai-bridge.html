@@ -42,7 +42,7 @@ try{
         <div class="meta-list">
           <span class="pill brand">Node.js</span>
           <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
-          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.2.0</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.1.1</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -61,7 +61,7 @@ try{
 
 <b>v1.1.0 的重点是「工具调用」</b>：上游 Dify 版没有 function calling，而 DSH 的插件、skill、MCP 全靠工具调用，所以桥加了一层文本协议垫片——把 <code>tools</code> 写成清单塞进 prompt，模型只回一个 <code>```tool {"tool":"…","arguments":{…}}</code> 代码块，桥再翻回 OpenAI 的 <code>tool_calls</code>；流式时先憋住开头判断是正文还是工具块，不会把 JSON 漏进正文。真账号实测三件事：<code>file_list</code> → 回 <code>{"path":"/tmp"}</code>；把工具结果回传 → 模型用中文总结「有两个文件」；<code>tool_choice: required</code> + <code>get_weather</code> → 回 <code>{"city":"郑州"}</code> 而不是直接答天气。代价是不能再复用 Dify 的服务端会话（整轮对话每轮重发），会话状态交给客户端。
 
-<b>v1.1.1 加了两道闸</b>：上下文超过 <code>HAUT_MAX_QUERY</code>（默认 32000 字）先保「系统提示 + 最近几轮」，从中间丢；上游回 <code>rerank / PluginInvokeError / Run failed / 400</code> 或干脆回空内容时，自动换「系统提示 + 最后一条用户消息」精简重试一次，两次都不行就明确报错。实测 19 万字的请求截到 32k 后 200 正常回答。<code>start.bat</code> 多了 <code>kill</code>；端口被 <code>node.exe</code> 占着且 <code>/health</code> 不通时，脚本会自己判定旧桥并杀掉再起。</p><p><b>v1.2.0 —— 自动压缩上下文 + 用量显示</b>：整轮转录超上限时不再硬截断，改成「系统提示 + 最近若干轮全文 + 更早的对话压成一行提纲」，更早的工具结果只留最后两条；实测 150797 字压到 30410 字（留下 20.2%），日志与控制台都写这一行。用量：上游报了 token 就照抄，没报就按字数估并在 <code>usage.estimated</code> 标 <code>true</code>；<code>cached_tokens</code> 固定 0（学校侧没有缓存计价，不编命中率），费用写 ¥0。控制台新增「上下文压缩 / 用量（估）/ 费用」三行。</p>
+<b>v1.1.1 加了两道闸</b>：上下文超过 <code>HAUT_MAX_QUERY</code>（默认 32000 字）先保「系统提示 + 最近几轮」，从中间丢；上游回 <code>rerank / PluginInvokeError / Run failed / 400</code> 或干脆回空内容时，自动换「系统提示 + 最后一条用户消息」精简重试一次，两次都不行就明确报错。实测 19 万字的请求截到 32k 后 200 正常回答。<code>start.bat</code> 多了 <code>kill</code>；端口被 <code>node.exe</code> 占着且 <code>/health</code> 不通时，脚本会自己判定旧桥并杀掉再起。</p>
     </div>
   </section>
 
