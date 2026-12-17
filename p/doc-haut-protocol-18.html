@@ -30,7 +30,6 @@ try{
     <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
-    <a class="m-keep" href="../p/haut-search.html"><span class="lbl">站内检索</span><span class="lbl-s">检索</span></a>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
   </nav>
@@ -95,7 +94,13 @@ try{
 <h3>6.3 展示</h3>
 <ul><li>卡片上 provider、码、位置、备注与添加时间；整卡与「大图」按钮都打开全屏大字弹层；</li><li>大字弹层不显示取件码以外的敏感信息；轻触任意位置关闭；</li><li>码长不超过 12 位时单行自适应字号（28sp 到 120sp），超过 12 位时按约 10 字一行自适应，最多 3 行；</li><li>删除只删本机这一条，不触网。</li></ul>
 <h2>七、代码落点</h2>
-<div class="md-table"><table><thead><tr><th>文件</th><th>职责</th></tr></thead><tbody><tr><td><code>express/ExpressProtocol.kt</code></td><td>请求 URL、请求头常量、<code>temp</code> 生成、HTTP 失败分类</td></tr><tr><td><code>express/ExpressCore.kt</code></td><td>单号校验、公司识别、回包解析、状态文案</td></tr><tr><td><code>express/ExpressApi.kt</code></td><td>OkHttp 执行查询与自动识别</td></tr><tr><td><code>express/ExpressStore.kt</code></td><td>查询历史与消息中心投递</td></tr><tr><td><code>express/PickupCore.kt</code></td><td>取件码校验、去重、上限与纯逻辑</td></tr><tr><td><code>express/PickupStore.kt</code></td><td>取件码本机持久化与转义</td></tr><tr><td><code>ui/ExpressScreen.kt</code></td><td>查询、历史、取件码列表与全屏大字</td></tr></tbody></table></div>
+<div class="md-table"><table><thead><tr><th>文件</th><th>职责</th></tr></thead><tbody><tr><td><code>express/ExpressProtocol.kt</code></td><td>请求 URL、请求头常量、<code>temp</code> 生成、HTTP 失败分类</td></tr><tr><td><code>express/ExpressCore.kt</code></td><td>单号校验、公司识别、回包解析、状态文案</td></tr><tr><td><code>express/ExpressApi.kt</code></td><td>OkHttp 执行查询与自动识别</td></tr><tr><td><code>express/ExpressStore.kt</code></td><td>查询历史与消息中心投递</td></tr><tr><td><code>express/PickupCore.kt</code></td><td>取件码校验、去重、上限与纯逻辑</td></tr><tr><td><code>express/PickupStore.kt</code></td><td>取件码本机持久化与转义</td></tr><tr><td><code>ui/ExpressScreen.kt</code></td><td>查询、历史、取件码列表与全屏大字</td></tr><tr><td><code>express/SmsParser.kt</code></td><td>短信原文解析：取件码/出库码、尾号、单号、外卖平台/预计时间/地点/骑手</td></tr><tr><td><code>express/SmsIngest.kt</code></td><td>短信入库：去重后写入取件码、外卖跟进与消息中心</td></tr><tr><td><code>ui/TakeoutScreen.kt</code></td><td>美团/饿了么/京东外卖跟进列表</td></tr><tr><td><code>timetable/FreeRoomApi.kt</code></td><td>教务全校空闲教室查询（见 06 篇）</td></tr></tbody></table></div>
+<h2>八、短信识别（2026-12-17）</h2>
+<p>短信只在本机解析，不联网、不上传原文。识别顺序与规则：</p>
+<div class="md-table"><table><thead><tr><th>字段</th><th>规则</th><th>不认的情况</th></tr></thead><tbody><tr><td>取件码/出库码</td><td>`取件码</td><td>取货码</td><td>出库码</td><td>提货码` 后的 2–25 位字母数字连字符，去首尾连字符并转大写</td><td>过短或非字母数字的不算</td></tr><tr><td>尾号</td><td><code>尾号</code> 后 4–6 位数字</td><td>无标签不猜</td></tr><tr><td>快递单号</td><td>优先 `快递单号</td><td>运单号` 标签；无标签时仅在出现快递/快件/包裹/物流/派送/签收/驿站/快递柜/取件/寄件等上下文词时取字母数字混合串</td><td>手机号、带「验证码/校验码」的短信、纯订单文案不认</td></tr><tr><td>外卖平台</td><td>美团外卖（或美团+骑手或 <code>mt.cn/</code>）、饿了么（或 <code>ele.me</code>）、京东外卖/京东秒送（或京东+骑手）</td><td>普通「京东快递」不认外卖</td></tr><tr><td>预计时间</td><td><code>预计(将于) N 分钟后送达</code>、<code>预计 HH:MM 送达</code>、已送达/已取餐/配送中</td><td>不推算不存在的分钟数</td></tr><tr><td>取餐地点</td><td>`送达至</td><td>送至</td><td>送到</td><td>地址` 后到逗号/句号/骑手前，最多 60 字</td><td>空则留空</td></tr><tr><td>骑手</td><td>骑手电话后的手机号或链接；没有则取短信内 <code>mt.cn/</code>/http 链接或手机号</td><td>不猜姓名</td></tr></tbody></table></div>
+<p>识别为取件码或带单号的快递短信会写入本地取件码/查询历史，并在消息中心生成一条可点进快递页的提醒；识别为外卖后写入外卖跟进列表。广播入口是 <code>SmsReceiver</code>，需要用户授予短信权限。</p>
+<h2>附录 D：外卖与出库码边界</h2>
+<ul><li>三家外卖均无免登录公开跟踪接口：美团、饿了么、京东外卖的订单状态需要各自 App 登录态，本 App 只解析本机收到的配送短信，不伪造订单、不调用私有下单接口。</li><li>出库码没有统一公开 API：不同驿站/柜机系统（菜鸟、丰巢、京东等）格式不同，统一做法是从短信或 App 读取后加入本地取件码；本 App 支持手动新增与短信自动识别，一键全屏大字展示。</li><li>外卖 ETA 是短信到达时刻的快照，不是实时位置；超过预计时间后界面不会编造「即将到达」。</li></ul>
 <h2>附录 A：可复现请求骨架</h2>
 <pre><code>curl -s 'https://www.kuaidi100.com/query?type=shunfeng&amp;postid=SF0000000000000&amp;temp=0.314159&amp;phone=' \
   -H 'User-Agent: {UA}' \

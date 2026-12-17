@@ -26,7 +26,9 @@ try{
   <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
   <nav class="topnav">
     <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
   </nav>
@@ -57,7 +59,7 @@ try{
     <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
     <div class="panel">
       <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.29.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。**思考过程（1.26.0）**：模型写在正文里的【思考】块（有没有【/思考】都认，多行思考按空行分界，正文中段出现的思考块也切出来）翻成 <code>reasoning_content</code>，流式与非流式一致、跨分片也认；1.25.0 时真上游非流式 / 流式都实测带出思考、正文干净，缓存命中同样带回思考；selftest <b>413 项全绿</b>（1.28.0：括号错位的工具围栏先由 <code>fixBrackets</code> 补齐结构括号再解析，第 64 组 12 条含非流式与流式端到端；1.27.0：思考上限 8000、空行后等 400 字且收尾标记优先、<code>&lt;思考&gt;</code> 只在行首才算；<code>inputs.online</code> 从 <code>/api/parameters</code> 表单读；新增 <code>ctl.mjs</code> 进程托管；补 7 份原始上游 SSE 真语料；真上游 1 次非流式实测带出 31 字思考与 119 字干净正文）。**真上游实测（1.24.0）**：文本垫片流式 / 非流式都在 3.5–4 秒内回 <code>tool_calls</code>，坏 JSON 触发一次修复重试后拿回正确调用；四个变体的 <code>tools</code> 探针证明学校 Dify 是 9 节点固定工作流、忽略 <code>tools</code> / <code>tool_choice</code> / <code>response_format</code>，原生 function calling 走不通，文本协议垫片仍是主路。
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.29.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401，桥会清掉本地票并直说「重新登录一次即可」；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。<b>思考过程（1.26.0）</b>：模型写在正文里的【思考】块（有没有【/思考】都认，多行思考按空行分界，正文中段出现的思考块也切出来）翻成 <code>reasoning_content</code>，流式与非流式一致、跨分片也认；1.25.0 时真上游非流式 / 流式都实测带出思考、正文干净，缓存命中同样带回思考；selftest <b>413 项全绿</b>（1.28.0：括号错位的工具围栏先由 <code>fixBrackets</code> 补齐结构括号再解析，第 64 组 12 条含非流式与流式端到端；1.27.0：思考上限 8000、空行后等 400 字且收尾标记优先、<code>&lt;思考&gt;</code> 只在行首才算；<code>inputs.online</code> 从 <code>/api/parameters</code> 表单读；新增 <code>ctl.mjs</code> 进程托管；补 7 份原始上游 SSE 真语料；真上游 1 次非流式实测带出 31 字思考与 119 字干净正文）。<b>真上游实测（1.24.0）</b>：文本垫片流式 / 非流式都在 3.5–4 秒内回 <code>tool_calls</code>，坏 JSON 触发一次修复重试后拿回正确调用；四个变体的 <code>tools</code> 探针证明学校 Dify 是 9 节点固定工作流、忽略 <code>tools</code> / <code>tool_choice</code> / <code>response_format</code>，原生 function calling 走不通，文本协议垫片仍是主路。
 
 <b>v1.1.0 的重点是「工具调用」</b>：上游 Dify 版没有 function calling，而 DSH 的插件、skill、MCP 全靠工具调用，所以桥加了一层文本协议垫片——把 <code>tools</code> 写成清单塞进 prompt，模型只回一个 <code>```tool {"tool":"…","arguments":{…}}</code> 代码块，桥再翻回 OpenAI 的 <code>tool_calls</code>；流式时先憋住开头判断是正文还是工具块，不会把 JSON 漏进正文。真账号实测三件事：<code>file_list</code> → 回 <code>{"path":"/tmp"}</code>；把工具结果回传 → 模型用中文总结「有两个文件」；<code>tool_choice: required</code> + <code>get_weather</code> → 回 <code>{"city":"郑州"}</code> 而不是直接答天气。代价是不能再复用 Dify 的服务端会话（整轮对话每轮重发），会话状态交给客户端。
 
@@ -101,6 +103,14 @@ try{
   </section>
 
   <section class="section">
+    <h2>界面截图</h2>
+    <p class="sub">网页控制台：状态卡、登录表单与代理日志</p>
+    <div class="panel">
+      <img src="../assets/shots/haut-ai-bridge/01.png" alt="工大 AI 桥控制台截图" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)">
+    </div>
+  </section>
+
+  <section class="section">
     <h2>怎么用</h2>
     <p class="sub">三步，Windows 上双击就完事</p>
     <div class="panel">
@@ -123,7 +133,7 @@ try{
       <div class="feature"><h4>网页控制台</h4><p>亮/暗色单页：状态卡、登录表单、日志窗（1.5 秒轮询），密码框不回显也不保存。</p></div>
       <div class="feature"><h4>代理日志</h4><p>环形 500 条，票自动打码；每条带时间、等级与原因，失败时说清是票过期、上游 4xx 还是连不上。</p></div>
       <div class="feature"><h4>一键启动</h4><p><code>start.bat</code> 先 <code>where node</code>，找不到再试 DSH 运行时与系统安装路径；起服务前自动打开控制台。</p></div>
-      <div class="feature"><h4>自检</h4><p><code>node selftest.mjs</code> 起假 Dify + 假票跑 324 项断言，不联网、不需要真账号。</p></div>
+      <div class="feature"><h4>自检</h4><p><code>node selftest.mjs</code> 起假 Dify + 假票跑 413 项断言，不联网、不需要真账号。</p></div>
     </div>
   </section>
 

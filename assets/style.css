@@ -1462,3 +1462,14 @@ html.social-lock, html.social-lock body { overflow: hidden; }
 .api-out.ok { border-color: #7cb305; }
 .api-out.bad { border-color: #d4380d; }
 .api-note { margin: 10px 16px 14px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+
+
+/* ---------- 首页 hero 行动按钮 + 卡片「新」标记 ---------- */
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero-cta .btn { padding: 11px 20px; font-size: 14.5px; }
+.card-new {
+  position: absolute; left: 10px; top: 10px; z-index: 2;
+  padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .5px;
+  color: #08122b; background: linear-gradient(135deg, var(--brand-3), #9be8c5);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-3) 35%, transparent);
+}

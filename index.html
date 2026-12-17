@@ -15,9 +15,9 @@ try{
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
 <title>XxxGBRCxxX · 项目集</title>
-<meta name="description" content="自己写、自己用的项目集：Android 无障碍助手、Windows 工具、刷课与自动化脚本、校园协议实现，以及 Minecraft 整合包。全部开源，代码与踩坑记录一起放出来。">
+<meta name="description" content="从校园里的 Android 助手、协议实现和 AI 反代，到桌面工具、浏览器扩展与 Minecraft 整合包：都是自己每天在用的小东西，源码、文档和踩过的坑一起开源放出来。">
 <meta property="og:title" content="XxxGBRCxxX · 项目集">
-<meta property="og:description" content="自己写、自己用的项目集：Android 无障碍助手、Windows 工具、刷课与自动化脚本、校园协议实现，以及 Minecraft 整合包。全部开源，代码与踩坑记录一起放出来。">
+<meta property="og:description" content="从校园里的 Android 助手、协议实现和 AI 反代，到桌面工具、浏览器扩展与 Minecraft 整合包：都是自己每天在用的小东西，源码、文档和踩过的坑一起开源放出来。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
@@ -30,7 +30,6 @@ try{
     <a class="m-keep" href="recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
     <a class="m-keep" href="software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
     <a class="m-keep" href="sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
-    <a class="m-keep" href="p/haut-search.html"><span class="lbl">站内检索</span><span class="lbl-s">检索</span></a>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
     <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
   </nav>
@@ -42,15 +41,19 @@ try{
 </div></section>
 <main>
   <section class="hero"><div class="wrap hero-in">
-    <span class="eyebrow"><span class="dot"></span>持续更新 · 14 个项目全部开源</span>
+    <span class="eyebrow"><span class="dot"></span>持续更新 · 15 个项目全部开源</span>
     <h1 class="title">写给自己用的<span class="grad">小工具</span>，<br>也顺手开源出来。</h1>
-    <p class="lede">自己写、自己用的项目集：Android 无障碍助手、Windows 工具、刷课与自动化脚本、校园协议实现，以及 Minecraft 整合包。全部开源，代码与踩坑记录一起放出来。</p>
+    <p class="lede">从校园里的 Android 助手、协议实现和 AI 反代，到桌面工具、浏览器扩展与 Minecraft 整合包：都是自己每天在用的小东西，源码、文档和踩过的坑一起开源放出来。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">浏览全部项目 ↓</a>
+      <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+    </div>
     <div class="stats">
-      <div class="stat"><b>14</b><span>个项目</span></div>
-      <div class="stat"><b>14</b><span>个仓库</span></div>
+      <div class="stat"><b>15</b><span>个项目</span></div>
+      <div class="stat"><b>15</b><span>个仓库</span></div>
       <div class="stat"><b>8,979</b><span>个项目文件</span></div>
       <div class="stat"><b id="dlTotal">—</b><span>Release 累计下载</span></div>
-      <div class="stat stat-views"><b id="viewsToday">—</b><span>今日浏览 · 累计 <img class="hits" src="https://hits.sh/xxxgbrcxxx.github.io.svg?label=%E6%80%BB%E8%A7%88&color=5b8cff" alt="累计浏览量" loading="lazy"></span></div>
+      <div class="stat stat-views"><b id="viewsToday">—</b><span>今日访问 · 仅本机记录</span></div>
     </div>
   </div></section>
 
@@ -61,8 +64,8 @@ try{
       <input id="q" type="search" placeholder="搜索项目名、功能、技术栈…" autocomplete="off" spellcheck="false">
       <span class="kbd">/</span>
     </div>
-    <div class="chips"><button class="chip on" data-cat="all">全部 <span style="color:var(--dim)">14</span></button><button class="chip" data-cat="android">手机软件 <span style="color:var(--dim)">2</span></button><button class="chip" data-cat="desktop">电脑软件 <span style="color:var(--dim)">6</span></button><button class="chip" data-cat="extension">Edge 拓展 <span style="color:var(--dim)">2</span></button><button class="chip" data-cat="web">网页工具 <span style="color:var(--dim)">1</span></button><button class="chip" data-cat="plugin">插件 / 机器人 <span style="color:var(--dim)">1</span></button><button class="chip" data-cat="modpack">游戏整合包 <span style="color:var(--dim)">1</span></button><button class="chip" data-cat="doc">协议文档 <span style="color:var(--dim)">1</span></button></div>
-    <span class="count-hint" id="hint">共 14 个</span>
+    <div class="chips"><button class="chip on" data-cat="all">全部 <span style="color:var(--dim)">15</span></button><button class="chip" data-cat="android">手机软件 <span style="color:var(--dim)">2</span></button><button class="chip" data-cat="desktop">电脑软件 <span style="color:var(--dim)">7</span></button><button class="chip" data-cat="extension">Edge 拓展 <span style="color:var(--dim)">2</span></button><button class="chip" data-cat="web">网页工具 <span style="color:var(--dim)">1</span></button><button class="chip" data-cat="plugin">插件 / 机器人 <span style="color:var(--dim)">1</span></button><button class="chip" data-cat="modpack">游戏整合包 <span style="color:var(--dim)">1</span></button><button class="chip" data-cat="doc">协议文档 <span style="color:var(--dim)">1</span></button></div>
+    <span class="count-hint" id="hint">共 15 个项目</span>
   </div></section>
 
   <div class="wrap">
@@ -108,6 +111,21 @@ try{
           <span class="pill brand">Kotlin 2.0.21</span><span class="pill brand">Jetpack Compose（BOM 2024.09）</span>
           <span class="card-ver">v9.60.0</span>
           <span class="card-dlcount" data-repo="haut-assistant" title="Release 累计下载">↓ —</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/haut-ai-bridge.html" data-cat="desktop"
+      data-key="工大 ai 桥 把工大 ai 接进任何 openai 客户端：统一认证登录、流式反代与工具调用 工大 ai（chat.haut.edu.cn 上的 dify）只在学校网页里能用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 openai 兼容接口（/v1/chat/completions、/v1/responses、/v1/models）：dsh、cherry studio、open webui 这类客户端填一个地址加一个模型名就能用，流式输出和思考过程（reasoning_content）都会透出来。上游没有原生 function calling，桥用文本协议垫片把 tools 写进提示词，再把模型回复翻译回标准 tool_calls；node.js 18+ 零依赖，一条 start.bat 起服务，自带网页控制台、代理日志和进程托管脚本。 node.js 18+（零依赖） openai 兼容 api sse 流式 dify 工作流 windows linux 统一认证登录 抓 lt / execution，按 {gilight}_ + base64 编码密码，跟四跳拿到登录票；密码不落盘、不进日志，出现验证码时在提交凭据之前停手。 应用码与换票 从 /chat/&lt;code&gt; 取应用码，再用 passport 把登录票换成 web 票（带 x-app-code）；票和会话分开保存，失效时自动清掉并提示重登。 openai 兼容接口 /v1/chat/completions 流式与非流式、/v1/models、/v1/responses、/v1/completions；支持 stop、n&gt;1、多工具调用、cors，并能接进各类 openai 客户端。 会话复用 按 user 记 conversation_id，同一用户的多轮对话复用上游会话；默认只绑 127.0.0.1，默认不校验 api key。 思考过程透传 模型写在正文里的【思考】块（开头的&lt;思考&gt;、正文中段的思考、多行思考、自带空行、收尾无标记的单行）翻成 reasoning_content，流式与非流式一致，缓存命中同样带回。 工具调用垫片 把 tools 渲染成提示词里的工具清单（预算分级、核心工具前置、稳定前缀保缓存），识别 ```tool、&lt;tool_call&gt;、[[tool]] 与裸 json 四种回复格式，翻译回标准 tool_calls；括号错位先 fixbrackets 再解析。 重试与上下文 超过 haut_max_query 先保住系统提示与最近几轮；rerank 失败、上游 400、空内容时自动换成精简 query 重试；解析失败带修复提示重试一次。 网页控制台与代理日志 单页控制台：明暗主题、状态卡、登录表单、模型名修改（prefs.json 持久化）、环形 500 条代理日志（票自动打码）。 ctl.mjs 进程托管 node ctl.mjs status|start|stop|restart；pid 与日志放 run/；start.bat 会自动找 node 并先清掉旧桥，避免端口占用。 离线自检 node selftest.mjs 起假 dify + 假票跑 413 项断言，不联网、不需要真账号，快速验证协议、工具、思考块、流式和端到端。 ai openai 兼容 反代 校园">
+      <div class="card-cover-wrap"><div class="card-cover"><img src="assets/shots/haut-ai-bridge/01.png" alt="工大 AI 桥 预览" loading="lazy"></div><span class="card-new">新</span></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">工大 AI 桥</span><span class="card-tag">电脑软件</span></div>
+        <div class="card-desc">把工大 AI 接进任何 OpenAI 客户端：统一认证登录、流式反代与工具调用</div>
+        <div class="card-foot">
+          <span class="pill">Windows</span><span class="pill">Linux</span>
+          <span class="pill brand">Node.js 18+（零依赖）</span><span class="pill brand">OpenAI 兼容 API</span>
+          <span class="card-ver">v1.29.0</span>
+          <span class="card-dlcount" data-repo="haut-ai-bridge" title="Release 累计下载">↓ —</span>
           <span class="arrow">→</span>
         </div>
       </div>
@@ -497,7 +515,7 @@ try{
       if(show) n++;
     });
     empty.hidden = n>0;
-    hint.textContent = '共 ' + n + ' 个';
+    hint.textContent = '共 ' + n + ' 个项目';
   }
   q.addEventListener('input', apply);
   chips.forEach(function(b){ b.addEventListener('click', function(){
