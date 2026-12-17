@@ -15,9 +15,9 @@ try{
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
 <title>全平台协议文档库 · XxxGBRCxxX</title>
-<meta name="description" content="把胖乖生活、学习通、闪动校园、完美校园等平台的协议实现收成一份纯标准库的 Python 包：统一结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边的协议文档库已扩到 19 篇，覆盖教务、在线学习、学工系统、校园服务与快递取件码，每篇写清已验与未验、错误分类和阴性结论，凭证一律占位符。">
+<meta name="description" content="校园平台与工具协议实测库，19 篇文档覆盖学习、教务、学工、快递物流与校园服务；新增 iTEST SSO 只读概览、全校空闲教室查询、短信识别取件码/出库码/外卖规则与三家外卖无免登录 API 的边界。">
 <meta property="og:title" content="全平台协议文档库 · XxxGBRCxxX">
-<meta property="og:description" content="把胖乖生活、学习通、闪动校园、完美校园等平台的协议实现收成一份纯标准库的 Python 包：统一结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边的协议文档库已扩到 19 篇，覆盖教务、在线学习、学工系统、校园服务与快递取件码，每篇写清已验与未验、错误分类和阴性结论，凭证一律占位符。">
+<meta property="og:description" content="校园平台与工具协议实测库，19 篇文档覆盖学习、教务、学工、快递物流与校园服务；新增 iTEST SSO 只读概览、全校空闲教室查询、短信识别取件码/出库码/外卖规则与三家外卖无免登录 API 的边界。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -72,14 +72,14 @@ try{
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">把胖乖生活、学习通、闪动校园、完美校园等平台的协议实现收成一份纯标准库的 Python 包：统一结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边的协议文档库已扩到 19 篇，覆盖教务、在线学习、学工系统、校园服务与快递取件码，每篇写清已验与未验、错误分类和阴性结论，凭证一律占位符。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：最新补充：新增第 19 篇《快递物流与取件码》，记录快递 100 查询参数、成功判据、失败分类与 ExpressProtocol 实现，以及本机取件码 / 出库码的字段、转义、去重和丢弃规则；文档库扩到 19 篇（含学工违纪、请假与角色切换、节假日离校与荣誉称号）。 四平台均有单测；胖乖发码、登录、店铺实测通，开锁只确认路径；闪动与学习通只给签名与构造器，提交类未做；境外 IP 还需国内中转。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">校园平台与工具协议实测库，19 篇文档覆盖学习、教务、学工、快递物流与校园服务；新增 iTEST SSO 只读概览、全校空闲教室查询、短信识别取件码/出库码/外卖规则与三家外卖无免登录 API 的边界。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：最新补充：iTEST 已打通 SSO 登录、换票与只读概览（明细/答题未做）；教务新增全校空闲教室查询（字段与节次编码待真号复核）；快递物流补短信识别取件码/出库码/快递单号与外卖短信字段规则，并明确美团/饿了么/京东外卖无免登录公开跟踪接口。 最新补充：新增第 19 篇《快递物流与取件码》，记录快递 100 查询参数、成功判据、失败分类与 ExpressProtocol 实现，以及本机取件码 / 出库码的字段、转义、去重和丢弃规则；文档库扩到 19 篇（含学工违纪、请假与角色切换、节假日离校与荣誉称号）。 四平台均有单测；胖乖发码、登录、店铺实测通，开锁只确认路径；闪动与学习通只给签名与构造器，提交类未做；境外 IP 还需国内中转。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 26 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 29 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">协议实现<span>6</span></h3>
       <div class="feature-grid">
@@ -142,7 +142,16 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 26 项功能（还有 7 项）</button>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">主要功能<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+        <div class="feature"><h4></h4><p></p></div>
+      </div>
+      
+    </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 29 项功能（还有 7 项）</button>
   </section>
 
   <section class="section" id="shots">
