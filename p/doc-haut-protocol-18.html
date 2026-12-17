@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>快递物流与取件码（kuaidi100 · 本机取件码） · 全平台协议文档库</title>
+<meta name="description" content="快递物流与取件码（kuaidi100 · 本机取件码）">
+<meta property="og:title" content="快递物流与取件码（kuaidi100 · 本机取件码） · 全平台协议文档库">
+<meta property="og:description" content="快递物流与取件码（kuaidi100 · 本机取件码）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <a class="m-keep" href="../p/haut-search.html"><span class="lbl">站内检索</span><span class="lbl-s">检索</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">19 / 19</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/19-%E5%BF%AB%E9%80%92%E7%89%A9%E6%B5%81%E4%B8%8E%E5%8F%96%E4%BB%B6%E7%A0%81.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/19-%E5%BF%AB%E9%80%92%E7%89%A9%E6%B5%81%E4%B8%8E%E5%8F%96%E4%BB%B6%E7%A0%81.md" target="_blank" rel="noopener">下载 .md</a>
+    <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
+  </div>
+  <article class="md-body"><h1>快递物流与取件码（最新版）</h1>
+<blockquote>适用：HAUT 快递查询 / 取件码 ｜ 核对时间：2026-12-17 ｜ 状态：部分验证（请求与回包契约来自代码实现；实时上游以当时回包为准）</blockquote>
+<h2>一、平台概览</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>约定</th></tr></thead><tbody><tr><td>上游</td><td>快递 100 网页版公开查询接口</td></tr><tr><td>域名</td><td><code>www.kuaidi100.com</code></td></tr><tr><td>鉴权</td><td>查询<strong>不带 key</strong>；手机号查件不在本接口能力内</td></tr><tr><td>主接口</td><td><code>GET /query?id=...</code>（实际参数见下）</td></tr><tr><td>覆盖</td><td>主流快递公司的<strong>单号轨迹</strong>；取件码 / 出库码只在 App 本地保存</td></tr><tr><td>只读</td><td>只读轨迹，不登录账号、不下单、不修改收件信息</td></tr></tbody></table></div>
+<h2>二、请求</h2>
+<h3>2.1 请求地址</h3>
+<pre><code>GET https://www.kuaidi100.com/query?type={COMPANY_CODE}&amp;postid={TRACKING_NUMBER}&amp;temp={TEMP}&amp;phone={PHONE_TAIL}</code></pre>
+<div class="md-table"><table><thead><tr><th>参数</th><th>必填</th><th>说明</th></tr></thead><tbody><tr><td><code>type</code></td><td>是</td><td>快递公司代码，例如 <code>shunfeng</code>、<code>yuantong</code>、<code>zhongtong</code>；App 的自动识别也会逐个公司试</td></tr><tr><td><code>postid</code></td><td>是</td><td>快递单号，去掉空格与连字符并转大写；只做字母数字校验</td></tr><tr><td><code>temp</code></td><td>是</td><td>防缓存参数，0 到 1 之间的 <strong>6 位小数</strong>，例如 <code>0.314159</code></td></tr><tr><td><code>phone</code></td><td>否</td><td>手机号后四位；<strong>没有可靠输入就传空串</strong>，不要传完整手机号</td></tr></tbody></table></div>
+<h3>2.2 请求头</h3>
+<div class="md-table"><table><thead><tr><th>头</th><th>值</th></tr></thead><tbody><tr><td><code>User-Agent</code></td><td>稳定的移动端浏览器 UA（代码常量 <code>ExpressProtocol.USER_AGENT</code>）</td></tr><tr><td><code>Referer</code></td><td><code>https://www.kuaidi100.com/</code></td></tr><tr><td><code>Accept</code></td><td><code>application/json,text/plain,*/*</code></td></tr></tbody></table></div>
+<h3>2.3 公司代码</h3>
+<p>客户端内置：<code>yuantong</code> 圆通、<code>zhongtong</code> 中通、<code>shentong</code> 申通、<code>yunda</code> 韵达、<code>shunfeng</code> 顺丰、<code>jtexpress</code> 极兔、<code>jd</code> 京东、<code>ems</code> EMS、<code>youzhengguonei</code> 邮政快递包裹、<code>debangkuaidi</code> 德邦、<code>huitongkuaidi</code> 百世、<code>tianditong</code> 天天。自动识别先用单号前缀挑有把握的公司，再按主流公司顺序尝试，最多 8 家；只有解析出轨迹才算命中。</p>
+<h2>三、回包</h2>
+<h3>3.1 成功判据</h3>
+<ul><li>HTTP 200 且 JSON 顶层 <code>status</code> 为 <code>200</code>；</li><li><code>data</code> 是非空数组，且至少一条有非空 <code>context</code>；</li><li>缺一不可，<strong>空 <code>data</code> 即使 status=200 也按查不到处理</strong>。</li></ul>
+<pre><code>{
+  &quot;status&quot;: &quot;200&quot;,
+  &quot;message&quot;: &quot;ok&quot;,
+  &quot;com&quot;: &quot;shunfeng&quot;,
+  &quot;nu&quot;: &quot;SF0000000000000&quot;,
+  &quot;state&quot;: &quot;0&quot;,
+  &quot;data&quot;: [
+    {&quot;time&quot;: &quot;2026-01-01 10:00:00&quot;, &quot;ftime&quot;: &quot;2026-01-01 10:00:00&quot;, &quot;context&quot;: &quot;{占位：最新物流节点}&quot;},
+    {&quot;time&quot;: &quot;2026-01-01 08:00:00&quot;, &quot;context&quot;: &quot;{占位：更早的物流节点}&quot;}
+  ]
+}</code></pre>
+<h3>3.2 字段</h3>
+<div class="md-table"><table><thead><tr><th>字段</th><th>含义</th><th>客户端处理</th></tr></thead><tbody><tr><td><code>status</code></td><td>顶层结果码</td><td>必须为 200</td></tr><tr><td><code>message</code></td><td>失败说明</td><td>用于人话错误提示</td></tr><tr><td><code>com</code></td><td>命中的快递公司代码</td><td>缺失时用请求时指定的公司</td></tr><tr><td><code>nu</code></td><td>单号</td><td>缺失时用请求单号</td></tr><tr><td><code>state</code></td><td>物流状态码</td><td>按 3.3 映射</td></tr><tr><td><code>data[].ftime</code></td><td>格式化时间</td><td>优先使用；没有则退回 <code>time</code></td></tr><tr><td><code>data[].context</code></td><td>节点文字</td><td>最新一条作为「最新进展」</td></tr></tbody></table></div>
+<h3>3.3 状态码</h3>
+<div class="md-table"><table><thead><tr><th>state</th><th>文案</th><th>state</th><th>文案</th></tr></thead><tbody><tr><td>0</td><td>运输中</td><td>4</td><td>退签</td></tr><tr><td>1</td><td>已揽收</td><td>5</td><td>派件中</td></tr><tr><td>2</td><td>疑难件</td><td>6</td><td>退回</td></tr><tr><td>3</td><td>已签收</td><td>7</td><td>转投</td></tr></tbody></table></div>
+<p>其他值统一显示「状态未知」，不猜测。</p>
+<h2>四、失败分类</h2>
+<div class="md-table"><table><thead><tr><th>情况</th><th>处理</th><th>提示口径</th></tr></thead><tbody><tr><td>HTTP 401 / 403</td><td>不重试</td><td>快递平台拒绝了这次请求（HTTP 403），稍后再试</td></tr><tr><td>HTTP 5xx</td><td>最多人工重试</td><td>快递平台自己出错了（HTTP 5xx），稍后再试</td></tr><tr><td>HTTP 200 + <code>message</code> 含「参数错误」</td><td>不重试</td><td>这个单号格式不对，或快递公司没选对</td></tr><tr><td>HTTP 200 + <code>status=400</code></td><td>不重试</td><td>没查到这条单号，核对单号与快递公司</td></tr><tr><td>HTTP 200 + 其他 <code>message</code></td><td>不重试</td><td>原样展示 <code>message</code></td></tr><tr><td>回包为空或认不出</td><td>不猜测</td><td>快递平台没有返回可读的结果</td></tr><tr><td>连接超时 / 网络异常</td><td>可退避重试</td><td>没连上快递平台 + 网络异常说明</td></tr></tbody></table></div>
+<p>边界：401/403/5xx 归「平台拒绝 / 平台出错」，不要写成网络断开；查询失败时不编造物流节点。</p>
+<h2>五、手机号查件</h2>
+<p>公开 <code>/query</code> <strong>没有免 key 的手机号查件入口</strong>。用手机号查件需要快递 100 官方页面的短信验证，因此：</p>
+<ul><li>App 填 11 位手机号时，只引导打开 <code>https://www.kuaidi100.com/</code> 完成验证；</li><li>不把手机号当单号，也不拼进 <code>postid</code>；</li><li>本地查询历史只存单号、公司、时间、状态与轨迹签名，不存手机号；</li><li><code>phone</code> 参数固定留空，避免误传完整号码。</li></ul>
+<h2>六、取件码 / 出库码（本地数据格式）</h2>
+<p>取件码 / 出库码不访问任何快递接口，<strong>只存在本机</strong> <code>SharedPreferences</code> 文件 <code>haut_pickup_codes</code>，键 <code>codes</code>。每个驿站、柜机、快递公司都可以新增一条，点卡片一键全屏大字展示。</p>
+<div class="md-table"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>id</code></td><td>本机递增 ID（毫秒时间戳，同毫秒则取已有最大 ID + 1）</td></tr><tr><td><code>provider</code></td><td>驿站、柜机或快递公司名称，空值回落「其他」</td></tr><tr><td><code>code</code></td><td>取件码 / 出库码，去空格、<code>－</code> 归一为 <code>-</code>、转大写，1 到 40 位</td></tr><tr><td><code>location</code></td><td>位置，最多 30 字，可空</td></tr><tr><td><code>note</code></td><td>备注，最多 80 字，可空</td></tr><tr><td><code>at</code></td><td>添加时刻（毫秒时间戳）</td></tr></tbody></table></div>
+<h3>6.1 本地序列化</h3>
+<p>每条一行，字段以 Tab 分隔，顺序固定为：<code>id, provider, code, location, note, at</code>。字段内的 <code>%</code>、Tab、换行、回车在写入前转义为 <code>%25</code>、<code>%09</code>、<code>%0A</code>、<code>%0D</code>，读出后还原。最多保留 40 条；同一 <code>provider + code</code> 再次添加时用新记录替换旧记录（保留最新位置与备注）。</p>
+<h3>6.2 损坏记录</h3>
+<p>字段数不是 6、<code>id</code> 或 <code>at</code> 不是数字、<code>id &lt;= 0</code>、<code>code</code> 为空或超过 40 位、或含换行的记录在读取时<strong>整条丢弃</strong>，不猜测、不修补。重复项由添加时的去重规则处理。</p>
+<h3>6.3 展示</h3>
+<ul><li>卡片上 provider、码、位置、备注与添加时间；整卡与「大图」按钮都打开全屏大字弹层；</li><li>大字弹层不显示取件码以外的敏感信息；轻触任意位置关闭；</li><li>码长不超过 12 位时单行自适应字号（28sp 到 120sp），超过 12 位时按约 10 字一行自适应，最多 3 行；</li><li>删除只删本机这一条，不触网。</li></ul>
+<h2>七、代码落点</h2>
+<div class="md-table"><table><thead><tr><th>文件</th><th>职责</th></tr></thead><tbody><tr><td><code>express/ExpressProtocol.kt</code></td><td>请求 URL、请求头常量、<code>temp</code> 生成、HTTP 失败分类</td></tr><tr><td><code>express/ExpressCore.kt</code></td><td>单号校验、公司识别、回包解析、状态文案</td></tr><tr><td><code>express/ExpressApi.kt</code></td><td>OkHttp 执行查询与自动识别</td></tr><tr><td><code>express/ExpressStore.kt</code></td><td>查询历史与消息中心投递</td></tr><tr><td><code>express/PickupCore.kt</code></td><td>取件码校验、去重、上限与纯逻辑</td></tr><tr><td><code>express/PickupStore.kt</code></td><td>取件码本机持久化与转义</td></tr><tr><td><code>ui/ExpressScreen.kt</code></td><td>查询、历史、取件码列表与全屏大字</td></tr></tbody></table></div>
+<h2>附录 A：可复现请求骨架</h2>
+<pre><code>curl -s 'https://www.kuaidi100.com/query?type=shunfeng&amp;postid=SF0000000000000&amp;temp=0.314159&amp;phone=' \
+  -H 'User-Agent: {UA}' \
+  -H 'Referer: https://www.kuaidi100.com/'</code></pre>
+<h2>附录 B：经验与踩坑</h2>
+<ol><li>自动识别要逐个公司试，只有回包真带轨迹才算命中，不能按「HTTP 200」就算查到。</li><li>空 <code>data</code> 很常见，必须与成功轨迹区分开，否则界面会出现空白物流卡。</li><li>失败原因要分清平台拒绝、平台出错、参数问题与网络不通，避免误导用户反复重试。</li><li>取件码是敏感本地数据：不上传、不写日志，序列化时必须转义 <code>%</code>、Tab 与换行。</li><li>全屏大字要按码长自适应，固定字号会在长码或窄屏上被截断。</li></ol>
+<h2>附录 C：阴性结论与待验</h2>
+<ul><li>手机号免 key 查件：公开查询接口没有该入口，只能跳官方页做短信验证。</li><li>实时上游成功分支：本文件核对到请求与解析契约；上游状态码与字段随快递 100 调整，接入后以真实回包复核。</li><li>顺丰、中通等部分单号可能要求手机号后四位；App 未收集该信息，遇到拒绝时原样提示，不猜结果。</li><li>取件码功能不依赖任何物流平台接口，因此没有「出库码查询 API」这一层；各平台出库码均由用户从短信、驿站或柜机读取后手动添加。</li></ul></article>
+  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="https://www.kuaidi100.com/query?type={COMPANY_CODE}&amp;postid={TRACKING_NUMBER}&amp;temp={TEMP}&amp;phone={PHONE_TAIL}" data-method="GET" title="https://www.kuaidi100.com/query?type={COMPANY_CODE}&amp;postid={TRACKING_NUMBER}&amp;temp={TEMP}&amp;phone={PHONE_TAIL}">www.kuaidi100.com/query?type={COMPANY_CODE}&amp;po</button><button type="button" class="api-chip" data-url="https://www.kuaidi100.com/" data-method="GET" title="https://www.kuaidi100.com/">www.kuaidi100.com/</button><button type="button" class="api-chip" data-url="https://www.kuaidi100.com/query?type=shunfeng&amp;postid=SF0000000000000&amp;temp=0.314159&amp;phone=" data-method="GET" title="https://www.kuaidi100.com/query?type=shunfeng&amp;postid=SF0000000000000&amp;temp=0.314159&amp;phone=">www.kuaidi100.com/query?type=shunfeng&amp;postid=S</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-17.html">← 上一篇</a>
+    <span></span>
+  </div>
+<section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+<section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+<script>
+(function(){
+  var box = document.querySelector('.api-console');
+  if (!box) return;
+  var q = function (s) { return box.querySelector(s); };
+  var out = q('.api-out');
+  var hint = q('.api-hint');
+  function curlOf() {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    var hs = q('.api-headers').value.trim();
+    var body = q('.api-body').value;
+    var parts = ['curl -i -X ' + method + " '" + url + "'"];
+    hs.split(/\n+/).forEach(function (l) {
+      l = l.trim();
+      if (l) parts.push("-H '" + l.replace(/'/g, "'\\''") + "'");
+    });
+    if (method !== 'GET' && method !== 'HEAD' && body.trim()) {
+      parts.push("--data-raw '" + body.replace(/'/g, "'\\''") + "'");
+    }
+    return parts.join(String.fromCharCode(32, 92, 10, 32, 32));
+  }
+  function say(text, cls) {
+    out.className = 'api-out' + (cls ? ' ' + cls : '');
+    out.textContent = text;
+  }
+  q('.api-curl').addEventListener('click', function () {
+    var c = curlOf();
+    say(c);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c).then(function () { hint.textContent = '命令已复制'; },
+        function () { hint.textContent = '复制失败，请手动选中上面的命令'; });
+    }
+  });
+  q('.api-clear').addEventListener('click', function () {
+    q('.api-url').value = ''; q('.api-headers').value = ''; q('.api-body').value = '';
+    say(''); hint.textContent = '';
+  });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-url]');
+    if (!b) return;
+    q('.api-url').value = b.getAttribute('data-url');
+    q('.api-method').value = b.getAttribute('data-method') || 'GET';
+    hint.textContent = '已填入：' + b.getAttribute('data-url');
+  });
+  q('.api-send').addEventListener('click', function () {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    if (!url) { say('先填一个地址'); return; }
+    var headers = {};
+    q('.api-headers').value.split(/\n+/).forEach(function (l) {
+      var i = l.indexOf(':'); if (i > 0) headers[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+    });
+    var init = { method: method, mode: 'cors', credentials: 'omit', headers: headers };
+    if (method !== 'GET' && method !== 'HEAD' && q('.api-body').value.trim()) init.body = q('.api-body').value;
+    var ctrl = new AbortController();
+    init.signal = ctrl.signal;
+    var t0 = performance.now();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    say('发送中…');
+    fetch(url, init).then(function (res) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      var ct = res.headers.get('content-type') || '';
+      return res.text().then(function (txt) {
+        var head = method + ' ' + url + '\n→ ' + res.status + ' ' + (res.statusText || '') + ' · ' + ms + ' ms · ' + txt.length + ' 字节 · ' + ct + '\n\n';
+        say(head + (txt.length > 4000 ? txt.slice(0, 4000) + '\n…（只显示前 4000 字）' : txt), res.ok ? 'ok' : 'bad');
+      });
+    }).catch(function (e) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      if (e && e.name === 'AbortError') { say('超时：15 秒没有回包（' + url + '）', 'bad'); return; }
+      say('浏览器侧没拿到回包（' + ms + ' ms）：' + (e && e.message ? e.message : e) + '\n\n' +
+        '这多半是被 CORS 拦住了 —— 对面没给 Access-Control-Allow-Origin，或者这个自定义头没在 Allow-Headers 里。' +
+        '浏览器出于安全不告诉页面真正的失败原因，所以这里只能报「没拿到」。\n' +
+        '办法：点「复制 curl」，把命令贴到终端里跑；服务器之间没有同源限制。', 'bad');
+    });
+  });
+})();
+</script>
+</body></html>

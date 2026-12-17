@@ -15,9 +15,9 @@ try{
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
 <title>全平台协议文档库 · XxxGBRCxxX</title>
-<meta name="description" content="把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边还整理了一份 26 篇的协议文档库（散稿 13 篇 + 整合版 13 篇），覆盖十个平台的接口、错误码与抓包复现（U 校园另有一篇单平台深挖）。每篇文档页自带 curl 式调试台（浏览器直发 + 一键复制 curl），并补齐 U 校园深挖与实测抓包两篇。">
+<meta name="description" content="把胖乖生活、学习通、闪动校园、完美校园等平台的协议实现收成一份纯标准库的 Python 包：统一结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边的协议文档库已扩到 19 篇，覆盖教务、在线学习、学工系统、校园服务与快递取件码，每篇写清已验与未验、错误分类和阴性结论，凭证一律占位符。">
 <meta property="og:title" content="全平台协议文档库 · XxxGBRCxxX">
-<meta property="og:description" content="把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边还整理了一份 26 篇的协议文档库（散稿 13 篇 + 整合版 13 篇），覆盖十个平台的接口、错误码与抓包复现（U 校园另有一篇单平台深挖）。每篇文档页自带 curl 式调试台（浏览器直发 + 一键复制 curl），并补齐 U 校园深挖与实测抓包两篇。">
+<meta property="og:description" content="把胖乖生活、学习通、闪动校园、完美校园等平台的协议实现收成一份纯标准库的 Python 包：统一结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边的协议文档库已扩到 19 篇，覆盖教务、在线学习、学工系统、校园服务与快递取件码，每篇写清已验与未验、错误分类和阴性结论，凭证一律占位符。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -73,14 +73,14 @@ try{
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">把胖乖生活、学习通、闪动校园、完美校园四个平台从真机流量里逆出来的协议收成一份纯标准库的 Python 包：统一四种结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边还整理了一份 26 篇的协议文档库（散稿 13 篇 + 整合版 13 篇），覆盖十个平台的接口、错误码与抓包复现（U 校园另有一篇单平台深挖）。每篇文档页自带 curl 式调试台（浏览器直发 + 一键复制 curl），并补齐 U 校园深挖与实测抓包两篇。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：四平台均有单测；胖乖发码、登录、店铺实测通，开锁只确认路径；闪动与学习通只给签名与构造器，提交类未做；境外 IP 还需国内中转。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">把胖乖生活、学习通、闪动校园、完美校园等平台的协议实现收成一份纯标准库的 Python 包：统一结果状态、可关代理的 HTTP 层、请求追踪与自写 AES，再包一层零依赖 REST 服务给 App 和 QQ bot 调；旁边的协议文档库已扩到 19 篇，覆盖教务、在线学习、学工系统、校园服务与快递取件码，每篇写清已验与未验、错误分类和阴性结论，凭证一律占位符。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：最新补充：新增第 19 篇《快递物流与取件码》，记录快递 100 查询参数、成功判据、失败分类与 ExpressProtocol 实现，以及本机取件码 / 出库码的字段、转义、去重和丢弃规则；文档库扩到 19 篇（含学工违纪、请假与角色切换、节假日离校与荣誉称号）。 四平台均有单测；胖乖发码、登录、店铺实测通，开锁只确认路径；闪动与学习通只给签名与构造器，提交类未做；境外 IP 还需国内中转。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 24 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 26 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">协议实现<span>6</span></h3>
       <div class="feature-grid">
@@ -122,17 +122,19 @@ try{
       </div>
       
     </div>
-  <div class="feat-group" data-extra="2">
-      <h3 class="feat-group-h">协议文档库<span>6</span></h3>
+  <div class="feat-group" data-extra="4">
+      <h3 class="feat-group-h">协议文档库<span>8</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>四套子文档</h4><p>docs 下 26 篇（散稿 01–13 共 13 篇 + 整合 13 篇，含 09 题库文件格式、13 U 校园）：按平台写的散稿 01 到 13、全平台整合版八平台加错误码与附录、面向机器人插件的插件协议、狐友单平台深挖的 v2 十篇。</p></div>
+        <div class="feature"><h4>19 篇协议文档</h4><p>docs/协议文档 01–19 共 19 篇：从狐友、学习通、闪动校园、完美校园、教务、在线学习到学工系统与快递取件码；每篇写清已验 / 未验、失败分类与阴性结论，账号凭证统一占位。</p></div>
         <div class="feature"><h4>U 校园深挖</h4><p>单平台一篇：SSO cookie 鉴权、内容 AES-128-ECB 双令牌解密、答案接口、限流码 600001/600002 的冷却模型、老/新两个提交端点的请求体逐字样例，以及九个开源实现的差分表。</p></div>
         <div class="feature"><h4>验证标记</h4><p>每篇标已实测、代码在用未复测、待抓包三档；待抓包的条目只是线索不是结论，照抄有风险，这个区分写在每份文档开头。</p></div>
         <div class="feature"><h4>平台索引与口径冲突</h4><p>总入口按平台列包名、域名、覆盖项目与验证程度，并登记三处已知口径冲突，读之前先知道哪一份更可信、该以谁为准。</p></div>
         <div class="feature feat-extra" hidden><h4>跨平台错误码</h4><p>狐友、B 站、教务的常见状态码与处置方式收在一篇，配风控说明，避免把对面拒绝当成连不上、让用户白重试一晚上。</p></div>
         <div class="feature feat-extra" hidden><h4>抓包附录</h4><p>Charles 与 mitmproxy 的抓包环境、Android 7 以上证书要装进系统信任区或用可调试包、签名怎么复现、以及踩过的常见坑。</p></div>
+        <div class="feature feat-extra" hidden><h4>学工系统协议</h4><p>违纪处分、请假记录与角色切换、节假日离校与荣誉称号分别成篇，写清 CAS 会话、应用角色切换、成功码与只读白名单。</p></div>
+        <div class="feature feat-extra" hidden><h4>快递与取件码协议</h4><p>快递 100 查询 URL、参数、请求头、成功判据与失败分类，以及本机取件码 / 出库码的字段、转义、数量上限与去重规则。</p></div>
       </div>
-      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
     </div>
   <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">文档与调试<span>1</span></h3>
@@ -141,7 +143,7 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 24 项功能（还有 5 项）</button>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 26 项功能（还有 7 项）</button>
   </section>
 
   <section class="section" id="shots">
@@ -163,7 +165,7 @@ try{
       </div>
       <div class="panel"><h3>参考的开源项目</h3><p class="refs-note">本项目为原创整理：各平台协议由本人在自己的账号与设备上抓包、反编译与实测得出，文档里注明「已验 / 未验」，未直接引用第三方开源项目。社区里的同类实现（如闪动校园 8.6.8）用于交叉对照，列在上方「参考项目」。</p><ul><li><a href="https://github.com/windyxyz/shandong_school-8.6.8" target="_blank" rel="noopener">闪动校园 8.6.8 社区实现</a> — windyxyz/shandong_school-8.6.8</li></ul></div>
       <div class="panel"><h3>引用的资源与服务</h3><ul><li><a href="https://userapi.qiekj.com" target="_blank" rel="noopener">胖乖生活接口（发码 / 登录 / 店铺 / 设备）</a></li><li><a href="https://passport2.chaoxing.com" target="_blank" rel="noopener">学习通网页登录入口</a></li><li><a href="https://mobilelearn.chaoxing.com" target="_blank" rel="noopener">学习通移动端接口（活动列表 / 签到）</a></li><li><a href="https://api.huachenjie.com/run-front" target="_blank" rel="noopener">闪动校园接口（run-front）</a></li><li><a href="https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEServlet" target="_blank" rel="noopener">完美校园智能水电 Servlet</a></li><li><a href="https://chat.haut.edu.cn" target="_blank" rel="noopener">河工大 AI 问答（Dify，OpenAI 兼容）</a></li><li><a href="https://jwglxt.haut.edu.cn" target="_blank" rel="noopener">河工大教务系统（强智 jwglxt）</a></li><li><a href="https://api.passport.sohu.com" target="_blank" rel="noopener">狐友账号与护照签名入口</a></li><li><a href="https://h5-ol.sns.sohu.com" target="_blank" rel="noopener">狐友内容接口（圈子 / 帖子）</a></li><li><a href="https://api.open-meteo.com/v1/forecast" target="_blank" rel="noopener">open-meteo 天气接口（插件侧校园资讯，无需 key）</a></li></ul></div>
-      <div class="panel" style="grid-column:1/-1" id="docs"><h3>包含的协议与文档 <span class="dim-note">共 15 篇，可直接在线阅读</span></h3>
+      <div class="panel" style="grid-column:1/-1" id="docs"><h3>包含的协议与文档 <span class="dim-note">共 19 篇，可直接在线阅读</span></h3>
       <div class="doc-list"><div class="doc-row">
           <a class="doc-name" href="doc-haut-protocol-0.html">全平台协议文档库 · 索引</a>
           <span class="doc-ops"><a href="doc-haut-protocol-0.html">阅读</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/README.md" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/README.md" target="_blank" rel="noopener">下载</a></span>
@@ -209,6 +211,18 @@ try{
         </div><div class="doc-row">
           <a class="doc-name" href="doc-haut-protocol-14.html">U 校园 · 实测抓包记录</a>
           <span class="doc-ops"><a href="doc-haut-protocol-14.html">阅读</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/14-U%E6%A0%A1%E5%9B%AD%E5%AE%9E%E6%B5%8B%E6%8A%93%E5%8C%85.md" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/14-U%E6%A0%A1%E5%9B%AD%E5%AE%9E%E6%B5%8B%E6%8A%93%E5%8C%85.md" target="_blank" rel="noopener">下载</a></span>
+        </div><div class="doc-row">
+          <a class="doc-name" href="doc-haut-protocol-15.html">学工系统 · 违纪处分查询（xgxt wjcf）</a>
+          <span class="doc-ops"><a href="doc-haut-protocol-15.html">阅读</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/16-%E5%AD%A6%E5%B7%A5%E8%BF%9D%E7%BA%AA%E5%A4%84%E5%88%86.md" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/16-%E5%AD%A6%E5%B7%A5%E8%BF%9D%E7%BA%AA%E5%A4%84%E5%88%86.md" target="_blank" rel="noopener">下载</a></span>
+        </div><div class="doc-row">
+          <a class="doc-name" href="doc-haut-protocol-16.html">学工系统 · 请假记录与角色切换（xgxt xsqjapp）</a>
+          <span class="doc-ops"><a href="doc-haut-protocol-16.html">阅读</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/17-%E5%AD%A6%E5%B7%A5%E8%AF%B7%E5%81%87%E4%B8%8E%E8%A7%92%E8%89%B2%E5%88%87%E6%8D%A2.md" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/17-%E5%AD%A6%E5%B7%A5%E8%AF%B7%E5%81%87%E4%B8%8E%E8%A7%92%E8%89%B2%E5%88%87%E6%8D%A2.md" target="_blank" rel="noopener">下载</a></span>
+        </div><div class="doc-row">
+          <a class="doc-name" href="doc-haut-protocol-17.html">学工系统 · 节假日离校与荣誉称号（xgxt jjrlfxapp / rychapp）</a>
+          <span class="doc-ops"><a href="doc-haut-protocol-17.html">阅读</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/18-%E5%AD%A6%E5%B7%A5%E8%8A%82%E5%81%87%E6%97%A5%E7%A6%BB%E6%A0%A1%E4%B8%8E%E8%8D%A3%E8%AA%89%E7%A7%B0%E5%8F%B7.md" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/18-%E5%AD%A6%E5%B7%A5%E8%8A%82%E5%81%87%E6%97%A5%E7%A6%BB%E6%A0%A1%E4%B8%8E%E8%8D%A3%E8%AA%89%E7%A7%B0%E5%8F%B7.md" target="_blank" rel="noopener">下载</a></span>
+        </div><div class="doc-row">
+          <a class="doc-name" href="doc-haut-protocol-18.html">快递物流与取件码（kuaidi100 · 本机取件码）</a>
+          <span class="doc-ops"><a href="doc-haut-protocol-18.html">阅读</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/19-%E5%BF%AB%E9%80%92%E7%89%A9%E6%B5%81%E4%B8%8E%E5%8F%96%E4%BB%B6%E7%A0%81.md" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/19-%E5%BF%AB%E9%80%92%E7%89%A9%E6%B5%81%E4%B8%8E%E5%8F%96%E4%BB%B6%E7%A0%81.md" target="_blank" rel="noopener">下载</a></span>
         </div></div></div>
     </div>
   </section>
