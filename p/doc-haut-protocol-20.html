@@ -48,7 +48,7 @@ try{
     <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
   </div>
   <article class="md-body"><h1>工大体质监测（体测 H5）协议</h1>
-<blockquote>来源：河南工业大学体质监测 H5 页面 <code>https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/</code> 的公开脚本与接口，以及 2026-12-18 对微信小程序“河工大体质监测”（AppID <code>wx9016a9feb13935f7</code>）的会话抓包核验。</blockquote>
+<blockquote>来源：河南工业大学体质监测 H5 页面 <code>https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/</code> 的公开脚本与接口，以及 2026-12-18 对微信小程序“河工大体质监测”<code>wx9016a9feb13935f7</code> 的真实会话抓包核验。</blockquote>
 <blockquote>本文只描述登录与体测成绩查询，所有 <code>&lt;学号&gt;</code>、<code>&lt;密码&gt;</code>、<code>&lt;验证码&gt;</code>、<code>&lt;token&gt;</code>、<code>&lt;Cookie&gt;</code> 均为占位符。</blockquote>
 <blockquote>验证程度：<code>getToken</code>、图形验证码、<code>checkLogin</code> 与 <code>getStudentScore</code> 已用真实小程序会话实测；Cookie 会话可直接查询成绩。密码 + 图形验证码的 H5 登录表单按页面脚本实现，尚未用真实密码单独走通。</blockquote>
 <hr>
@@ -59,39 +59,7 @@ try{
 <h3>1. 取登录令牌</h3>
 <pre><code>GET /index/Login/getToken</code></pre>
 <p>成功回包：</p>
-<pre><code>{
-  &quot;status&quot;: 1,
-  &quot;data&quot;: {
-    &quot;student_name&quot;: &quot;&lt;姓名&gt;&quot;,
-    &quot;student_num&quot;: &quot;&lt;学号&gt;&quot;,
-    &quot;studentYear&quot;: &quot;&lt;年级成绩说明&gt;&quot;,
-    &quot;total_grade&quot;: &quot;&lt;等级&gt;&quot;,
-    &quot;total_score&quot;: &quot;&lt;总分&gt;&quot;,
-    &quot;report_type&quot;: &quot;&lt;类型&gt;&quot;,
-    &quot;report_desc&quot;: &quot;&lt;说明&gt;&quot;,
-    &quot;bmi_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;bmi_score2&quot;: &quot;&lt;得分&gt;&quot;,
-    &quot;bmi_grade&quot;: &quot;&lt;等级&gt;&quot;,
-    &quot;vc_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;vc_score2&quot;: &quot;&lt;得分&gt;&quot;,
-    &quot;vc_grade&quot;: &quot;&lt;等级&gt;&quot;,
-    &quot;jump_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;jump_score2&quot;: &quot;&lt;得分&gt;&quot;,
-    &quot;jump_grade&quot;: &quot;&lt;等级&gt;&quot;,
-    &quot;sit_and_reach_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;sit_and_reach_score2&quot;: &quot;&lt;得分&gt;&quot;,
-    &quot;sit_and_reach_grade&quot;: &quot;&lt;等级&gt;&quot;,
-    &quot;pull_and_sit_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;pull_and_sit_score2&quot;: &quot;&lt;得分&gt;&quot;,
-    &quot;pull_and_sit_grade&quot;: &quot;&lt;等级&gt;&quot;,
-    &quot;50m_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;50m_score2&quot;: &quot;&lt;得分&gt;&quot;,
-    &quot;50m_grade&quot;: &quot;&lt;等级&gt;&quot;,
-    &quot;run_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;run_score2&quot;: &quot;&lt;得分&gt;&quot;,
-    &quot;run_grade&quot;: &quot;&lt;等级&gt;&quot;
-  }
-}</code></pre>
+<pre><code>{&quot;status&quot;: 1, &quot;code&quot;: &quot;&lt;token&gt;&quot;, &quot;info&quot;: &quot;&quot;}</code></pre>
 <p>同时可能下发 <code>Set-Cookie: PHPSESSID=...</code>。<code>status != 1</code> 或 <code>code</code> 为空视为失败。</p>
 <h3>2. 下载图形验证码</h3>
 <pre><code>GET /index/Login/verify?token=***</code></pre>
@@ -110,38 +78,38 @@ Content-Type: application/x-www-form-urlencoded</code></pre>
 <p>需要携带登录后的 Cookie。</p>
 <hr>
 <h2>三、成绩字段</h2>
-<p>成功回包：</p>
+<p>成功回包（以下数值与等级为结构示例，不代表真实个人成绩）：</p>
 <pre><code>{
   &quot;status&quot;: 1,
   &quot;data&quot;: {
     &quot;student_name&quot;: &quot;&lt;姓名&gt;&quot;,
     &quot;student_num&quot;: &quot;&lt;学号&gt;&quot;,
     &quot;studentYear&quot;: &quot;大一成绩&quot;,
-    &quot;total_grade&quot;: &quot;不及格&quot;,
-    &quot;total_score&quot;: &quot;51.9&quot;,
+    &quot;total_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;total_score&quot;: &quot;&lt;总分&gt;&quot;,
     &quot;report_type&quot;: &quot;...&quot;,
     &quot;report_desc&quot;: &quot;...&quot;,
     &quot;bmi_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;bmi_score2&quot;: &quot;60&quot;,
-    &quot;bmi_grade&quot;: &quot;肥胖&quot;,
+    &quot;bmi_score2&quot;: &quot;&lt;分项得分&gt;&quot;,
+    &quot;bmi_grade&quot;: &quot;&lt;等级&gt;&quot;,
     &quot;vc_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;vc_score2&quot;: &quot;70&quot;,
-    &quot;vc_grade&quot;: &quot;及格&quot;,
+    &quot;vc_score2&quot;: &quot;&lt;分项得分&gt;&quot;,
+    &quot;vc_grade&quot;: &quot;&lt;等级&gt;&quot;,
     &quot;jump_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;jump_score2&quot;: &quot;68&quot;,
-    &quot;jump_grade&quot;: &quot;及格&quot;,
+    &quot;jump_score2&quot;: &quot;&lt;分项得分&gt;&quot;,
+    &quot;jump_grade&quot;: &quot;&lt;等级&gt;&quot;,
     &quot;sit_and_reach_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;sit_and_reach_score2&quot;: &quot;0&quot;,
-    &quot;sit_and_reach_grade&quot;: &quot;不及格&quot;,
-    &quot;pull_and_sit_score&quot;: &quot;2&quot;,
-    &quot;pull_and_sit_score2&quot;: &quot;0&quot;,
-    &quot;pull_and_sit_grade&quot;: &quot;不及格&quot;,
-    &quot;50m_score&quot;: &quot;7.2&quot;,
-    &quot;50m_score2&quot;: &quot;78&quot;,
-    &quot;50m_grade&quot;: &quot;及格&quot;,
+    &quot;sit_and_reach_score2&quot;: &quot;&lt;分项得分&gt;&quot;,
+    &quot;sit_and_reach_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;pull_and_sit_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;pull_and_sit_score2&quot;: &quot;&lt;分项得分&gt;&quot;,
+    &quot;pull_and_sit_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;50m_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;50m_score2&quot;: &quot;&lt;分项得分&gt;&quot;,
+    &quot;50m_grade&quot;: &quot;&lt;等级&gt;&quot;,
     &quot;run_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
-    &quot;run_score2&quot;: &quot;50&quot;,
-    &quot;run_grade&quot;: &quot;不及格&quot;
+    &quot;run_score2&quot;: &quot;&lt;分项得分&gt;&quot;,
+    &quot;run_grade&quot;: &quot;&lt;等级&gt;&quot;
   }
 }</code></pre>
 <p>字段规律：</p>
@@ -165,7 +133,7 @@ Content-Type: application/x-www-form-urlencoded</code></pre>
 <ul><li>H5 再请求：</li></ul>
 <pre><code>POST /bdlp_h5_fitness_test/public/index.php/index/Report/getStudentScore</code></pre>
 <p>表单为地址栏查询参数加 <code>year_num=&lt;年份&gt;</code>，并将 <code>sign</code> 置为空串。实测只要携带 <code>checkLogin</code> 后的 Cookie（<code>PHPSESSID</code>、<code>login_type=4</code>），请求体仅 <code>school_id=800&amp;year_num=2026&amp;sign=</code> 即可返回成绩。</p>
-<ul><li>真实回包字段与本文件第三节一致；<code>total_score</code> 会以浮点形式返回（例如 <code>12.300000000000001</code>），客户端显示时按一位小数四舍五入为 <code>12.3</code>。</li><li>抓包验证脚本仅保存在工作区 <code>_work</code>，不包含真实 Cookie；App 只持久化体测会话 Cookie，不保存小程序 token 或体测密码。</li></ul></article>
+<ul><li>真实回包字段与本文件第三节一致；<code>total_score</code> 会以浮点形式返回（如 <code>12.300000000000001</code>），客户端显示时按一位小数四舍五入为 <code>12.3</code>。</li><li>抓包验证脚本仅保存在工作区 <code>_work</code>，不包含真实 Cookie；App 只持久化体测会话 Cookie，不保存小程序 token 或体测密码。</li></ul></article>
   <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/" data-method="GET" title="https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/">tzjc.haut.edu.cn/bdlp_h5_fitness_test/</button><button type="button" class="api-chip" data-url="https://tzjc.haut.edu.cn" data-method="GET" title="https://tzjc.haut.edu.cn">tzjc.haut.edu.cn</button><button type="button" class="api-chip" data-url="https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/public/index.php" data-method="GET" title="https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/public/index.php">tzjc.haut.edu.cn/bdlp_h5_fitness_test/public/i</button><button type="button" class="api-chip" data-url="https://tzjc.haut.edu.cn/v3/api.php/Discover/getSubModuleV330" data-method="GET" title="https://tzjc.haut.edu.cn/v3/api.php/Discover/getSubModuleV330">tzjc.haut.edu.cn/v3/api.php/Discover/getSubMod</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-19.html">← 上一篇</a>
