@@ -15,9 +15,9 @@ try{
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
 <title>工大小助手 · XxxGBRCxxX</title>
-<meta name="description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.41（Alpha 版仅本地保留）。支持完美校园手机号登录与 App 内官方缴费页、快递官方网页登录、中国大学 MOOC 与校园生活服务入口。界面统一为现代简约卡片风格。Beta 版已移除自动校园跑、学习通签到与抢课。">
+<meta name="description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.42（Alpha 版仅本地保留）。支持完美校园密码与短信验证码登录、App 内官方缴费页、快递官方网页登录、趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；体测中心接入工大体质监测历年体测成绩查询。界面统一为现代简约卡片风格。Beta 版已移除自动校园跑、学习通签到与抢课。">
 <meta property="og:title" content="工大小助手 · XxxGBRCxxX">
-<meta property="og:description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.41（Alpha 版仅本地保留）。支持完美校园手机号登录与 App 内官方缴费页、快递官方网页登录、中国大学 MOOC 与校园生活服务入口。界面统一为现代简约卡片风格。Beta 版已移除自动校园跑、学习通签到与抢课。">
+<meta property="og:description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.42（Alpha 版仅本地保留）。支持完美校园密码与短信验证码登录、App 内官方缴费页、快递官方网页登录、趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；体测中心接入工大体质监测历年体测成绩查询。界面统一为现代简约卡片风格。Beta 版已移除自动校园跑、学习通签到与抢课。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -74,21 +74,21 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>haut-assistant-beta-9.78.41.apk</strong>
-          <span>29,273,611 字节 / 27.9 MB</span>
+          <strong>haut-assistant-beta-9.78.42.apk</strong>
+          <span>29,366,099 字节 / 28.0 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v9.78.30</span>
-          <span class="dl-updated">更新于 2026-12-17</span>
+          <span class="dl-updated">更新于 2026-12-18</span>
         </div>
         <p class="dl-note">Beta 版（移除自动校园跑、学习通签到与抢课），Android 8.0 以上直接安装。Alpha 版仅在本地保留。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-beta-9.78.41.apk" data-base="https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-beta-9.78.41.apk" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-beta-9.78.42.apk" data-base="https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-beta-9.78.42.apk" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>7fe3dfe2a9e6fefc49e0bad09c9b052b0fd7a414e8e3070e2277a661814ea430</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>e98e93cf386e308ef0e04ccd06daecf604094a50c0824330d7612f52b9c727a5</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -105,14 +105,14 @@ try{
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.41（Alpha 版仅本地保留）。支持完美校园手机号登录与 App 内官方缴费页、快递官方网页登录、中国大学 MOOC 与校园生活服务入口。界面统一为现代简约卡片风格。Beta 版已移除自动校园跑、学习通签到与抢课。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：Beta 9.78.41：新增完美校园登录与 App 内缴费入口、快递官方登录、生活服务与 MOOC 入口；Beta 版移除自动校园跑、学习通签到与抢课，Alpha 版仅本地保留。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.42（Alpha 版仅本地保留）。支持完美校园密码与短信验证码登录、App 内官方缴费页、快递官方网页登录、趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；体测中心接入工大体质监测历年体测成绩查询。界面统一为现代简约卡片风格。Beta 版已移除自动校园跑、学习通签到与抢课。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：Beta 9.78.42：体测中心接入工大体质监测成绩查询，完美校园支持短信验证码登录与水电度数折算，新增趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；移除社慧通、海乐生活、大白 U 帮、云想生活入口。Beta 版移除自动校园跑、学习通签到与抢课，Alpha 版仅本地保留。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 80 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 83 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="3">
       <h3 class="feat-group-h">课表与时间<span>7</span></h3>
       <div class="feature-grid">
@@ -289,7 +289,7 @@ try{
       <h3 class="feat-group-h">日程与成长<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>今天怎么过</h4><p>把今日课表与消息中心合成一条时间线；没有内容就明说今天没有安排。</p></div>
-        <div class="feature"><h4>体测中心</h4><p>查看校园跑次数，手动录入体测 7 项成绩并计算总分；未录入项保持未填。</p></div>
+        <div class="feature"><h4>体测中心</h4><p>查看校园跑次数，手动录入体测 7 项成绩并计算总分；也可用工大体质监测账号登录查询历年总分、等级与各项目成绩。</p></div>
       </div>
       
     </div>
@@ -307,7 +307,16 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 80 项功能（还有 23 项）</button>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">学习资源<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>工大体质监测成绩查询</h4><p>体测中心内用学号、体测系统密码与图形验证码登录工大体质监测 H5，登录后可切换年份查看总分、等级与 7 项原始成绩；只读查询，不修改分数。</p></div>
+        <div class="feature"><h4>趣智校园只读查询</h4><p>更多页可登录趣智校园查钱包、账号、一卡通余额与学校项目信息；手机号加密码登录，不打开水阀、不充值、不提交订单。</p></div>
+        <div class="feature"><h4>中国大学 MOOC 公开搜索</h4><p>更多页支持原生搜索中国大学 MOOC 公开课程，显示课程名、学校与学期；点击后可打开官方搜索页，不接入自动学习或答题。</p></div>
+      </div>
+      
+    </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 83 项功能（还有 23 项）</button>
   </section>
 
   <section class="section" id="shots">
@@ -335,8 +344,8 @@ try{
         <p class="tech-arch">五百多个 Kotlin 文件按层分：net 层用 OkHttp，每个 host 一个客户端并挂该账号的 CookieJar；data 层是 Room 九张表、DataStore 偏好与 Keystore 密文；core/time 是上课时间引擎；各业务模块自带零 Android 依赖的纯逻辑层；界面是 Compose 的二十多个路由加五格底部栏。没有后端，全部直连学校系统，离线读 Room 缓存。</p>
         <ul class="tech-notes"><li>每个 OkHttpClient 必须挂上该账号的 CookieJar，漏挂就一个 Cookie 都发不出去，而且不报错，只表现为一直要求登录。</li><li>选课的教学班 id 绝不缓存，每轮重新展开详情取新的；选课冲突只贴教务原话，客户端不做本地预判，也不预告能不能选上。</li><li>失败分四态：成功、要登录、对面拒绝、连不上。界面必须说清是哪一种，对面拒绝的分支重试一万次也没用，不许写成网络问题。</li><li>上课时间是十一节的固定表，不再按上一门下课顺延；单课覆盖存在偏好里，导出图与通知读同一份，周次优先级与课表页对齐。</li><li>签到这类写动作要么在官方网页里发生、要么先弹确认，不做静默重试，也不伪造成功的回执，失败就把服务器原话贴出来。</li><li>纯逻辑层零 Android 依赖，四千零一十例单测钉着；改协议先改这一层，界面只负责显示与如实说话。</li></ul>
       </div>
-      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://github.com/square/okhttp" target="_blank" rel="noopener">OkHttp</a></li><li><a href="https://jsoup.org/" target="_blank" rel="noopener">jsoup</a></li><li><a href="https://developer.android.com/jetpack/androidx/releases/room" target="_blank" rel="noopener">Room 持久化库</a></li><li><a href="https://developer.android.com/media/camera/camerax" target="_blank" rel="noopener">CameraX</a></li><li><a href="https://coil-kt.github.io/coil/" target="_blank" rel="noopener">Coil 图片加载</a></li><li><a href="https://github.com/zxing/zxing" target="_blank" rel="noopener">ZXing</a> — 二维码编码</li><li><a href="https://github.com/Zolohacker/EasyRun" target="_blank" rel="noopener">Zolohacker/EasyRun</a> — 刷课脚本 EasyRun（批量执行与进度上报思路参考）</li><li><a href="https://github.com/MetaQiu/xxtSignApi" target="_blank" rel="noopener">MetaQiu/xxtSignApi</a> — 学习通签到签名接口（签到模块协议参考）</li><li><a href="https://github.com/HEDBS/chaoxing-sign" target="_blank" rel="noopener">HEDBS/chaoxing-sign</a> — 超星签到协议实现（位置/二维码签到对照）</li><li><a href="https://github.com/3425734131/GoodSign" target="_blank" rel="noopener">3425734131/GoodSign</a> — 签到实现参考</li><li><a href="https://github.com/jaydenxiao2016/JEasyCheck" target="_blank" rel="noopener">jaydenxiao2016/JEasyCheck</a> — Android 版本检查与更新弹窗框架参考</li></ul></div>
-      <div class="panel"><h3>引用的资源与服务</h3><ul><li><a href="https://jwglxt.haut.edu.cn" target="_blank" rel="noopener">教务系统</a></li><li><a href="https://mapp.haut.edu.cn/cas/login" target="_blank" rel="noopener">统一身份认证</a></li><li><a href="https://webvpn.haut.edu.cn" target="_blank" rel="noopener">学校 WebVPN</a></li><li><a href="https://libspace.haut.edu.cn" target="_blank" rel="noopener">图书馆（智慧空间）</a></li><li><a href="https://gis.haut.edu.cn/#/" target="_blank" rel="noopener">校园地图</a></li><li><a href="https://chat.haut.edu.cn" target="_blank" rel="noopener">工大 AI</a></li><li><a href="https://xgxt.haut.edu.cn" target="_blank" rel="noopener">学工系统（请假与违纪）</a></li><li><a href="https://xqh5.17wanxiao.com" target="_blank" rel="noopener">宿舍水电（万校园）</a></li><li><a href="https://mobilelearn.chaoxing.com" target="_blank" rel="noopener">学习通签到页</a></li><li><a href="https://api.kuaidi100.com" target="_blank" rel="noopener">快递 100 接口</a></li><li><a href="https://api.open-meteo.com" target="_blank" rel="noopener">天气接口（Open-Meteo）</a></li><li><a href="https://qm.qq.com/q/4OQImGYN9K" target="_blank" rel="noopener">QQ 群入口</a></li></ul></div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://github.com/square/okhttp" target="_blank" rel="noopener">OkHttp</a></li><li><a href="https://jsoup.org/" target="_blank" rel="noopener">jsoup</a></li><li><a href="https://developer.android.com/jetpack/androidx/releases/room" target="_blank" rel="noopener">Room 持久化库</a></li><li><a href="https://developer.android.com/media/camera/camerax" target="_blank" rel="noopener">CameraX</a></li><li><a href="https://coil-kt.github.io/coil/" target="_blank" rel="noopener">Coil 图片加载</a></li><li><a href="https://github.com/zxing/zxing" target="_blank" rel="noopener">ZXing</a> — 二维码编码</li><li><a href="https://github.com/Zolohacker/EasyRun" target="_blank" rel="noopener">Zolohacker/EasyRun</a> — 刷课脚本 EasyRun（批量执行与进度上报思路参考）</li><li><a href="https://github.com/MetaQiu/xxtSignApi" target="_blank" rel="noopener">MetaQiu/xxtSignApi</a> — 学习通签到签名接口（签到模块协议参考）</li><li><a href="https://github.com/HEDBS/chaoxing-sign" target="_blank" rel="noopener">HEDBS/chaoxing-sign</a> — 超星签到协议实现（位置/二维码签到对照）</li><li><a href="https://github.com/3425734131/GoodSign" target="_blank" rel="noopener">3425734131/GoodSign</a> — 签到实现参考</li><li><a href="https://github.com/jaydenxiao2016/JEasyCheck" target="_blank" rel="noopener">jaydenxiao2016/JEasyCheck</a> — Android 版本检查与更新弹窗框架参考</li><li><a href="https://github.com/ginnnnnncc/GinsMooc" target="_blank" rel="noopener">GinsMooc</a> — 学习通 / MOOC 自动学习与题库参考项目，仅作个人页资料收录；HAUT 未接入自动答题</li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li><a href="https://jwglxt.haut.edu.cn" target="_blank" rel="noopener">教务系统</a></li><li><a href="https://mapp.haut.edu.cn/cas/login" target="_blank" rel="noopener">统一身份认证</a></li><li><a href="https://webvpn.haut.edu.cn" target="_blank" rel="noopener">学校 WebVPN</a></li><li><a href="https://libspace.haut.edu.cn" target="_blank" rel="noopener">图书馆（智慧空间）</a></li><li><a href="https://gis.haut.edu.cn/#/" target="_blank" rel="noopener">校园地图</a></li><li><a href="https://chat.haut.edu.cn" target="_blank" rel="noopener">工大 AI</a></li><li><a href="https://xgxt.haut.edu.cn" target="_blank" rel="noopener">学工系统（请假与违纪）</a></li><li><a href="https://xqh5.17wanxiao.com" target="_blank" rel="noopener">宿舍水电（万校园）</a></li><li><a href="https://mobilelearn.chaoxing.com" target="_blank" rel="noopener">学习通签到页</a></li><li><a href="https://api.kuaidi100.com" target="_blank" rel="noopener">快递 100 接口</a></li><li><a href="https://api.open-meteo.com" target="_blank" rel="noopener">天气接口（Open-Meteo）</a></li><li><a href="https://qm.qq.com/q/4OQImGYN9K" target="_blank" rel="noopener">QQ 群入口</a></li><li><a href="https://tzjc.haut.edu.cn" target="_blank" rel="noopener">工大体质监测</a></li><li><a href="https://www.icourse163.org" target="_blank" rel="noopener">中国大学 MOOC</a></li></ul></div>
       
     </div>
   </section>
