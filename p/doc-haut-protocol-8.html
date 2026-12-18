@@ -42,7 +42,7 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">9 / 19</span>
+    <span class="pill">9 / 29</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8%E7%BA%A6%E5%AE%9A.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8%E7%BA%A6%E5%AE%9A.md" target="_blank" rel="noopener">下载 .md</a>
     <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
@@ -114,6 +114,21 @@ else:
 ✅ 胖乖的服务器不认这个参数 —— 重试也没用
 ✅ 胖乖回了段网页而不是数据 —— 可能被限流了，过几分钟再试</code></pre>
 <p>第一种看着礼貌，实际什么信息都没有。</p>
+<h2>五、写操作的判据：只认回包的 code <strong>[2026-12-12 U 校园实测后补]</strong></h2>
+<p>这一条对所有「提交/发帖/下单/打卡」类接口都成立，U 校园这次把它验证到了骨头里：</p>
+<div class="md-table"><table><thead><tr><th>你看到的</th><th>真实情况</th></tr></thead><tbody><tr><td>提交按钮消失 / 页面回到列表</td><td><strong>什么都不说明</strong>。U 校园在回 <code>600002</code>（限流，答案没入库）时按钮照样收起</td></tr><tr><td>弹了个「成功」toast</td><td>也可能是前端乐观更新，回包 code 非 0</td></tr><tr><td>HTTP 200</td><td>只说明到了应用层；U 校园的限流就是 200 + <code>code:600002</code></td></tr></tbody></table></div>
+<p>规矩：</p>
+<ol><li><strong>判据 = HTTP 2xx 且业务 <code>code == 0</code>（或该平台明确的成功码）</strong>，别用 DOM 现象推断；</li><li>回包里通常还带状态字段（U 校园是 <code>data.state.state</code> / <code>real_score_pct</code> / <code>analysis</code>），<strong>拿它做二次确认</strong>；</li><li>限流/风控码必须单独识别（U 校园 <code>600001/600002</code>，学习通 <code>-352</code>），并且<strong>重试要等窗口过去</strong>，不是立刻重打；</li><li>记日志时说清三种结局：<strong>已入库 / 被限流未入库 / 根本没发出去</strong> —— 把「被限流」写成「提交成功」是最贵的错。</li></ol>
+<h2>六、405/404 先怀疑「路径落在静态位置」<strong>[U 校园实测]</strong></h2>
+<p>页面里的相对 <code>fetch('course/api/...')</code> 会以当前 HTML 的目录为基准解析。U 校园的页面在</p>
+<p><code>/_explorationpc_default/pc.html</code>，于是请求变成 <code>/_explorationpc_default/course/api/...</code>，</p>
+<p>落到 nginx 静态处理器 ⇒ <strong>405 Not Allowed（带 nginx 页）</strong>；同一个接口换绝对路径就 200。</p>
+<p>定位顺序：先在浏览器里看<strong>实际请求 URL</strong>，再比对你拼的 URL；<code>405 + nginx/</code> 的响应体基本就是这一条，</p>
+<p>别急着怪鉴权或 WAF（U 校园那次把 <code>Authorization</code>、cookie、<code>Referer</code> 全删掉，回包仍是 200）。</p>
+<h2>七、节流按「窗口」不是按「间隔」<strong>[U 校园实测]</strong></h2>
+<p>U 校园同一小节 16 次提交的实测：答案提交间隔 17~23 秒都成功；但把 3 次挤进 ~80 秒就被连拒三次，</p>
+<p>隔 2~3 分钟自动恢复。⇒ 写操作要<strong>两个参数</strong>：单次最小间隔 + 滑动窗口内最大次数；</p>
+<p>只做前者，遇到「窗口计数」的平台照样撞墙。</p>
 <h2>附录 A 抓包与复现</h2>
 <h3>A.1 工具链</h3>
 <div class="md-table"><table><thead><tr><th>工具</th><th>用途</th></tr></thead><tbody><tr><td>Charles / mitmproxy</td><td>HTTPS 抓包，装证书后看明文</td></tr><tr><td>HTTP Toolkit</td><td>单应用抓包，省去全局代理</td></tr><tr><td><code>curl</code> / Node <code>fetch</code></td><td>复现请求（签名自己算）</td></tr><tr><td><code>jq</code></td><td>拆回包，先确认信封再写解析</td></tr><tr><td>Frida / objection</td><td>抓不到时上 SSL pinning 绕过，只对可调试包</td></tr></tbody></table></div>

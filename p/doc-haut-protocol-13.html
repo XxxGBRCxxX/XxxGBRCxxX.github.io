@@ -42,13 +42,358 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">14 / 19</span>
+    <span class="pill">14 / 29</span>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/13-U%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
     <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/13-U%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">下载 .md</a>
     <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
   </div>
-  <article class="md-body"><p class="md-miss">这份文档读不到：ENOENT: no such file or directory, open 'D:\DeepSeek Works\docs\协议文档\13-U校园.md'</p></article>
-  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><span class="api-hint">这篇没有可点的地址，手动填吧</span></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
+  <article class="md-body"><h1>U 校园（Unipus / 外研社）协议：课程学习、内容解密、答案与提交</h1>
+<blockquote>2026-12 脱敏补充：题目/课程/实例/openId、媒体标识与时间示例已替换为占位符或合成值；公开算法常量不在此列。</blockquote>
+<blockquote>本文是 <code>haut-protocol</code>「全平台协议文档库」的 U 校园分册。</blockquote>
+<blockquote>验证标记沿用全库口径：<strong>[实测]</strong> 有真账号真回包；<strong>[源码级]</strong> 只从开源实现/前端包读出、没在本机复测；<strong>[待抓包]</strong> 只有线索。</blockquote>
+<blockquote>抓包环境：Windows 11 + Edge（Selenium 兼容模式），账号为本文作者本人的学生账号（2026-12-12）。</blockquote>
+<blockquote>仓库不含任何真实账号、cookie、open_id 或他人数据；文中出现的 id/courseId 均已脱敏为占位符。</blockquote>
+<hr>
+<h2>一、范围</h2>
+<div class="md-table"><table><thead><tr><th>能力</th><th>端点/入口</th><th>验证程度</th></tr></thead><tbody><tr><td>登录与 cookie</td><td>SSO <code>sso.unipus.cn</code>（浏览器跳转）</td><td><strong>[实测]</strong> 浏览器登录后 cookie 直接可用</td></tr><tr><td>课程列表与学习位</td><td><code>/api/tla/courseStudy/courseList</code>、<code>courseDetail</code>、<code>courseStudyStrategy/detail</code></td><td><strong>[实测]</strong></td></tr><tr><td>选课页脚本清单</td><td><code>/course/api/course/{course}/default</code>、<code>/course/api/v3/guidance/getList/{course}</code>、<code>/course/api/v3/storyLine/getList/{course}</code></td><td><strong>[实测]</strong></td></tr><tr><td>任务进度</td><td><code>/course/api/v2/course_progress/{course}/{node}/{openId}/default/</code></td><td><strong>[实测]</strong> 48 条抓包里出现 9 次，带节点 id</td></tr><tr><td>内容读取（题目母体）</td><td><code>/course/api/v3/content/{course}/{node}/default?k=MMDD</code></td><td><strong>[实测]</strong> 双 token 鉴权 + AES 解密</td></tr><tr><td>答案接口</td><td><code>/course/api/v3/answer/{courseInstanceId}/{node}/default</code></td><td><strong>[实测]</strong>（开源实现大量使用，本机直提样例也用）</td></tr><tr><td>提交（老端点）</td><td><code>POST /course/api/v3/submit/{courseId}/{nodeId}</code></td><td><strong>[实测]</strong> 端点存在、限流码实测；<strong>成功回包未抓到</strong></td></tr><tr><td>提交（新端点）</td><td><code>POST /course/api/v3/newExploration/submit</code></td><td><strong>[源码级]</strong> Duster-Cule/UnipusHelperPro</td></tr><tr><td>笔记/讨论标签</td><td><code>/course/api/v3/notes/get/list</code>、<code>/by/node</code>、<code>/get/labels</code></td><td><strong>[实测]</strong> 抓包只见请求，未见成功体</td></tr><tr><td>讨论板发帖</td><td>页面内富文本编辑器 → 提交</td><td><strong>[实测]</strong> 可通过应用发起，平台侧因限流未确认</td></tr><tr><td>视频进度</td><td>页面播放器自行上报</td><td><strong>[待抓包]</strong> 没抓到独立的进度 POST</td></tr><tr><td>WebSocket</td><td><code>wss://ucontent.unipus.cn/unipusio/</code>、<code>wss://umcs.unipus.cn/umcs/</code></td><td><strong>[待抓包]</strong> 抓包只记到连接建立，帧未解析</td></tr></tbody></table></div>
+<hr>
+<h2>二、域名与拓扑</h2>
+<pre><code>sso.unipus.cn            统一登录（RS256 JWT，cookie 名 jwt；aud=cn.unipus.sso.jwt）
+u.unipus.cn              学生端门户（课程列表页、任务列表）
+ucontent.unipus.cn       ★ 学习内容与课程 API（本文 90% 的端点在这里）
+umcs.unipus.cn           WebSocket 控制通道
+datasink.unipus.cn       埋点（buried-poing/data，别管它）
+zt.unipus.cn             外部学习资源（soe/api/initialize/v2）
+cdn / ucontent.cdn.unipus.cn   静态资源与音频视频</code></pre>
+<p>要点：<strong>课程内容与提交都在 <code>ucontent.unipus.cn</code></strong>，<code>u.unipus.cn</code> 只是壳。协议直连不需要浏览器渲染，但<strong>需要浏览器登录一次拿 cookie</strong>。</p>
+<hr>
+<h2>三、登录与会话</h2>
+<p><strong>[实测]</strong> 用 Edge 打开 <code>https://ucontent.unipus.cn</code>，跳 SSO 输入学号/手机号 + 密码（或扫码），登录成功后 <code>driver.get_cookies()</code> 里就有：</p>
+<div class="md-table"><table><thead><tr><th>cookie</th><th>用途</th></tr></thead><tbody><tr><td><code>jwt</code></td><td>SSO 的 RS256 JWT，原样放进 <code>Authorization</code> 头</td></tr><tr><td><code>SESSION</code> / <code>JSESSIONID</code> 等</td><td>会话态，多数接口只认 cookie 也能过 401，但<strong>内容接口不行</strong>（见 4.3）</td></tr></tbody></table></div>
+<p>JWT 里可读字段（示例值已脱敏）：</p>
+<pre><code>{&quot;jti&quot;:&quot;&lt;随机&gt;&quot;,&quot;iat&quot;:1700000000,&quot;exp&quot;:1700003600,&quot;iss&quot;:&quot;https://sso.unipus.cn&quot;,
+ &quot;aud&quot;:&quot;cn.unipus.sso.jwt&quot;,&quot;sub&quot;:&quot;&lt;学号&gt;&quot;,&quot;openId&quot;:&quot;&lt;32 位 hex&gt;&quot;}</code></pre>
+<ul><li><code>openId</code> 就是全流程要的那个 32 位 hex（<code>^[0-9a-f]{32}$</code>），很多接口把它写进路径。</li><li><code>exp</code> 约 48 小时；过期后所有接口回 401/<code>code!=0</code>，重登一次即可。</li><li>cookie 落盘建议只存 <code>name/value/domain/path</code>，<strong>别把整条 cookie 导给别人</strong>。</li></ul>
+<hr>
+<h2>四、请求头约定</h2>
+<h3>4.1 <code>ucontent.unipus.cn</code> 的三组头</h3>
+<p>抓包里同一账号同时出现两套，按页面不同各用一套：</p>
+<div class="md-table"><table><thead><tr><th>头</th><th>值</th><th>出现在</th></tr></thead><tbody><tr><td><code>Authorization</code></td><td><code>jwt</code> cookie 原值（RS256）</td><td>课程/内容/答案/提交，几乎全部</td></tr><tr><td><code>X-Requested-With</code></td><td><code>XMLHttpRequest</code></td><td>提交类接口<strong>必须带</strong>，不带回 400</td></tr><tr><td><code>u-app-id</code></td><td><code>39</code></td><td><code>api/tla/*</code>（课程列表）</td></tr><tr><td><code>u-openid</code></td><td>32 位 open_id</td><td><code>api/tla/*</code></td></tr><tr><td><code>u-platform</code></td><td><code>2</code>（PC）</td><td><code>api/tla/*</code></td></tr><tr><td><code>u-school</code></td><td>学校 id（如 <code>9671</code>）</td><td><code>api/tla/*</code></td></tr><tr><td><code>x-annotator-auth-token</code></td><td><strong>HS256 JWT，现签</strong></td><td><code>/course/api/v3/content/...</code>、<code>/v3/answer/...</code></td></tr><tr><td><code>Content-Type</code></td><td><code>application/json;charset=UTF-8</code></td><td>POST</td></tr></tbody></table></div>
+<h3>4.2 现签 token 的算法（<strong>[实测]</strong>，这是整套协议里最有用的一段）</h3>
+<pre><code># 与 Duster-Cule/UnipusHelperPro 的 WebUtils 逐字一致
+SECRET = &quot;***&quot;
+ISS    = &quot;c4f772063dcfa98e9c50&quot;
+AUD    = &quot;edx.unipus.cn&quot;
+
+headers = {&quot;alg&quot;: &quot;HS256&quot;, &quot;typ&quot;: &quot;JWT&quot;}
+payload = {&quot;iss&quot;: ISS, &quot;aud&quot;: AUD, &quot;open_id&quot;: open_id, &quot;exp&quot;: &lt;毫秒时间戳，可为未来值&gt;}
+token   = *** + &quot;.&quot; + base64url(payload) + &quot;.&quot; + base64url(hmac_sha256(前两段, SECRET))</code></pre>
+<p>服务端只校验三件事：<strong>签名、<code>iss</code>、<code>open_id</code> 是 32 位 hex</strong>。<code>aud</code>/<code>exp</code> 不校验（给未来值即可）。</p>
+<p>⇒ 换句话说，<strong>只要知道 open_id 就能签出可用的 token</strong>，不需要账号密码。这也是为什么 cookie 里的 <code>jwt</code> 必须当机密看。</p>
+<h3>4.3 内容接口必须双 token</h3>
+<p><strong>[实测]</strong> <code>GET /course/api/v3/content/{course}/{node}/default</code>：</p>
+<pre><code>（只带 cookie + Authorization）  200 {&quot;code&quot;:1,&quot;content&quot;:&quot;&quot;,&quot;version&quot;:0,&quot;k&quot;:&quot;&quot;,&quot;schema&quot;:&quot;v1&quot;}
+（再带 x-annotator-auth-token）  200 {&quot;code&quot;:0,&quot;content&quot;:&quot;unipus.e4368c56…&quot;,&quot;k&quot;:&quot;20261212&quot;,…}</code></pre>
+<p><code>code:1</code> + 空 <code>content</code> 就是<strong>没签 token</strong>，不是没权限也不是没联网。这一条最容易误判成「任务不存在」。</p>
+<hr>
+<h2>五、课程与目录</h2>
+<h3>5.1 课程列表 <strong>[实测]</strong></h3>
+<pre><code>POST https://ucontent.unipus.cn/api/tla/courseStudy/courseList
+Body: {&quot;courseResourceId&quot;:&quot;&lt;courseResourceId&gt;&quot;}      # 也可传空对象取全部</code></pre>
+<p>回包 <code>value[]</code> 每项关键字段：</p>
+<pre><code>{&quot;courseId&quot;:353892,
+ &quot;courseInstanceId&quot;:&quot;course-v2:&lt;hash&gt;+&lt;book&gt;+&lt;date&gt;&quot;,
+ &quot;courseResourceId&quot;:&lt;courseId&gt;,
+ &quot;resourceId&quot;:&quot;course-v2:Unipus+&lt;book&gt;+&lt;date&gt;&quot;,
+ &quot;courseName&quot;:&quot;…&quot;,&quot;learnState&quot;:1,
+ &quot;coursePcImage&quot;:&quot;https://ucontent.cdn.unipus.cn/edx/…png&quot;}</code></pre>
+<ul><li><code>courseInstanceId</code>（含 <code>course-v2:</code> 前缀）是<strong>路径参数</strong>，几乎所有 <code>/course/api/**</code> 都用它。</li><li><code>courseResourceId</code> 是数字串（老接口用）。</li></ul>
+<h3>5.2 学习策略与详情 <strong>[实测]</strong></h3>
+<pre><code>POST /api/tla/courseStudy/courseDetail            {&quot;courseResourceId&quot;: …}
+POST /api/tla/courseStudyStrategy/detail          {&quot;courseResourceId&quot;: …}</code></pre>
+<h3>5.3 任务树与进度 <strong>[实测]</strong></h3>
+<pre><code>GET /course/api/course/{course}/default                       # 课程结构（含 node 清单）
+GET /course/api/v3/guidance/getList/{course}                  # 学习指引
+GET /course/api/v3/storyLine/getList/{course}                 # 故事线（章节顺序）
+GET /course/api/v2/course_progress/{course}/{node}/{openId}/default/   # 单节点进度</code></pre>
+<p><code>course_progress</code> 是判定「这个任务平台侧到底完成没有」的最可靠来源 —— 页面表格里的「已完成 / 计分 / 分数」也是从这里拼出来的。</p>
+<hr>
+<h2>六、内容读取与解密（<strong>[实测]</strong>）</h2>
+<h3>6.1 取内容</h3>
+<pre><code>GET /course/api/v3/content/{courseInstanceId}/{nodeId}/default?k=&lt;MMDD&gt;
+Headers: Authorization: &lt;jwt&gt;、x-annotator-auth-token: &lt;现签&gt;
+         X-Requested-With: XMLHttpRequest</code></pre>
+<p><code>k</code> 是<strong>当天日期串</strong>（实测 <code>20261212</code>），回包里也带同一个 <code>k</code>。</p>
+<h3>6.2 解密</h3>
+<p>回包 <code>content</code> 有两种形态：</p>
+<ol><li><strong>明文</strong>：直接是 JSON 字符串（少数老课程）。</li><li><strong>密文</strong>：<code>&quot;unipus.&quot; + base64(...)</code>。</li></ol>
+<p>密文算法（与 NealJun/unipus、Uer、UnipusGetAnswer 三份实现逐字一致）：</p>
+<pre><code>前缀      : &quot;unipus.&quot;  (7 字节)
+密文      : base64(content[7:])
+密钥      : &quot;1a2b3c4d&quot; + k        # 前 8 字节固定 + 当天日期串 ⇒ 16 字节
+算法      : AES-128-ECB
+填充      : ZeroPadding（尾部 \0 补齐，解完 strip）
+输出      : UTF-8 JSON</code></pre>
+<p>⇒ <strong>密钥每天变一次、只跟日期有关</strong>，所以历史答案缓存的 key 必须带日期：<code>(courseInstanceId, nodeId, k)</code>。</p>
+<h3>6.3 解出来的结构（题目母体）</h3>
+<pre><code>{&quot;id&quot;:&quot;&lt;题组 id&gt;&quot;,&quot;type&quot;:&quot;Exercise&quot;,&quot;children&quot;:[
+  {&quot;quesId&quot;:&quot;&lt;questionId&gt;&quot;,&quot;replyType&quot;:&quot;text-area&quot;,&quot;title&quot;:&quot;…&quot;,
+   &quot;options&quot;:[{&quot;value&quot;:&quot;A&quot;,&quot;text&quot;:&quot;…&quot;}],
+   &quot;answer&quot;:[&quot;A&quot;],&quot;analysis&quot;:&quot;…&quot;,&quot;audio&quot;:&quot;https://…&quot;,&quot;video&quot;:&quot;https://…&quot;}
+]}</code></pre>
+<ul><li><code>replyType</code> 决定题型分派（见第九节）。</li><li><code>answer</code> 是<strong>平台侧标准答案</strong>，能直接拿来填（这也是「答案接口」之外的第二条答案来源）。</li><li>长任务会分页：<code>content</code> 里可能有多个题组，<strong>必须按 <code>id</code> 排序后处理</strong>，不能按 DOM 顺序。</li></ul>
+<hr>
+<h2>七、答案接口（<strong>[实测]</strong>）</h2>
+<pre><code>GET /course/api/v3/answer/{courseInstanceId}/{nodeId}/default
+Headers: 同 6.1</code></pre>
+<p>回包结构因课程而异，常见形态：</p>
+<pre><code>{&quot;code&quot;:0,&quot;data&quot;:{&quot;answer&quot;:&quot;{\&quot;&lt;questionId&gt;\&quot;:[\&quot;A\&quot;]}&quot;}}
+// 或 {&quot;code&quot;:0,&quot;answers&quot;:{&quot;&lt;quesId&gt;&quot;:[&quot;A&quot;,&quot;C&quot;]}}</code></pre>
+<p>要点：</p>
+<ul><li>这是<strong>第三方题库</strong>（同学共享），命中率看课程热度；口语/朗读类通常没有。</li><li>必须与解密后的题目做<strong>对齐</strong>（题号顺序会变），对齐用「题干 + 选项」的相似度，不能按数组下标。</li><li>归档格式建议：<code>{&quot;k&quot;:&quot;20261212&quot;,&quot;items&quot;:[{&quot;quesId&quot;:…,&quot;answer&quot;:[…],&quot;source&quot;:&quot;official&quot;}]}</code>。</li></ul>
+<hr>
+<h2>八、提交（两条路都摸到，成功回包<strong>已用真账号抓到</strong>）</h2>
+<h3>8.1 老端点 <strong>[实测存在，限流实测]</strong></h3>
+<pre><code>POST /course/api/v3/submit/{courseId}/{nodeId}
+Headers: Authorization、X-Requested-With: XMLHttpRequest、Content-Type: application/json</code></pre>
+<p>实测四种输入的结果：</p>
+<div class="md-table"><table><thead><tr><th>条件</th><th>回包</th></tr></thead><tbody><tr><td>带 <code>X-Requested-With</code>，正常体</td><td><code>200 {&quot;code&quot;:600001,&quot;msg&quot;:&quot;您的操作过于频繁，请休息几分钟后再继续学习吧!&quot;}</code></td></tr><tr><td>不带 <code>X-Requested-With</code></td><td><strong>400</strong></td></tr><tr><td>把 courseId 写成 <code>course-v2:…</code> 或纯 <code>&lt;courseId&gt;</code></td><td>都进同一 handler，只是限流码可能变 <code>600002</code></td></tr><tr><td>路径拼成 <code>/v3/submit{course}{chapter}</code>（无斜杠）</td><td>404（早期文档写错的那版）</td></tr><tr><td>页面相对 <code>fetch</code> 打到静态目录（见 8.4）</td><td><strong>405 + nginx 页面</strong></td></tr></tbody></table></div>
+<h3>8.2 老端点的体（<strong>[源码级]</strong>，Duster-Cule <code>createSubmitBody</code>）</h3>
+<pre><code>{
+  &quot;quesDatas&quot;: [
+    {&quot;quesId&quot;: &quot;&lt;题目 id&gt;&quot;,
+     &quot;answerType&quot;: &quot;text&quot;,
+     &quot;content&quot;: {&quot;children&quot;: [{&quot;value&quot;: &quot;A&quot;, &quot;isDone&quot;: true}]},
+     &quot;isDone&quot;: true}
+  ],
+  &quot;isDone&quot;: true,
+  &quot;thirdPartyJudges&quot;: [{&quot;quesId&quot;: &quot;&lt;题目 id&gt;&quot;, &quot;score&quot;: 100, &quot;comment&quot;: &quot;…&quot;}]
+}</code></pre>
+<h3>8.3 新端点 <strong>[源码级]</strong></h3>
+<pre><code>POST /course/api/v3/newExploration/submit</code></pre>
+<pre><code>{
+  &quot;quesDatas&quot;: [{&quot;instanceId&quot;: &quot;&lt;题目 id&gt;&quot;,
+                 &quot;answer&quot;: &quot;{\&quot;value\&quot;:[],\&quot;children\&quot;:[{\&quot;value\&quot;:[\&quot;A\&quot;],\&quot;isDone\&quot;:true}],\&quot;progress\&quot;:{},\&quot;record\&quot;:{\&quot;url\&quot;:\&quot;\&quot;}}&quot;,
+                 &quot;context&quot;: &quot;{\&quot;state\&quot;:\&quot;submitted\&quot;}&quot;, &quot;contextVersion&quot;: 1, &quot;answerVersion&quot;: 4}],
+  &quot;groupId&quot;: &quot;&lt;任务节点 id&gt;&quot;,
+  &quot;isCompleted&quot;: [true],
+  &quot;thirdPartyJudges&quot;: &quot;[]&quot;,
+  &quot;submitType&quot;: 2,
+  &quot;hideLoading&quot;: true,
+  &quot;associationGroupId&quot;: &quot;&quot;,
+  &quot;courseId&quot;: &quot;&lt;courseInstanceId&gt;&quot;,
+  &quot;openId&quot;: &quot;&lt;32 位 open_id&gt;&quot;,
+  &quot;version&quot;: &quot;default&quot;
+}</code></pre>
+<p><code>answer</code> 字段是<strong>字符串套 JSON</strong>（双重编码），<code>thirdPartyJudges</code> 也是字符串 <code>&quot;[]&quot;</code> —— 两处类型不同，抄错就 400。</p>
+<h3>8.4 限流是协议的一部分</h3>
+<div class="md-table"><table><thead><tr><th>code</th><th>含义</th><th>建议处置</th></tr></thead><tbody><tr><td><code>0</code></td><td>成功</td><td>以平台 <code>course_progress</code> 复核</td></tr><tr><td><code>600001</code></td><td>操作过于频繁（短窗）</td><td>停 90s 再试，最多补一次</td></tr><tr><td><code>600002</code></td><td>操作过于频繁（长窗/更严）</td><td>停 180s 再试；连续两次就整轮放弃</td></tr><tr><td>其他非 0</td><td>业务失败</td><td>照抄 <code>msg</code>，不要改写成「网络不好」</td></tr></tbody></table></div>
+<p><strong>[实测] 一分钟内连打三次就中</strong>。开源实现普遍用「每题之间随机睡 N 秒」的土办法（<code>Uer</code> 里是 <code>328 + index*timeout</code> 毫秒，<code>dummerchen</code> 用 <code>wtmin~wtmax</code> 随机），本文给一个更稳的模型（第十一节），并已落成 <code>unipus_algorithm/submit_pacer.py</code>。</p>
+<h3>8.3 <code>newExploration/submit</code> 的真实报文 <strong>[实测 2026-12-12，真账号]</strong></h3>
+<p>浏览器（Edge 兼容模式，应用自带 profile）里点击「提交」，CDP <code>Network</code> 抓到 <strong>16 次</strong>（10 次真交答案、6 次心跳），全部 <strong>HTTP 200</strong>：</p>
+<pre><code>POST https://ucontent.unipus.cn/course/api/v3/newExploration/submit
+Content-Type: application/json; charset=UTF-8
+Accept: application/json, text/plain, */*
+x-annotator-auth-token: &lt;HS256 JWT，payload.open_id = &lt;openId&gt;&gt;
+Authorization: &lt;RS256，header.kid = unipus-sso&gt;
+Referer: https://ucontent.unipus.cn/_explorationpc_default/pc.html?cid=…&amp;aitutorialId=35706&amp;cloudCurriculaId=353892&amp;schoolId=9671
+appId: undefined</code></pre>
+<p>两种体（键序与存在与否都别改，服务端按 <code>submitType</code> 分流）：</p>
+<pre><code>// ① 空心跳（不落答案），实测每 12.5~15.5 秒一次
+{&quot;quesDatas&quot;:[],&quot;groupId&quot;:&quot;70bb13784122ab2&quot;,&quot;isCompleted&quot;:[],&quot;thirdPartyJudges&quot;:&quot;[]&quot;,
+ &quot;submitType&quot;:2,&quot;hideLoading&quot;:true,&quot;associationGroupId&quot;:&quot;&quot;,
+ &quot;courseId&quot;:&quot;course-v2:754dceb06012d9a+nhce_4_vls_1+20240205&quot;,
+ &quot;openId&quot;:&quot;&lt;openId&gt;&quot;,&quot;version&quot;:&quot;default&quot;}
+
+// ② 真交答案：submitType=1 + quesDatas 1 条 + thirdPartyJudges 真数组
+{&quot;quesDatas&quot;:[{&quot;instanceId&quot;:&quot;&lt;instanceId&gt;&quot;,
+  &quot;answer&quot;:&quot;{\&quot;value\&quot;:[],\&quot;children\&quot;:[{\&quot;value\&quot;:[\&quot;over the past 30 yrs\&quot;],\&quot;isDone\&quot;:true}],\&quot;progress\&quot;:{\&quot;0\&quot;:false},\&quot;record\&quot;:{\&quot;url\&quot;:\&quot;\&quot;}}&quot;,
+  &quot;context&quot;:&quot;{\&quot;state\&quot;:\&quot;submitted\&quot;}&quot;, …}],
+ &quot;groupId&quot;:&quot;…&quot;,&quot;isCompleted&quot;:[],&quot;thirdPartyJudges&quot;:[{&quot;value&quot;:&quot;over the past 30 yrs&quot;,
+   &quot;question_type&quot;:&quot;basic-scoop-content&quot;,&quot;reply_type&quot;:&quot;fillblank&quot;,&quot;versions&quot;:{}, &quot;payloads&quot;:[]}],
+ &quot;submitType&quot;:1,&quot;hideLoading&quot;:true,&quot;associationGroupId&quot;:&quot;&quot;,&quot;courseId&quot;:&quot;…&quot;,&quot;openId&quot;:&quot;…&quot;,&quot;version&quot;:&quot;default&quot;}</code></pre>
+<p>成功回包（逐字，填充题）：</p>
+<pre><code>{&quot;code&quot;:0,&quot;message&quot;:&quot;成功&quot;,&quot;data&quot;:{
+  &quot;analysis&quot;:&quot;unipus.8853eaf764f994a5…&quot;,            // 非空 = 已机评
+  &quot;course_id&quot;:&quot;course-v2:754dceb06012d9a+nhce_4_vls_1+20240205&quot;,
+  &quot;group_id&quot;:&quot;70bb13785012ab2&quot;,&quot;dayKey&quot;:&quot;&quot;,&quot;record_grade&quot;:null,
+  &quot;state&quot;:{&quot;expired&quot;:false,&quot;lastSubmit&quot;:1700000100,&quot;not_start&quot;:false,
+           &quot;real_score_pct&quot;:1,&quot;score&quot;:[0,0,0,0,0],&quot;score_avg&quot;:0,&quot;score_pct&quot;:0,&quot;state&quot;:1},
+  &quot;strategy&quot;:{&quot;endTime&quot;:1700300000,&quot;record_every_submit&quot;:false,&quot;record_max_submit&quot;:false,
+              &quot;required&quot;:true,&quot;startTime&quot;:1700000200,&quot;task_mini_score_pct&quot;:0},
+  &quot;strategyId&quot;:&lt;strategyId&gt;,&quot;user_id&quot;:&lt;userId&gt;,&quot;version&quot;:&quot;1700000300&quot;}}</code></pre>
+<p>判据（进代码，别再靠页面现象）：</p>
+<ul><li><strong>成功 = HTTP 200 且 <code>code==0</code></strong>；<code>data.state.state=1</code>、<code>data.state.real_score_pct</code> 是本题得分率；<code>analysis</code> 非空才算「已评」。</li><li>限流回包用 <strong><code>msg</code></strong> 键（不是 <code>message</code>）：<code>{&quot;code&quot;:600002,&quot;msg&quot;:&quot;您的操作过于频繁，请休息几分钟后再继续学习吧!&quot;}</code>，无 <code>data</code>。</li><li>实测失败谱：<strong>401 = 缺 <code>x-annotator-auth-token</code>；400 = 少了 <code>/course</code> 前缀；404 = 方法/路径不对；403 = 打到站点根；405 = 打到静态目录（见 8.4）</strong>。</li></ul>
+<h3>8.4 405 的根因：页面相对路径落进了 nginx 静态位置 <strong>[实测消融]</strong></h3>
+<p>同一份 body、同一个真 token，只改 URL 形态：</p>
+<div class="md-table"><table><thead><tr><th>变体</th><th>结果</th></tr></thead><tbody><tr><td><code>POST /course/api/v3/newExploration/submit</code>（正确）</td><td><strong>200 <code>code:0</code></strong></td></tr><tr><td>同上，去掉 <code>Authorization</code> / 去掉 cookie / 去掉 <code>Referer</code> / 改 http / 结尾加 <code>/</code></td><td>都 <strong>200 <code>code:0</code></strong></td></tr><tr><td>同上，去掉 <code>x-annotator-auth-token</code></td><td><strong>401</strong>（空体）</td></tr><tr><td>改 GET</td><td><strong>404</strong></td></tr><tr><td><code>POST /_explorationpc_default/course/api/v3/newExploration/submit</code>（页面里的相对路径）</td><td><strong>405</strong> + <code>&lt;title&gt;405 Not Allowed&lt;/title&gt;…nginx</code></td></tr><tr><td><code>POST /_explorationpc_default/</code>（静态包目录本身）</td><td><strong>405</strong>（同一张 nginx 页）</td></tr><tr><td><code>POST /course/api/v3/newExploration/</code>（目录形式）</td><td>404</td></tr><tr><td><code>POST /</code>（站点根）</td><td>403</td></tr></tbody></table></div>
+<p>结论：<strong>405 是 nginx 静态处理器答的</strong>，不是接口。页面里的相对 <code>fetch</code> 以 <code>/_explorationpc_default/pc.html</code> 为基准解析成 <code>/…/_explorationpc_default/course/api/…</code>，落到静态位置 ⇒ 405。</p>
+<p>⇒ 协议直提<strong>用绝对路径</strong> <code>https://ucontent.unipus.cn/course/api/v3/newExploration/submit</code>，只要 <code>x-annotator-auth-token</code> 在、<code>code=0</code> 就是真收；<code>Authorization</code>/cookie/<code>Referer</code> 缺了也能收（不推荐照做，但可用来定位问题）。</p>
+<h3>8.5 实测节流（真账号，Unit 6，同一次会话 16 次提交）</h3>
+<div class="md-table"><table><thead><tr><th>观察</th><th>数值</th></tr></thead><tbody><tr><td>答案提交间隔（type=1，成功那次）</td><td><strong>17.0 / 22.7 / 27.4 / 36.4 / 61.9 / 95.5 / 133 秒</strong></td></tr><tr><td>空心跳间隔（type=2）</td><td>15.5 / 13.2 / 11.7 / 12.5 秒</td></tr><tr><td>被 <code>600002</code> 拒的那三次</td><td>前一次同组提交后 <strong>116.8 / 22.8 / 58.7 秒</strong>，三连拒后在 <strong>219 秒</strong> 处恢复</td></tr><tr><td>连续空打（只读接口、不提交）</td><td>16 次 / 50 秒后开始 <code>600001</code>，再打变 <code>600002</code></td></tr><tr><td>应用自己一轮</td><td>7 次提交 5 次成功、2 次 <code>600002</code> ⇒ 答案没入库，<strong>应用日志零提示</strong></td></tr></tbody></table></div>
+<p>⇒ 写操作按<strong>窗口</strong>计数（不是按间隔）：同一窗口挤进 3 次就 600002，隔 2~3 分钟自动恢复；读接口窗口更窄（16 次/50 秒）。</p>
+<p>可用节奏：每题 20~30 秒、连做 5 题停 ~2 分钟、心跳别单独刷（跟着提交走）。<code>submit_pacer.py</code> 的 <code>KIND_INTERVALS</code>（20/22/24/30 秒）+ 90/180 秒冷却就是按这张表定的。</p>
+<h3>8.6 录音/朗读题（<code>basic-oral</code> / <code>reply_type: record</code>）<strong>[实测，真样本]</strong></h3>
+<p>音频不是随提交一起 multipart 上传的，而是<strong>三段</strong>：</p>
+<pre><code>① 录音 → clio-audios.unipus.cn/clio/speech-proxy/{open_id}/{uuid}.mp3
+   （页面会先 HEAD 探这个 URL 是否存在，再等它出现；上传本身这次没抓到，可能走 WebSocket 或原生直传）
+② POST https://ucontent.unipus.cn/media/user_resource/fetch
+   {&quot;url&quot;:&quot;https://clio-audios.unipus.cn/clio/speech-proxy/8813…/61a23f90-….mp3&quot;,
+    &quot;fileType&quot;:&quot;audio&quot;,&quot;userid&quot;:&quot;&lt;openId&gt;&quot;,
+    &quot;courseid&quot;:&quot;course-v2:754dceb06012d9a+nhce_4_vls_1+20240205&quot;,&quot;filetype&quot;:&quot;audio&quot;}
+   → 平台把文件搬到 http://course.media.unipus.cn/edx/users/2026/{course}/{open_id}/audio/{sha1}.mp3
+③ 再提交 newExploration/submit，`thirdPartyJudges[0]` 带**客户端自己算的评分**：
+
+{&quot;value&quot;:&quot;&quot;,&quot;payloads&quot;:[{&quot;url&quot;:&quot;http://course.media.unipus.cn/edx/users/2026/…/audio/ddb466176a….mp3&quot;,
+  &quot;specific_scores&quot;:{&quot;total&quot;:0.97,&quot;accuracy&quot;:0.94,&quot;integrity&quot;:1,&quot;fluency&quot;:0.97,&quot;relevance&quot;:0},
+  &quot;recordDetail&quot;:{&quot;score&quot;:97,&quot;smooth&quot;:97,&quot;completed&quot;:100,&quot;correctness&quot;:94,&quot;relevance&quot;:0,
+    &quot;details&quot;:[{&quot;score&quot;:100,&quot;char&quot;:&quot;artificial&quot;},…],&quot;detailsWords&quot;:[],&quot;comment&quot;:&quot;&quot;,
+    &quot;asrDetail&quot;:&quot;&lt;table&gt;…逐词得分表…&lt;/table&gt;&quot;},
+  &quot;list&quot;:[],&quot;type&quot;:1,&quot;text&quot;:&quot;&quot;,&quot;score&quot;:97}],
+ &quot;specific_scores&quot;:{…同上…},&quot;versions&quot;:{&quot;course&quot;:139584,&quot;group&quot;:1,&quot;template&quot;:1,&quot;answer&quot;:3,&quot;content&quot;:0},
+ &quot;question_type&quot;:&quot;basic-oral&quot;,&quot;reply_type&quot;:&quot;record&quot;}</code></pre>
+<p>要点：</p>
+<ul><li><code>question_type</code> 是 <strong><code>basic-oral</code></strong>（不是 <code>basic-scoop-content</code>），<code>reply_type: record</code>，<code>type: 1</code>。</li><li>评分是<strong>浏览器侧</strong>（speech-proxy 的 ASR 结果）算好一起交上去的：<code>specific_scores</code> 五项 + <code>recordDetail.details</code> 逐词得分 + <code>asrDetail</code> 表格。平台收下 <code>code:0</code>，<code>data.state.real_score_pct=1</code>。</li><li>音频域名两种：<code>course.media.unipus.cn</code>（拷贝后，http 也服务）与 <code>ucontent.cdn.unipus.cn/edx/{course}/resource/audio/*_96k.mp3</code>（题目原声，只读）。</li><li>空 <code>record.url</code> 也能提交（<code>code:0</code>），但 <code>real_score_pct</code> 是 0 ⇒ 想拿分必须真有 mp3 落在 media 域名下。</li><li>speech-proxy 的用户前缀有两种：<code>{open_id}</code> 与 <code>gd-uai-edu-{open_id}</code>（后者大概是「AI 朗读/跟读」那条路）。</li><li><strong>没抓到</strong>：录音文件的上传请求本身（clio 只有 HEAD/GET）。想绕开麦克风，这一步是唯一的缺口。</li></ul>
+<hr>
+<h3>8.7 文本/阅读类任务：<strong>一次空提交就完成</strong> [实测 2026-12-12，刷课软件自己的报文]</h3>
+<p>抓刷课软件时抓到两次 <code>POST /course/api/v3/newExploration/submit</code>，体里 <code>quesDatas</code> <strong>是空数组</strong>：</p>
+<pre><code>{&quot;quesDatas&quot;:[],&quot;groupId&quot;:&quot;&lt;taskId&gt;&quot;,&quot;isCompleted&quot;:[],&quot;thirdPartyJudges&quot;:&quot;[]&quot;,
+ &quot;submitType&quot;:2,&quot;hideLoading&quot;:true,&quot;associationGroupId&quot;:&quot;&quot;,
+ &quot;courseId&quot;:&quot;course-v2:...&quot;,&quot;openId&quot;:&quot;&lt;openId&gt;&quot;,&quot;version&quot;:&quot;default&quot;}</code></pre>
+<p>回包 <code>code:0</code>，<code>data.state.state=1</code>（已完成）、<code>score</code> 0、<code>real_score_pct</code> 0，<code>data.strategy</code> 里带 <code>endTime/startTime/required</code>：</p>
+<pre><code>{&quot;code&quot;:0,&quot;message&quot;:&quot;成功&quot;,&quot;data&quot;:{&quot;analysis&quot;:&quot;&quot;,&quot;course_id&quot;:&quot;course-v2:...&quot;,&quot;dayKey&quot;:&quot;&quot;,
+ &quot;group_id&quot;:&quot;&lt;taskId&gt;&quot;,&quot;record_grade&quot;:null,
+ &quot;state&quot;:{&quot;expired&quot;:false,&quot;lastSubmit&quot;:null,&quot;not_start&quot;:null,&quot;real_score_pct&quot;:0,
+          &quot;score&quot;:0,&quot;score_avg&quot;:0,&quot;score_pct&quot;:0,&quot;state&quot;:1},
+ &quot;strategy&quot;:{&quot;endTime&quot;:1700300000,&quot;record_every_submit&quot;:false,&quot;record_max_submit&quot;:false,
+             &quot;required&quot;:true,&quot;startTime&quot;:1700000200,&quot;task_mini_score_pct&quot;:0},
+ &quot;strategyId&quot;:&lt;strategyId&gt;,&quot;user_id&quot;:&lt;userId&gt;,&quot;version&quot;:&quot;1700000400&quot;}}</code></pre>
+<p>要点：</p>
+<ul><li><code>submitType:2</code> + 空 <code>quesDatas</code> = 「我来过了」；<strong>文本/阅读类（text / rich-text-read）不需要答题</strong>，这一下就把 <code>state.state</code> 推到 1。</li><li>判据看 <code>data.state.state</code> 与 <code>data.state.score</code>，别看页面按钮消失（§十一那条教训）。</li><li>这类任务因此<strong>不必打开页面等 3 秒再点提交</strong>，直接发一次空提交即可，节流照 §十一 的窗口规则走。</li><li><code>groupId</code> 是<strong>这一页的题目组 id</strong>（<code>&lt;taskId&gt;</code>），不是节点 id；<code>version:&quot;default&quot;</code>，<code>associationGroupId</code> 留空。</li><li>与 8.3 的 <code>submitType:1</code>（带答案）结构完全一致，只差 <code>quesDatas</code> 内容与 <code>state</code> 里的分数。</li></ul>
+<hr>
+<h3>8.8 录音题：<strong>不用自己上传，平台替你拷一份</strong> [实测 2026-12-12，刷课软件自己的链路]</h3>
+<p>8.6 留的缺口（「clio 只有 HEAD/GET，没抓到上传」）这次补上了 —— 上传根本不需要：</p>
+<pre><code>① HEAD  https://clio-audios.unipus.cn/clio/speech-proxy/&lt;openId&gt;/&lt;uuid&gt;.mp3      ← 探测有没有这条录音
+② POST  https://ucontent.unipus.cn/media/user_resource/fetch
+        {&quot;url&quot;:&quot;https://clio-audios.unipus.cn/clio/speech-proxy/&lt;openId&gt;/&lt;uuid&gt;.mp3&quot;,
+         &quot;fileType&quot;:&quot;audio&quot;,&quot;userid&quot;:&quot;&lt;openId&gt;&quot;,
+         &quot;courseid&quot;:&quot;course-v2:...&quot;,&quot;filetype&quot;:&quot;audio&quot;}
+   ← {&quot;fileKey&quot;:&quot;edx/users/2026/&lt;course&gt;/&lt;openId&gt;/audio/&lt;sha1&gt;.mp3&quot;,
+      &quot;domain&quot;:&quot;http://course.media.unipus.cn/&quot;,&quot;zone&quot;:&quot;zone1&quot;,&quot;code&quot;:&quot;200&quot;,&quot;msg&quot;:&quot;成功&quot;}
+
+③ 提交里的 record.url = domain + fileKey
+   &quot;record&quot;:{&quot;url&quot;:&quot;http://course.media.unipus.cn/edx/users/2026/&lt;course&gt;/&lt;openId&gt;/audio/&lt;sha1&gt;.mp3&quot;,
+             &quot;specific_scores&quot;:{&quot;total&quot;:0.97,&quot;accuracy&quot;:0.94,&quot;integrity&quot;:1,&quot;fluency&quot;:0.94,&quot;relevance&quot;:0},
+             &quot;recordDetail&quot;:{&quot;score&quot;:97,&quot;smooth&quot;:94,&quot;completed&quot;:100,&quot;correctness&quot;:94,&quot;relevance&quot;:0,
+                             &quot;audioUrl&quot;:&quot;&lt;同上&gt;&quot;,
+                             &quot;details&quot;:[{&quot;score&quot;:100,&quot;char&quot;:&quot;traditional&quot;}, …],
+                             &quot;detailsWords&quot;:[],&quot;comment&quot;:&quot;&quot;,
+                             &quot;asrDetail&quot;:&quot;&lt;table border=\&quot;1\&quot;&gt;…&lt;/table&gt;&quot;},
+             &quot;list&quot;:[],&quot;type&quot;:1,&quot;text&quot;:&quot;&quot;,&quot;score&quot;:97}</code></pre>
+<p>要点：</p>
+<ul><li><strong><code>/media/user_resource/fetch</code> 是服务端拷贝</strong>（给平台自己的 CDN），不是我们上传音频 —— 所以「没有麦克风」也有解法：</li></ul>
+<p>只要 clio 上那条 <code>speech-proxy/&lt;openId&gt;/&lt;uuid&gt;.mp3</code> 存在（页面录过一次就有），就能把它拷到 media 域名再提交。</p>
+<ul><li><code>specific_scores.total</code> 是 0–1 的小数，<code>recordDetail.score</code> 是 0–100 整数，两者要<strong>自洽</strong>（97 ↔ 0.97）；</li></ul>
+<p><code>asrDetail</code> 是一张 HTML 表格（逐词得分），<code>details</code> 是同一份数据的 JSON 版。</p>
+<ul><li>拷回的是 <strong>http</strong> 域（<code>http://course.media.unipus.cn/</code>），提交里就写 http，平台照样收。</li><li>实测两条录音提交：<code>score</code> 97 与 91、<code>real_score_pct</code> 对应 0.97 / 0.91，说明<strong>分数是浏览器侧算好写进 body 的</strong>，服务端不复核。</li></ul>
+<hr>
+<h3>8.9 视频：<strong>打点可以协议直报，不必真播完</strong> [实测 2026-12-12，刷课软件自己的帧]</h3>
+<p>播放段走的是 Socket.IO（namespace <code>/ucourse_videotag</code>），不是 HTTP：</p>
+<pre><code>→ 40/ucourse_videotag,
+← 40/ucourse_videotag,{&quot;sid&quot;:&quot;1:&lt;openId&gt;:&lt;md5&gt;&quot;}
+→ 42/ucourse_videotag,0[&quot;msg_ucourse_videotag&quot;,{&quot;appId&quot;:&quot;1&quot;,&quot;msgType&quot;:&quot;videotag&quot;,
+      &quot;eventList&quot;:[{&quot;data&quot;:{&quot;playPoint&quot;:[0,1,3,6,8,9,11,13,16,17,19],
+                   &quot;openId&quot;:&quot;&lt;openId&gt;&quot;,
+                   &quot;props&quot;:{&quot;courseId&quot;:&quot;course-v2:…&quot;,&quot;taskId&quot;:&quot;&lt;node&gt;&quot;},
+                   &quot;src&quot;:&quot;https://ucontent.cdn.unipus.cn/…/x_720P.mp4#duration=234.733333&amp;size=159095838&amp;name=B1U3.mp4&quot;}}]}]
+← 43/ucourse_videotag,0[{&quot;code&quot;:0,&quot;msg&quot;:&quot;send kafka success!&quot;}]</code></pre>
+<ul><li><code>playPoint</code> 是<strong>客户端自己算的整数秒数组</strong>；实测一个 182 秒视频 11 帧、每帧 10 点、点距 1–3 秒、最后一帧到 <code>[181]</code>，<strong>整段覆盖</strong>；</li><li><code>duration</code> <strong>只出现在 <code>src</code> 的 <code>#duration=</code> 里</strong>（小数秒），payload 本身不带时长 —— 想改时长得改这一处；</li><li>服务端收到就落 kafka，回 <code>send kafka success!</code>，<strong>没有实时性校验</strong>；判断「看完」的是 <code>props.taskId</code> 对应的进度记录；</li><li>覆盖率口径是<strong>区间覆盖</strong>（每个点往后盖 3 秒），不是逐秒稠密 —— 每 2 秒一个点就能盖满；</li><li>直连 <code>wss://ucontent.unipus.cn/socket.io/?EIO=4&amp;transport=websocket</code> 在独立标签页里<strong>握手被拒</strong>（<code>open timeout</code>）；页面自己的连接是 Engine.IO 先 polling 拿 <code>sid</code> 再升级，复刻要按这个顺序；</li><li>因此<strong>应用内的落地走「推进 <code>currentTime</code>」而不是自建 socket</strong>：让平台播放器自己出帧（<code>config.json</code> 的 <code>video_seek_mode</code>，默认关，见 <code>unipus_helper/video_seek.py</code>），异常就回退实时播放。</li></ul>
+<p>落地代码（都可离线单测）：</p>
+<p><code>algorithm/unipus_algorithm/videotag.py</code>（出帧/拼包/覆盖率/自检）、</p>
+<p><code>unipus_helper/video_seek.py</code>（推进 <code>currentTime</code>）、</p>
+<p><code>algorithm/tests/test_videotag.py</code>、<code>tests/test_video_seek.py</code>。</p>
+<h2>九、题型与分派（<code>replyType</code> / <code>type</code>）</h2>
+<div class="md-table"><table><thead><tr><th>replyType / type</th><th>含义</th><th>答案形态</th></tr></thead><tbody><tr><td><code>single-choice</code> / <code>multichoice</code></td><td>单选 / 多选</td><td><code>[&quot;A&quot;]</code> / <code>[&quot;A&quot;,&quot;C&quot;]</code></td></tr><tr><td><code>text-area</code></td><td>简答 / 作文</td><td><code>[&quot;&lt;文本&gt;&quot;]</code></td></tr><tr><td><code>banked-cloze</code></td><td>选词填空（拖拽）</td><td><code>[&quot;w1&quot;,&quot;w2&quot;,…]</code> 按空位</td></tr><tr><td><code>sequence</code> / <code>sorting</code></td><td>排序</td><td><code>[&quot;3&quot;,&quot;1&quot;,&quot;2&quot;]</code> 或词序</td></tr><tr><td><code>matching</code> / <code>paragraph-matching</code></td><td>匹配</td><td><code>[[&quot;A&quot;,&quot;2&quot;],…]</code></td></tr><tr><td><code>vocabulary</code></td><td>词汇卡</td><td>语音/拼写</td></tr><tr><td><code>video-point-read</code> / <code>oral</code></td><td>跟读 / 朗读</td><td>录音文件</td></tr><tr><td><code>discussion</code></td><td>讨论板</td><td>富文本 + 发帖</td></tr><tr><td><code>rich-text-read</code> / <code>text-learn</code></td><td>阅读材料</td><td>只需读完</td></tr><tr><td><code>video-popup</code></td><td>视频弹题</td><td>与 choice 同</td></tr><tr><td><code>material-banked-cloze</code></td><td>材料型选词</td><td>同 banked-cloze</td></tr><tr><td><code>translation</code> / <code>writing</code></td><td>翻译 / 写作</td><td>长文本</td></tr><tr><td><code>exit-ticket</code></td><td>出门条</td><td>主观</td></tr><tr><td><code>multiFileUpload</code></td><td>多文件上传</td><td>附件</td></tr></tbody></table></div>
+<hr>
+<h2>十、内容接口与 WebSocket</h2>
+<p>抓包（CDP 预注入）里出现但<strong>尚未解析帧</strong>的两条长连接：</p>
+<pre><code>wss://ucontent.unipus.cn/unipusio/     11 次
+wss://umcs.unipus.cn/umcs/             12 次</code></pre>
+<p><code>unipusio</code> 用于内容同步/协作编辑，<code>umcs</code> 是消息中心（这两条仍 [待抓包]）。</p>
+<p><strong>视频进度与学习时长另有两条 Socket.IO 通道，2026-12-12 已实测解析</strong>（抓法见 <code>刷课软件实测流量-20261212.md</code> §三）：</p>
+<h3>10.1 <code>/userActivities</code> —— 学习时长（服务端计时，客户端只能 start/stop）</h3>
+<pre><code>→ 40/userActivities?uuid=&lt;openId&gt;&amp;token=*** JWT&gt;
+← 40
+→ 42/userActivities,0[&quot;start&quot;,{&quot;module&quot;:&quot;&lt;node&gt;&quot;,&quot;moduleGroup&quot;:&quot;&lt;course&gt;&quot;,&quot;client&quot;:&quot;pc&quot;,
+      &quot;tag1&quot;:&quot;&lt;unit 节点&gt;&quot;,&quot;tag2&quot;:&quot;&lt;node&gt;&quot;,
+      &quot;tag3&quot;:&quot;{\&quot;microBlock\&quot;:\&quot;&lt;unit&gt;/&lt;node&gt;\&quot;,\&quot;version\&quot;:\&quot;1\&quot;,\&quot;source\&quot;:\&quot;ucontent\&quot;}&quot;,
+      &quot;timer&quot;:&lt;ms&gt;}]
+← 43/userActivities,0[{&quot;code&quot;:0,&quot;msg&quot;:&quot;ok&quot;,&quot;concurrent&quot;:2}]
+← 42/userActivities,[&quot;r_set&quot;,{&quot;module&quot;:&quot;unipus-module&quot;,&quot;moduleGroup&quot;:&quot;h5&quot;,&quot;delta&quot;:30,&quot;msUpdate&quot;:&lt;ms&gt;}]</code></pre>
+<p><code>delta</code> 由服务端累加（实测约每 60 秒推一帧、<code>delta=30</code>），<strong>客户端改不了数字</strong>；</p>
+<p>一次连接只算一个 <code>module</code>，换节点要重新 <code>start</code>。这也解释了「2 倍速播视频、<code>duration</code> 涨得慢」——</p>
+<p>时长按真实秒数记，与播放倍速无关。</p>
+<h3>10.2 <code>/ucourse_videotag</code> —— 视频观看打点（客户端自报 playPoint）</h3>
+<pre><code>→ 40/ucourse_videotag,
+← 40/ucourse_videotag,{&quot;sid&quot;:&quot;1:&lt;openId&gt;:&lt;md5&gt;&quot;}
+→ 42/ucourse_videotag,0[&quot;msg_ucourse_videotag&quot;,{&quot;appId&quot;:&quot;1&quot;,&quot;msgType&quot;:&quot;videotag&quot;,&quot;eventList&quot;:[{
+      &quot;data&quot;:{&quot;playPoint&quot;:[0,1,3,5,8,9,11,13,15,17,19],&quot;openId&quot;:&quot;&lt;openId&gt;&quot;,
+              &quot;props&quot;:{&quot;courseId&quot;:&quot;&lt;course&gt;&quot;,&quot;taskId&quot;:&quot;&lt;node&gt;&quot;},
+              &quot;src&quot;:&quot;https://ucontent.cdn.unipus.cn/edx/.../xxx_720P.mp4#duration=136.800000&amp;size=609985904&amp;name=...&quot;}}]}]
+← 43/ucourse_videotag,0[{&quot;code&quot;:0,&quot;msg&quot;:&quot;send kafka success!&quot;}]</code></pre>
+<ul><li>每 ~10 个播放秒一帧，<code>playPoint</code> 是<strong>客户端自己算的整数秒数组</strong>；</li><li>总时长写在 <code>src</code> 的 <code>#duration=</code>（小数秒）、文件大小写在 <code>size</code>；</li><li>服务端当场只回 <code>send kafka success!</code>（落队列，不即时校验）。</li><li>⇒ 视频完成度<strong>可以按协议直报</strong>，不必真播；但 <code>playPoint</code> 必须覆盖 0→duration 且粒度像真人（1–3 秒一点），</li></ul>
+<p>间隔与帧序也要自然，否则批处理侧覆盖率对不上。</p>
+<hr>
+<h2>十一、节流模型（本文的落地建议）</h2>
+<p>单靠「每题随机睡」不足以避开 600002（那是<strong>窗口计数</strong>，不是间隔计数）。可用的模型：</p>
+<pre><code>稳定间隔 I        : 20–24s（实测填充/单选 20–23s；讨论/写作/录音 30s）
+最小抖动          : ±15% I（实测相邻间隔差 ≤20%，抖大了反而更慢）
+命中 600001       : 冷却 90s，本轮补一次，不消耗重试预算
+命中 600002       : 冷却 180s；连续两次 ⇒ 整轮停（回「今天先到这」）
+每分钟硬上限      : 2 次（Java 实现里 MAX_SUBMIT_PER_MINUTE 同口径）
+目标正确率        : 由算法层决定「故意错几题」，与节流无关，别混在一起调</code></pre>
+<p>判据要拿 <strong><code>code</code></strong> 说话，不能拿「按钮消失了 / 页面没报错」当成功 —— 这条是本次实测抓到的最贵的一课：</p>
+<p>应用连做 6 题、日志全写「提交完成」，而平台侧 5 项仍是待办，抓包回包是 <code>600002</code>。</p>
+<hr>
+<h2>十二、错误码与误判对照</h2>
+<div class="md-table"><table><thead><tr><th>现象</th><th>真因</th><th>别写成</th></tr></thead><tbody><tr><td><code>code:1</code> + 空 <code>content</code></td><td>缺 <code>x-annotator-auth-token</code></td><td>「任务不存在」</td></tr><tr><td>401 / 跳到 SSO</td><td><code>jwt</code> 过期（约 48h）</td><td>「网络异常」</td></tr><tr><td>400（提交）</td><td>缺 <code>X-Requested-With</code></td><td>「参数错误」（要指出缺哪个头）</td></tr><tr><td><code>600001/600002</code></td><td>限流窗口</td><td>「提交成功」</td></tr><tr><td>404（提交）</td><td>路径拼错（少斜杠）</td><td>「接口下线」</td></tr><tr><td>405 + nginx 页</td><td>相对路径落到静态目录</td><td>「被 WAF/风控拦了」</td></tr><tr><td>空 <code>answer</code></td><td>题库没这道题</td><td>「没有答案」（要退回 AI/自答）</td></tr></tbody></table></div>
+<hr>
+<h2>十三、抓包复现（别用全局代理）</h2>
+<p>全局 mitm 在 Windows + Edge + 国内 CDN 上极容易把页面搞挂，而且 SPA 会整页导航、页面级 hook 会被冲掉。可行做法（本机实测）：</p>
+<pre><code># 1) 起浏览器（Edge 兼容模式），手动登录一次
+driver = webdriver.Edge(options=opts)
+
+# 2) 用 CDP 在「每个新文档」注入钩子，之后再怎么跳页都还在
+driver.execute_cdp_cmd(&quot;Page.addScriptToEvaluateOnNewDocument&quot;, {&quot;source&quot;: js})
+
+# 3) 干完活，一把取记录
+rec = json.loads(driver.execute_script(&quot;return JSON.stringify(window.__unipusNet || [])&quot;))</code></pre>
+<p><code>js</code> 的最小实现（只记 method/url/headers/body/response，不入库、不落盘）：</p>
+<pre><code>(function(){
+  if (window.__unipusHook) return; window.__unipusHook = 1;
+  window.__unipusNet = [];
+  const of = window.fetch;
+  window.fetch = function(input, init){
+    const url = typeof input === 'string' ? input : input.url;
+    const opt = init || {};
+    const rec = {t:Date.now(), method:(opt.method||'GET').toUpperCase(), url, headers:opt.headers||{}, body:opt.body||''};
+    window.__unipusNet.push(rec);
+    return of.apply(this, arguments).then(r =&gt; {
+      const c = r.clone();
+      c.text().then(t =&gt; { rec.response = t.slice(0, 4000); }).catch(()=&gt;{});
+      return r;
+    });
+  };
+})();</code></pre>
+<p><strong>不要去 hook <code>XMLHttpRequest</code> 的 <code>send</code> 之后再 <code>toString()</code> 读 body</strong> —— 富文本/FormData 会抛异常把整个页面弄死（本机踩过）。</p>
+<hr>
+<h2>十四、与开源实现的差分</h2>
+<div class="md-table"><table><thead><tr><th>项目</th><th>做什么</th><th>关键做法</th><th>本文没照抄的原因</th></tr></thead><tbody><tr><td><code>NealJun/unipus</code></td><td>答案解析</td><td><code>content[7:]</code> + <code>AES-128-ECB</code> + <code>ZeroPadding</code>，按 <code>p_(\d)</code> 排题序</td><td>排序靠 URL 正则，跨单元会乱</td></tr><tr><td><code>startwish/Uer</code></td><td>远端题库</td><td>拦截 <code>/course/api/content/</code> 取题 → 问 <code>dg.huikebao.vip</code> → 回填</td><td>题库第三方不可控；回填靠 <code>input</code> 事件</td></tr><tr><td><code>DMCSWCG/UnipusGetAnswer</code></td><td>答案提取</td><td>空密钥 JWT（<code>alg:none</code> 那套的老写法）+ 正则在 <code>\&quot;answers\&quot;</code></td><td>空密钥在本机已不通（服务端验签）</td></tr><tr><td><code>Duster-Cule/UnipusHelperPro</code></td><td>Java 全流程</td><td><code>WebUtils.createSubmitBody</code>、<code>MAX_SUBMIT_PER_MINUTE</code></td><td>端点/体一致，节流模型更粗</td></tr><tr><td><code>CXRunfree/AutoUnipus</code></td><td><strong>提交 oracle</strong></td><td>先全填 A → 读 <code>data.user_answers[i].isRight</code> → 错题换字母重提</td><td>最坏 O(题数×选项数) 次提交，必撞限流；本文改成并行消解 + 预算控制</td></tr><tr><td><code>dummerchen/Ucampus</code></td><td>iTEST 考试</td><td><code>uexercise.unipus.cn/itest/t/clsExam/rate/detail</code></td><td>考试是另一套（iTEST），本文只覆盖学习任务</td></tr><tr><td><code>z5882852/unipus-tool</code></td><td>轻量脚本</td><td>直接打答案接口</td><td>无解密、无节流</td></tr><tr><td><code>uxudjs/UnipusAIAutoPlayer</code></td><td>视频自动播放</td><td>播放器倍速 + 静音</td><td>只覆盖视频一类</td></tr><tr><td><code>Infinite-Unexpired-Love/…</code></td><td>浏览器脚本</td><td>DOM 选择器 + 定时点击</td><td>页面一改版就废</td></tr></tbody></table></div>
+<p>本文的取舍：<strong>读用协议（内容 + 答案 + 进度），写用浏览器（提交 + 讨论 + 录音）</strong>。纯协议提交能把速度压到「浏览器点一次」的时间，但拿不到 page-level 的 <code>thirdPartyJudges</code> 语义，且一旦协议微调就整体失效；混合方案里协议层负责「看清平台到底收没收」，浏览器负责「让平台看到人在操作」。</p>
+<hr>
+<h2>十五、未验证清单（别当结论用；2026-12-12 已划掉四条）</h2>
+<ol><li>~~成功回包~~ —— <strong>已验</strong>（8.3，<code>code:0</code> + <code>data.state/analysis</code>）。</li><li>~~<code>newExploration/submit</code> 可用性~~ —— <strong>已验</strong>（8.3/8.4，真账号 7 次入库、5 次成功）。</li><li>~~两条 WebSocket 的帧格式与用途~~ —— <strong>已验其中两条</strong>（10.1/10.2：<code>/userActivities</code> 记时长、<code>/ucourse_videotag</code> 收视频打点）；<code>unipusio</code> 与 <code>umcs</code> 仍未解析。</li><li>~~视频/音频进度是否有独立上报端点~~ —— <strong>已验</strong>：视频走 <code>/ucourse_videotag</code> 的 Socket.IO 帧，<strong>没有</strong>独立 HTTP 端点；音频（朗读/录音）仍未验。</li><li>讨论板发帖后的平台同步延迟（实测提交按钮点完后，页面进度<strong>立刻</strong>变但平台计数不动 ⇒ 判定应等 60s 再复核）。</li><li>朗读/录音题的音频格式与上传路径（<code>record:{&quot;url&quot;:&quot;&quot;}</code> 只是占位）。</li><li>iTEST（考试）与 U 校园学习任务是两套系统，本文不覆盖前者。</li></ol></article>
+  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="https://ucontent.unipus.cn" data-method="GET" title="https://ucontent.unipus.cn">ucontent.unipus.cn</button><button type="button" class="api-chip" data-url="https://sso.unipus.cn&amp;quot" data-method="GET" title="https://sso.unipus.cn&amp;quot">sso.unipus.cn&amp;quot</button><button type="button" class="api-chip" data-url="https://ucontent.unipus.cn/api/tla/courseStudy/courseList" data-method="GET" title="https://ucontent.unipus.cn/api/tla/courseStudy/courseList">ucontent.unipus.cn/api/tla/courseStudy/courseL</button><button type="button" class="api-chip" data-url="https://ucontent.cdn.unipus.cn/edx/…png&amp;quot;}" data-method="GET" title="https://ucontent.cdn.unipus.cn/edx/…png&amp;quot;}">ucontent.cdn.unipus.cn/edx/…png&amp;quot;}</button><button type="button" class="api-chip" data-url="https://…&amp;quot;,&amp;quot;video&amp;quot;:&amp;quot;https://…&amp;quot;}" data-method="GET" title="https://…&amp;quot;,&amp;quot;video&amp;quot;:&amp;quot;https://…&amp;quot;}">…&amp;quot;,&amp;quot;video&amp;quot;:&amp;quot;https://…&amp;quot</button><button type="button" class="api-chip" data-url="https://ucontent.unipus.cn/course/api/v3/newExploration/submit" data-method="GET" title="https://ucontent.unipus.cn/course/api/v3/newExploration/submit">ucontent.unipus.cn/course/api/v3/newExploratio</button><button type="button" class="api-chip" data-url="https://ucontent.unipus.cn/_explorationpc_default/pc.html?cid=…&amp;aitutorialId=35706&amp;cloudCurriculaId=353892&amp;schoolId=9671" data-method="GET" title="https://ucontent.unipus.cn/_explorationpc_default/pc.html?cid=…&amp;aitutorialId=35706&amp;cloudCurriculaId=353892&amp;schoolId=9671">ucontent.unipus.cn/_explorationpc_default/pc.h</button><button type="button" class="api-chip" data-url="https://ucontent.unipus.cn/media/user_resource/fetch" data-method="GET" title="https://ucontent.unipus.cn/media/user_resource/fetch">ucontent.unipus.cn/media/user_resource/fetch</button><button type="button" class="api-chip" data-url="https://clio-audios.unipus.cn/clio/speech-proxy/8813…/61a23f90-….mp3&amp;quot" data-method="GET" title="https://clio-audios.unipus.cn/clio/speech-proxy/8813…/61a23f90-….mp3&amp;quot">clio-audios.unipus.cn/clio/speech-proxy/8813…/</button><button type="button" class="api-chip" data-url="http://course.media.unipus.cn/edx/users/2026/{course}/{open_id}/audio/{sha1}.mp3" data-method="GET" title="http://course.media.unipus.cn/edx/users/2026/{course}/{open_id}/audio/{sha1}.mp3">http://course.media.unipus.cn/edx/users/2026/{</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-12.html">← 上一篇</a>
     <a href="doc-haut-protocol-14.html">下一篇 →</a>

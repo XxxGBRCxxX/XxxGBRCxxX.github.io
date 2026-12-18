@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>21 趣智校园协议（热水/直饮水余额只读 · 账号/一卡通） · 全平台协议文档库</title>
+<meta name="description" content="21 趣智校园协议（热水/直饮水余额只读 · 账号/一卡通）">
+<meta property="og:title" content="21 趣智校园协议（热水/直饮水余额只读 · 账号/一卡通） · 全平台协议文档库">
+<meta property="og:description" content="21 趣智校园协议（热水/直饮水余额只读 · 账号/一卡通）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">22 / 29</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/21-%E8%B6%A3%E6%99%BA%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/21-%E8%B6%A3%E6%99%BA%E6%A0%A1%E5%9B%AD.md" target="_blank" rel="noopener">下载 .md</a>
+    <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
+  </div>
+  <article class="md-body"><h1>趣智校园协议（热水 / 直饮水余额只读查询）</h1>
+<blockquote>来源：公开整理的趣智校园 API（如 GDUF-QZAPI、Letki 等第三方文档）以及本项目 <code>QuzhiApi.kt</code> 的实现。</blockquote>
+<blockquote>本文所有 <code>&lt;手机号&gt;</code>、<code>&lt;密码&gt;</code>、<code>&lt;loginCode&gt;</code>、<code>&lt;userId&gt;</code>、<code>&lt;accountId&gt;</code>、<code>&lt;projectId&gt;</code> 均为占位符，不含真实账号。</blockquote>
+<blockquote>验证程度：代码与单元测试已完成；未在真实账号上联调，登录失败时按服务端 <code>msg</code> 如实显示。</blockquote>
+<hr>
+<h2>一、基础信息</h2>
+<ul><li>Base URL：<code>https://v3-api.china-qzxy.cn</code></li><li>客户端版本号：<code>6.5.28</code></li><li>请求格式：query 参数 + 表单（<code>application/x-www-form-urlencoded</code>），响应 JSON</li><li>HAUT 只做登录与只读查询：不打开水阀、不充值、不提交订单</li></ul>
+<hr>
+<h2>二、登录</h2>
+<pre><code>POST /user/login</code></pre>
+<p>表单：</p>
+<div class="md-table"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>telephone</code></td><td>手机号</td></tr><tr><td><code>password</code></td><td><code>MD5(密码)</code> 转大写后的<strong>后 10 位</strong></td></tr><tr><td><code>phoneSystem</code></td><td><code>android</code></td></tr><tr><td><code>type</code></td><td><code>0</code></td></tr><tr><td><code>version</code></td><td><code>6.5.28</code></td></tr></tbody></table></div>
+<p>响应外层可能包含 <code>success</code>、<code>errorCode</code>、<code>code</code>、<code>msg</code>/<code>message</code> 与 <code>data</code>。成功时 <code>data</code> 中应能取到：</p>
+<ul><li><code>loginCode</code></li><li><code>userId</code></li><li><code>accountId</code></li><li><code>projectId</code></li><li><code>telephone</code> / <code>phone</code></li><li>用户字段可能在 <code>data.userAccount</code> 里</li></ul>
+<p><code>loginCode</code>、<code>userId</code>、<code>accountId</code>、<code>projectId</code> 任一为空即视为登录失败，不拿半截会话继续查询。</p>
+<hr>
+<h2>三、后续请求公共参数</h2>
+<p>登录后的每个接口都要带上：</p>
+<div class="md-table"><table><thead><tr><th>参数</th><th>说明</th></tr></thead><tbody><tr><td><code>loginCode</code></td><td>登录码</td></tr><tr><td><code>userId</code></td><td>用户 ID</td></tr><tr><td><code>accountId</code></td><td>账号 ID</td></tr><tr><td><code>projectId</code></td><td>学校项目 ID</td></tr><tr><td><code>telephone</code></td><td>手机号</td></tr><tr><td><code>telPhone</code></td><td>手机号（兼容旧参数名）</td></tr><tr><td><code>phoneSystem</code></td><td><code>android</code></td></tr><tr><td><code>version</code></td><td><code>6.5.28</code></td></tr></tbody></table></div>
+<p>请求头：<code>User-Agent: okhttp/4.12.0</code>、<code>Accept: application/json</code>。</p>
+<hr>
+<h2>四、只读接口</h2>
+<div class="md-table"><table><thead><tr><th>路径</th><th>用途</th><th>主要字段</th></tr></thead><tbody><tr><td><code>/account/wallet</code></td><td>钱包余额</td><td><code>money</code>/<code>accountMoney</code>、<code>accountRealMoney</code>、<code>accountGivenMoney</code></td></tr><tr><td><code>/account/info</code></td><td>账号资料</td><td><code>name</code>/<code>studentName</code>、<code>studentNumber</code>/<code>stuNo</code>、<code>telephone</code>、<code>projectName</code></td></tr><tr><td><code>/settlement/campus/userInfo</code></td><td>一卡通</td><td><code>studentName</code>、<code>studentNumber</code>、<code>amount</code>/<code>balance</code>、<code>signStatus</code>/<code>sign_state</code></td></tr><tr><td><code>/project/info/triple</code></td><td>学校项目</td><td><code>projectName</code>/<code>name</code>/<code>title</code></td></tr></tbody></table></div>
+<p>解析规则写在 <code>QuzhiApi.parseOverview</code>：字段按同义键兜底；四个接口中某个失败时，其余结果照常展示，失败原因收集到 <code>notes</code>，不把部分结果说成全部成功。</p>
+<p>响应判定：</p>
+<ul><li>HTTP 非 2xx → <code>Rejected</code></li><li><code>errorCode != 0</code>、<code>success == false</code>、或 <code>code</code> 不是空/<code>0</code>/<code>200</code> → <code>Rejected</code>，显示 <code>msg</code>/<code>message</code></li><li>没有 <code>data</code> 对象 → <code>Rejected</code></li><li>网络失败 → <code>Failed</code></li></ul>
+<hr>
+<h2>五、代码位置</h2>
+<ul><li><code>app/src/main/java/com/haut/assistant/net/api/QuzhiApi.kt</code></li><li><code>passwordValue(raw)</code>：MD5 大写后 10 位</li><li><code>Session</code>、<code>Overview</code></li><li><code>login(phone, password)</code></li><li><code>overview(session)</code></li><li><code>app/src/main/java/com/haut/assistant/ui/QuzhiScreen.kt</code>：手机号 + 密码登录后的只读余额页</li><li><code>app/src/main/java/com/haut/assistant/ui/MoreScreen.kt</code>：更多 → 生活服务 → 趣智校园</li><li>单测：<code>app/src/test/java/com/haut/assistant/net/api/QuzhiApiTest.kt</code></li></ul>
+<hr>
+<h2>六、限制与隐私</h2>
+<ul><li>密码只用于当次 <code>/user/login</code> 请求，不写入协议文档、日志或仓库。</li><li>只读，不调用任何开阀、下单、充值接口。</li><li>如果学校项目或接口版本变化，以服务端返回的 <code>msg</code> 为准，不猜测成功。</li><li>未安装趣智校园 App 时，界面提供官方应用宝页面跳转；HAUT 的查询不依赖该 App。</li></ul></article>
+  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="https://v3-api.china-qzxy.cn" data-method="GET" title="https://v3-api.china-qzxy.cn">v3-api.china-qzxy.cn</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-20.html">← 上一篇</a>
+    <a href="doc-haut-protocol-22.html">下一篇 →</a>
+  </div>
+<section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+<section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+<script>
+(function(){
+  var box = document.querySelector('.api-console');
+  if (!box) return;
+  var q = function (s) { return box.querySelector(s); };
+  var out = q('.api-out');
+  var hint = q('.api-hint');
+  function curlOf() {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    var hs = q('.api-headers').value.trim();
+    var body = q('.api-body').value;
+    var parts = ['curl -i -X ' + method + " '" + url + "'"];
+    hs.split(/\n+/).forEach(function (l) {
+      l = l.trim();
+      if (l) parts.push("-H '" + l.replace(/'/g, "'\\''") + "'");
+    });
+    if (method !== 'GET' && method !== 'HEAD' && body.trim()) {
+      parts.push("--data-raw '" + body.replace(/'/g, "'\\''") + "'");
+    }
+    return parts.join(String.fromCharCode(32, 92, 10, 32, 32));
+  }
+  function say(text, cls) {
+    out.className = 'api-out' + (cls ? ' ' + cls : '');
+    out.textContent = text;
+  }
+  q('.api-curl').addEventListener('click', function () {
+    var c = curlOf();
+    say(c);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c).then(function () { hint.textContent = '命令已复制'; },
+        function () { hint.textContent = '复制失败，请手动选中上面的命令'; });
+    }
+  });
+  q('.api-clear').addEventListener('click', function () {
+    q('.api-url').value = ''; q('.api-headers').value = ''; q('.api-body').value = '';
+    say(''); hint.textContent = '';
+  });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-url]');
+    if (!b) return;
+    q('.api-url').value = b.getAttribute('data-url');
+    q('.api-method').value = b.getAttribute('data-method') || 'GET';
+    hint.textContent = '已填入：' + b.getAttribute('data-url');
+  });
+  q('.api-send').addEventListener('click', function () {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    if (!url) { say('先填一个地址'); return; }
+    var headers = {};
+    q('.api-headers').value.split(/\n+/).forEach(function (l) {
+      var i = l.indexOf(':'); if (i > 0) headers[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+    });
+    var init = { method: method, mode: 'cors', credentials: 'omit', headers: headers };
+    if (method !== 'GET' && method !== 'HEAD' && q('.api-body').value.trim()) init.body = q('.api-body').value;
+    var ctrl = new AbortController();
+    init.signal = ctrl.signal;
+    var t0 = performance.now();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    say('发送中…');
+    fetch(url, init).then(function (res) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      var ct = res.headers.get('content-type') || '';
+      return res.text().then(function (txt) {
+        var head = method + ' ' + url + '\n→ ' + res.status + ' ' + (res.statusText || '') + ' · ' + ms + ' ms · ' + txt.length + ' 字节 · ' + ct + '\n\n';
+        say(head + (txt.length > 4000 ? txt.slice(0, 4000) + '\n…（只显示前 4000 字）' : txt), res.ok ? 'ok' : 'bad');
+      });
+    }).catch(function (e) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      if (e && e.name === 'AbortError') { say('超时：15 秒没有回包（' + url + '）', 'bad'); return; }
+      say('浏览器侧没拿到回包（' + ms + ' ms）：' + (e && e.message ? e.message : e) + '\n\n' +
+        '这多半是被 CORS 拦住了 —— 对面没给 Access-Control-Allow-Origin，或者这个自定义头没在 Allow-Headers 里。' +
+        '浏览器出于安全不告诉页面真正的失败原因，所以这里只能报「没拿到」。\n' +
+        '办法：点「复制 curl」，把命令贴到终端里跑；服务器之间没有同源限制。', 'bad');
+    });
+  });
+})();
+</script>
+</body></html>

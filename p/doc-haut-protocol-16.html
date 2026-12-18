@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>学工系统 · 请假记录与角色切换（xgxt xsqjapp） · 全平台协议文档库</title>
-<meta name="description" content="学工系统 · 请假记录与角色切换（xgxt xsqjapp）">
-<meta property="og:title" content="学工系统 · 请假记录与角色切换（xgxt xsqjapp） · 全平台协议文档库">
-<meta property="og:description" content="学工系统 · 请假记录与角色切换（xgxt xsqjapp）">
+<title>学工系统 · 违纪处分查询（xgxt wjcf） · 全平台协议文档库</title>
+<meta name="description" content="学工系统 · 违纪处分查询（xgxt wjcf）">
+<meta property="og:title" content="学工系统 · 违纪处分查询（xgxt wjcf） · 全平台协议文档库">
+<meta property="og:description" content="学工系统 · 违纪处分查询（xgxt wjcf）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -42,13 +42,129 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">17 / 19</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/17-%E5%AD%A6%E5%B7%A5%E8%AF%B7%E5%81%87%E4%B8%8E%E8%A7%92%E8%89%B2%E5%88%87%E6%8D%A2.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/17-%E5%AD%A6%E5%B7%A5%E8%AF%B7%E5%81%87%E4%B8%8E%E8%A7%92%E8%89%B2%E5%88%87%E6%8D%A2.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">17 / 29</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/16-%E5%AD%A6%E5%B7%A5%E8%BF%9D%E7%BA%AA%E5%A4%84%E5%88%86.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/16-%E5%AD%A6%E5%B7%A5%E8%BF%9D%E7%BA%AA%E5%A4%84%E5%88%86.md" target="_blank" rel="noopener">下载 .md</a>
     <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
   </div>
-  <article class="md-body"><p class="md-miss">这份文档读不到：ENOENT: no such file or directory, open 'D:\DeepSeek Works\docs\协议文档\17-学工请假与角色切换.md'</p></article>
-  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><span class="api-hint">这篇没有可点的地址，手动填吧</span></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
+  <article class="md-body"><h1>学工系统 · 违纪处分查询（xgxt <code>wjcf</code>）</h1>
+<blockquote>这一篇是 2026-12-14 用 CAS 会话真打过之后写的：<strong>确定性接口只有一条</strong>，请求体是一个空 JSON 对象，</blockquote>
+<blockquote>回包是一层平台信封里裹着数组。实现见 <code>04-haut-assistant</code> 的 <code>campus/XgxtWjcf.kt</code></blockquote>
+<blockquote>（<code>XgxtClient.kt</code> 只提供带 cookie 的 <code>post</code>）。</blockquote>
+<blockquote></blockquote>
+<blockquote>与 15 的关系：15 那篇讲这四页<strong>怎么打开</strong>（<code>*default</code> 通配段、CAS 票据、只读边界），</blockquote>
+<blockquote>本篇讲其中<strong>违纪页自己那个查询接口</strong>长什么样。15 里说「models 抠不出 action」，</blockquote>
+<blockquote>本篇就是那条路走不通之后换的另一条：<strong>页面自己身上有确定性 url</strong>。</blockquote>
+<h2>一、域名与登录态</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>页面</td><td><code>http://xgxt.haut.edu.cn/xsxt/sys/wjcf/*default/index.do#/violate_examine</code></td></tr><tr><td>接口</td><td><code>http://xgxt.haut.edu.cn/xsxt/sys/wjcf/modules/violateExamine/getViolateExamine.do</code></td></tr><tr><td>登录态</td><td>统一身份认证（CAS）票据换来的 <code>.haut.edu.cn</code> 会话 Cookie</td></tr><tr><td>方法</td><td><code>POST</code>，表单体 <code>application/x-www-form-urlencoded</code></td></tr></tbody></table></div>
+<p>要点：</p>
+<ul><li><strong>必须带 <code>X-Requested-With: XMLHttpRequest</code></strong>。这条不带也能通，但页面自己的 ajax 都带，</li></ul>
+<p>少了它某些中间件会把请求当普通导航、回一段 HTML 登录跳转，看着像「没登录」。</p>
+<ul><li>cookie 只喂 <code>.haut.edu.cn</code>（<code>XgxtClient</code> 的 <code>CookieJar</code> 就干这一件事）；把教务的 cookie</li></ul>
+<p>直接塞进来不够 —— 15 篇已经踩过一次，同一域名不等于同一票据。</p>
+<ul><li><strong>调列表接口前必须先切到 <code>wjcf</code> 的应用角色</strong>：<code>GET 应用首页 → getAppConfig → changeAppRole</code>，</li></ul>
+<p>不切角色直接调会回 HTTP 403（WIS 权限页）。角色切换的完整步骤与请假接口见 17 篇。</p>
+<ul><li><code>ROOT_PATH</code> 是 <code>http://xgxt.haut.edu.cn:80/xsxt/sys/wjcf</code>（<strong>带 <code>:80</code></strong>）。</li></ul>
+<p>前端拼地址时会带上，手写 curl 不带也一样通，但别把端口当成可省的噪音去改路径。</p>
+<h2>二、框架层：为什么「从页面上抠 action」走不通</h2>
+<p>这两条是阴性结论，写下来免得下一个人再花一轮：</p>
+<ol><li>票进得去、页面回 200，但 <code>pageMeta.models</code> 是空数组 <code>[]</code>；</li></ol>
+<p><code>pageMeta.params</code> 只有 <code>{&quot;roleId&quot;:&quot;&quot;,&quot;USERID&quot;:&quot;&lt;学号&gt;&quot;,&quot;USERNAME&quot;:&quot;&lt;姓名&gt;&quot;,&quot;ROLEID&quot;:&quot;&quot;}</code></p>
+<p>—— 登录态是通的，<strong>模型清单是空的</strong>。</p>
+<ol><li><code>callJs.js</code> 里查询地址是拼出来的：</li></ol>
+<p><code>ROOT_PATH + &quot;/commoncall/callQuery/&quot; + action + &quot;-&quot; + actionType + &quot;-QUERY.do&quot;</code>，</p>
+<p>而 <code>action</code> / <code>actionType</code> <strong>来自运行时配置</strong>，<code>callJs.js</code> 里没有任何字面量 url。</p>
+<p>⇒ 想从「页面 + callJs」推出 <code>callQuery</code> 的参数，就得先拿到配置；</p>
+<p>而配置请求只在浏览器里跑。<strong>但违纪页不需要走那条路</strong>：它自己那个模块 js 里写着</p>
+<p>确定性的 <code>getViolateExamine.do</code>，见下一节。</p>
+<h2>三、接口清单</h2>
+<h3>3.1 查询本人违纪处分记录</h3>
+<pre><code>POST http://xgxt.haut.edu.cn/xsxt/sys/wjcf/modules/violateExamine/getViolateExamine.do
+Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+X-Requested-With: XMLHttpRequest
+Cookie: ***
+
+requestParamStr={}</code></pre>
+<p>请求体就这 11 个字节。<strong>不要顺手往里塞分页参数</strong>：<code>requestParamStr</code> 是框架的</p>
+<p>「一整串 JSON」参数，页面自己发的是 <code>{}</code>；多塞键名（<code>page</code>、<code>rows</code>、<code>xn</code>）非但不起作用，</p>
+<p>在别的模块上还会被服务端当成「无效的参数」直接拒。</p>
+<p>回包信封（成功且无记录时是<strong>空数组</strong>，不是 <code>null</code>、也不是 <code>data:{}</code>）：</p>
+<pre><code>{
+  &quot;returnCode&quot;: &quot;#E000000000000&quot;,
+  &quot;description&quot;: &quot;成功&quot;,
+  &quot;data&quot;: []
+}</code></pre>
+<p>有记录时 <code>data</code> 是对象数组，每行只填该条记录真有值的列（<strong>缺列就是真没有</strong>，</p>
+<p>不是 <code>&quot;&quot;</code> 也不是 <code>null</code>）：</p>
+<pre><code>{
+  &quot;returnCode&quot;: &quot;#E000000000000&quot;,
+  &quot;description&quot;: &quot;成功&quot;,
+  &quot;data&quot;: [
+    {
+      &quot;CFLXDM&quot;: &quot;&lt;处分类型&gt;&quot;,
+      &quot;WJLXDM&quot;: &quot;&lt;违纪类型&gt;&quot;,
+      &quot;WJRQ&quot;: &quot;&lt;违纪日期&gt;&quot;,
+      &quot;CFRQ&quot;: &quot;&lt;处分日期&gt;&quot;,
+      &quot;CFWH&quot;: &quot;&lt;处分文号&gt;&quot;,
+      &quot;CFXN&quot;: &quot;&lt;学年&gt;&quot;,
+      &quot;CFXQ&quot;: &quot;&lt;学期&gt;&quot;,
+      &quot;WJQKMS&quot;: &quot;&lt;违纪情况描述&gt;&quot;,
+      &quot;CFYJ&quot;: &quot;&lt;处分依据&gt;&quot;,
+      &quot;CKQ&quot;: &quot;&lt;是否查看&gt;&quot;,
+      &quot;SFJC&quot;: &quot;&lt;是否解除&gt;&quot;,
+      &quot;XM&quot;: &quot;&lt;姓名&gt;&quot;,
+      &quot;XH&quot;: &quot;&lt;学号&gt;&quot;,
+      &quot;DWDM&quot;: &quot;&lt;单位代码&gt;&quot;,
+      &quot;SSRQ&quot;: &quot;&lt;发生日期&gt;&quot;,
+      &quot;SSJG&quot;: &quot;&lt;事实经过&gt;&quot;
+    }
+  ]
+}</code></pre>
+<h3>3.2 判据（三条，缺一条就会念错）</h3>
+<div class="md-table"><table><thead><tr><th>判据</th><th>结论</th><th>依据</th></tr></thead><tbody><tr><td><code>returnCode != &quot;#E000000000000&quot;</code></td><td>失败，<strong>原样转述 <code>description</code></strong></td><td>平台信封的成功码是这一个常量；<code>description</code> 是服务端原话（「无效的参数」「没有权限」），照抄比自造一句「网络不好」有用</td></tr><tr><td><code>data</code> 是空数组</td><td><strong>成功但确实没有记录</strong></td><td>与「请求失败」是两件事：前者该说「没有」，后者该说「没查成」</td></tr><tr><td>回包以 <code>&lt;</code> 开头 / 命中 CAS 地址</td><td>登录态掉了</td><td>会话过期时回的是登录页 HTML，不是 JSON</td></tr></tbody></table></div>
+<p><code>data</code> 的每行只画<strong>白名单里的字段</strong>（中文标签→原始键）：</p>
+<div class="md-table"><table><thead><tr><th>中文</th><th>键</th><th>中文</th><th>键</th></tr></thead><tbody><tr><td>处分类型</td><td><code>CFLXDM</code></td><td>违纪类型</td><td><code>WJLXDM</code></td></tr><tr><td>违纪日期</td><td><code>WJRQ</code></td><td>处分日期</td><td><code>CFRQ</code></td></tr><tr><td>处分文号</td><td><code>CFWH</code></td><td>学年</td><td><code>CFXN</code></td></tr><tr><td>学期</td><td><code>CFXQ</code></td><td>违纪情况</td><td><code>WJQKMS</code></td></tr><tr><td>处分依据</td><td><code>CFYJ</code></td><td>是否查看</td><td><code>CKQ</code></td></tr><tr><td>查看截止</td><td><code>CKJZRQ</code></td><td>是否解除</td><td><code>SFJC</code></td></tr><tr><td>解除日期</td><td><code>JCRQ</code></td><td>解除文号</td><td><code>JCWH</code></td></tr><tr><td>解除审核状态</td><td><code>JCSHZT</code></td><td>是否可申请解除</td><td><code>SFKSQJC</code></td></tr><tr><td>撤销文号</td><td><code>CXWH</code></td><td>撤销日期</td><td><code>CXRQ</code></td></tr><tr><td>撤销原因</td><td><code>CXYY</code></td><td>发生日期</td><td><code>SSRQ</code></td></tr><tr><td>事实经过</td><td><code>SSJG</code></td><td>—</td><td>—</td></tr></tbody></table></div>
+<p><code>XM</code> / <code>XH</code> / <code>DWDM</code> 这类<strong>身份字段一律不画</strong>：这条接口只查本人，画出来等于把学号打在屏幕上，</p>
+<p>无障碍朗读还是会把它念出来。</p>
+<h2>四、只读边界（写入接口故意不接）</h2>
+<p>同一个模块里还有 <code>submitJcApply.do</code> / <code>backJcApply.do</code>（申诉提交与撤回）。</p>
+<p>App 侧<strong>一个都没接</strong>：违纪申诉是要担责任的法定流程，第三方应用只做「看得见」，</p>
+<p>不代提交。要申诉请点页面右上角进官方页面。</p>
+<h2>附录 A：可复制骨架</h2>
+<pre><code># 1) 先拿到 CAS 会话（票怎么换不在这里展开，见 15 篇第一节）
+# 2) 查询（-s -i 看状态码，正文原样贴回去）
+curl -s -i \
+  -X POST 'http://xgxt.haut.edu.cn/xsxt/sys/wjcf/modules/violateExamine/getViolateExamine.do' \
+  -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' \
+  -H 'X-Requested-With: XMLHttpRequest' \
+  -H 'Cookie: &lt;CAS 会话&gt;' \
+  --data-raw 'requestParamStr={}'</code></pre>
+<p>Kotlin 侧（<code>XgxtWjcf.load</code>）：</p>
+<pre><code>val body = XgxtClient.post(XgxtClient.ORIGIN + PATH, &quot;requestParamStr={}&quot;, cookieHeader)
+when (val r = XgxtWjcf.parse(body)) {   // 纯逻辑，离线可测
+    is XgxtWjcf.Result.Ok    -&gt; render(r.rows)
+    is XgxtWjcf.Result.Empty -&gt; say(XgxtWjcf.EMPTY_NOTE)
+    is XgxtWjcf.Result.NeedLogin, is XgxtWjcf.Result.Failed -&gt; say(it.why)
+}</code></pre>
+<p><code>parse</code> 是纯函数，测试里直接喂字符串：成功空、有记录、登录页、失败码、坏 JSON、</p>
+<p><code>data</code> 非数组、超上限截断，八类各钉着一条用例。</p>
+<h2>附录 B：踩坑</h2>
+<ul><li><strong><code>returnCode</code> 不是 <code>0</code></strong>：强智那套用 <code>code:0</code>，学工这套是 <code>#E000000000000</code> 这种字符串常量。</li></ul>
+<p>拿 <code>optInt(&quot;code&quot;, -1)</code> 去判会永远判失败，而且失败文案还是空的。</p>
+<ul><li><strong><code>data: []</code> 与 <code>data: null</code> 不一样</strong>：实测空数据真的是 <code>[]</code>；但如果哪天出现 <code>null</code>，</li></ul>
+<p>按「没查成」处理比按「没有记录」安全 —— 说「没有违纪」说错了是实质性误导。</p>
+<ul><li><strong>不要拿 <code>description</code> 当成功判据</strong>：<code>description</code> 是给人看的中文，成功时是「成功」，</li></ul>
+<p>但换语言包/换学校就变；只有 <code>returnCode</code> 稳定。</p>
+<ul><li><strong>页面上的「违纪记录」卡与官方页面要能互相跳</strong>：用户看到一条记录会想去看原件，</li></ul>
+<p>卡片必须留一条「官方网页（要重新登录）」的入口，别做成只能看不能核。</p>
+<h2>附录 C：待验</h2>
+<ul><li>有真实违纪记录的回包<strong>没验到</strong>（本人没有记录，回的是 <code>[]</code>）。上面「有记录」那段是按字段字典</li></ul>
+<p>与页面表格的列名对齐写的，<strong>字段名逐字来自模块 js</strong>，但「哪几种组合会同时出现」没实测。</p>
+<ul><li>申诉接口（<code>submitJcApply</code> / <code>backJcApply</code>）<strong>只确认了路径存在</strong>，没发过请求 —— 明确不接，</li></ul>
+<p>所以也不用验。</p>
+<ul><li>「是否解除」「撤销」这几列的值域（<code>是/否</code> 还是 <code>1/0</code>）没拿到真数据，客户端做法是</li></ul>
+<p><strong>原样显示不翻译</strong>，值域不明时猜翻译一定会错。</p></article>
+  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="http://xgxt.haut.edu.cn/xsxt/sys/wjcf/*default/index.do#/violate_examine" data-method="GET" title="http://xgxt.haut.edu.cn/xsxt/sys/wjcf/*default/index.do#/violate_examine">http://xgxt.haut.edu.cn/xsxt/sys/wjcf/*default</button><button type="button" class="api-chip" data-url="http://xgxt.haut.edu.cn/xsxt/sys/wjcf/modules/violateExamine/getViolateExamine.do" data-method="GET" title="http://xgxt.haut.edu.cn/xsxt/sys/wjcf/modules/violateExamine/getViolateExamine.do">http://xgxt.haut.edu.cn/xsxt/sys/wjcf/modules/</button><button type="button" class="api-chip" data-url="http://xgxt.haut.edu.cn:80/xsxt/sys/wjcf" data-method="GET" title="http://xgxt.haut.edu.cn:80/xsxt/sys/wjcf">http://xgxt.haut.edu.cn:80/xsxt/sys/wjcf</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-15.html">← 上一篇</a>
     <a href="doc-haut-protocol-17.html">下一篇 →</a>

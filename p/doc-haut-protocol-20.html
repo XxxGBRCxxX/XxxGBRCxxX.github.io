@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>20 工大体质监测协议（体测 H5 登录 · 图形验证码 · Cookie 查分） · 全平台协议文档库</title>
+<meta name="description" content="20 工大体质监测协议（体测 H5 登录 · 图形验证码 · Cookie 查分）">
+<meta property="og:title" content="20 工大体质监测协议（体测 H5 登录 · 图形验证码 · Cookie 查分） · 全平台协议文档库">
+<meta property="og:description" content="20 工大体质监测协议（体测 H5 登录 · 图形验证码 · Cookie 查分）">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">21 / 29</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/20-%E5%B7%A5%E5%A4%A7%E4%BD%93%E8%B4%A8%E7%9B%91%E6%B5%8B.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/20-%E5%B7%A5%E5%A4%A7%E4%BD%93%E8%B4%A8%E7%9B%91%E6%B5%8B.md" target="_blank" rel="noopener">下载 .md</a>
+    <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
+  </div>
+  <article class="md-body"><h1>工大体质监测（体测 H5）协议</h1>
+<blockquote>来源：河南工业大学体质监测 H5 页面 <code>https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/</code> 的公开脚本与接口，以及 2026-12-18 对微信小程序“河工大体质监测”（AppID <code>wx9016a9feb13935f7</code>）的会话抓包核验。</blockquote>
+<blockquote>本文只描述登录与体测成绩查询，所有 <code>&lt;学号&gt;</code>、<code>&lt;密码&gt;</code>、<code>&lt;验证码&gt;</code>、<code>&lt;token&gt;</code>、<code>&lt;Cookie&gt;</code> 均为占位符。</blockquote>
+<blockquote>验证程度：<code>getToken</code>、图形验证码、<code>checkLogin</code> 与 <code>getStudentScore</code> 已用真实小程序会话实测；Cookie 会话可直接查询成绩。密码 + 图形验证码的 H5 登录表单按页面脚本实现，尚未用真实密码单独走通。</blockquote>
+<hr>
+<h2>一、基础信息</h2>
+<ul><li>站点：<code>https://tzjc.haut.edu.cn</code></li><li>API 前缀：<code>https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/public/index.php</code></li><li>河南工业大学 <code>school_id = 800</code></li><li>成绩页地址：<code>/bdlp_h5_fitness_test/view/fitness/homepage/query.html</code></li><li>常用请求头：移动 Chrome / 微信 UA、<code>X-Requested-With: XMLHttpRequest</code>、<code>Origin</code>、<code>Referer</code></li><li>会话：服务端下发 <code>PHPSESSID</code> Cookie，HAUT 只在本机保存该 Cookie 的会话摘要，不保存体测密码</li></ul>
+<hr>
+<h2>二、登录流程</h2>
+<h3>1. 取登录令牌</h3>
+<pre><code>GET /index/Login/getToken</code></pre>
+<p>成功回包：</p>
+<pre><code>{
+  &quot;status&quot;: 1,
+  &quot;data&quot;: {
+    &quot;student_name&quot;: &quot;&lt;姓名&gt;&quot;,
+    &quot;student_num&quot;: &quot;&lt;学号&gt;&quot;,
+    &quot;studentYear&quot;: &quot;&lt;年级成绩说明&gt;&quot;,
+    &quot;total_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;total_score&quot;: &quot;&lt;总分&gt;&quot;,
+    &quot;report_type&quot;: &quot;&lt;类型&gt;&quot;,
+    &quot;report_desc&quot;: &quot;&lt;说明&gt;&quot;,
+    &quot;bmi_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;bmi_score2&quot;: &quot;&lt;得分&gt;&quot;,
+    &quot;bmi_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;vc_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;vc_score2&quot;: &quot;&lt;得分&gt;&quot;,
+    &quot;vc_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;jump_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;jump_score2&quot;: &quot;&lt;得分&gt;&quot;,
+    &quot;jump_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;sit_and_reach_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;sit_and_reach_score2&quot;: &quot;&lt;得分&gt;&quot;,
+    &quot;sit_and_reach_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;pull_and_sit_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;pull_and_sit_score2&quot;: &quot;&lt;得分&gt;&quot;,
+    &quot;pull_and_sit_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;50m_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;50m_score2&quot;: &quot;&lt;得分&gt;&quot;,
+    &quot;50m_grade&quot;: &quot;&lt;等级&gt;&quot;,
+    &quot;run_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;run_score2&quot;: &quot;&lt;得分&gt;&quot;,
+    &quot;run_grade&quot;: &quot;&lt;等级&gt;&quot;
+  }
+}</code></pre>
+<p>同时可能下发 <code>Set-Cookie: PHPSESSID=...</code>。<code>status != 1</code> 或 <code>code</code> 为空视为失败。</p>
+<h3>2. 下载图形验证码</h3>
+<pre><code>GET /index/Login/verify?token=***</code></pre>
+<p>返回 <code>image/png</code>。图片与当前 <code>PHPSESSID</code> + <code>token</code> 绑定，刷新时应同时清掉旧验证码。</p>
+<h3>3. 提交登录</h3>
+<pre><code>POST /index/Login/login
+Content-Type: application/x-www-form-urlencoded</code></pre>
+<p>表单：</p>
+<div class="md-table"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>school_id</code></td><td>固定 <code>800</code></td></tr><tr><td><code>student_num</code></td><td>学号</td></tr><tr><td><code>password</code></td><td>体测系统密码（明文表单，HTTPS）</td></tr><tr><td><code>verify</code></td><td>用户输入的图形验证码</td></tr><tr><td><code>login_type</code></td><td>固定 <code>2</code></td></tr><tr><td><code>token</code></td><td>上一步取得的 <code>&lt;token&gt;</code></td></tr></tbody></table></div>
+<p>回包 <code>status</code>：<code>1</code> 成功；<code>-1</code> 未登录/会话失效；其它值为拒绝，<code>info</code> 是服务端提示。</p>
+<h3>4. 查询成绩</h3>
+<pre><code>POST /index/Report/getStudentScore
+Content-Type: application/x-www-form-urlencoded</code></pre>
+<p>表单：</p>
+<div class="md-table"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>school_id</code></td><td>固定 <code>800</code></td></tr><tr><td><code>year_num</code></td><td>年份，如 <code>2026</code></td></tr><tr><td><code>sign</code></td><td>本接口为空串</td></tr></tbody></table></div>
+<p>需要携带登录后的 Cookie。</p>
+<hr>
+<h2>三、成绩字段</h2>
+<p>成功回包：</p>
+<pre><code>{
+  &quot;status&quot;: 1,
+  &quot;data&quot;: {
+    &quot;student_name&quot;: &quot;&lt;姓名&gt;&quot;,
+    &quot;student_num&quot;: &quot;&lt;学号&gt;&quot;,
+    &quot;studentYear&quot;: &quot;大一成绩&quot;,
+    &quot;total_grade&quot;: &quot;不及格&quot;,
+    &quot;total_score&quot;: &quot;51.9&quot;,
+    &quot;report_type&quot;: &quot;...&quot;,
+    &quot;report_desc&quot;: &quot;...&quot;,
+    &quot;bmi_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;bmi_score2&quot;: &quot;60&quot;,
+    &quot;bmi_grade&quot;: &quot;肥胖&quot;,
+    &quot;vc_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;vc_score2&quot;: &quot;70&quot;,
+    &quot;vc_grade&quot;: &quot;及格&quot;,
+    &quot;jump_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;jump_score2&quot;: &quot;68&quot;,
+    &quot;jump_grade&quot;: &quot;及格&quot;,
+    &quot;sit_and_reach_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;sit_and_reach_score2&quot;: &quot;0&quot;,
+    &quot;sit_and_reach_grade&quot;: &quot;不及格&quot;,
+    &quot;pull_and_sit_score&quot;: &quot;2&quot;,
+    &quot;pull_and_sit_score2&quot;: &quot;0&quot;,
+    &quot;pull_and_sit_grade&quot;: &quot;不及格&quot;,
+    &quot;50m_score&quot;: &quot;7.2&quot;,
+    &quot;50m_score2&quot;: &quot;78&quot;,
+    &quot;50m_grade&quot;: &quot;及格&quot;,
+    &quot;run_score&quot;: &quot;&lt;原始测量值&gt;&quot;,
+    &quot;run_score2&quot;: &quot;50&quot;,
+    &quot;run_grade&quot;: &quot;不及格&quot;
+  }
+}</code></pre>
+<p>字段规律：</p>
+<ul><li><code>*_score</code>：原始测量值或描述；</li><li><code>*_score2</code>：该项目得分；</li><li><code>*_grade</code>：等级（及格 / 不及格 / 肥胖等）；</li><li>总分取 <code>total_score</code>（得分）与 <code>total_grade</code>（等级）。</li></ul>
+<p>项目顺序：身高体重（BMI）、肺活量、立定跳远、坐位体前屈、引体向上/仰卧起坐、50 米、800/1000 米。</p>
+<p><code>data</code> 可能是对象，也可能是只含一个对象的数组；空数组表示该年份没有成绩。<code>status</code> 为 <code>-1</code> 时按会话失效处理，不解释为「没有成绩」。</p>
+<hr>
+<h2>四、失败分类</h2>
+<div class="md-table"><table><thead><tr><th>情况</th><th>处理</th></tr></thead><tbody><tr><td>HTTP 非 2xx / 超时</td><td>显示网络或服务失败，可重试</td></tr><tr><td><code>status=-1</code></td><td>会话失效，回到验证码登录</td></tr><tr><td><code>status=1</code> 且 <code>data</code> 为空</td><td>「这一年没有查到体测成绩」</td></tr><tr><td>验证码错误 / 账号密码错误</td><td>显示服务端 <code>info</code>，重新拉取验证码</td></tr><tr><td>回包不是 JSON</td><td>明确报告解析失败，不编造成绩</td></tr></tbody></table></div>
+<hr>
+<h2>五、代码位置</h2>
+<ul><li><code>app/src/main/java/com/haut/assistant/fitness/TiceApi.kt</code></li><li><code>TiceParser.token(body)</code> / <code>parseLogin(body)</code> / <code>parseScore(body)</code></li><li><code>TiceApi.getToken()</code> / <code>captcha(token)</code> / <code>login(...)</code> / <code>score(year)</code> / <code>clearSession()</code></li><li><code>app/src/main/java/com/haut/assistant/ui/TiceBlock.kt</code>：体测中心内的登录与成绩卡片</li><li><code>app/src/main/java/com/haut/assistant/ui/FitnessCenterScreen.kt</code>：挂载 <code>TiceBlock()</code></li><li><code>app/src/main/java/com/haut/assistant/data/prefs/Prefs.kt</code>：<code>ticeCookie</code> 会话持久化</li><li>单测：<code>app/src/test/java/com/haut/assistant/fitness/TiceApiTest.kt</code></li></ul>
+<hr>
+<h2>六、隐私与限制</h2>
+<ul><li>体测密码只用于当次登录；不写入偏好、不写入日志。</li><li>只做查询，不提交免测、预约、成绩修改等写操作。</li><li>成绩以学校体育部门最终认定为准。</li><li>HAUT 直接使用同一套体测 H5 的登录接口，不依赖小程序内部令牌。</li></ul>
+<hr>
+<h2>七、小程序入口与 H5 成绩链路（2026-12-18 抓包核验）</h2>
+<ul><li>小程序 AppID：<code>wx9016a9feb13935f7</code>；抓包时页面标题为“河工大体质监测”。</li><li>首页模块接口：<code>POST https://tzjc.haut.edu.cn/v3/api.php/Discover/getSubModuleV330</code>。</li><li>表单为 <code>ostype=5</code> 与 <code>data=&lt;AES 密文&gt;</code>，与小程序其他接口一致；</li><li>解密后 <code>module_id=141</code>，返回体测公告（1411）、体测预约（125）、一年多测成绩（1417）、免测申请（1412）、成绩查询（1413）、补测查询（1420）、毕业分数（1416）、评分标准（1414）、体测二维码（1415）等模块；</li><li>成绩查询模块跳转到 <code>/bdlp_h5_fitness_test/view/fitness/homepage/query.html</code>，并带上 <code>uid</code>、<code>school_id</code>、<code>student_num</code>、<code>card_id</code>、<code>token</code>、<code>login_type=4</code>、<code>user_type=2</code>、<code>sign</code> 等参数。</li><li>H5 查询页先请求：</li></ul>
+<pre><code>POST /bdlp_h5_fitness_test/public/index.php/index/Index/checkLogin</code></pre>
+<p>表单为地址栏查询参数（<code>uid</code>、<code>token</code>、<code>school_id</code>、<code>student_num</code>、<code>card_id</code>、<code>login_type</code>、<code>user_type</code>、<code>sign</code> 等）加空的 <code>term_id</code>。成功回 <code>{&quot;status&quot;:1,&quot;info&quot;:&quot;验证成功&quot;}</code>，并下发 <code>PHPSESSID</code> 与 <code>login_type=4</code> Cookie。<code>sign</code> 有时效性，旧签名会被拒绝为“鉴权失败,请退出重新登录”。</p>
+<ul><li>H5 再请求：</li></ul>
+<pre><code>POST /bdlp_h5_fitness_test/public/index.php/index/Report/getStudentScore</code></pre>
+<p>表单为地址栏查询参数加 <code>year_num=&lt;年份&gt;</code>，并将 <code>sign</code> 置为空串。实测只要携带 <code>checkLogin</code> 后的 Cookie（<code>PHPSESSID</code>、<code>login_type=4</code>），请求体仅 <code>school_id=800&amp;year_num=2026&amp;sign=</code> 即可返回成绩。</p>
+<ul><li>真实回包字段与本文件第三节一致；<code>total_score</code> 会以浮点形式返回（例如 <code>12.300000000000001</code>），客户端显示时按一位小数四舍五入为 <code>12.3</code>。</li><li>抓包验证脚本仅保存在工作区 <code>_work</code>，不包含真实 Cookie；App 只持久化体测会话 Cookie，不保存小程序 token 或体测密码。</li></ul></article>
+  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/" data-method="GET" title="https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/">tzjc.haut.edu.cn/bdlp_h5_fitness_test/</button><button type="button" class="api-chip" data-url="https://tzjc.haut.edu.cn" data-method="GET" title="https://tzjc.haut.edu.cn">tzjc.haut.edu.cn</button><button type="button" class="api-chip" data-url="https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/public/index.php" data-method="GET" title="https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/public/index.php">tzjc.haut.edu.cn/bdlp_h5_fitness_test/public/i</button><button type="button" class="api-chip" data-url="https://tzjc.haut.edu.cn/v3/api.php/Discover/getSubModuleV330" data-method="GET" title="https://tzjc.haut.edu.cn/v3/api.php/Discover/getSubModuleV330">tzjc.haut.edu.cn/v3/api.php/Discover/getSubMod</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-19.html">← 上一篇</a>
+    <a href="doc-haut-protocol-21.html">下一篇 →</a>
+  </div>
+<section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+<section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+<script>
+(function(){
+  var box = document.querySelector('.api-console');
+  if (!box) return;
+  var q = function (s) { return box.querySelector(s); };
+  var out = q('.api-out');
+  var hint = q('.api-hint');
+  function curlOf() {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    var hs = q('.api-headers').value.trim();
+    var body = q('.api-body').value;
+    var parts = ['curl -i -X ' + method + " '" + url + "'"];
+    hs.split(/\n+/).forEach(function (l) {
+      l = l.trim();
+      if (l) parts.push("-H '" + l.replace(/'/g, "'\\''") + "'");
+    });
+    if (method !== 'GET' && method !== 'HEAD' && body.trim()) {
+      parts.push("--data-raw '" + body.replace(/'/g, "'\\''") + "'");
+    }
+    return parts.join(String.fromCharCode(32, 92, 10, 32, 32));
+  }
+  function say(text, cls) {
+    out.className = 'api-out' + (cls ? ' ' + cls : '');
+    out.textContent = text;
+  }
+  q('.api-curl').addEventListener('click', function () {
+    var c = curlOf();
+    say(c);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c).then(function () { hint.textContent = '命令已复制'; },
+        function () { hint.textContent = '复制失败，请手动选中上面的命令'; });
+    }
+  });
+  q('.api-clear').addEventListener('click', function () {
+    q('.api-url').value = ''; q('.api-headers').value = ''; q('.api-body').value = '';
+    say(''); hint.textContent = '';
+  });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-url]');
+    if (!b) return;
+    q('.api-url').value = b.getAttribute('data-url');
+    q('.api-method').value = b.getAttribute('data-method') || 'GET';
+    hint.textContent = '已填入：' + b.getAttribute('data-url');
+  });
+  q('.api-send').addEventListener('click', function () {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    if (!url) { say('先填一个地址'); return; }
+    var headers = {};
+    q('.api-headers').value.split(/\n+/).forEach(function (l) {
+      var i = l.indexOf(':'); if (i > 0) headers[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+    });
+    var init = { method: method, mode: 'cors', credentials: 'omit', headers: headers };
+    if (method !== 'GET' && method !== 'HEAD' && q('.api-body').value.trim()) init.body = q('.api-body').value;
+    var ctrl = new AbortController();
+    init.signal = ctrl.signal;
+    var t0 = performance.now();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    say('发送中…');
+    fetch(url, init).then(function (res) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      var ct = res.headers.get('content-type') || '';
+      return res.text().then(function (txt) {
+        var head = method + ' ' + url + '\n→ ' + res.status + ' ' + (res.statusText || '') + ' · ' + ms + ' ms · ' + txt.length + ' 字节 · ' + ct + '\n\n';
+        say(head + (txt.length > 4000 ? txt.slice(0, 4000) + '\n…（只显示前 4000 字）' : txt), res.ok ? 'ok' : 'bad');
+      });
+    }).catch(function (e) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      if (e && e.name === 'AbortError') { say('超时：15 秒没有回包（' + url + '）', 'bad'); return; }
+      say('浏览器侧没拿到回包（' + ms + ' ms）：' + (e && e.message ? e.message : e) + '\n\n' +
+        '这多半是被 CORS 拦住了 —— 对面没给 Access-Control-Allow-Origin，或者这个自定义头没在 Allow-Headers 里。' +
+        '浏览器出于安全不告诉页面真正的失败原因，所以这里只能报「没拿到」。\n' +
+        '办法：点「复制 curl」，把命令贴到终端里跑；服务器之间没有同源限制。', 'bad');
+    });
+  });
+})();
+</script>
+</body></html>

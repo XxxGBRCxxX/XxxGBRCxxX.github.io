@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>学工系统 · 违纪处分查询（xgxt wjcf） · 全平台协议文档库</title>
-<meta name="description" content="学工系统 · 违纪处分查询（xgxt wjcf）">
-<meta property="og:title" content="学工系统 · 违纪处分查询（xgxt wjcf） · 全平台协议文档库">
-<meta property="og:description" content="学工系统 · 违纪处分查询（xgxt wjcf）">
+<title>15 校内网页与场馆预约（学工四页 · 教务模块码 · 超星收件箱与场馆） · 全平台协议文档库</title>
+<meta name="description" content="15 校内网页与场馆预约（学工四页 · 教务模块码 · 超星收件箱与场馆）">
+<meta property="og:title" content="15 校内网页与场馆预约（学工四页 · 教务模块码 · 超星收件箱与场馆） · 全平台协议文档库">
+<meta property="og:description" content="15 校内网页与场馆预约（学工四页 · 教务模块码 · 超星收件箱与场馆）">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -42,13 +42,69 @@ try{
 <main class="wrap doc-wrap">
   <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
   <div class="doc-bar">
-    <span class="pill">16 / 19</span>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/16-%E5%AD%A6%E5%B7%A5%E8%BF%9D%E7%BA%AA%E5%A4%84%E5%88%86.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/16-%E5%AD%A6%E5%B7%A5%E8%BF%9D%E7%BA%AA%E5%A4%84%E5%88%86.md" target="_blank" rel="noopener">下载 .md</a>
+    <span class="pill">16 / 29</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/15-%E6%A0%A1%E5%86%85%E7%BD%91%E9%A1%B5%E4%B8%8E%E5%9C%BA%E9%A6%86%E9%A2%84%E7%BA%A6.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/15-%E6%A0%A1%E5%86%85%E7%BD%91%E9%A1%B5%E4%B8%8E%E5%9C%BA%E9%A6%86%E9%A2%84%E7%BA%A6.md" target="_blank" rel="noopener">下载 .md</a>
     <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
   </div>
-  <article class="md-body"><p class="md-miss">这份文档读不到：ENOENT: no such file or directory, open 'D:\DeepSeek Works\docs\协议文档\16-学工违纪处分.md'</p></article>
-  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><span class="api-hint">这篇没有可点的地址，手动填吧</span></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
+  <article class="md-body"><h1>校内网页与场地预约（学工 · 教务模块码 · 超星收件箱与场馆）</h1>
+<blockquote>这一篇是 2026-12-13 在真账号上实测之后写的：哪些地址能直接开、哪些要 CAS 票据、</blockquote>
+<blockquote>哪些参数少一个就 404 或「无效的参数」，都点名。实现见 <code>04-haut-assistant</code> 的</blockquote>
+<blockquote><code>campus/XgxtPages.kt</code>、<code>net/api/XxtNoticeApi.kt</code>、<code>venue/VenueClient.kt</code>。</blockquote>
+<blockquote></blockquote>
+<blockquote>与 06 的关系：06 讲强智教务的内部接口，本篇讲<strong>教务自己的前端页</strong>（<code>jwglxt</code>）与</blockquote>
+<blockquote><strong>学工系统</strong>（<code>xgxt</code>）；02 讲学习通的登录与签到，本篇只补<strong>收件箱</strong>与<strong>场馆预约</strong>两条。</blockquote>
+<h2>一、域名与登录态</h2>
+<div class="md-table"><table><thead><tr><th>系统</th><th>域名</th><th>登录态</th><th>说明</th></tr></thead><tbody><tr><td>学工</td><td><code>xgxt.haut.edu.cn</code></td><td>统一身份认证（CAS）票据</td><td>只带教务 Cookie 时会顶成「统一身份认证没放行」</td></tr><tr><td>教务前端</td><td><code>jwglxt.haut.edu.cn</code></td><td>同上，<code>.haut.edu.cn</code> 同一套</td><td>每页带 <code>gnmkdm</code> 模块码</td></tr><tr><td>超星收件箱</td><td><code>notice.chaoxing.com</code></td><td>学习通 Cookie（<code>_uid/fid/uf/_d</code>）</td><td>与签到同一套会话</td></tr><tr><td>超星场馆</td><td><code>office.chaoxing.com</code></td><td>学习通 Cookie + 地址里的短票</td><td><code>enc/fidEnc/wfwEnc/code</code> 都会过期</td></tr><tr><td>校园网</td><td><code>10.0.0.55</code> / <code>172.16.154.130</code></td><td>学号 + 密码（srun）</td><td>两个内网地址，见第五节</td></tr></tbody></table></div>
+<p>关键结论：<strong>「同域」不等于「同票据」</strong>。<code>xgxt</code> 与 <code>jwglxt</code> 都在 <code>.haut.edu.cn</code> 下，</p>
+<p>但 <code>xgxt</code> 的前端会自己再去 CAS 换票；把教务 Cookie 直接塞进去不够，页面仍会显示</p>
+<p>「统一身份认证没放行」。反过来 <code>office/notice</code> 只认超星会话，塞教务 Cookie 一定失败。</p>
+<h2>二、学工系统（xgxt）四页</h2>
+<p>路径里的 <code>*default</code> 是学校自己的通配段，<strong>换成 <code>default</code> 会 404</strong>，必须原样保留；</p>
+<p><code>#</code> 后面是前端路由。</p>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th></tr></thead><tbody><tr><td>我的请假</td><td><code>/xsxt/sys/xsqjapp/*default/index.do#/wdqj</code></td></tr><tr><td>节假日离校</td><td><code>/xsxt/sys/jjrlfxapp/*default/index.do#/register</code></td></tr><tr><td>违纪处分</td><td><code>/xsxt/sys/wjcf/*default/index.do#/violate_examine</code></td></tr><tr><td>荣誉称号</td><td><code>/xsxt/sys/rychapp/*default/index.do#/apply</code></td></tr></tbody></table></div>
+<p>这四页都是<strong>读</strong>：请假申请、离校登记、违纪申诉、荣誉申报都在学校系统里提交，</p>
+<p>第三方应用只负责把页面装进来，不代提交（用户明确要求过）。</p>
+<h2>三、教务前端（jwglxt）十页与模块码</h2>
+<p>基础形态：<code>https://jwglxt.haut.edu.cn/jwglxt/&lt;模块&gt;/&lt;页面&gt;?gnmkdm=Nxxxxxx&amp;layout=default</code>。</p>
+<p><code>gnmkdm</code> 是<strong>功能模块码</strong>，换一位就报无权限；<code>layout=default</code> 决定是否套学校外壳。</p>
+<div class="md-table"><table><thead><tr><th>功能</th><th>路径</th><th>模块码</th></tr></thead><tbody><tr><td>教务消息</td><td><code>/xtgl/index_cxDbsy.html?flag=1</code></td><td>无（唯一例外）</td></tr><tr><td>个人信息</td><td><code>/xsxxxggl/xsgrxxwh_cxXsgrxx.html</code></td><td>N100801</td></tr><tr><td>执行方案</td><td><code>/xjyj/xjyj_cxXjyjIndex.html</code></td><td>N105505</td></tr><tr><td>学业预警</td><td><code>/xyyjjk/xyyjclcx_cxXyyjclcxxsIndex.html</code></td><td>N305516</td></tr><tr><td>毕设成绩</td><td><code>/xsbysjgl/cjck_cxCjckIndex.html</code></td><td>N532560</td></tr><tr><td>选课名单</td><td><code>/xkcx/xkmdcx_cxXkmdcxIndex.html</code></td><td>N255010</td></tr><tr><td>学生成绩</td><td><code>/cjcx/cjcx_cxDgXscj.html</code></td><td>N305005</td></tr><tr><td>考试信息</td><td><code>/kwgl/kscx_cxXsksxxIndex.html</code></td><td>N358105</td></tr><tr><td>历年排名</td><td><code>/cjpmtj/cjpmtj_cxLnCjpmtjIndex.html</code></td><td>N309110</td></tr><tr><td>教材预定</td><td><code>/xsxk/tjxkyzb_cxXkResultTjxkYzb.html</code></td><td>N253520</td></tr></tbody></table></div>
+<p>「教务消息」是用户给的那条 <code>?flag=1</code>，没有模块码 —— 不要「顺手补一个」上去。</p>
+<h2>四、超星两条</h2>
+<h3>4.1 收件箱（已实测）</h3>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>地址</td><td><code>GET https://notice.chaoxing.com/pc/notice/getNoticeList</code></td></tr><tr><td>鉴权</td><td>Cookie（学习通会话），手机 UA 更稳</td></tr><tr><td>回包</td><td>实测 <strong>98,933 字节 / 20 条</strong>（首屏），JSON</td></tr><tr><td>条目字段</td><td><code>uuid</code>、<code>title</code>、<code>content</code>（<code>\r</code> 分行）、<code>sendTime</code>、<code>isread</code>、<code>attachment</code></td></tr><tr><td><code>attachment</code></td><td><strong>字符串套 JSON</strong>，里面有作业/考试的直达地址；要先 <code>JSON.parse</code> 再读</td></tr><tr><td>分页</td><td>接口支持翻页参数，客户端只接了首屏</td></tr></tbody></table></div>
+<p>已读回写没接：<code>isread</code> 只读，不要假装点一下就变已读。</p>
+<h3>4.2 考试列表（参数必须小写）</h3>
+<p><code>https://mooc1.chaoxing.com/exam-ans/mooc2/exam/exam-list?courseid=&amp;clazzid=&amp;cpi=</code></p>
+<ul><li>全小写 → 实测 33,372 字节真页面；写成 <code>courseId/clazzId/cpi</code> 驼峰 → 1,170 字节空壳。</li><li>考试页要与收件箱里的考试通知合并展示，避免「有考试但列表空」。</li></ul>
+<h3>4.3 场馆预约（乒乓球 / 羽毛球）</h3>
+<p>能打开的形态：</p>
+<pre><code>https://office.chaoxing.com/front/third/apps/reserve/item/index
+  ?reserveId=11781&amp;resvAppId=11781&amp;enc=&lt;32hex&gt;&amp;fidEnc=&lt;16hex&gt;&amp;uid=&lt;uid&gt;
+  &amp;mappIdEnc=&lt;32hex&gt;&amp;formid=11781&amp;wfwEnc=&lt;32hex&gt;&amp;mappId=&lt;id&gt;
+  &amp;appId=&lt;32hex&gt;&amp;appKey=&lt;8char&gt;&amp;code=&lt;8char&gt;&amp;state=&lt;4digit&gt;</code></pre>
+<ul><li><code>/front/web/venue/appoint</code> 是 <strong>404</strong>（2026-12-13 用户截图实证），别再拿它当默认值。</li><li><code>enc/wfwEnc/code</code> 是会过期的短票：过期后页面自己跳登录，换新链接即可。</li><li>名额与提交都在学校页面里，第三方<strong>不代提交</strong>。</li></ul>
+<h2>五、校园网（srun）</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>认证成功回跳</td><td><code>http://172.16.154.130/srun_portal_success?ac_id=1</code></td></tr><tr><td>门户</td><td><code>http://10.0.0.55</code>（srun 3000 系列）</td></tr><tr><td>结论</td><td>两条都是<strong>内网地址</strong>，外网不可达；App 里只做「连上校园网之后」的查询</td></tr></tbody></table></div>
+<h2>六、阴性结论与待验</h2>
+<ul><li><strong>只带教务 Cookie 打不开 xgxt</strong>：页面直接顶成「统一身份认证没放行」，需要应用内走一次 CAS。</li><li><strong><code>stat2-ans</code> 成绩页仍需 <code>enc</code></strong>：<code>/mycourse/stu</code> 直连回 791 字节「无效的参数」，</li></ul>
+<p>没拿到按账号算的 <code>enc</code> 就只能如实说「这页没开放」。</p>
+<ul><li><strong>超星其余域名</strong>（<code>sso / im / appcd / data-xxt / noteyd / apps / appswh / structureyd / contactsyd</code>）</li></ul>
+<p>本篇<strong>没有</strong>逐个抓协议，只用到 <code>notice</code> 与 <code>office</code>。</p>
+<ul><li><strong>itest / U校园 / 学堂在线 / 学习通课程进度</strong>：只读进度接口未接，见 10、13、14 篇的现状。</li><li>待验：收件箱翻页与已读回写；场馆预约在真机上的提交流程（只读探测已验）。</li></ul>
+<h2>九、应用内 CAS 会话桥（Alpha 9.69）</h2>
+<p>学工 <code>xgxt</code> 与教务 <code>jwglxt</code> <strong>同后缀、不同票据</strong>：CAS 的 <code>service</code> 决定票据落在哪个系统，</p>
+<p>把教务那份 Cookie 发给学工，服务器照样送回认证页（<code>XgxtClient</code> 实测即「统一身份认证没放行」）。</p>
+<p>应用内的做法（可复用的三条口径）：</p>
+<ol><li><strong>登录只发生在官方页面</strong>：<code>EmbeddedWebScreen</code> 打开学工页（自动跳 <code>mapp.haut.edu.cn/cas/login</code>），</li></ol>
+<p>用户在校方页面上输一次学号密码；应用不接管密码、不自己 POST 表单。</p>
+<ol><li><strong>登录完成后抄会话</strong>：<code>onPageFinished</code> 里对 <code>*.haut.edu.cn</code> 调 <code>CookieManager.getCookie(url)</code>，</li></ol>
+<p>合并进本机存档（同名以新值为准；只收 <code>haut.edu.cn</code>，按点的边界比，<code>evil-haut.edu.cn</code> 不算）。</p>
+<ol><li><strong>原生层带合并后的票据</strong>：<code>XgxtClient.load(page, cookieHeader)</code> 拿「教务会话 + 校内网页会话」，</li></ol>
+<p>失败时界面给「在应用里登录一次」，回来自动重读。</p>
+<p>注意：WebView 的 Cookie 罐与 OkHttp 的罐<strong>不是同一个</strong>，第 2 步就是两者之间唯一的桥；</p>
+<p>跨域（超星 <code>chaoxing.com</code>）不在桥的范围内。</p></article>
+  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="https://notice.chaoxing.com/pc/notice/getNoticeList" data-method="GET" title="https://notice.chaoxing.com/pc/notice/getNoticeList">notice.chaoxing.com/pc/notice/getNoticeList</button><button type="button" class="api-chip" data-url="https://mooc1.chaoxing.com/exam-ans/mooc2/exam/exam-list?courseid=&amp;clazzid=&amp;cpi=" data-method="GET" title="https://mooc1.chaoxing.com/exam-ans/mooc2/exam/exam-list?courseid=&amp;clazzid=&amp;cpi=">mooc1.chaoxing.com/exam-ans/mooc2/exam/exam-li</button><button type="button" class="api-chip" data-url="https://office.chaoxing.com/front/third/apps/reserve/item/index" data-method="GET" title="https://office.chaoxing.com/front/third/apps/reserve/item/index">office.chaoxing.com/front/third/apps/reserve/i</button><button type="button" class="api-chip" data-url="http://172.16.154.130/srun_portal_success?ac_id=1" data-method="GET" title="http://172.16.154.130/srun_portal_success?ac_id=1">http://172.16.154.130/srun_portal_success?ac_i</button><button type="button" class="api-chip" data-url="http://10.0.0.55" data-method="GET" title="http://10.0.0.55">http://10.0.0.55</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
   <div class="doc-bar doc-nav">
     <a href="doc-haut-protocol-14.html">← 上一篇</a>
     <a href="doc-haut-protocol-16.html">下一篇 →</a>
