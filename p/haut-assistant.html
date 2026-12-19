@@ -15,9 +15,9 @@ try{
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
 <title>工大小助手 · XxxGBRCxxX</title>
-<meta name="description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.45（Alpha 版仅本地保留）。支持完美校园密码与短信验证码登录、App 内官方缴费页、快递官方网页登录、趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；体测中心接入工大体质监测历年体测成绩查询。界面统一为现代简约卡片风格。新增我的页面常用信息卡片、体测原始数据与 BMI 折线图、狐友图文详情、取件码大图与登录页自动收起、空教室分页筛选搜索；学习统计更名为数据中心。Beta 版已移除自动校园跑、学习通签到与抢课。本版完善学习通课程扫描、收件箱分页与扫描签到，并修复校园网流量读取和校园跑次数统计。">
+<meta name="description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.51（Alpha 版仅本地保留）。支持完美校园密码与短信验证码登录、App 内官方缴费页、快递官方网页登录、趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；体测中心接入工大体质监测历年体测成绩查询。界面统一为现代简约卡片风格。新增我的页面常用信息卡片、体测原始数据与 BMI 折线图、狐友图文详情、取件码大图与登录页自动收起、空教室分页筛选搜索；学习统计更名为数据中心。Beta 版已移除自动校园跑、学习通签到与抢课。本版补入开屏动效与关于页分区、体测 Cookie 登录、快递页改版与快递100 Key、U 校园只读课程追踪、我的页信息占位懒加载、请假销假本机演练、校园/图书馆入口及完美校园 H5 加密下单；协议文档新增校内入口与学工演练，并补全完美校园 H5 支付附录。本批新增信息中心（新闻、通知、宣讲会、双选会、消息与站内检索合并）并按小时缓存，天气独立；消息中心支持搜索、排序与日期分组，更多页支持一级分类、折叠与长按拖拽，狐友热门可搜索排序翻页，学习通课程可单独拉取作业、考试与任务点，U 校园改为统一登录入口与课程入口 GUI 选择，门户/信息公开/学工档案改原生协议页，AI 对话、悬浮球与通话支持自动换票重试、语音、截图与共享屏幕。本批把电费（宿舍水电、仪表盘、我的页水电卡与更多页组件）和学习通课程、签到活动明细、单课作业/考试/任务点、收件箱统一接入一小时缓存，支持页内与入口手动刷新，失败回退旧数据并显示缓存时间；开屏换成总时长 285ms 的单进度线收束动画。本批新增快递/外卖短信分离扫描与运营商短信、U校园 SSO 登录与书架选课、我的页 13 类新卡片及可编辑布局、校园网自动登录、信息中心刷新进度、学习通课程签到任务与完美校园官方缴费兜底。">
 <meta property="og:title" content="工大小助手 · XxxGBRCxxX">
-<meta property="og:description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.45（Alpha 版仅本地保留）。支持完美校园密码与短信验证码登录、App 内官方缴费页、快递官方网页登录、趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；体测中心接入工大体质监测历年体测成绩查询。界面统一为现代简约卡片风格。新增我的页面常用信息卡片、体测原始数据与 BMI 折线图、狐友图文详情、取件码大图与登录页自动收起、空教室分页筛选搜索；学习统计更名为数据中心。Beta 版已移除自动校园跑、学习通签到与抢课。本版完善学习通课程扫描、收件箱分页与扫描签到，并修复校园网流量读取和校园跑次数统计。">
+<meta property="og:description" content="面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.51（Alpha 版仅本地保留）。支持完美校园密码与短信验证码登录、App 内官方缴费页、快递官方网页登录、趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；体测中心接入工大体质监测历年体测成绩查询。界面统一为现代简约卡片风格。新增我的页面常用信息卡片、体测原始数据与 BMI 折线图、狐友图文详情、取件码大图与登录页自动收起、空教室分页筛选搜索；学习统计更名为数据中心。Beta 版已移除自动校园跑、学习通签到与抢课。本版补入开屏动效与关于页分区、体测 Cookie 登录、快递页改版与快递100 Key、U 校园只读课程追踪、我的页信息占位懒加载、请假销假本机演练、校园/图书馆入口及完美校园 H5 加密下单；协议文档新增校内入口与学工演练，并补全完美校园 H5 支付附录。本批新增信息中心（新闻、通知、宣讲会、双选会、消息与站内检索合并）并按小时缓存，天气独立；消息中心支持搜索、排序与日期分组，更多页支持一级分类、折叠与长按拖拽，狐友热门可搜索排序翻页，学习通课程可单独拉取作业、考试与任务点，U 校园改为统一登录入口与课程入口 GUI 选择，门户/信息公开/学工档案改原生协议页，AI 对话、悬浮球与通话支持自动换票重试、语音、截图与共享屏幕。本批把电费（宿舍水电、仪表盘、我的页水电卡与更多页组件）和学习通课程、签到活动明细、单课作业/考试/任务点、收件箱统一接入一小时缓存，支持页内与入口手动刷新，失败回退旧数据并显示缓存时间；开屏换成总时长 285ms 的单进度线收束动画。本批新增快递/外卖短信分离扫描与运营商短信、U校园 SSO 登录与书架选课、我的页 13 类新卡片及可编辑布局、校园网自动登录、信息中心刷新进度、学习通课程签到任务与完美校园官方缴费兜底。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -74,8 +74,8 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>haut-assistant-beta-9.78.45.apk</strong>
-          <span>29,506,735 字节 / 28.1 MB</span>
+          <strong>haut-assistant-beta-9.78.51.apk</strong>
+          <span>29,830,528 字节 / 28.4 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v9.78.30</span>
@@ -83,12 +83,12 @@ try{
         </div>
         <p class="dl-note">Beta 版（移除自动校园跑、学习通签到与抢课），Android 8.0 以上直接安装。Alpha 版仅在本地保留。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-beta-9.78.45.apk" data-base="https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-beta-9.78.45.apk" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-beta-9.78.51.apk" data-base="https://github.com/XxxGBRCxxX/haut-assistant/raw/main/dist/haut-assistant-beta-9.78.51.apk" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>be6a421fc50bd570b7af1c78add506fe3a18fe7950f87dfb26ff5c501a24ea5b</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>f93cf761e49514a3b6bcc9c099680076da4115a02cab8ff5cdddc29029b50a88</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -105,14 +105,14 @@ try{
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.45（Alpha 版仅本地保留）。支持完美校园密码与短信验证码登录、App 内官方缴费页、快递官方网页登录、趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；体测中心接入工大体质监测历年体测成绩查询。界面统一为现代简约卡片风格。新增我的页面常用信息卡片、体测原始数据与 BMI 折线图、狐友图文详情、取件码大图与登录页自动收起、空教室分页筛选搜索；学习统计更名为数据中心。Beta 版已移除自动校园跑、学习通签到与抢课。本版完善学习通课程扫描、收件箱分页与扫描签到，并修复校园网流量读取和校园跑次数统计。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：Beta 9.78.45：完善学习通协议，课程扫描兼容新版作业/考试/章节页面并增加逐门进度、扫描签到与收件箱分页；修复校园网明文门户与流量回包无用户名导致的读不到问题，流量自动换算单位；修复校园跑次数为 0。Beta 版移除自动校园跑、学习通签到与抢课，Alpha 版仅本地保留。</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">面向河南工业大学学生的第三方教务与校园助手，Kotlin + Compose 原生实现。用统一身份认证登进正方教务后，课表、成绩与绩点、考试安排、图书馆借阅与座位预约都能在手机上办；近期主体扩成内置「工大 AI」，用一句话调本地工具查教务、管文件、建定时任务。学习通、闪动校园、iTEST 等平台只读汇总到学习仪表盘，统一登录把多平台账号收进一张表；新增狐友今日热门、今天怎么过、体测中心、校园网一键登录与消息中心规则引擎；快递查询支持多家驿站与快递公司的取件码本机保存、全屏大字查看和消息中心联动，短信自动识别取件码/出库码/快递单号与美团/饿了么/京东外卖配送跟进。纯本地执行、无中转服务器，当前 Beta 9.78.51（Alpha 版仅本地保留）。支持完美校园密码与短信验证码登录、App 内官方缴费页、快递官方网页登录、趣智校园只读查询与中国大学 MOOC 原生公开课程搜索；体测中心接入工大体质监测历年体测成绩查询。界面统一为现代简约卡片风格。新增我的页面常用信息卡片、体测原始数据与 BMI 折线图、狐友图文详情、取件码大图与登录页自动收起、空教室分页筛选搜索；学习统计更名为数据中心。Beta 版已移除自动校园跑、学习通签到与抢课。本版补入开屏动效与关于页分区、体测 Cookie 登录、快递页改版与快递100 Key、U 校园只读课程追踪、我的页信息占位懒加载、请假销假本机演练、校园/图书馆入口及完美校园 H5 加密下单；协议文档新增校内入口与学工演练，并补全完美校园 H5 支付附录。本批新增信息中心（新闻、通知、宣讲会、双选会、消息与站内检索合并）并按小时缓存，天气独立；消息中心支持搜索、排序与日期分组，更多页支持一级分类、折叠与长按拖拽，狐友热门可搜索排序翻页，学习通课程可单独拉取作业、考试与任务点，U 校园改为统一登录入口与课程入口 GUI 选择，门户/信息公开/学工档案改原生协议页，AI 对话、悬浮球与通话支持自动换票重试、语音、截图与共享屏幕。本批把电费（宿舍水电、仪表盘、我的页水电卡与更多页组件）和学习通课程、签到活动明细、单课作业/考试/任务点、收件箱统一接入一小时缓存，支持页内与入口手动刷新，失败回退旧数据并显示缓存时间；开屏换成总时长 285ms 的单进度线收束动画。本批新增快递/外卖短信分离扫描与运营商短信、U校园 SSO 登录与书架选课、我的页 13 类新卡片及可编辑布局、校园网自动登录、信息中心刷新进度、学习通课程签到任务与完美校园官方缴费兜底。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：Beta 9.78.51：快递与外卖短信分类扫描、运营商短信页；U校园原生 SSO 登录与书架选课；我的页新增图书馆预约借阅、请假违纪、节日节气、场地提醒、考试、胖乖设备、体测与 BMI、狐友热门、下载进度、校历等卡片并支持右上角编辑布局；校园网未认证自动登录，信息中心刷新进度，学习通课程详情签到，完美校园缴费打开官方页面，AI 通话修复重复编码与附件类型。仅编译与单元测试验证，未做真机走查。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 88 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 112 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="3">
       <h3 class="feat-group-h">课表与时间<span>7</span></h3>
       <div class="feature-grid">
@@ -157,7 +157,7 @@ try{
         <div class="feature"><h4>数据中心</h4><p>最近几天的上课时长与各学期绩点变化画成折线，另有阶段进度条与分钟标注；原学习统计更名为数据中心，导出标题同步更新，图表能导出成图片。</p></div>
         <div class="feature"><h4>学时统计</h4><p>按学院的第二课堂认定办法算学时与学分，六大类要求、学期与毕业差额都列出来；超三学时的条目只提示不拦截。</p></div>
         <div class="feature"><h4>粘贴导入学时</h4><p>把活动清单粘进来批量导入，逐条选类别与学时、带截图存本机；导出成 Excel 交上去，判不出类别的单独放一栏。</p></div>
-        <div class="feature feat-extra" hidden><h4>我的页面信息卡片</h4><p>我的页面用圆角卡片展示宿舍水电、今日天气、校园网流量、学习通收件箱、最新快递、最新外卖、最新 iTest 考试、下一节课与今日日期；每行两张，长卡单列，点击直达对应页面。</p></div>
+        <div class="feature feat-extra" hidden><h4>我的页面信息卡片</h4><p>我的页面先用占位卡展示宿舍水电、今日天气、校园网流量、今日日期、下一节课、学习通收件箱、最新 iTEST 考试、最新快递、最新外卖与 U 校园课程，各来源完成后逐块回填；U 校园卡显示追踪课程或未设置状态。</p></div>
       </div>
       <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
@@ -178,7 +178,7 @@ try{
   <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">学习通<span>1</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>学习通待办</h4><p>学习通课程与待办：支持新版 mooc2 与旧页面回退，逐门扫描课程、作业、考试与章节任务点并显示进度和失败原因；支持扫描二维码签到、查看签到统计；收件箱独立分页，能看通知正文与截止时间。</p></div>
+        <div class="feature"><h4>学习通待办</h4><p>学习通课程与待办：课程参数补 cpi/v=2 与新版隐藏域，作业区分 workEnc/stuenc，考试走小写标准入口；任务点按真实章节树 cur 编号与 mArg 抽取附件，逐门显示扫描进度与失败原因；支持扫描二维码签到，先查活动详情补课程班级号，二维码提交带 enc、fid 与 appType；收件箱独立分页。</p></div>
       </div>
       
     </div>
@@ -259,8 +259,8 @@ try{
       </div>
       
     </div>
-  <div class="feat-group" data-extra="3">
-      <h3 class="feat-group-h">快递物流<span>7</span></h3>
+  <div class="feat-group" data-extra="4">
+      <h3 class="feat-group-h">快递物流<span>8</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>快递单号查询</h4><p>输入单号自动识别快递公司并显示物流轨迹，状态以快递公司原文为准，失败时区分未登录、被拒、空包与网络问题。</p></div>
         <div class="feature"><h4>取件码与出库码</h4><p>菜鸟驿站、妈妈驿站、兔喜生活、丰巢柜与各家快递公司都能记，按驿站 + 码去重，只保存在本机。</p></div>
@@ -269,8 +269,9 @@ try{
         <div class="feature feat-extra" hidden><h4>短信识别取件码与出库码</h4><p>只在本机解析系统短信，提取取件码 / 出库码、尾号与快递单号，写入本机取件码本与消息中心；原文不上传，带验证码或校验码的短信不猜单号。</p></div>
         <div class="feature feat-extra" hidden><h4>外卖配送跟进</h4><p>解析美团、饿了么、京东外卖配送短信，列出平台、预计送达快照、取餐地点与骑手联系方式；三家均无免登录公开订单接口，不伪造实时位置。</p></div>
         <div class="feature feat-extra" hidden><h4>淘宝取件码大图与登录页自动收起</h4><p>淘宝取件的身份码与取件码支持点击查看大图；网页已有登录 Cookie 时自动隐藏登录界面，取件页扫码登录完成后也自动收起。</p></div>
+        <div class="feature feat-extra" hidden><h4>快递页改版与快递100 Key</h4><p>快递页聚焦单号查询、短信扫描与历史记录，移除取件码收纳和官方登录查件；可填写快递100 customer/key 走签名查询，菜鸟身份码保留在独立页面。</p></div>
       </div>
-      <button class="more-btn" type="button" data-group-more>展开这一组（还有 3 项）</button>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
     </div>
   <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">学习平台<span>2</span></h3>
@@ -281,10 +282,11 @@ try{
       
     </div>
   <div class="feat-group" data-extra="0">
-      <h3 class="feat-group-h">界面与体验<span>2</span></h3>
+      <h3 class="feat-group-h">界面与体验<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>现代简约界面</h4><p>快递、外卖跟进、仪表盘、课表与学习页面统一成现代简约卡片设计：分区间距清楚、主要数值靠前，失败与空态都单独成块。</p></div>
         <div class="feature"><h4>课表整名显示</h4><p>课表课程卡按完整课程名换行显示，窄列也能看清「高等数学B（一）」「无机及分析化学」等长课名。</p></div>
+        <div class="feature"><h4>开屏动画与关于页分区</h4><p>启动改为图标弹入、标题与副标题错峰上浮的开屏动画；关于页按软件功能、参考项目和各版本更新日志分区展示。</p></div>
       </div>
       
     </div>
@@ -320,20 +322,84 @@ try{
       
     </div>
   <div class="feat-group" data-extra="0">
-      <h3 class="feat-group-h">学习与工具<span>1</span></h3>
+      <h3 class="feat-group-h">学习与工具<span>4</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>学习通扫描与收件箱分页</h4><p>学习通课程与待办：支持新版 mooc2 与旧页面回退，逐门扫描课程、作业、考试与章节任务点并显示进度和失败原因；支持扫描二维码签到、查看签到统计；收件箱独立分页，能看通知正文与截止时间。</p></div>
+        <div class="feature"><h4>学习通扫描与收件箱分页</h4><p>学习通课程与待办：课程参数补 cpi/v=2 与新版隐藏域，作业区分 workEnc/stuenc，考试走小写标准入口；任务点按真实章节树 cur 编号与 mArg 抽取附件，逐门显示扫描进度与失败原因；支持扫描二维码签到，先查活动详情补课程班级号，二维码提交带 enc、fid 与 appType；收件箱独立分页。</p></div>
+        <div class="feature"><h4>体测 Cookie 登录</h4><p>体测中心保留账号密码登录，同时支持粘贴会话 Cookie 保存并直接查询历年成绩。</p></div>
+        <div class="feature"><h4>U校园只读课程追踪</h4><p>更多页新增 U 校园课程追踪：填写 Resource ID 读取课程列表，勾选要追踪的课程；只读展示学习状态，不进入课程也不提交学习进度。</p></div>
+        <div class="feature"><h4>U 校园统一登录与课程入口</h4><p>统一登录加入 U 校园状态与网页登录入口；课程页不再手填 Resource ID，改为从最近访问的课程入口用 GUI 选择读取并勾选追踪。</p></div>
+      </div>
+      
+    </div>
+  <div class="feat-group" data-extra="3">
+      <h3 class="feat-group-h">校园与网络<span>7</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>校园网流量与校园跑修复</h4><p>校园跑：始终翻页拉取本人全部跑步记录，按 sunRunRecordStatus/recordStatus/status 判定计入成绩（兼容字符串、数字、布尔），并与服务端汇总取较大值；记录页「计入成绩」判定同步修复，首屏记录失败且无可用汇总时明确报错而不是显示 0 次。记录页对字符串状态也能正确显示「计入成绩」。</p></div>
+        <div class="feature"><h4>校园资讯聚合与校招日历</h4><p>新增「校园资讯」：免登录聚合教务处、学工部、团委、校医院、后勤、图书馆、信息化办与校级通知，并提供就业网宣讲会、双选会列表；点击卡片打开学校公开原文，抓取失败时按来源显示具体原因。</p></div>
+        <div class="feature"><h4>请假销假本机演练</h4><p>请假与节假日页面支持按起止时间试算天数、展示精简三步流程，并可对本机已批准记录模拟销假；只做算法演示，不向学校提交任何写请求。</p></div>
+        <div class="feature"><h4>校园门户与图书馆读者中心</h4><p>新增学工个人信息/荣誉/工作证明、校园门户、信息公开与图书馆读者中心（证件、借阅、到期、历史、违约）入口。</p></div>
+        <div class="feature feat-extra" hidden><h4>完美校园 H5 加密下单</h4><p>完美校园缴费接入 H5 加密服务：可用登录 token/outid/openid 请求 placeorder，成功时显示二维码或尝试跳转支付页；真实支付需要完美校园官方 H5 会话。</p></div>
+        <div class="feature feat-extra" hidden><h4>门户与学工原生协议页</h4><p>校园门户公告/应用目录、信息公开列表改为 APP 内只读解析页面；学工个人信息、个人画像与工作证明通过只读协议页展示，需登录或失效时明确提示。</p></div>
+        <div class="feature feat-extra" hidden><h4>快递短信识别明细</h4><p>快递短信扫描后在页面下方列出识别到的取件码、快递单号、外卖状态与地点等明细，统计不再孤立显示。</p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 3 项）</button>
+    </div>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">信息与检索<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>信息中心与独立天气</h4><p>把河工大新闻、通知、宣讲会、双选会、消息中心与站内检索合并为一个信息中心，支持关键词搜索与类型筛选；数据按小时缓存，天气拆成独立页面。</p></div>
+      </div>
+      
+    </div>
+  <div class="feat-group" data-extra="1">
+      <h3 class="feat-group-h">界面与效率<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>更多页分类折叠与拖拽</h4><p>更多页改为学习/校园/生活/体育一级分类及二级分组，分组标题可点击折叠，长按后上下拖动调整顺序并保存到本机，移除重复与次要入口。</p></div>
+        <div class="feature"><h4>电费与学习通小时缓存</h4><p>电费、学习通课程、签到活动、作业考试、任务点与收件箱按小时缓存；进入先读缓存，页内刷新或一键查全部立即联网，失败回退并标明时间。</p></div>
+        <div class="feature"><h4>0.3 秒内开屏动画</h4><p>冷启动开屏换成单进度线收束，入场 200ms、停顿 20ms、淡出 65ms，总时长 285ms，不再等待其它延迟。</p></div>
+        <div class="feature"><h4>校园网自动登录与刷新进度</h4><p>已连接但未认证且保存账号密码时自动登录；信息中心刷新时显示当前步骤与进度。</p></div>
+        <div class="feature feat-extra" hidden><h4>我的页可编辑卡片布局</h4><p>新增图书馆预约/借阅、请假违纪、节日节气、场地提醒、考试、胖乖设备、体测/BMI、狐友、下载进度、校历等卡片；右上角可隐藏、添加与调序。</p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
+    </div>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">消息与工具<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>消息中心搜索与排序</h4><p>消息中心新增搜索、最新/最早排序、按日期分组、类型筛选与未读统计，保留规则弹窗和清空/已读/删除操作。</p></div>
       </div>
       
     </div>
   <div class="feat-group" data-extra="0">
-      <h3 class="feat-group-h">校园与网络<span>1</span></h3>
+      <h3 class="feat-group-h">校园与学习<span>2</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>校园网流量与校园跑修复</h4><p>校园网认证与流量查询：兼容校园网门户登录并读取在线时长、流量合计与今日记录，流量自动换算 B/KB/MB/GB/TB；已连校园网时无需重复登录，流量卡片在我的页面与校园网页面展示。 校园跑：读取学校跑步要求与已完成次数，兼容嵌套统计与记录回退，修复次数为 0 与今日次数小数字段解析。</p></div>
+        <div class="feature"><h4>狐友热门搜索排序翻页</h4><p>狐友今日热门支持按正文或作者搜索、按热度或时间排序，并可分批加载下一页；只读展示，不点赞、不评论、不转发。</p></div>
+        <div class="feature"><h4>学习通课程单独扫描</h4><p>学习通课程列表可进入单门课程，只请求这一门课程的章节参数、作业、考试与任务点并分标签展示。</p></div>
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 88 项功能（还有 25 项）</button>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">AI 与语音<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>AI 对话与悬浮窗发送修复</h4><p>AI 对话发送按钮不再因票为空被禁用，发送前自动登录并在失败时说明原因；悬浮球与通话共用凭据库并自动换票重试，异常时复位忙碌状态。</p></div>
+        <div class="feature"><h4>AI 通话语音与屏幕共享</h4><p>通话模式在思考与朗读期间暂停语音识别，朗读结束再恢复监听；退出屏幕共享按钮可点击，拍照与截屏走同一自动换票链路。</p></div>
+      </div>
+      
+    </div>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">校园<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>短信分类与运营商短信</h4><p>快递扫描只认快递/取件码短信、外卖只认外卖短信；新增流量/话费/套餐/提醒运营商短信页，全部本机解析。</p></div>
+      </div>
+      
+    </div>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">学习<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>U校园原生登录与选课</h4><p>接入 SSO 密码登录与我的书架协议，统一登录可填 U校园密码，课程页按教材与班级选课追踪。</p></div>
+      </div>
+      
+    </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 112 项功能（还有 30 项）</button>
   </section>
 
   <section class="section" id="shots">

@@ -48,14 +48,14 @@ try{
         <p class="lede">把 iTEST 试卷读下来，逐页让模型填回去</p>
         <div class="meta-list">
           <span class="pill brand">电脑软件</span>
-          <span class="pill ver">v2.1.0</span>
+          <span class="pill ver">v2.2.0</span>
           <span class="pill">Windows</span>
           <span class="pill">.NET 8 / WPF（net8.0-windows）</span><span class="pill">C#</span><span class="pill">Python 3.10+（backend 虚拟环境）</span><span class="pill">Selenium（Edge / Chrome）</span><span class="pill">OpenAI 兼容接口（openai SDK 1.66）</span><span class="pill">faster-whisper / vosk</span><span class="pill">ffmpeg</span>
         </div>
         <div class="dh-stats" id="dhStats" data-repo="itest-helper" data-slug="itest">
           <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
           <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
-          <span class="dh-stat"><b>v2.1.0</b><i>当前版本</i></span>
+          <span class="dh-stat"><b>v2.2.0</b><i>当前版本</i></span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/itest-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -74,21 +74,21 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>ItestStudio-2.1.0-win-x64.zip</strong>
-          <span>84,367,234 字节 / 80.5 MB</span>
+          <strong>ItestStudio-2.2.0-win-x64.zip</strong>
+          <span>84,372,927 字节 / 80.5 MB</span>
         </div>
         <div class="dl-meta">
-          <span class="pill ver">v2.1.0</span>
-          <span class="dl-updated">更新于 2026-12-13</span>
+          <span class="pill ver">v2.2.0</span>
+          <span class="dl-updated">更新于 2026-12-19</span>
         </div>
         <p class="dl-note">解压后双击 ItestStudio.exe（或 启动.bat）。第一次启动会自己装运行环境：没 Python 就自动下载安装，再建虚拟环境装依赖，进度写在日志里；机器上要有 .NET 8 桌面运行时。也可以先跑 install.bat 只装环境。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.1.0-win-x64.zip" data-base="https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.1.0-win-x64.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.2.0-win-x64.zip" data-base="https://github.com/XxxGBRCxxX/itest-helper/raw/main/dist/ItestStudio-2.2.0-win-x64.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>e5a294ec4dc762bb36ed2fa994d65e2ef9d462ef5902b7f974befd4bf4683bb6</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>7e45afdc5c147fcf505a2b189c65bb993c17d9d8f51129300786ec2706d66551</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -106,6 +106,12 @@ try{
     <h2>更新日志</h2>
     <p class="sub">每一版改了什么，都是真跑过才写上来</p>
     <ul class="log"><li class="log-row">
+        <div class="log-head">
+          <span class="log-ver">2.2.0</span>
+          <span class="log-date">2026-12-19</span>
+        </div>
+        <ul class="log-items"><li>登录改成协议层：AES-128-CBC 直连 SSO，Cookie 按原 domain 写进浏览器并用接口验活，实测 5.3 秒；login_mode=auto 失败/遇验证码自动回退表单登录</li><li>修考试列表名称显示：兼容接口真实字段 ksName（之前显示数字 ksdId）</li><li>依赖新增 pycryptodome；装环境探测加 Crypto；自检 54 → 80 项全过</li><li>本轮只改登录，考试入口未动、未实测正式考试（避免占用次数）</li></ul>
+      </li><li class="log-row">
         <div class="log-head">
           <span class="log-ver">2.1.0</span>
           <span class="log-date">2026-12-13</span>

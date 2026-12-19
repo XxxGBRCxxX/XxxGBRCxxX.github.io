@@ -48,14 +48,14 @@ try{
         <p class="lede">把刷课算法拆成能测的纯函数包</p>
         <div class="meta-list">
           <span class="pill brand">电脑软件</span>
-          <span class="pill ver">v3.9.18</span>
+          <span class="pill ver">v3.9.24</span>
           <span class="pill">Web</span><span class="pill">Windows</span>
           <span class="pill">Python 3</span><span class="pill">PySide6 图形界面</span><span class="pill">Selenium 浏览器自动化</span><span class="pill">标准库 unittest</span><span class="pill">PyInstaller 打包</span><span class="pill">对称加密解密</span>
         </div>
         <div class="dh-stats" id="dhStats" data-repo="unipus-helper" data-slug="unipus">
           <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
           <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
-          <span class="dh-stat"><b>v3.9.18</b><i>当前版本</i></span>
+          <span class="dh-stat"><b>v3.9.24</b><i>当前版本</i></span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/unipus-helper" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
@@ -74,21 +74,21 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>UnipusAI-Helper-3.9.23-algo-win64.zip</strong>
-          <span>103,447,086 字节 / 98.7 MB</span>
+          <strong>UnipusAI-Helper-3.9.24-algo-win64.zip</strong>
+          <span>104,486,893 字节 / 99.6 MB</span>
         </div>
         <div class="dl-meta">
-          <span class="pill ver">v3.9.18</span>
-          <span class="dl-updated">更新于 2026-12-12</span>
+          <span class="pill ver">v3.9.24</span>
+          <span class="dl-updated">更新于 2026-12-19</span>
         </div>
         
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.23-algo-win64.zip" data-base="https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.23-algo-win64.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.24-algo-win64.zip" data-base="https://github.com/XxxGBRCxxX/unipus-helper/raw/main/dist/UnipusAI-Helper-3.9.24-algo-win64.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>0148291c1d77d6bdd12d84a42058c6bf29311b244137dc67dd24b55df34043e6</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>faaebe28e70e6deeeee374b90be13b2d7ee80354a92ddeab1fe54eb672bd70dc</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -102,17 +102,29 @@ try{
     </div>
   </section>
 
+<section class="section" id="changes">
+    <h2>更新日志</h2>
+    <p class="sub">每一版改了什么，都是真跑过才写上来</p>
+    <ul class="log"><li class="log-row">
+        <div class="log-head">
+          <span class="log-ver">3.9.24</span>
+          <span class="log-date">2026-12-19</span>
+        </div>
+        <ul class="log-items"><li>登录改协议层：SSO 直连接口换 .unipus.cn Cookie 后灌进浏览器，login_mode=auto/protocol/browser，遇图形验证码自动回退浏览器表单</li><li>修复会跳过题：提交节流器不再把连续两次限流永久判死，改为可自愈指数退避（600001→95s、600002→230s，封顶 1800s）</li><li>限流冷却期内等待上限顺延并在到点后自动点「返回修改」再重提（最多 2 次），不再超时判未完成；提交按钮延迟渲染重试 3 次</li><li>配置界面新增「登录方式」；pytest 875 passed、274 subtests；冻结包自检 7/7 双向</li></ul>
+      </li></ul>
+  </section>
+
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在主程序里的取答案、对答案、排顺序、算时长、控正确率收敛成十二个纯函数模块，补上官方答案接口、提交回读、题库检索、听力排序与课时调度，再接回原程序。成品是免安装的 exe，登录后扫描单元、勾选任务就能跑，算法层缺席时自动退回上游逻辑并如实显示状态。 出包后每项都报完成度与剩余时间，提交间隔会随平台反应自动收窄或回退。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v3.9.23：界面改侧边栏三页并加关于页项目地址卡；无头/无人值守（--auto、--auto-rounds 多轮续跑、cookie 导入、档案复用）；协议层补提交回执与两条 Socket.IO 通道；算法包 18 模块 436 条自测、上游 437 条全绿。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v3.9.24：登录改协议层（SSO 直连+浏览器 Cookie 注入，login_mode=auto/protocol/browser，遇验证码回退表单）；提交节流改为指数退避（600002 基线 230s、封顶 1800s），冷却期内不判失败、到点自动重提（修跳过题）；冻结包自检 7/7 双向、pytest 875 passed、274 subtests。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 31 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 33 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">安装与启动<span>3</span></h3>
       <div class="feature-grid">
@@ -129,15 +141,16 @@ try{
       </div>
       
     </div>
-  <div class="feat-group" data-extra="0">
-      <h3 class="feat-group-h">登录与配置<span>4</span></h3>
+  <div class="feat-group" data-extra="1">
+      <h3 class="feat-group-h">登录与配置<span>5</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>账号登录</h4><p>配置页可以填账号密码，也可以在 Edge 里手动登录后由程序接管会话，两种方式都不需要装额外浏览器插件。</p></div>
         <div class="feature"><h4>模型配置可留空</h4><p>接口地址、密钥与模型名三项都能留空：留空时只走官方答案接口做客观题，主观题直接跳过，不会空转报错。</p></div>
         <div class="feature"><h4>扫描与任务勾选</h4><p>可以扫描全部单元或只扫当前单元，列出可执行任务，勾选后点开始处理；也能只处理指定第几页。</p></div>
         <div class="feature"><h4>界面改版与项目地址</h4><p>主界面改成左侧边栏三页（课程任务 / 运行日志 / 关于），Ctrl+1..4 切页；关于页新增项目地址卡，能一键复制或在浏览器打开本仓库。</p></div>
+        <div class="feature feat-extra" hidden><h4>协议层登录（3.9.24）</h4><p>先直连 sso.unipus.cn 协议拿 Cookie 再灌进浏览器，遇验证码/风控自动回退表单登录；login_mode 可选 auto / protocol / browser；未登录中途走协议回灌，不弹可见窗口。</p></div>
       </div>
-      
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
     </div>
   <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">官方答案接口<span>3</span></h3>
@@ -173,10 +186,11 @@ try{
       
     </div>
   <div class="feat-group" data-extra="0">
-      <h3 class="feat-group-h">效率与节流<span>2</span></h3>
+      <h3 class="feat-group-h">效率与节流<span>3</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>完成度与剩余时间</h4><p>每处理完一项就报一行「完成度 37/169（21.9%），失败/中断 2 项，按最近每项 24 秒估，还需约 52 分 48 秒」。平台已完成算完成、出错不算；剩余时间只取最近十项的耗时，一项没跑完或全都不到 1 秒就只说完成度、不给剩余时间。</p></div>
         <div class="feature"><h4>自适应节流</h4><p>连续 5 次提交被平台正常接收后，底座间隔自动收窄 20%（30 秒 → 24 秒，下限 12 秒）；任何一次 600001/600002 限流立刻清零并回到原间隔。收窄绝不比原间隔更慢，日志里写明「已收窄」。</p></div>
+        <div class="feature"><h4>提交节流改为指数退避（3.9.24）</h4><p>600001 从 95s 起、600002 从 230s 起指数退避封顶 1800s，落盘跨重启可续；冷却期内不再判失败/跳过题，到点自动重提，可在日志行内手动清冷却。</p></div>
       </div>
       
     </div>
@@ -222,7 +236,7 @@ try{
       </div>
       
     </div>
-    
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 33 项功能（还有 1 项）</button>
   </section>
 
   <section class="section" id="shots">

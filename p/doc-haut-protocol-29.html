@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>04 完美校园协议 · H5 加密服务与下单实现 · 全平台协议文档库</title>
+<meta name="description" content="04 完美校园协议 · H5 加密服务与下单实现">
+<meta property="og:title" content="04 完美校园协议 · H5 加密服务与下单实现 · 全平台协议文档库">
+<meta property="og:description" content="04 完美校园协议 · H5 加密服务与下单实现">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="doc-body">
+<header class="topbar"><div class="wrap topbar-in">
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap doc-wrap">
+  <a class="back" href="haut-protocol.html#docs">← 返回 全平台协议文档库</a>
+  <div class="doc-bar">
+    <span class="pill">30 / 31</span>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/blob/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">在 GitHub 上看 ↗</a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/XxxGBRCxxX/haut-protocol/raw/main/docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD%E5%8D%8F%E8%AE%AE.md" target="_blank" rel="noopener">下载 .md</a>
+    <a class="btn btn-ghost btn-sm" href="#try">在线调试 ⌄</a>
+  </div>
+  <article class="md-body"><h1>完美校园 协议（最新版）</h1>
+<blockquote>2026-12-18 更新：补充新版 <code>SWAEEncryptServlet</code>、RSA/3DES 登录、新设备短信验证码、电量单位（度）与电费折算、官方 H5 缴费边界。</blockquote>
+<blockquote>两种服务要分开看：<code>SWAEServlet</code> 只读查询不需要登录；<code>SWAEEncryptServlet</code> 与缴费需要官方身份。正文保留旧的查询细节，并标出验证程度。</blockquote>
+<blockquote>客户端：完美校园 H5 水电服务（<code>SWAEServlet</code>，河南工大 <code>customercode=43</code>）｜抓包/验证时间：2026-10-22，2026-12-18 更新｜状态：只读已实测，登录/加密/缴费未真实账号走通</blockquote>
+<h2>一、平台概览</h2>
+<p>完美校园（<code>17wanxiao.com</code>）是校园一卡通的第三方服务商。本文覆盖两条链路：旧的 <code>SWAEServlet</code> 只读水电查询（查绑定房间、剩余电量与用量），以及新版 <code>SWAEEncryptServlet</code> / 登录 / 短信验证 / H5 缴费的静态协议还原。前者已实测，后者尚未用真实账号完整走通。</p>
+<div class="md-table"><table><thead><tr><th>项</th><th>结论</th></tr></thead><tbody><tr><td>登录</td><td><code>SWAEServlet</code> 查询<strong>无登录</strong>，身份就是 <code>account</code>（学号）；新版加密服务与缴费需要官方登录态，支持手机号 + 密码，或新设备短信验证码</td></tr><tr><td>请求签名</td><td>查询<strong>无</strong>，回包 <code>sign</code> 只是服务端校验串；新版登录使用 <code>campusSign = SHA-256(外层 JSON)</code>；<code>SWAEEncryptServlet</code> 为 AES-128-ECB</td></tr><tr><td>加密</td><td>查询无，参数是明文 JSON；登录为 RSA-1024 交换密钥 + 3DES/CBC；<code>SWAEEncryptServlet</code> 为 AES-128-ECB / PKCS7</td></tr><tr><td>前置条件</td><td>房间必须先在官方 App 里绑过；新版下单还依赖官方 App/小程序注入的 <code>outid</code>、<code>openId</code> 等身份字段</td></tr><tr><td>能力</td><td>房间列表、剩余电量、今日用电、电价、近 7 天/3 月；新版登录与只读配置/房间查询</td></tr><tr><td>不能做</td><td>直接扣款、拉闸、改绑房间；缺官方登录态与 <code>outid</code>/<code>openId</code> 时不能伪造支付</td></tr></tbody></table></div>
+<p>最小可用链路是两跳：<code>getbindroom</code> 拿 <code>roomverify</code> → <code>h5_getstuindexpage</code> 用 <code>roomverify</code> 拿水电数据。第二跳只认第一跳给的数字串，光有学号不够。</p>
+<h2>二、域名与基础约定</h2>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>BASE</td><td><code>https://xqh5.17wanxiao.com</code></td></tr><tr><td>路径</td><td><code>/smartWaterAndElectricityService/SWAEServlet</code></td></tr><tr><td>方法</td><td><strong>只认 POST</strong>（GET 回 405）</td></tr><tr><td>参数位置</td><td>全部在 <strong>query string</strong>，body 留空</td></tr><tr><td>Content-Type</td><td><code>application/x-www-form-urlencoded</code>（body 为空也要带上）</td></tr><tr><td>编码</td><td><code>param</code> 的值是 URL 编码后的 JSON，其余参数原样</td></tr><tr><td>大小写</td><td><code>customercode</code> 参数名与取值都按小写写</td></tr></tbody></table></div>
+<h3>2.1 参数表</h3>
+<div class="md-table"><table><thead><tr><th>参数</th><th>必填</th><th>说明</th></tr></thead><tbody><tr><td><code>param</code></td><td>是</td><td>URL 编码的 JSON，内含 <code>cmd</code> 与业务参数</td></tr><tr><td><code>customercode</code></td><td>是</td><td>学校代码。河南工大 = <code>43</code></td></tr><tr><td><code>method</code></td><td>是</td><td>方法名，与 <code>param.cmd</code> 同名</td></tr><tr><td><code>command</code></td><td>部分接口</td><td>只有 <code>h5_getstuindexpage</code> 需要 <code>JBSWaterElecService</code></td></tr></tbody></table></div>
+<p><code>method</code> 与 <code>param.cmd</code> 必须一致；只改一个会落到「接收数据异常」。<code>command</code> 省略时 <code>h5_getstuindexpage</code> 一律失败，所以两个一起带。</p>
+<h3>2.2 学校代码</h3>
+<div class="md-table"><table><thead><tr><th>学校</th><th><code>customercode</code></th></tr></thead><tbody><tr><td>河南工业大学</td><td><code>43</code></td></tr><tr><td>其它学校</td><td>未采集，需按官方 App 抓一次 <code>getbindroom</code> 读出来</td></tr></tbody></table></div>
+<p>代码与学校一一对应、由服务端下发，不是学号前缀推算出来的。</p>
+<h3>2.3 响应信封（三层套娃）</h3>
+<p>外层是 JSON，<code>body</code> 又是一段 <strong>JSON 字符串</strong>，要再解一次：</p>
+<pre><code>{
+  &quot;code_&quot;: 0,
+  &quot;sign&quot;: &quot;{sign}&quot;,
+  &quot;result_&quot;: &quot;true&quot;,
+  &quot;body&quot;: &quot;{\&quot;result\&quot;:\&quot;0\&quot;,\&quot;ver\&quot;:2,\&quot;message\&quot;:\&quot;操作成功\&quot;}&quot;,
+  &quot;message_&quot;: &quot;获取成功！&quot;
+}</code></pre>
+<div class="md-table"><table><thead><tr><th>层</th><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>外层</td><td><code>code_</code></td><td>请求是否被接收。<strong>恒为 0 也可能业务失败</strong></td></tr><tr><td>外层</td><td><code>result_</code></td><td><code>&quot;true&quot;</code> / <code>&quot;false&quot;</code>，字符串</td></tr><tr><td>外层</td><td><code>sign</code></td><td>服务端校验串，16 位 hex，客户端不用它做任何事</td></tr><tr><td>中层</td><td><code>body</code></td><td>JSON 字符串，最多再剥两层就到底</td></tr><tr><td>内层</td><td><code>result</code></td><td><code>&quot;0&quot;</code> = 成功，负数 = 错误码</td></tr><tr><td>内层</td><td><code>ver</code></td><td>协议版本，同名接口不同学校可能不同</td></tr><tr><td>内层</td><td><code>data</code></td><td>具体数据，键名随接口与学校变</td></tr></tbody></table></div>
+<h2>三、鉴权与签名</h2>
+<blockquote>本节只描述旧版 <code>SWAEServlet</code> 公开只读查询；新版 <code>SWAEEncryptServlet</code>、登录与缴费见第六、七、八节。</blockquote>
+<div class="md-table"><table><thead><tr><th>环节</th><th>做法</th></tr></thead><tbody><tr><td>身份</td><td><code>param.account</code> 填学号，就是全部凭证</td></tr><tr><td>登录态</td><td>无。没有 token、没有 cookie、没有 session</td></tr><tr><td>请求签名</td><td>无。不拼 <code>sign</code>、不拼时间戳签名</td></tr><tr><td>时间戳</td><td><code>param.timestamp</code> 传当前 13 位毫秒值，未观察到服务端据它拒请求</td></tr><tr><td>回包校验</td><td><code>sign</code> 只做完整性提示，客户端不解也不验</td></tr></tbody></table></div>
+<p>「绑定校园卡 / 绑定房间」发生在官方 App 内，走的是另一套要登录的接口，本文不复现。本链路只读：查询前先在官方 App 里把房间绑好，之后这里用学号就能查到。</p>
+<p>由此产生一个安全事实：<strong>学号即权限</strong>。任何人拿到学号就能查该学号名下房间的水电。反过来，服务端对不存在的学号也回成功（见 5.1），所以不能用它校验学号真伪。</p>
+<h2>四、接口清单</h2>
+<h3>4.1 查绑定房间 <code>getbindroom</code></h3>
+<pre><code>POST /smartWaterAndElectricityService/SWAEServlet
+     ?param={&quot;cmd&quot;:&quot;getbindroom&quot;,&quot;account&quot;:&quot;{学号}&quot;}
+     &amp;customercode=43
+     &amp;method=getbindroom</code></pre>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td><code>command</code></td><td>不带</td></tr><tr><td>关键返回</td><td><code>body.data</code> 里的房间数组，至少含房间显示名与 <code>roomverify</code></td></tr><tr><td>房间显示名</td><td>形如 <code>{楼栋}#{房间}</code></td></tr><tr><td>空数组</td><td>该学号没绑过房间（不是出错）</td></tr></tbody></table></div>
+<p><code>roomverify</code> 是一串<strong>纯数字</strong>，是第二跳的唯一钥匙。它不是房间号本身，不能自己拼。</p>
+<h3>4.2 查房间水电详情 <code>h5_getstuindexpage</code></h3>
+<pre><code>POST /smartWaterAndElectricityService/SWAEServlet
+     ?param={&quot;cmd&quot;:&quot;h5_getstuindexpage&quot;,&quot;roomverify&quot;:&quot;{房间}&quot;,&quot;account&quot;:&quot;{学号}&quot;,&quot;timestamp&quot;:&quot;{timestamp}&quot;}
+     &amp;customercode=43
+     &amp;method=h5_getstuindexpage
+     &amp;command=JBSWaterElecService</code></pre>
+<div class="md-table"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td><code>roomverify</code></td><td>取自 4.1，<strong>必须纯数字</strong>；传非数字回 <code>-1000213</code></td></tr><tr><td><code>command</code></td><td>必带 <code>JBSWaterElecService</code></td></tr><tr><td>返回</td><td><code>body.data</code>：剩余电量、今日用电、电价、近 7 天、近 3 月</td></tr></tbody></table></div>
+<h3>4.3 数据字段</h3>
+<p><code>body.data</code> 的键名<strong>不同学校不一样</strong>，实现上对每项准备一个候选键名列表，按序取第一个存在的键：</p>
+<div class="md-table"><table><thead><tr><th>语义</th><th>单位</th><th>备注</th></tr></thead><tbody><tr><td>楼栋</td><td>—</td><td>展示用，打码成 <code>{楼栋}</code></td></tr><tr><td>房间</td><td>—</td><td>展示用，打码成 <code>{房间}</code></td></tr><tr><td>剩余电量（原字段 <code>odd</code>）</td><td>度（kWh）</td><td><strong>旧版误称为余额/元；实际是剩余电量</strong></td></tr><tr><td>今日用电</td><td>度（kWh）</td><td>单日累计；原字段 <code>use</code> / <code>todayuse</code></td></tr><tr><td>电价</td><td>元/度</td><td><code>price</code>；用于把电量折算成电费</td></tr><tr><td>累计购电量（原字段 <code>sumbuy</code>）</td><td>度（kWh）</td><td>累计购电</td></tr><tr><td>近 7 天</td><td>度/天</td><td>数组，长度不保证是 7</td></tr><tr><td>近 3 月</td><td>度/月</td><td>数组，长度不保证是 3</td></tr></tbody></table></div>
+<p>单位与折算规则（2026-12-18 纠正）：<code>odd</code> 是度不是元，<code>sumbuy</code> 是度；剩余电费 = <code>odd × price</code>，累计电费 = <code>sumbuy × price</code>。字段缺失或非数字时保持空值，不按 0 或猜价值显示。实现见 <code>WanxiaoApi.Water.remainKwh / pricePerKwh / remainYuan / boughtYuan</code>。</p>
+<p>剩余电量与用量是两条独立的数，<strong>不要用「剩余电量 ÷ 电价」反推已用</strong>，部分学校按预付费扣减、部分是后付费出账。</p>
+<h3>4.4 调用顺序</h3>
+<ol><li><code>getbindroom</code> → 房间数组；为空则停，不要继续。</li><li>取第一个房间（或多房间逐个）的 <code>roomverify</code>。</li><li><code>h5_getstuindexpage</code> → 水电数据。</li><li>缓存 <code>roomverify</code> 与房间显示名，缩短链路；水电数据不缓存（剩余电量会变）。</li></ol>
+<h2>五、错误码与风控</h2>
+<h3>5.1 错误码</h3>
+<div class="md-table"><table><thead><tr><th>层</th><th>值</th><th>含义</th><th>处置</th></tr></thead><tbody><tr><td>HTTP</td><td>405</td><td>用了 GET</td><td>改 POST</td></tr><tr><td>外层 <code>code_</code></td><td>0</td><td>请求被接收</td><td><strong>不代表成功</strong>，继续看 <code>body</code></td></tr><tr><td>外层 <code>code_</code></td><td>55</td><td>无效的参数</td><td>查 <code>customercode</code> 写法与取值</td></tr><tr><td>外层 <code>result_</code></td><td><code>&quot;false&quot;</code></td><td>外层就失败</td><td>学号格式 / 学校代码不对</td></tr><tr><td>内层 <code>result</code></td><td><code>&quot;0&quot;</code></td><td>成功</td><td>读 <code>data</code></td></tr><tr><td>内层 <code>result</code></td><td><code>-1000213</code></td><td>接收数据异常</td><td><code>roomverify</code> 非数字、<code>cmd</code> 为空、参数缺失</td></tr><tr><td>内层 <code>result</code></td><td>其它负数</td><td>业务错误</td><td>按 <code>message</code> 判断，不要猜</td></tr></tbody></table></div>
+<p>判成功的唯一依据是「<code>body</code> 能被解析成 JSON，且内层 <code>result</code> 为 <code>&quot;0&quot;</code> 且 <code>data</code> 有内容」。<code>code_ == 0</code> 是恒真的，拿它判成功会一直误判。</p>
+<h3>5.2 风控</h3>
+<div class="md-table"><table><thead><tr><th>项</th><th>观测</th></tr></thead><tbody><tr><td>鉴权风控</td><td>无。没有 token、没有设备指纹、没有 UA 校验</td></tr><tr><td>频控</td><td>未观测到限流；短时间连续查询未见封禁</td></tr><tr><td>枚举</td><td>不存在的学号同样回成功，无法据此判断学号有效性</td></tr><tr><td>越权</td><td><code>account</code> 与 <code>roomverify</code> 不做交叉校验的可能存在（换学号配同一 <code>roomverify</code> 未验）</td></tr></tbody></table></div>
+<h2>六、新版加密服务 <code>SWAEEncryptServlet</code></h2>
+<p>官方新版 H5 使用：</p>
+<pre><code>POST https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEEncryptServlet
+Content-Type: application/x-www-form-urlencoded</code></pre>
+<p>表单字段：</p>
+<div class="md-table"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>encryptData</code></td><td>内层请求 JSON 的 AES-128-ECB / PKCS7 加密结果（Base64）</td></tr><tr><td><code>randomStr</code></td><td>10 位 <code>[0-9A-Z]</code> 随机串</td></tr><tr><td><code>timestamp</code></td><td>毫秒时间戳字符串</td></tr><tr><td><code>method</code></td><td>方法名，如 <code>geth5config</code>、<code>getbindroom</code>、<code>placeorder</code></td></tr></tbody></table></div>
+<p>密钥派生（来自 H5 脚本）：</p>
+<blockquote>以下为静态协议还原记录（未真号复核），不是线上实测结果。</blockquote>
+<ol><li>对 <code>timestamp</code> 每位数字反复做 <code>m = (10 * m + digit) % 8</code>；</li><li><code>m</code> 为奇数取时间戳前 6 位，否则取后 6 位；</li><li>拼上 10 位随机串组成 16 位 AES key。</li></ol>
+<p>内层 JSON 至少要带 <code>account</code>（河南工业大学可用 <code>&lt;学号&gt;</code> 调配置/查询）与 <code>timestamp</code>，方法名放在 <code>method</code>。</p>
+<p>响应同样是加密体，需用回包的 <code>timestamp</code> / <code>randomStr</code> 推导密钥后解密。</p>
+<p>静态还原记录（未真号复核）：</p>
+<ul><li><code>geth5config</code>、<code>getbindroom</code> 可以用 <code>&lt;学号&gt;</code> 拿到配置与房间；</li><li><code>placeorder</code> 不传 <code>payType</code> 会报 <code>参数异常：paytype:必要参数缺失</code>；</li><li>传入 <code>payType</code> 且金额非 0 时，综合平台报预下单签名校验失败；</li><li><code>h5_getstuindexpage</code> 不会返回 <code>outid</code>、<code>openId</code> 等下单必需身份字段。</li></ul>
+<p>结论：加密服务只用于「查询」和「理解官方下单流程」，<strong>不能在缺少官方登录态时伪造扣款请求</strong>。</p>
+<hr>
+<h2>七、登录协议（手机号 + 密码 / 新设备短信验证码）</h2>
+<h3>7.1 密钥交换</h3>
+<ol><li>客户端生成 RSA-1024 密钥对；</li><li><code>POST https://server.17wanxiao.com/campus/cam_iface46/exchangeSecretkey.action</code>，JSON <code>{&quot;key&quot;:&quot;&lt;公钥Base64&gt;&quot;}</code>；</li><li>响应正文是 Base64，用私钥 RSA/PKCS1Padding 解密得到 <code>{&quot;session&quot;:&quot;&lt;sessionId&gt;&quot;,&quot;key&quot;:&quot;&lt;appKey 原文&gt;&quot;}</code>；</li><li>取 <code>appKey</code> 前 24 字节做 3DES 密钥，IV 为 <code>66666666</code>，算法 <code>DESede/CBC/PKCS5Padding</code>。</li></ol>
+<h3>7.2 密码登录</h3>
+<ul><li>密码逐字符分别 3DES、Base64，得到字符串数组；</li><li><code>login_args</code> 含：<code>appCode=M002</code>、<code>deviceId=&lt;16位设备号&gt;</code>、<code>userName=&lt;手机号&gt;</code>、<code>password=&lt;数组&gt;</code>、<code>qudao=tencent</code>、<code>requestMethod=cam_iface46/loginnew.action</code>、<code>wanxiaoVersion=&lt;版本号&gt;</code>、<code>systemType=android</code> 等；</li><li>整条 JSON 用 3DES 加密作为 <code>data</code>，外层 <code>{&quot;session&quot;:&quot;&lt;sessionId&gt;&quot;,&quot;data&quot;:&quot;&lt;密文&gt;&quot;}</code>；</li><li>请求头 <code>campusSign = SHA-256(发送的外层 JSON 原文 UTF-8)</code> 的十六进制；</li><li><code>POST https://server.17wanxiao.com/campus/cam_iface46/loginnew.action</code>；</li><li>成功回包的 <code>data</code> 经 Base64 + 3DES 解密后取 <code>user.token</code>，取前 36 位作为会话令牌。</li></ul>
+<p>新设备/异设备登录时，服务端会要求短信验证码（实测提示：<code>您正在新设备上使用完美校园，请使用验证码进行验证登录</code>）。</p>
+<h3>7.3 短信验证码登录</h3>
+<ol><li>先向 <code>checkBeforeSendRegisterCode.action</code> 发送同参数做检查；</li><li><code>POST .../cam_iface46/gainMatrixCaptcha543.action</code>，加密参数含：</li></ol>
+<p><code>action=registAndLogin</code>、<code>confirm=false</code>、<code>deviceId</code>、<code>mobile=&lt;手机号&gt;</code>、<code>requestMethod=cam_iface46/gainMatrixCaptcha543.action</code>、<code>type=sms</code>；</p>
+<ol><li>收到 <code>&lt;验证码&gt;</code> 后 <code>POST .../cam_iface46/registerUsersByTelAndLoginNew.action</code>，参数含：</li></ol>
+<p><code>appCode=M002</code>、<code>deviceId</code>、<code>mobile</code>、<code>sms=&lt;验证码&gt;</code>、<code>requestMethod=...</code>、<code>netWork=wifi</code>、<code>qudao=tencent</code>、<code>systemType=android</code> 等；</p>
+<ol><li>成功回包同样按 Base64 + 3DES 解密，取 <code>user.token</code> 前 36 位。</li></ol>
+<p>若服务端采用单设备会话，登录可能影响官方 App 当前会话（未验证）。</p>
+<p>HAUT 目前只在用户选择记住时通过本机安全存储保存登录密码；验证码只用一次，不写入协议文档或日志。</p>
+<hr>
+<h2>八、H5 缴费边界</h2>
+<ul><li>官方水电 H5：<code>https://xqh5.17wanxiao.com/userwaterelecmini/index.html</code>；</li><li>H5 的 <code>loginCheck</code> 依赖官方 App / 小程序注入的 <code>params</code>（含 <code>authCode</code>、<code>wxToken</code>/<code>wanxiaoToken</code>、<code>command</code> 等）；</li><li>下单接口 <code>placeorder</code> 与 <code>getPayInfo</code> 需要 <code>outid</code>、<code>openId</code>、<code>room.accode</code>、<code>roomverify</code>、<code>ecardacccode</code>、金额（分）等；</li><li>这些身份字段不能由公开的 <code>SWAEServlet</code> 查询得到；</li><li>HAUT 的做法是：打开官方 H5 / 官方客户端，由用户在官方环境完成验证与支付；页面中出现的 <code>weixin://</code>、<code>alipays://</code> 等支付链接交给系统打开对应 App；</li><li>不伪造「支付成功」，不保存银行卡或支付密码，支付结果以官方页面和官方查询为准。</li></ul>
+<hr>
+<h2>九、相关代码</h2>
+<ul><li><code>app/src/main/java/com/haut/assistant/net/api/WanxiaoApi.kt</code>：只读查询、单位与电费折算、三层解包；</li><li><code>app/src/main/java/com/haut/assistant/utilities/WanxiaoLogin.kt</code>：RSA 密钥交换、密码登录、发送短信验证码、验证码登录；</li><li><code>app/src/main/java/com/haut/assistant/utilities/WanxiaoPay.kt</code>：金额校验、渠道选择、打开官方 H5 / 官方客户端；</li><li><code>app/src/main/java/com/haut/assistant/ui/UnifiedLoginScreen.kt</code>：统一登录中的完美校园手机号、密码、验证码入口；</li><li>单测：<code>WanxiaoApiTest</code>、<code>WanxiaoPayTest</code>。</li></ul>
+<blockquote>验证程度（合并版）：<code>SWAEServlet</code> 只读查询有实测；<code>SWAEEncryptServlet</code> 的 <code>geth5config</code>/<code>getbindroom</code>、密码登录、短信验证码登录与 H5 支付流程来自静态协议还原和编译验证，尚未用真实账号完整走通，上线前需用个人账号复核。</blockquote>
+<h2>附录 A · 技术实现</h2>
+<h3>A.1 请求构造</h3>
+<p><code>param</code> 的键序按 <code>cmd</code> → 业务参数 → <code>account</code> → <code>timestamp</code> 拼，再整串 URL 编码。键序不影响结果，但保持固定便于对比抓包。</p>
+<pre><code>BASE='https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEServlet'
+curl -s -X POST &quot;$BASE?param=%7B%22cmd%22%3A%22getbindroom%22%2C%22account%22%3A%22%7B%E5%AD%A6%E5%8F%B7%7D%22%7D&amp;customercode=43&amp;method=getbindroom&quot; --data ''</code></pre>
+<p><code>--data ''</code> 是为了让 curl 发出 POST 且 body 为空；不带它 curl 会退化成 GET，直接吃 405。</p>
+<h3>A.2 三层解包</h3>
+<pre><code>val outer = JSONObject(raw)                 // 第一层
+val body  = outer.optString(&quot;body&quot;)         // 第二层是字符串
+val mid   = runCatching { JSONObject(body) }.getOrNull() ?: return Fail
+if (mid.optString(&quot;result&quot;) != &quot;0&quot;) return Fail(mid.optString(&quot;message&quot;))
+val data  = mid.optJSONObject(&quot;data&quot;) ?: return Fail</code></pre>
+<p><code>ok</code> 的判据写成「<code>body</code> 能解析」，不要写成 <code>code_ == 0</code>。最多剥两层，防止学校返回嵌套 JSON 字符串导致死循环。</p>
+<h3>A.3 字段同义兜底</h3>
+<p>对每个语义项准备候选键名数组，逐个 <code>opt</code> 取第一个非空值；全部落空时该项为 <code>null</code>，界面显示「暂无」而不是 0。<code>null</code> 与 <code>0</code> 必须区分，剩余电量 0 度和「没取到」是两件事。</p>
+<h2>附录 B · 经验与踩坑</h2>
+<ol><li><strong>先 <code>getbindroom</code> 再 <code>h5_getstuindexpage</code></strong>。<code>roomverify</code> 每次绑定变化都会变，不要硬编码。</li><li><strong><code>customercode</code> 小写</strong>。参数名与取值都按小写写；大写在某些学校回 <code>code_ = 55</code>。</li><li><strong>不要用 <code>code_</code> 判成功</strong>。无效学号、非法 <code>cmd</code> 都回 <code>code_ = 0</code>。</li><li><strong><code>body</code> 里可能还有一层</strong>。学校不同，<code>data</code> 有时直接是对象，有时又包一层字符串。</li><li><strong>房间名不要原样入库</strong>。<code>{楼栋}#{房间}</code> 能定位到具体寝室，落库前打码。</li><li><strong>电量/计费语义要按学校区分</strong>。预付费看剩余电量，后付费看已出账或累计购电；混淆会把欠费显示成有余量。</li><li><strong>GET 405 不是接口挂了</strong>。这个 Servlet 只挂 POST。</li></ol>
+<h2>附录 C · 阴性结论与待验</h2>
+<ul><li>曾把参数名写成 <code>customerCode</code>，实测按小写 <code>customercode</code> 通。</li><li>曾以为要登录或要密码，实测只要学号，服务端压根不要密码。</li><li>曾用 <code>getroominfo</code> 查余额，实测该 <code>method</code> 不存在，正确的是 <code>h5_getstuindexpage</code> + <code>command=JBSWaterElecService</code>。</li><li>曾以为 <code>code_ == 0</code> 即成功，实测无效学号也回 0，判据改为解析 <code>body</code>。</li><li>待验：其它学校的 <code>customercode</code> 取值表。</li><li>待验：<code>timestamp</code> 是否参与时效校验、窗口多大。</li><li>待验：换学号配同一 <code>roomverify</code> 是否可越权读到别人房间。</li><li>待验：近 7 天 / 近 3 月数组的实际长度与缺失位补 <code>0</code> 还是省略。</li><li>待验：新版密码登录、新设备短信验证码登录与图形验证码的实际返回。</li><li>待验：官方 H5 缴费所需的 <code>authCode</code>、<code>wxToken</code>、<code>outid</code>/<code>openId</code> 注入方式与支付结果。</li><li>已纠正：<code>SWAEServlet</code> 的 <code>odd</code> 是度，不是元；剩余电费按 <code>odd × price</code> 计算。</li></ul>
+<h2>附录 D · 社区资料对照（2026-12 检索，未实测）</h2>
+<blockquote>新版加密服务与登录协议参考：<code>fuqiuluo/wanxiao-campus</code>、<code>sijiyo/new_wanxiao</code>、<code>KeJunMao/wan-xiao-ykt</code>（仅作静态对照，未直接复用其代码）。</blockquote>
+<div class="md-table"><table><thead><tr><th>来源</th><th>内容</th><th>与本篇的关系</th></tr></thead><tbody><tr><td><a href="https://github.com/zuwei522/perfect-campus_electricity-alert" target="_blank" rel="noopener">zuwei522/perfect-campus_electricity-alert</a></td><td>低电费提醒脚本：<code>getbindroom</code> → 余额判定 → Qmsg 酱推送</td><td>与本篇 4.1/4.2 完全同路，可当「别人也这么调」的旁证；它自己也记了「偶尔抽风、页面进不去」</td></tr><tr><td>各校后勤公告</td><td>缴费渠道与宿舍编号规则</td><td>解释 2.2 学校代码为什么必须按校填</td></tr></tbody></table></div>
+<p>结论：旧版只读查询（<code>SWAEServlet</code>）无登录无签名、容易复现；新版登录/加密服务可做只读配置与房间查询，缴费必须依赖官方 H5/App 的登录态与身份字段，不能靠公开字段伪造。</p>
+<h2>附录 E · H5 加密服务与下单实现（2026-12-19）</h2>
+<ul><li>官方 H5 地址：<code>https://xqh5.17wanxiao.com/userwaterelecmini/index.html</code>。登录、缴费页从 <code>static/js/pages-*.js</code> 加载。</li><li>新版服务走 <code>POST https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEEncryptServlet</code>，表单字段 <code>jmData/randomStr/timestamp/method</code>；<code>jmData</code> 是 JSON 明文经 AES-128-ECB/PKCS5 后的 Base64。密钥由 <code>timestamp</code> 各位 <code>(10*m+digit)%8</code> 求和后按奇偶取前 6 位或后 6 位，再拼 10 位 <code>[0-9A-Z]</code> 随机串。回包同样可能带 <code>jmData</code>，需用回包时间戳与随机串解密。</li><li>请求头带官方 UA、Origin/Referer 与 <code>Authorization: &lt;token&gt;</code>；响应可能刷新 <code>jwtToken</code>，代码会回写到本机偏好。回包判据是 <code>result_ == &quot;true&quot;</code>，业务体在 <code>body</code> 或 <code>resultdata</code> 中（可能是字符串再解一层）。</li><li>缴费页 <code>placeorder</code> 参数：<code>txamt</code>（分）、<code>subject</code>（电控 <code>accode</code>）、<code>outid</code>、<code>host=WeChat|Alipay</code>、<code>roomverify</code>、<code>userid=&quot;9999&quot;</code>。成功回包含 <code>sdkurl</code>，由官方 <code>epaySdk.callPay</code> 拉起；本应用不加载远程 SDK 脚本，改为展示返回的二维码/支付链接，并提示无支付链接时继续用官方 H5 或客户端。</li><li>现有 <code>Prefs</code> 保存登录返回的 <code>token/outid/openid</code>，房间详情从 <code>h5_getstuindexpage</code> 的 <code>modlist[0].accode</code> 取电控编号。下单三要素仍来自官方 App 登录返回；<code>loginCheck</code> 页面依赖官方 App/小程序注入的 <code>params</code>，不能凭手机号直接获得 H5 票据。</li><li>验证边界：AES 加解密、时间戳密钥派生、回包解包、订单链接提取与参数校验已有单测；<strong>真实账号下单、H5 票据注入、微信/支付宝回调结果尚未端到端验证</strong>。任何无 <code>sdkurl</code>、无支付链接或服务端拒绝都按失败原话展示，不伪造成功。</li></ul></article>
+  <details class="api-console" id="try"><summary><b>在线调试</b><span class="api-sub">curl 风格：填地址和头，浏览器直接发；发不出去的复制成 curl</span></summary><div class="api-quick"><button type="button" class="api-chip" data-url="https://xqh5.17wanxiao.com" data-method="GET" title="https://xqh5.17wanxiao.com">xqh5.17wanxiao.com</button><button type="button" class="api-chip" data-url="https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEEncryptServlet" data-method="GET" title="https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEEncryptServlet">xqh5.17wanxiao.com/smartWaterAndElectricitySer</button><button type="button" class="api-chip" data-url="https://server.17wanxiao.com/campus/cam_iface46/exchangeSecretkey.action" data-method="GET" title="https://server.17wanxiao.com/campus/cam_iface46/exchangeSecretkey.action">server.17wanxiao.com/campus/cam_iface46/exchan</button><button type="button" class="api-chip" data-url="https://server.17wanxiao.com/campus/cam_iface46/loginnew.action" data-method="GET" title="https://server.17wanxiao.com/campus/cam_iface46/loginnew.action">server.17wanxiao.com/campus/cam_iface46/loginn</button><button type="button" class="api-chip" data-url="https://xqh5.17wanxiao.com/userwaterelecmini/index.html" data-method="GET" title="https://xqh5.17wanxiao.com/userwaterelecmini/index.html">xqh5.17wanxiao.com/userwaterelecmini/index.htm</button><button type="button" class="api-chip" data-url="https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEServlet" data-method="GET" title="https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEServlet">xqh5.17wanxiao.com/smartWaterAndElectricitySer</button><button type="button" class="api-chip" data-url="https://github.com/zuwei522/perfect-campus_electricity-alert" data-method="GET" title="https://github.com/zuwei522/perfect-campus_electricity-alert">github.com/zuwei522/perfect-campus_electricity</button></div><div class="api-row"><select class="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select><input class="api-url" type="text" spellcheck="false" placeholder="https://portal-service.haut.edu.cn/v2/service/showAll?type=1,2,3,4&amp;showPublic=false"></div><textarea class="api-headers" rows="2" spellcheck="false" placeholder="请求头，一行一个，例如：X-Id-Token: eyJhbGciOiJSUzUxMiJ9..."></textarea><textarea class="api-body" rows="3" spellcheck="false" placeholder="请求体（GET 可不填；JSON 直接贴原始串）"></textarea><div class="api-actions"><button type="button" class="btn btn-sm api-send">发送</button><button type="button" class="btn btn-ghost btn-sm api-curl">复制 curl</button><button type="button" class="btn btn-ghost btn-sm api-clear">清空</button><span class="api-hint"></span></div><pre class="api-out" aria-live="polite"></pre><p class="api-note">浏览器只能读 CORS 放开的接口；没放开的会显示「没拿到回包」，那不代表接口挂了。带 Cookie 的接口（学习通、U 校园）浏览器发不了，按各篇里的抓包步骤用 curl / mitmproxy 复现。</p></details>
+  <div class="doc-bar doc-nav">
+    <a href="doc-haut-protocol-28.html">← 上一篇</a>
+    <a href="doc-haut-protocol-30.html">下一篇 →</a>
+  </div>
+<section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+<section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+<script>
+(function(){
+  var box = document.querySelector('.api-console');
+  if (!box) return;
+  var q = function (s) { return box.querySelector(s); };
+  var out = q('.api-out');
+  var hint = q('.api-hint');
+  function curlOf() {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    var hs = q('.api-headers').value.trim();
+    var body = q('.api-body').value;
+    var parts = ['curl -i -X ' + method + " '" + url + "'"];
+    hs.split(/\n+/).forEach(function (l) {
+      l = l.trim();
+      if (l) parts.push("-H '" + l.replace(/'/g, "'\\''") + "'");
+    });
+    if (method !== 'GET' && method !== 'HEAD' && body.trim()) {
+      parts.push("--data-raw '" + body.replace(/'/g, "'\\''") + "'");
+    }
+    return parts.join(String.fromCharCode(32, 92, 10, 32, 32));
+  }
+  function say(text, cls) {
+    out.className = 'api-out' + (cls ? ' ' + cls : '');
+    out.textContent = text;
+  }
+  q('.api-curl').addEventListener('click', function () {
+    var c = curlOf();
+    say(c);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c).then(function () { hint.textContent = '命令已复制'; },
+        function () { hint.textContent = '复制失败，请手动选中上面的命令'; });
+    }
+  });
+  q('.api-clear').addEventListener('click', function () {
+    q('.api-url').value = ''; q('.api-headers').value = ''; q('.api-body').value = '';
+    say(''); hint.textContent = '';
+  });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-url]');
+    if (!b) return;
+    q('.api-url').value = b.getAttribute('data-url');
+    q('.api-method').value = b.getAttribute('data-method') || 'GET';
+    hint.textContent = '已填入：' + b.getAttribute('data-url');
+  });
+  q('.api-send').addEventListener('click', function () {
+    var method = q('.api-method').value.toUpperCase();
+    var url = q('.api-url').value.trim();
+    if (!url) { say('先填一个地址'); return; }
+    var headers = {};
+    q('.api-headers').value.split(/\n+/).forEach(function (l) {
+      var i = l.indexOf(':'); if (i > 0) headers[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+    });
+    var init = { method: method, mode: 'cors', credentials: 'omit', headers: headers };
+    if (method !== 'GET' && method !== 'HEAD' && q('.api-body').value.trim()) init.body = q('.api-body').value;
+    var ctrl = new AbortController();
+    init.signal = ctrl.signal;
+    var t0 = performance.now();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    say('发送中…');
+    fetch(url, init).then(function (res) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      var ct = res.headers.get('content-type') || '';
+      return res.text().then(function (txt) {
+        var head = method + ' ' + url + '\n→ ' + res.status + ' ' + (res.statusText || '') + ' · ' + ms + ' ms · ' + txt.length + ' 字节 · ' + ct + '\n\n';
+        say(head + (txt.length > 4000 ? txt.slice(0, 4000) + '\n…（只显示前 4000 字）' : txt), res.ok ? 'ok' : 'bad');
+      });
+    }).catch(function (e) {
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      if (e && e.name === 'AbortError') { say('超时：15 秒没有回包（' + url + '）', 'bad'); return; }
+      say('浏览器侧没拿到回包（' + ms + ' ms）：' + (e && e.message ? e.message : e) + '\n\n' +
+        '这多半是被 CORS 拦住了 —— 对面没给 Access-Control-Allow-Origin，或者这个自定义头没在 Allow-Headers 里。' +
+        '浏览器出于安全不告诉页面真正的失败原因，所以这里只能报「没拿到」。\n' +
+        '办法：点「复制 curl」，把命令贴到终端里跑；服务器之间没有同源限制。', 'bad');
+    });
+  });
+})();
+</script>
+</body></html>
