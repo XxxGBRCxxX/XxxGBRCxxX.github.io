@@ -74,21 +74,21 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>UnipusAI-Helper-3.9.24-algo-win64.zip</strong>
-          <span>104,486,893 字节 / 99.6 MB</span>
+          <strong>UnipusAI-Helper-3.9.25-algo-win64.zip</strong>
+          <span>104,242,015 字节 / 99.4 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v3.9.24</span>
-          <span class="dl-updated">更新于 2026-12-19</span>
+          <span class="dl-updated">更新于 2026-12-25</span>
         </div>
         <p class="dl-note">解压后运行 UnipusAI-Helper.exe；保持上游开源项目许可证约定（AGPL-3.0）。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.24-algo-win64.zip" data-base="https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.24-algo-win64.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.25-algo-win64.zip" data-base="https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.25-algo-win64.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>faaebe28e70e6deeeee374b90be13b2d7ee80354a92ddeab1fe54eb672bd70dc</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>c9703b2cc35f4720f24aa3b46fb6966a1309ae90ffd8a7d44bafa3e28aad11e8</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -107,6 +107,12 @@ try{
     <p class="sub">每一版改了什么，都是真跑过才写上来</p>
     <ul class="log"><li class="log-row">
         <div class="log-head">
+          <span class="log-ver">3.9.25</span>
+          <span class="log-date">2026-12-25</span>
+        </div>
+        <ul class="log-items"><li>修限流干等 454s：提交回执 code:0 不再要求「提交按钮已消失」才认成功，按钮还在时也立即给节流器报 ok，连续限流计数不再虚高</li><li>退避从指数翻倍改为线性加档：基线 600001→95s、600002→230s，+30s/次，封顶 600s（原 1800s）</li><li>重提点击后不再被旧的 rateLimited=true 再等一轮冷却/连点第二次；点击没触发请求时自动清掉冷却立即重试</li><li>节流状态落盘 %LOCALAPPDATA%\UnipusAI-Helper\pacer_state.json（UNIPUS_PACER_STATE 可改），重启后认得上次冷却；dry-run 不落盘</li><li>pytest 821 passed / 267 subtests；冻结包自检 7/7 双向</li></ul>
+      </li><li class="log-row">
+        <div class="log-head">
           <span class="log-ver">3.9.24</span>
           <span class="log-date">2026-12-19</span>
         </div>
@@ -118,7 +124,7 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在主程序里的取答案、对答案、排顺序、算时长、控正确率收敛成十二个纯函数模块，补上官方答案接口、提交回读、题库检索、听力排序与课时调度，再接回原程序。成品是免安装的 exe，登录后扫描单元、勾选任务就能跑，算法层缺席时自动退回上游逻辑并如实显示状态。 出包后每项都报完成度与剩余时间，提交间隔会随平台反应自动收窄或回退。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v3.9.24：登录改协议层（SSO 直连+浏览器 Cookie 注入，login_mode=auto/protocol/browser，遇验证码回退表单）；提交节流改为指数退避（600002 基线 230s、封顶 1800s），冷却期内不判失败、到点自动重提（修跳过题）；冻结包自检 7/7 双向、pytest 875 passed、274 subtests。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v3.9.25：修限流退避翻倍（提交按钮还在时 code:0 回执没给节流器报 ok，下一次 600002 被当连续第 2 次 → 460s≈454s 干等）；退避改线性加档（基线 95/230s，+30s/次，封顶 600s）；限流冷却状态落盘跨重启续接；pytest 821 passed / 267 subtests；冻结包自检 7/7 双向。</p>
     </div>
   </section>
 
@@ -190,7 +196,7 @@ try{
       <div class="feature-grid">
         <div class="feature"><h4>完成度与剩余时间</h4><p>每处理完一项就报一行「完成度 37/169（21.9%），失败/中断 2 项，按最近每项 24 秒估，还需约 52 分 48 秒」。平台已完成算完成、出错不算；剩余时间只取最近十项的耗时，一项没跑完或全都不到 1 秒就只说完成度、不给剩余时间。</p></div>
         <div class="feature"><h4>自适应节流</h4><p>连续 5 次提交被平台正常接收后，底座间隔自动收窄 20%（30 秒 → 24 秒，下限 12 秒）；任何一次 600001/600002 限流立刻清零并回到原间隔。收窄绝不比原间隔更慢，日志里写明「已收窄」。</p></div>
-        <div class="feature"><h4>提交节流改为指数退避（3.9.24）</h4><p>600001 从 95s 起、600002 从 230s 起指数退避封顶 1800s，落盘跨重启可续；冷却期内不再判失败/跳过题，到点自动重提，可在日志行内手动清冷却。</p></div>
+        <div class="feature"><h4>提交节流线性退避、跨重启续接（3.9.25）</h4><p>600001 从 95s 起、600002 从 230s 起，连续限流线性加档（+30s/次，封顶 600s）；冷却状态落盘跨重启续接；提交回执 code:0 无论按钮是否消失都立即报 ok 清零计数；冷却期内不再判失败/跳过题，到点自动重提。</p></div>
       </div>
       
     </div>
