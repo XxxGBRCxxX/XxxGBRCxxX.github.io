@@ -1,0 +1,821 @@
+[
+  {
+    "cat": "装机必备（电脑）",
+    "items": [
+      {
+        "name": "Steam",
+        "desc": "PC 游戏的事实标准商店与库；买游戏、挂时长、看好友都在这。",
+        "url": "https://store.steampowered.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "WeGame",
+        "desc": "腾讯游戏平台，国服网游与单机的启动与更新入口。",
+        "url": "https://www.wegame.com.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "Bandizip",
+        "desc": "解压 / 压缩，能直接预览压缩包内容，比资源管理器省事。",
+        "url": "https://www.bandisoft.com/bandizip/",
+        "tag": "官方"
+      },
+      {
+        "name": "7-Zip",
+        "desc": "开源压缩工具，命令行 7z 脚本化打包很常用。",
+        "url": "https://www.7-zip.org/",
+        "tag": "开源"
+      },
+      {
+        "name": "Geek Uninstaller",
+        "desc": "卸载软件并清残留注册表，比控制面板干净。",
+        "url": "https://geekuninstaller.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "Everything",
+        "desc": "秒级全盘文件名搜索，找文件不再靠翻目录。",
+        "url": "https://www.voidtools.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "PowerToys",
+        "desc": "微软官方小工具集：窗口布局、批量改名、取色、快捷键。",
+        "url": "https://github.com/microsoft/PowerToys",
+        "tag": "开源"
+      },
+      {
+        "name": "火绒安全",
+        "desc": "国内少见的安静型安全软件，不弹广告、能拦弹窗。",
+        "url": "https://www.huorong.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "ToDesk",
+        "desc": "远程协助，帮家里人修电脑时用。",
+        "url": "https://www.todesk.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "VLC",
+        "desc": "什么格式都能放的播放器，还能做简单的转码。",
+        "url": "https://www.videolan.org/",
+        "tag": "开源"
+      },
+      {
+        "name": "OBS Studio",
+        "desc": "录屏与推流，录操作过程、做演示视频都用它。",
+        "url": "https://obsproject.com/",
+        "tag": "开源"
+      },
+      {
+        "name": "WPS Office",
+        "desc": "写文档、做表格，兼容 Office 格式。",
+        "url": "https://www.wps.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "Obsidian",
+        "desc": "本地 Markdown 笔记库，双链与搜索强。",
+        "url": "https://obsidian.md/",
+        "tag": "官方"
+      },
+      {
+        "name": "云析 YunX-Desktop",
+        "desc": "粘贴网盘分享链接或视频作品链接直接高速下载，另支持磁力 / BT。",
+        "url": "https://github.com/tidain/YunX-Desktop",
+        "tag": "开源"
+      }
+    ]
+  },
+  {
+    "cat": "游戏与开服（MC）",
+    "items": [
+      {
+        "name": "Minecraft 官方启动器",
+        "desc": "买正版、下原版与官方整合包最稳的一条路。",
+        "url": "https://www.minecraft.net/download",
+        "tag": "官方"
+      },
+      {
+        "name": "PCL2（Plain Craft Launcher 2）",
+        "desc": "国内用得最多的 MC 第三方启动器，装模组一条龙。",
+        "url": "https://github.com/Hex-Dragon/PCL2",
+        "tag": "开源"
+      },
+      {
+        "name": "PCL CE（社区版）",
+        "desc": "PCL2 的社区维护分支，跟进新版游戏与加载器（仓库名以搜索结果为准）。",
+        "url": "https://github.com/search?q=PCL2-CE&type=repositories",
+        "tag": "GitHub 搜"
+      },
+      {
+        "name": "HMCL",
+        "desc": "跨平台 MC 启动器，Java 写的，更新勤。",
+        "url": "https://github.com/HMCL-dev/HMCL",
+        "tag": "开源"
+      },
+      {
+        "name": "Modrinth",
+        "desc": "模组 / 整合包 / 光影的主流平台，有完整 API。",
+        "url": "https://modrinth.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "CurseForge",
+        "desc": "老牌模组站，内容量最大。",
+        "url": "https://www.curseforge.com/minecraft",
+        "tag": "官方"
+      },
+      {
+        "name": "Fabric",
+        "desc": "轻量模组加载器，新版本跟进最快。",
+        "url": "https://fabricmc.net/",
+        "tag": "官方"
+      },
+      {
+        "name": "Forge",
+        "desc": "老牌模组加载器，大型整合包常见。",
+        "url": "https://files.minecraftforge.net/",
+        "tag": "官方"
+      },
+      {
+        "name": "PaperMC",
+        "desc": "服务端核心，性能比原版好，插件生态成熟。",
+        "url": "https://papermc.io/",
+        "tag": "官方"
+      },
+      {
+        "name": "MCSManager",
+        "desc": "网页化的 MC 服务端管理面板，开服 / 启停 / 备份都在浏览器里。",
+        "url": "https://mcsmanager.com/",
+        "tag": "开源"
+      },
+      {
+        "name": "雨云游戏云",
+        "desc": "一键开服的游戏面板，MC 汉化配置与备份都有。",
+        "url": "https://www.rainyun.com/rgs",
+        "tag": "服务商"
+      },
+      {
+        "name": "Watt Toolkit",
+        "desc": "Steam 商店 / 社区 / GitHub 的访问加速与本地工具集。",
+        "url": "https://github.com/BeyondDimension/SteamTools",
+        "tag": "开源"
+      }
+    ]
+  },
+  {
+    "cat": "手机软件",
+    "items": [
+      {
+        "name": "Magisk",
+        "desc": "Android 上最主流的 root 方案，模块化、可隐藏。",
+        "url": "https://github.com/topjohnwu/Magisk",
+        "tag": "开源"
+      },
+      {
+        "name": "KernelSU",
+        "desc": "内核级 root，配合 GKI 内核，隐藏性更好。",
+        "url": "https://github.com/tiann/KernelSU",
+        "tag": "开源"
+      },
+      {
+        "name": "APatch",
+        "desc": "内核补丁式 root，KernelSU 的轻量替代。",
+        "url": "https://github.com/bmax121/APatch",
+        "tag": "开源"
+      },
+      {
+        "name": "LSPosed",
+        "desc": "Xposed 框架的现代实现，跑在 Zygisk 上。",
+        "url": "https://github.com/LSPosed/LSPosed",
+        "tag": "开源"
+      },
+      {
+        "name": "Shizuku",
+        "desc": "借 ADB 权限跑提权 API，不 root 也能做很多系统级操作。",
+        "url": "https://github.com/RikkaApps/Shizuku",
+        "tag": "开源"
+      },
+      {
+        "name": "Termux",
+        "desc": "手机上直接跑 Linux 环境：Python、Node、gcc 都能装。",
+        "url": "https://github.com/termux/termux-app",
+        "tag": "开源"
+      },
+      {
+        "name": "MT管理器",
+        "desc": "安卓上的文件管理 + APK 编辑 + 反编译，中文界面顺手。",
+        "url": "https://mt2.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "Material Files",
+        "desc": "开源文件管理器，支持 SMB / FTP / SFTP。",
+        "url": "https://github.com/zhanghai/MaterialFiles",
+        "tag": "开源"
+      },
+      {
+        "name": "ZArchiver",
+        "desc": "安卓解压工具，rar / 7z / 分卷都认。",
+        "url": "https://github.com/zhanghai/ZArchiver",
+        "tag": "开源"
+      },
+      {
+        "name": "Scene",
+        "desc": "安卓性能与调度的可视化工具箱（vtools）。",
+        "url": "https://github.com/helloklf/vtools",
+        "tag": "开源"
+      },
+      {
+        "name": "LocalSend",
+        "desc": "局域网互传文件，手机电脑同网即用，不经过服务器。",
+        "url": "https://localsend.org/",
+        "tag": "开源"
+      }
+    ]
+  },
+  {
+    "cat": "刷机与 Root",
+    "items": [
+      {
+        "name": "Magisk 官方文档",
+        "desc": "安装、模块、Zygisk、隐藏的官方说明，刷机前先读一遍。",
+        "url": "https://topjohnwu.github.io/Magisk/",
+        "tag": "文档"
+      },
+      {
+        "name": "KernelSU 文档",
+        "desc": "内核要求、刷入方式与模块兼容说明。",
+        "url": "https://kernelsu.org/",
+        "tag": "文档"
+      },
+      {
+        "name": "Android 开发者选项",
+        "desc": "开启「USB 调试」「模拟位置」等开关的官方说明。",
+        "url": "https://developer.android.com/studio/debug/dev-options",
+        "tag": "官方"
+      },
+      {
+        "name": "Android SDK Platform-Tools",
+        "desc": "adb / fastboot 就在这里，解压即用。",
+        "url": "https://developer.android.com/tools/releases/platform-tools",
+        "tag": "官方"
+      },
+      {
+        "name": "AOSP 源码",
+        "desc": "想改系统、看框架实现时的唯一真相源。",
+        "url": "https://source.android.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "EdXposed",
+        "desc": "老一代 Xposed 实现，只在旧系统上还需要。",
+        "url": "https://github.com/ElderDrivers/EdXposed",
+        "tag": "开源"
+      }
+    ]
+  },
+  {
+    "cat": "Xposed 模块",
+    "items": [
+      {
+        "name": "Xposed 框架（原版）",
+        "desc": "rovo89 的原始实现，只到 Android 8 左右，作为历史参考。",
+        "url": "https://github.com/rovo89/Xposed",
+        "tag": "开源"
+      },
+      {
+        "name": "Xposed 模块仓库",
+        "desc": "社区维护的 Xposed 模块索引组织，按包名找模块。",
+        "url": "https://github.com/Xposed-Modules-Repo",
+        "tag": "模块库"
+      },
+      {
+        "name": "LSPosed",
+        "desc": "现在实际在用的框架本体，配合 Zygisk 使用。",
+        "url": "https://github.com/LSPosed/LSPosed",
+        "tag": "开源"
+      },
+      {
+        "name": "模块使用提醒",
+        "desc": "模块按包名生效，装之前先确认目标 App 版本；改系统行为的模块出问题先关模块再排查。",
+        "url": "https://github.com/LSPosed/LSPosed/wiki",
+        "tag": "文档"
+      }
+    ]
+  },
+  {
+    "cat": "Magisk 模块",
+    "items": [
+      {
+        "name": "Magisk Modules Repo",
+        "desc": "官方模块仓库（已归档，老模块仍可查）。",
+        "url": "https://github.com/Magisk-Modules-Repo",
+        "tag": "模块库"
+      },
+      {
+        "name": "Magisk Modules Alt Repo",
+        "desc": "社区接手的模块仓库，更新更活跃。",
+        "url": "https://github.com/Magisk-Modules-Alt-Repo",
+        "tag": "模块库"
+      },
+      {
+        "name": "Magisk 官方文档",
+        "desc": "模块打包格式、Zygisk 与隐藏的说明。",
+        "url": "https://topjohnwu.github.io/Magisk/",
+        "tag": "文档"
+      },
+      {
+        "name": "KernelSU 模块说明",
+        "desc": "哪些模块在 KernelSU 下可用、怎么装。",
+        "url": "https://kernelsu.org/guide/",
+        "tag": "文档"
+      }
+    ]
+  },
+  {
+    "cat": "文件管理",
+    "items": [
+      {
+        "name": "MT管理器",
+        "desc": "安卓文件管理 + APK 编辑，中文界面。",
+        "url": "https://mt2.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "Material Files",
+        "desc": "开源安卓文件管理器，SMB / FTP / SFTP 都能挂。",
+        "url": "https://github.com/zhanghai/MaterialFiles",
+        "tag": "开源"
+      },
+      {
+        "name": "ZArchiver",
+        "desc": "安卓解压，rar / 7z / 分卷都认。",
+        "url": "https://github.com/zhanghai/ZArchiver",
+        "tag": "开源"
+      },
+      {
+        "name": "rclone",
+        "desc": "命令行同步网盘与对象存储，几十种后端，脚本化首选。",
+        "url": "https://rclone.org/",
+        "tag": "开源"
+      },
+      {
+        "name": "WinSCP",
+        "desc": "SFTP / SCP 传文件，连服务器改配置比命令行稳。",
+        "url": "https://winscp.net/",
+        "tag": "官方"
+      },
+      {
+        "name": "Everything",
+        "desc": "Windows 上秒级文件名搜索。",
+        "url": "https://www.voidtools.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "LocalSend",
+        "desc": "局域网互传，手机电脑同网即用。",
+        "url": "https://localsend.org/",
+        "tag": "开源"
+      }
+    ]
+  },
+  {
+    "cat": "代码运行",
+    "items": [
+      {
+        "name": "Termux",
+        "desc": "手机上的 Linux 终端，Python / Node / gcc 都能装。",
+        "url": "https://github.com/termux/termux-app",
+        "tag": "开源"
+      },
+      {
+        "name": "Replit",
+        "desc": "浏览器里直接写、直接跑，适合临时验证一段代码。",
+        "url": "https://replit.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "StackBlitz",
+        "desc": "前端专用，浏览器里跑完整的 Node 环境。",
+        "url": "https://stackblitz.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "CodeSandbox",
+        "desc": "在线沙盒，分享一个可运行的最小复现很方便。",
+        "url": "https://codesandbox.io/",
+        "tag": "平台"
+      },
+      {
+        "name": "JDoodle",
+        "desc": "多语言在线编译器，调一小段语法够用。",
+        "url": "https://www.jdoodle.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "WSL",
+        "desc": "Windows 里的真 Linux，编译与脚本化最稳。",
+        "url": "https://learn.microsoft.com/windows/wsl/",
+        "tag": "官方"
+      }
+    ]
+  },
+  {
+    "cat": "伪造定位与虚拟环境",
+    "items": [
+      {
+        "name": "开发者选项 · 模拟位置",
+        "desc": "官方支持的「假位置」开关，调试定位逻辑的正路。",
+        "url": "https://developer.android.com/studio/debug/dev-options",
+        "tag": "官方"
+      },
+      {
+        "name": "Fake GPS（Lexa）",
+        "desc": "安卓上最常用的模拟定位 App，需要先开「模拟位置信息应用」。",
+        "url": "https://play.google.com/store/apps/details?id=com.lexa.fakegps",
+        "tag": "应用"
+      },
+      {
+        "name": "LocationSimulator",
+        "desc": "在 macOS 上给 iPhone 模拟定位，走开发者协议，不用越狱。",
+        "url": "https://github.com/Schlaubischlump/LocationSimulator",
+        "tag": "开源"
+      },
+      {
+        "name": "VirtualXposed",
+        "desc": "免 root 跑 Xposed 模块的虚拟环境，只适合调试。",
+        "url": "https://github.com/android-hacker/VirtualXposed",
+        "tag": "开源"
+      },
+      {
+        "name": "太极",
+        "desc": "免 root 的模块化框架，兼容性比 VirtualXposed 好一些。",
+        "url": "https://github.com/taichi-framework/TaiChi",
+        "tag": "开源"
+      },
+      {
+        "name": "MuMu 模拟器",
+        "desc": "安卓模拟器，做兼容性测试与定位调试都方便。",
+        "url": "https://mumu.163.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "雷电模拟器",
+        "desc": "另一款主流安卓模拟器，多开与键位映射成熟。",
+        "url": "https://www.ldmnq.com/",
+        "tag": "官方"
+      }
+    ]
+  },
+  {
+    "cat": "开发环境与 IDE",
+    "items": [
+      {
+        "name": "Python",
+        "desc": "装 3.11 / 3.12 都行；Windows 安装时记得勾 Add to PATH。",
+        "url": "https://www.python.org/downloads/",
+        "tag": "官方"
+      },
+      {
+        "name": "Eclipse Temurin JDK",
+        "desc": "免费商用的 OpenJDK 发行版，17 或 21 够用。",
+        "url": "https://adoptium.net/",
+        "tag": "官方"
+      },
+      {
+        "name": "Node.js",
+        "desc": "前端与一堆 CLI 工具的底座，选 LTS。",
+        "url": "https://nodejs.org/",
+        "tag": "官方"
+      },
+      {
+        "name": "Git",
+        "desc": "版本控制；Windows 版自带 Git Bash。",
+        "url": "https://git-scm.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "Docker Desktop",
+        "desc": "跑数据库、中间件不想污染本机时装它。",
+        "url": "https://www.docker.com/products/docker-desktop/",
+        "tag": "官方"
+      },
+      {
+        "name": "Visual Studio Code",
+        "desc": "通用编辑器，插件生态最大。",
+        "url": "https://code.visualstudio.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "IntelliJ IDEA",
+        "desc": "Java / Kotlin 主力 IDE，社区版免费。",
+        "url": "https://www.jetbrains.com/idea/",
+        "tag": "官方"
+      },
+      {
+        "name": "PyCharm",
+        "desc": "Python 专用 IDE，社区版够用。",
+        "url": "https://www.jetbrains.com/pycharm/",
+        "tag": "官方"
+      },
+      {
+        "name": "Android Studio",
+        "desc": "写 Android 必装，自带 SDK Manager 与模拟器。",
+        "url": "https://developer.android.com/studio",
+        "tag": "官方"
+      },
+      {
+        "name": "JetBrains Toolbox",
+        "desc": "统一装 / 升级 JetBrains 全家桶。",
+        "url": "https://www.jetbrains.com/toolbox-app/",
+        "tag": "官方"
+      },
+      {
+        "name": "Notepad++",
+        "desc": "轻量文本编辑，开几 MB 日志不卡。",
+        "url": "https://notepad-plus-plus.org/",
+        "tag": "开源"
+      },
+      {
+        "name": "Cursor",
+        "desc": "带 AI 补全的 VS Code 分支，改老项目省时间。",
+        "url": "https://cursor.com/",
+        "tag": "官方"
+      }
+    ]
+  },
+  {
+    "cat": "逆向与调试",
+    "items": [
+      {
+        "name": "IDA Free",
+        "desc": "反汇编与静态分析，免费版够看函数与调用关系。",
+        "url": "https://hex-rays.com/ida-free",
+        "tag": "官方"
+      },
+      {
+        "name": "jadx",
+        "desc": "APK 反编译成 Java 源码，分析安卓应用首选。",
+        "url": "https://github.com/skylot/jadx",
+        "tag": "开源"
+      },
+      {
+        "name": "Apktool",
+        "desc": "反编译 / 重打包 APK 资源与清单的标准工具。",
+        "url": "https://github.com/iBotPeaches/Apktool",
+        "tag": "开源"
+      },
+      {
+        "name": "Frida",
+        "desc": "运行时注入与 hook，动态验证签名与加密逻辑。",
+        "url": "https://frida.re/",
+        "tag": "开源"
+      },
+      {
+        "name": "Wireshark",
+        "desc": "抓包看协议；写协议实现前先用它把请求看明白。",
+        "url": "https://www.wireshark.org/",
+        "tag": "开源"
+      },
+      {
+        "name": "Charles",
+        "desc": "HTTP/HTTPS 抓包代理，看 App 流量比 Wireshark 直观。",
+        "url": "https://www.charlesproxy.com/",
+        "tag": "官方"
+      }
+    ]
+  },
+  {
+    "cat": "网络与代理",
+    "items": [
+      {
+        "name": "Clash Verge Rev",
+        "desc": "Clash 内核的桌面客户端，规则分流与订阅管理规整。",
+        "url": "https://github.com/clash-verge-rev/clash-verge-rev",
+        "tag": "开源"
+      },
+      {
+        "name": "v2rayN",
+        "desc": "Windows 上常见的 v2ray 客户端，协议支持全。",
+        "url": "https://github.com/2dust/v2rayN",
+        "tag": "开源"
+      },
+      {
+        "name": "Cloudflare",
+        "desc": "CDN / DNS / Workers，域名与小工具链最省心的一家。",
+        "url": "https://www.cloudflare.com/",
+        "tag": "服务商"
+      },
+      {
+        "name": "Vercel",
+        "desc": "前端项目一键部署，静态站与 Serverless 都有免费额度。",
+        "url": "https://vercel.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "宝塔面板",
+        "desc": "Linux 服务器图形化管理，装 LNMP 一键到位。",
+        "url": "https://www.bt.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "PuTTY",
+        "desc": "老牌 SSH 客户端，轻、不用装。",
+        "url": "https://www.putty.org/",
+        "tag": "官方"
+      }
+    ]
+  },
+  {
+    "cat": "文档仓库",
+    "items": [
+      {
+        "name": "Awesome",
+        "desc": "各领域「最值得看的一批资源」索引的总入口。",
+        "url": "https://github.com/sindresorhus/awesome",
+        "tag": "文档"
+      },
+      {
+        "name": "developer-roadmap",
+        "desc": "开发者的学习路线图，按方向给技能顺序。",
+        "url": "https://github.com/kamranahmedse/developer-roadmap",
+        "tag": "文档"
+      },
+      {
+        "name": "free-programming-books",
+        "desc": "免费编程书单，中英文都有。",
+        "url": "https://github.com/EbookFoundation/free-programming-books",
+        "tag": "文档"
+      },
+      {
+        "name": "CTF Wiki",
+        "desc": "中文的 CTF 与安全知识库，逆向 / 密码 / Web 都覆盖。",
+        "url": "https://ctf-wiki.org/",
+        "tag": "文档"
+      },
+      {
+        "name": "MDN Web Docs",
+        "desc": "Web 标准的权威文档，查 API 首选。",
+        "url": "https://developer.mozilla.org/zh-CN/",
+        "tag": "文档"
+      },
+      {
+        "name": "Android 开发者文档",
+        "desc": "四大组件、权限、后台限制的官方说明。",
+        "url": "https://developer.android.com/docs",
+        "tag": "官方"
+      },
+      {
+        "name": "我的协议文档库",
+        "desc": "我自己整理的 9 个平台的登录与接口协议，39 篇文档。",
+        "url": "https://github.com/XxxGBRCxxX/haut-protocol",
+        "tag": "我的仓库"
+      }
+    ]
+  },
+  {
+    "cat": "云服务商",
+    "items": [
+      {
+        "name": "雨云",
+        "desc": "国内小规模云服务器与游戏云，面板好用、价格低。",
+        "url": "https://www.rainyun.com/",
+        "tag": "服务商"
+      },
+      {
+        "name": "腾讯云",
+        "desc": "轻量应用服务器起步便宜，国内备案与生态齐全。",
+        "url": "https://cloud.tencent.com/",
+        "tag": "服务商"
+      },
+      {
+        "name": "阿里云",
+        "desc": "ECS 与配套产品最全，学生机常有优惠。",
+        "url": "https://www.aliyun.com/",
+        "tag": "服务商"
+      },
+      {
+        "name": "华为云",
+        "desc": "政企与国内节点覆盖好，常有新用户活动。",
+        "url": "https://www.huaweicloud.com/",
+        "tag": "服务商"
+      },
+      {
+        "name": "火山引擎",
+        "desc": "字节的云，模型与 CDN 比较便宜。",
+        "url": "https://www.volcengine.com/",
+        "tag": "服务商"
+      }
+    ]
+  },
+  {
+    "cat": "大模型与开发平台",
+    "items": [
+      {
+        "name": "DeepSeek 开放平台",
+        "desc": "接口便宜、OpenAI 兼容，我自己项目基本都用它。",
+        "url": "https://platform.deepseek.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "阿里云百炼",
+        "desc": "通义系列模型与多模态识别，DashScope 接口。",
+        "url": "https://bailian.console.aliyun.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "硅基流动",
+        "desc": "一堆开源模型的统一入口，SenseVoice / Qwen 都能调。",
+        "url": "https://siliconflow.cn/",
+        "tag": "平台"
+      },
+      {
+        "name": "智谱开放平台",
+        "desc": "GLM 系列，注册送额度。",
+        "url": "https://open.bigmodel.cn/",
+        "tag": "平台"
+      },
+      {
+        "name": "Kimi",
+        "desc": "长文档阅读与写作，网页版免费用。",
+        "url": "https://kimi.moonshot.cn/",
+        "tag": "平台"
+      },
+      {
+        "name": "Claude",
+        "desc": "长上下文与代码能力都强，桌面版与 API 都有。",
+        "url": "https://claude.ai/",
+        "tag": "平台"
+      },
+      {
+        "name": "OpenAI",
+        "desc": "GPT 系列与 Codex，API 生态最成熟。",
+        "url": "https://openai.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "updream",
+        "desc": "B 站自研的 AI 视频创作工具，做宣传片、切片可用。",
+        "url": "https://www.updream.cn/",
+        "tag": "平台"
+      },
+      {
+        "name": "腾讯位置服务",
+        "desc": "地图 SDK、路线规划、静态底图；控制台里申请 Key。",
+        "url": "https://lbs.qq.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "腾讯位置服务 · 我的 Key",
+        "desc": "申请与查看 Android key / WebService key 的控制台。",
+        "url": "https://lbs.qq.com/dev/console/key/manage",
+        "tag": "控制台"
+      },
+      {
+        "name": "高德开放平台",
+        "desc": "地图与定位的另一家，国内数据全。",
+        "url": "https://lbs.amap.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "百度地图开放平台",
+        "desc": "逆地理与 POI 检索接口。",
+        "url": "https://lbsyun.baidu.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "讯飞开放平台",
+        "desc": "语音识别 / 合成，中文效果好。",
+        "url": "https://www.xfyun.cn/",
+        "tag": "平台"
+      },
+      {
+        "name": "阿里云短信服务",
+        "desc": "发验证码的正规通道，签名与模板要审核。",
+        "url": "https://www.aliyun.com/product/sms",
+        "tag": "平台"
+      },
+      {
+        "name": "微信开放平台",
+        "desc": "App 微信登录与分享的接入入口。",
+        "url": "https://open.weixin.qq.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "QQ 互联",
+        "desc": "QQ 登录与分享的接入入口。",
+        "url": "https://connect.qq.com/",
+        "tag": "平台"
+      },
+      {
+        "name": "GitHub OAuth Apps",
+        "desc": "给自己的工具做 GitHub 登录时在这里建应用。",
+        "url": "https://github.com/settings/developers",
+        "tag": "控制台"
+      }
+    ]
+  }
+]

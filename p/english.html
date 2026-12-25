@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题：优先用户选择，其次跟随系统，避免刷新闪白 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>聚合英语 · XxxGBRCxxX</title>
+<meta name="description" content="把背单词、查词、跟读、错题、笔记打印与影音书单压进一个单页 HTML 的英语自学工具。六学段共 9791 词，可叠加词性、学段、场景三类筛选；七种题型自由排成每日流程，错题与收藏进 SM-2 间隔重复；另有谚语 810 条、构词法 1911 条、语法 28 讲、作文素材与 A4 笔记打印。拍照识别走浏览器本地 OCR，数据全存 localStorage，不注册也无后端，可装成 PWA 离线使用。">
+<meta property="og:title" content="聚合英语 · XxxGBRCxxX">
+<meta property="og:description" content="把背单词、查词、跟读、错题、笔记打印与影音书单压进一个单页 HTML 的英语自学工具。六学段共 9791 词，可叠加词性、学段、场景三类筛选；七种题型自由排成每日流程，错题与收藏进 SM-2 间隔重复；另有谚语 810 条、构词法 1911 条、语法 28 讲、作文素材与 A4 笔记打印。拍照识别走浏览器本地 OCR，数据全存 localStorage，不注册也无后端，可装成 PWA 离线使用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <button class="logo" type="button" id="socialBtn" aria-haspopup="dialog" aria-controls="social" title="点这里看联系方式"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span><span class="logo-more">联系我</span></span></button>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色" title="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+<section class="mc-band"><div class="wrap mc-in">
+  <span class="mc-live"><span class="dot"></span>MC 服务器</span>
+  <div class="mc-copy"><b>26.1.2 原版生存服</b><span>纯原版 · 无模组 · 手机与电脑同服</span></div>
+  <a class="mc-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿地址 →</a>
+</div></section>
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>聚合英语</h1>
+        <p class="lede">单文件英语自学页，9791 词离线可背</p>
+        <div class="meta-list">
+          <span class="pill brand">网页工具</span>
+          
+          <span class="pill">Web</span><span class="pill">PWA</span>
+          <span class="pill">原生 JavaScript</span><span class="pill">HTML/CSS</span><span class="pill">Tesseract.js 5.1.1</span><span class="pill">Service Worker（PWA）</span><span class="pill">localStorage</span><span class="pill">Web Speech API</span>
+        </div>
+        <div class="dh-stats" id="dhStats" data-repo="english-aggregator" data-slug="english">
+          <span class="dh-stat"><b data-dl>—</b><i>次下载</i></span>
+          <span class="dh-stat"><b data-pv>—</b><i>次浏览</i></span>
+          
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/english-aggregator" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+       <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX/english-aggregator/archive/refs/heads/main.zip" target="_blank" rel="noopener">下载源码 zip</a>
+          <a class="btn btn-ghost" href="http://www.littlegbrc.cn" target="_blank" rel="noopener">在线用一下 ↗</a>
+          <a class="btn btn-ghost" href="#shots">看界面截图</a>
+          <button class="btn btn-ghost" type="button" id="pgShare" data-slug="english">分享 / 复制链接</button>
+        </div>
+      </div>
+      <div class="cover-frame"><img src="../assets/shots/english/01.png" alt="聚合英语 封面"></div>
+    </div>
+  </section>
+<section class="section" id="download">
+    <h2>下载</h2>
+    <p class="sub">成品包放在仓库的 dist/ 目录里，下面几条线下载的是同一个文件</p>
+    <div class="dl-box">
+      <div class="dl-main">
+        <div class="dl-lead">
+          <strong>jucheng-english-chatpopup.zip</strong>
+          <span>1,928,583 字节 / 1.8 MB</span>
+        </div>
+        <div class="dl-meta">
+          
+          <span class="dl-updated">更新于 2026-12-08</span>
+        </div>
+        <p class="dl-note">解压后双击 exe 即可用（内置 Edge WebView2，Win10/11 自带运行时）。</p>
+        <div class="dl-actions">
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/english-aggregator/raw/main/dist/jucheng-english-chatpopup.zip" data-base="https://github.com/XxxGBRCxxX/english-aggregator/raw/main/dist/jucheng-english-chatpopup.zip" rel="noopener">下载当前线路</a>
+          <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
+          <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
+        </div>
+        <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>c4381981fb6146adee600c978661cb3b0ed39adc0f1fe06b49e2fc38c46b273f</code></details>
+        <ul class="dl-foot">
+          <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
+          <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
+          <li>打不开 GitHub 时选 <b>gh-proxy.com</b> 或 <b>gh-proxy.org</b>（这两条是服务器直出，不跳回 GitHub）；带 CDN 的两条会 302 回 GitHub，能用直连时才快。</li>
+        </ul>
+      </div>
+      <div class="dl-side">
+        <img class="dl-qr" src="../assets/qr/english.png" alt="扫码下载 聚合英语" loading="lazy">
+        <div class="dl-nodes"><button type="button" class="dl-node is-on" data-prefix="https://gh-proxy.com/"><b>gh-proxy.com</b><span>中转直出 · 国内首选</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.org/"><b>gh-proxy.org</b><span>中转直出 · 备用</span></button><button type="button" class="dl-node" data-prefix="https://cdn.gh-proxy.com/"><b>cdn.gh-proxy.com</b><span>CDN · 会 302 回 GitHub</span></button><button type="button" class="dl-node" data-prefix="https://edgeone.gh-proxy.com/"><b>edgeone.gh-proxy.com</b><span>EdgeOne · 会 302</span></button><button type="button" class="dl-node" data-prefix=""><b>github.com</b><span>GitHub 官方直连</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">这个项目解决什么问题、怎么做的</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">把背单词、查词、跟读、错题、笔记打印与影音书单压进一个单页 HTML 的英语自学工具。六学段共 9791 词，可叠加词性、学段、场景三类筛选；七种题型自由排成每日流程，错题与收藏进 SM-2 间隔重复；另有谚语 810 条、构词法 1911 条、语法 28 讲、作文素材与 A4 笔记打印。拍照识别走浏览器本地 OCR，数据全存 localStorage，不注册也无后端，可装成 PWA 离线使用。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：主体功能齐、已上线个人站点，词库与截图材料齐备；不足是跟读依赖浏览器语音识别、影视只做平台跳转不提供播放、拍照识别首次需联网下引擎，跨设备同步也没做。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>完整功能</h2>
+    <p class="sub">共 50 项，按模块分组，逐条对应源码里的实现</p>
+    <div class="feat-group" data-extra="2">
+      <h3 class="feat-group-h">词库<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>六学段分级词库</h4><p>小学、初中、高中、四级、六级、考研六套词库共 9791 词，每词一条例句；可多选做并集，也能只背一套，切学段后学习、复习与选词器同步跟着换。</p></div>
+        <div class="feature"><h4>词性·学段·场景三筛</h4><p>选词处叠加词性、学习阶段、使用场景三类筛选，筛选条下实时显示当前来源筛出多少词，也能一键重置；搜索框直接打「职场」「饮食」这类中文场景名同样能筛。</p></div>
+        <div class="feature"><h4>词条精读弹窗</h4><p>点任意单词弹出完整词条：音标、词性释义、例句与译文、近义反义、词根词缀、动词变化与单复数；可收藏、加错题本，例句也能单独收藏。</p></div>
+        <div class="feature"><h4>变形词一键回原形</h4><p>动词变化表的过去式与过去分词、比较级表的原级、单复数表的复数都做成可点链接，点开就是该词原形完整词条，不用退回搜索重查一遍。</p></div>
+        <div class="feature feat-extra" hidden><h4>自建词库导入导出</h4><p>在词库管理里按标准 JSON 导入自编词表，与内置词库并集后一起参与学习与筛词；也能把自建库导出成同格式备份，换设备时带上就能续用。</p></div>
+        <div class="feature feat-extra" hidden><h4>词典页 A–Z 索引</h4><p>全部词条按首字母 A–Z 分栏，可按全学会、未学、答错、答对状态与常考学段二次筛选，也能按答错次数排序，每页 80 条翻页查词。</p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
+    </div>
+  <div class="feat-group" data-extra="2">
+      <h3 class="feat-group-h">学习<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>七种题型自由组流程</h4><p>朗读认知、中译英、英译中、听音选词、拼写、句子选词、跟读七种题型，在设置里上移下移增删，排成自己的每日流程，默认五步。</p></div>
+        <div class="feature"><h4>每日词量与继续上次</h4><p>首页选 10、20、50、100、全部或自定义词量后开练；中途刷新或关掉浏览器再回来，会接着上次的词、步骤与顺序走，不换词也不从头来。</p></div>
+        <div class="feature"><h4>跟读训练按住判定</h4><p>先自动朗读 0–3 遍示范，按住按钮开始录音、松手才判定，用浏览器语音识别比对发音；没听清会提示按住再说一次，不会没按就自动提交。</p></div>
+        <div class="feature"><h4>倒计时限时作答</h4><p>可给每题加 10、15、20、30、45 秒倒计时，超时按答错记；限时模式下时长再压 25%，用来练反应速度，关掉就回到不催人的节奏。</p></div>
+        <div class="feature feat-extra" hidden><h4>朗读口音与语速</h4><p>答题、识词页与其它页的自动朗读分别开关，口音切美音或英音，语速五档 0.7–1.5；点任意卡片上的喇叭也能单独朗读该词或例句。</p></div>
+        <div class="feature feat-extra" hidden><h4>阶段完成状态</h4><p>学习页显示每轮流程走到第几步、哪些模块已完成，设置里可关掉这块提示；配合日程能看到今天还剩多少词没练，避免练一半断掉。</p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
+    </div>
+  <div class="feat-group" data-extra="3">
+      <h3 class="feat-group-h">复习<span>7</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>复习池与到期提醒</h4><p>复习页可从已学词、错题本、收藏本取词，也可随机抽词；按间隔重复算出今天该复习哪些，顶部提示今天到期几条、已学多少。</p></div>
+        <div class="feature"><h4>SM-2 间隔重复</h4><p>每个词记下难度因子、间隔、连对次数与遗忘次数，答对按 1 天、6 天、间隔乘因子递增，答错归零重来，到期时间精确到天。</p></div>
+        <div class="feature"><h4>错题本按模块累计</h4><p>同一个词在不同题型答错会分别累计，条目下列出答错模块胶囊、各错几次与最近一次的答案对比，可只抽错题重练或按错误次数排序。</p></div>
+        <div class="feature"><h4>小短文填词练习</h4><p>内置短篇文段按句拆开逐句填空，填完能全文朗读、点高亮词看详情；练的是词在上下文里的搭配，不是孤立的词义对照。</p></div>
+        <div class="feature feat-extra" hidden><h4>语法填空考试</h4><p>按语法专题出填空卷，答完立即交卷并逐题回顾对错与讲解，可重考；这一轮成绩会并入学习报告的分模块正确率统计。</p></div>
+        <div class="feature feat-extra" hidden><h4>完型填空考试</h4><p>从词库例句里挖空生成完型题，四个选项按句子里真实的词形出，含变形形式；交卷后逐题回看原句与正确项。</p></div>
+        <div class="feature feat-extra" hidden><h4>听写模式</h4><p>听发音写单词，可设朗读英文或中文、念 1 到 3 遍、间隔 0.5–3 秒；结束给分数与正确率，能一键再听写一遍。</p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 3 项）</button>
+    </div>
+  <div class="feat-group" data-extra="4">
+      <h3 class="feat-group-h">语言<span>8</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>同义反义总览</h4><p>按学段列出 1287 组近义与 1136 组反义词，点任一组展开全组词，组内词可点开详情，适合成组记词和替换表达练习。</p></div>
+        <div class="feature"><h4>谚语库</h4><p>收录 810 条谚语，按 19 个主题与学段分类，可搜索、朗读与收藏；中英对照，用来攒作文开头结尾与口语表达。</p></div>
+        <div class="feature"><h4>不规则动词表</h4><p>414 个不规则动词按学段分组，列原形、过去式、过去分词与中文，任一变形式都能搜；表里变形可点开原形词条看完整释义。</p></div>
+        <div class="feature"><h4>比较级最高级表</h4><p>2075 个形容词与副词的比较级、最高级按学段分表，标出规则变化与特殊变化，支持按原级或变形搜索，写句子时随手查。</p></div>
+        <div class="feature feat-extra" hidden><h4>单复数专页</h4><p>只收 315 条特殊变化，不含老实加 -s 的词；分不规则、同形、f 变 ves、o 加 es 等八类，可按类型胶囊、学段与搜索筛选。</p></div>
+        <div class="feature feat-extra" hidden><h4>构词法词根词缀</h4><p>1911 条词根、前缀、后缀分三块折叠展示，按词根匹配出同根词族，并给每条的含义与例词，遇生词能靠拆词猜义。</p></div>
+        <div class="feature feat-extra" hidden><h4>语法专题 28 讲</h4><p>28 个专题每讲分讲解、例句、例题、练习四页，页内可跳不规则动词表、同义反义与词典，讲解与当堂练习连在一起。</p></div>
+        <div class="feature feat-extra" hidden><h4>作文素材库</h4><p>465 条好句、196 个句式模板、244 个高级替换词与 13 篇作文模板，按二级分类与搜索筛选，句子能一键剪贴进错题本里。</p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
+    </div>
+  <div class="feat-group" data-extra="1">
+      <h3 class="feat-group-h">笔记与导出<span>5</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>笔记模式</h4><p>按学段、错题本或收藏本选词生成 A4 或笔记本页面，选横线、方格、空白纸面，调字号行距与颜色，手机单页、电脑双页翻看并可打印。</p></div>
+        <div class="feature"><h4>单词积木排版</h4><p>笔记里的词做成积木可拖拽排序，手机端点一下弹上移、下移、左移、右移、移出菜单，排版满意后再生成打印页或存成 PDF。</p></div>
+        <div class="feature"><h4>自测表与记忆卡片</h4><p>两种导出：左右两栏自测表与可裁剪记忆卡片，可选方向、范围并集、层级与词数，先预览再生成打印页，打印时另存为 PDF。</p></div>
+        <div class="feature"><h4>分享配置包</h4><p>把偏好、自建词库、错题、收藏、打卡、报告、观后感、日程、学习痕迹九类勾选打包成 ZIP，含说明与两份 JSON，换设备导入即可续上。</p></div>
+        <div class="feature feat-extra" hidden><h4>全量数据备份</h4><p>设置页一键把整份浏览器本地数据导出成 JSON，也能原样导入还原；另有清空本轮与清空全部两档，导入会覆盖本机现有记录。</p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
+    </div>
+  <div class="feat-group" data-extra="2">
+      <h3 class="feat-group-h">打卡与报告<span>6</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>每日打卡与热力图</h4><p>记下每天词数、答题量、正确率与学习时长，月历按 10、30、60 词三档着色，显示连续、最长与累计天数，可生成分享长图。</p></div>
+        <div class="feature"><h4>学习报告评级</h4><p>按准确率权重（默认七成）加速度分算综合分，再分 S 到 D 五档；权重、分档线与每题时长基准都能在设置里自己调。</p></div>
+        <div class="feature"><h4>分模块正确率</h4><p>每轮练习分别记下每个题型答对几题，报告单列各模块正确率卡并点出最强与最弱项，单条记录详情里也能看这一轮的分模块成绩。</p></div>
+        <div class="feature"><h4>学习日程与闯关</h4><p>同一份计划两种看法：日程表排每周目标与休息日、看未来 14 天；闯关模式切成正六边形关卡，按正确率给星、过线解锁下一关。</p></div>
+        <div class="feature feat-extra" hidden><h4>勋章体系</h4><p>六个勋章家族各分铜、银、金三档，按累计词量、一击必中次数、连续天数等条件点亮，已得与未得可筛选查看，进度用百分比条标。</p></div>
+        <div class="feature feat-extra" hidden><h4>ENTI 英语人格测试</h4><p>12 道情景题从表达欲、观察力、共情力等六维算分，得出 7 种英语人格之一；结果给雷达图、六维百分比与三条优势三条建议，可导长图。</p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
+    </div>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">娱乐<span>2</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>四个单词小游戏</h4><p>Bingo 5×5 抽词连线、老虎机抽 1 到 10 个词、末字母接龙、听音四选一；只作放松，明确不计入学习记录、不进口袋与报告。</p></div>
+        <div class="feature"><h4>影视库与文学库</h4><p>212 部影视与 199 本书按类型、年代、难度分级筛选分页；详情可收藏、写观后感，一键跳对应平台搜索，站内不存片源也不做播放。</p></div>
+      </div>
+      
+    </div>
+  <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">录入<span>3</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>文本标注</h4><p>粘贴、拖入文件或语音输入英文，统计词数与段落，给词库内单词加蓝线、库外词标红，未收录词可一键填释义收进自建词库。</p></div>
+        <div class="feature"><h4>拍照识别英文</h4><p>拍照或选图后框选识别范围，用 Tesseract.js 在本机识别，结果分原始与词库纠错两栏对照，可一键送去标注；首次需联网下引擎。</p></div>
+        <div class="feature"><h4>识别记录</h4><p>每次标注与拍照识别都自动留一条带缩略图的记录，最多保留 100 条且只存在本机，可看原始与纠错对照、单条删除或一键清空。</p></div>
+      </div>
+      
+    </div>
+  <div class="feat-group" data-extra="3">
+      <h3 class="feat-group-h">检索与导航<span>7</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>全站搜索</h4><p>Ctrl 或 Cmd 加 K 打开搜索面板，一次搜单词、谚语、语法、构词、影视、文学、作文素材与页面，按类分组各取前 24 条并直接跳转。</p></div>
+        <div class="feature"><h4>分类管理</h4><p>侧边栏五个分组可改名、增删与排序，功能条目能移进移出分组，改乱了可一键恢复成内置分组，手机主页磁贴跟着重排。</p></div>
+        <div class="feature"><h4>手机小方块主页</h4><p>手机端底部只留主页、我的、设置、词库管理、关于五格，其余功能做成按分组的方形磁贴并带错题与收藏角标，可随时切回经典底栏。</p></div>
+        <div class="feature"><h4>外观与偏好设置</h4><p>八套主题色、夜间与自动夜间时段、四档字号、五种背景、页面缩放、答题反馈朗读、选择题模式与中文近义判分都收在设置里。</p></div>
+        <div class="feature feat-extra" hidden><h4>PWA 安装与离线</h4><p>带 manifest 与 Service Worker，手机可添加到主屏、电脑可装成独立窗口；首页显示加载进度，装好后离线照常查词做题写笔记。</p></div>
+        <div class="feature feat-extra" hidden><h4>单词选择器</h4><p>学习、复习、笔记三处共用一套选词器：按来源挑、搜索、单击增删、起点终点框选、随机选 N 个，并实时显示已选数量。</p></div>
+        <div class="feature feat-extra" hidden><h4>个人面板</h4><p>我的页汇总今日正确率、累计词数、今日评价、近两天日程与打卡摘要，一眼看到今天该练什么、练得怎么样，再进具体页面。</p></div>
+      </div>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 3 项）</button>
+    </div>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 50 项功能（还有 17 项）</button>
+  </section>
+
+  <section class="section" id="shots">
+    <h2>界面截图</h2>
+    <p class="sub">点任意一张放大查看</p>
+    <div class="shots" id="shotsGrid">
+      <div class="shot"><img src="../assets/shots/english/01.png" alt="聚合英语 界面截图 1" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/02.png" alt="聚合英语 界面截图 2" loading="lazy"></div>
+      <div class="shot"><img src="../assets/shots/english/03.png" alt="聚合英语 界面截图 3" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/english/04.png" alt="聚合英语 界面截图 4" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/english/05.png" alt="聚合英语 界面截图 5" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/english/06.png" alt="聚合英语 界面截图 6" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/english/07.png" alt="聚合英语 界面截图 7" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/english/08.png" alt="聚合英语 界面截图 8" loading="lazy"></div>
+      <div class="shot shot-extra" hidden><img src="../assets/shots/english/09.png" alt="聚合英语 界面截图 9" loading="lazy"></div>
+    </div>
+    <button class="more-btn wide" type="button" id="shotsMore">展开全部 9 张截图</button>
+  </section>
+
+  <section class="section">
+    <h2>技术细节</h2>
+    <p class="sub">技术栈、参考项目与引用资源</p>
+    <div class="two-col">
+      <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">原生 JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Tesseract.js 5.1.1</span><span class="tag">Service Worker（PWA）</span><span class="tag">localStorage</span><span class="tag">Web Speech API</span></div>
+        <p class="tech-arch">全部功能压在一个 1MB 的 index.html 里：样式、界面模板、状态与逻辑依次排开，主脚本挂在 text/plain 容器中由启动器注入执行；词库数据在 vocal.js 与五个 bank_ext 扩展库，读入后合成全站词索引。进度、错题、收藏、笔记、打卡、报告一律存 localStorage，没有账号也没有后端，双击文件或静态托管都能跑；Service Worker 负责离线缓存与安装。</p>
+        <ul class="tech-notes"><li>启动器用 fetch 读自身再 document.write 注入主脚本，所以本地双击也能跑，只是没有加载百分比。</li><li>间隔重复抽成一层独立纯函数：难度因子、间隔与到期时间只按记录推导，判定质量时把答题时长也算进去，另有断言脚本脱离界面验它。</li><li>分享配置包的 ZIP 由自研 zipMake 在浏览器里拼字节并现算 CRC32 表，只做 store 不做压缩，任何解压工具都能读。</li><li>词库支持多选并集：启用多个学段时把各自的词表合并去重成一份索引，老存档里只记单个学段的字段仍按第一项兼容读取。</li><li>拍照识别按需懒加载 CDN 上的引擎与英文模型，认出的词再用内置词库做 OCR 混淆纠正，合法变形与库外词保持原样，图片不出本机。</li><li>界面靠一个 render 总分发函数按视图名渲染，切换页面整体重绘，页内操作只重画当前分块，所以长列表里勾词不会把人甩回顶部。</li></ul>
+      </div>
+      <div class="panel"><h3>参考的开源项目</h3><ul><li><a href="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" target="_blank" rel="noopener">Tesseract.js</a> — 浏览器端 OCR，按 CDN 懒加载</li><li><a href="https://github.com/KyleBing/english-vocabulary" target="_blank" rel="noopener">KyleBing/english-vocabulary</a> — 英语词库（四六级/考研/托福等词表，数据参考）</li><li><a href="https://github.com/mahavivo/english-wordlists" target="_blank" rel="noopener">mahavivo/english-wordlists</a> — 开源英文词表整理（词表字段与分级参考）</li><li><a href="https://github.com/JavaProgrammerLB/cet-word-list" target="_blank" rel="noopener">JavaProgrammerLB/cet-word-list</a> — CET 四六级词表（词条与释义格式参考）</li><li><a href="https://github.com/RealKai42/qwerty-learner" target="_blank" rel="noopener">RealKai42/qwerty-learner</a> — 打字背单词产品的交互与词库组织方式参考</li><li><a href="https://github.com/hehonghui/en_dict" target="_blank" rel="noopener">hehonghui/en_dict</a> — 离线英文词典数据（释义结构参考）</li><li><a href="https://github.com/cuttlin/Vocabulary-of-CET-4" target="_blank" rel="noopener">cuttlin/Vocabulary-of-CET-4</a> — CET-4 词表补充</li></ul></div>
+      <div class="panel"><h3>引用的资源与服务</h3><ul><li><a href="https://search.bilibili.com/all?keyword=" target="_blank" rel="noopener">哔哩哔哩搜索（影视库跳转）</a></li><li><a href="https://v.qq.com/x/search/?q=" target="_blank" rel="noopener">腾讯视频搜索（影视库跳转）</a></li><li><a href="https://so.iqiyi.com/so/q_" target="_blank" rel="noopener">爱奇艺搜索（影视库跳转）</a></li><li><a href="https://so.youku.com/search_video/q_" target="_blank" rel="noopener">优酷搜索（影视库跳转）</a></li><li><a href="https://so.mgtv.com/so?k=" target="_blank" rel="noopener">芒果 TV 搜索（影视库跳转）</a></li><li><a href="https://search.douban.com/movie/subject_search?search_text=" target="_blank" rel="noopener">豆瓣电影搜索（影视库跳转）</a></li><li><a href="https://search.douban.com/book/subject_search?search_text=" target="_blank" rel="noopener">豆瓣读书搜索（文学库跳转）</a></li><li><a href="https://weread.qq.com/web/search/books?keyword=" target="_blank" rel="noopener">微信读书搜索（文学库跳转）</a></li><li><a href="https://search.jd.com/Search?keyword=" target="_blank" rel="noopener">京东图书搜索（文学库跳转）</a></li><li><a href="http://search.dangdang.com/?key=" target="_blank" rel="noopener">当当图书搜索（文学库跳转）</a></li></ul></div>
+      
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:0">
+  <nav class="sibling-nav">
+    <a class="sib ghost" href="../index.html"><span>← 回到</span><b>全部项目</b></a>
+    <a class="sib next" href="steamhelper.html"><span>下一个项目 →</span><b>SteamHelper</b></a>
+  </nav>
+
+  <section class="stmt" id="stmt">
+  <div class="wrap stmt-in">
+    <article class="stmt-card">
+      <h3>学习交流声明</h3>
+      <ul>
+        <li>本站是个人学习索引：代码、文档与截图都是我自己写、在自己设备和账号上跑出来的，用来记录过程、交流实现思路。</li>
+        <li>不提供代刷、代考、代练、代挂等任何形式的付费服务；对第三方平台的功能不承诺长期可用，平台改版即可能失效。</li>
+        <li>协议类文档记录的是通信格式与字段口径，只用于理解接口怎么工作，不含他人账号、订单或隐私数据。</li>
+        <li>勘误、实现讨论、踩坑交流欢迎进群；定制开发与商业授权不在交流范围内。</li>
+      </ul>
+    </article>
+    <article class="stmt-card">
+      <h3>免责声明</h3>
+      <ul>
+        <li>全部内容按「现状」提供，不保证适用性、无缺陷或持续可用；使用前请自行判断风险，后果自负。</li>
+        <li>与所涉第三方平台没有隶属、代理或合作关系，相关名称、商标与接口归各自所有者。</li>
+        <li>抓包与逆向内容仅限自己的账号与设备，请勿用于未授权访问、干扰他人服务或其他违法用途。</li>
+        <li>站内外链指向第三方站点，其内容与可用性不由本站控制。</li>
+        <li>如权利人认为某处内容侵犯权益，请通过 QQ 群联系，核实后会删除或更正。</li>
+      </ul>
+    </article>
+  </div>
+</section>
+  <section class="qq-band" id="qq">
+  <a class="qq-shot" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码，点击跳转加群" loading="lazy"></a>
+  <div class="qq-copy">
+    <h3>加入 QQ 交流群</h3>
+    <p>使用问题、功能许愿、版本内测都在群里；扫码或点群号都能进。</p>
+    <a class="qq-num" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><span>1131347924</span><span class="copy-tip">点此加群 ↗</span></a>
+  </div>
+</section>
+  </div>
+</main>
+<div class="social" id="social" hidden>
+  <div class="social-mask" data-social-close></div>
+  <div class="social-card" role="dialog" aria-modal="true" aria-labelledby="socialTitle" tabindex="-1">
+    <button class="social-x" type="button" data-social-close aria-label="关闭">✕</button>
+    <div class="social-head">
+      <span class="logo-mark">Y</span>
+      <div>
+        <h2 id="socialTitle">怎么找到我</h2>
+        <p>项目问题、许愿、内测、合作，随便哪个渠道都行。</p>
+      </div>
+    </div>
+    <ul class="soc-list">
+    <li class="soc-row">
+      <a class="soc-link" href="https://wpa.qq.com/msgrd?v=3&amp;uin=1463570262&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+        <span class="soc-name">QQ</span>
+        <span class="soc-handle">1463570262</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">点开直接发起会话，或复制号加好友</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">GitHub</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">所有源码与 Release 都在这里</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://search.bilibili.com/all?keyword=XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">哔哩哔哩</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索（同名较多，认准头像是这个）</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://www.douyin.com/search/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">抖音</span>
+        <span class="soc-handle">XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">按昵称搜索</p>
+    </li>
+    <li class="soc-row">
+      <a class="soc-link" href="https://x.com/XxxGBRCxxX" target="_blank" rel="noopener">
+        <span class="soc-name">X</span>
+        <span class="soc-handle">@XxxGBRCxxX</span>
+        <span class="soc-go">↗</span>
+      </a>
+      <p class="soc-note">偶尔发点折腾记录</p>
+    </li>
+    </ul>
+    <p class="social-foot">QQ 群 1131347924 · 进群比单聊更快有人答</p>
+  </div>
+</div><div class="promo" id="promo" hidden>
+  <div class="promo-mask" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+    <button class="promo-x" type="button" data-promo-close aria-label="关闭">✕</button>
+    <section class="promo-sec promo-mc">
+      <span class="promo-tag"><i class="dot"></i>MC 服务器</span>
+      <h2 id="promoTitle">26.1.2 原版生存服</h2>
+      <p class="promo-desc">纯原版 · 无模组 · 手机与电脑同服。长期开着，想玩先进群拿地址。</p>
+      <div class="promo-acts">
+        <a class="promo-btn" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">进群拿服务器地址 →</a>
+      </div>
+    </section>
+    <section class="promo-sec promo-qq">
+      <a class="promo-qr" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener"><img src="../assets/qq-group.png" alt="QQ 群二维码"></a>
+      <div class="promo-qq-copy">
+        <h3>QQ 交流群</h3>
+        <p class="promo-desc">使用问题、功能许愿、版本内测都在群里。</p>
+        <a class="promo-btn ghost" href="https://qm.qq.com/q/6AIIn87Luo" target="_blank" rel="noopener">群号 1131347924 · 点此加群 ↗</a>
+      </div>
+    </section>
+    <p class="promo-foot">这个提示只出现一次</p>
+  </div>
+</div><footer class="wrap">
+  <div>© 2026 XxxGBRCxxX · 项目与文档索引</div>
+  <div><a href="../recommend.html">推荐</a> · <a href="../software.html">软件清单</a> · <a href="../index.html#stmt">声明</a> · 所有代码以各仓库 README 为准 · <a href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script>
+(function(){
+  /* 今日浏览：这台设备当天打开的次数（纯本地，不上报） */
+  try {
+    var k = 'yg-views-' + new Date().toLocaleDateString('sv-SE');
+    var n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    n += 1;
+    localStorage.setItem(k, String(n));
+    var el = document.getElementById('viewsToday');
+    if (el) el.textContent = n.toLocaleString('en-US');
+  } catch (e) {}
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isLight(){ return root.getAttribute('data-theme') === 'light'; }
+  function sync(){
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false');
+    btn.title = isLight() ? '切换到深色配色' : '切换到浅色配色';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = isLight() ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('yg-theme', next); } catch (e) {}
+    sync();
+  });
+  var cur = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.topnav a').forEach(function(a){
+    var h = (a.getAttribute('href') || '').split('#')[0].split('/').pop();
+    if (h && h === cur) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
+(function(){
+  /* 首访提示：服务器 + 群聊，只弹一次 */
+  var m = document.getElementById('promo');
+  if (!m) return;
+  var KEY = 'yg-promo-v1', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  var root = document.documentElement;
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('promo-lock');
+    setTimeout(function(){ m.hidden = true; }, 240);
+  }
+  setTimeout(function(){
+    m.hidden = false;
+    root.classList.add('promo-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var card = m.querySelector('.promo-card');
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }, 650);
+  m.addEventListener('click', function(e){
+    if (e.target.closest('[data-promo-close]')) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !m.hidden) close();
+  });
+})();
+(function(){
+  /* 联系方式弹窗：点左上角头像打开 */
+  var m = document.getElementById('social'), btn = document.getElementById('socialBtn');
+  if (!m || !btn) return;
+  var root = document.documentElement;
+  function open(){
+    m.hidden = false;
+    root.classList.add('social-lock');
+    void m.offsetWidth;
+    m.classList.add('on');
+    var c = m.querySelector('.social-card');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function close(){
+    m.classList.remove('on');
+    root.classList.remove('social-lock');
+    setTimeout(function(){ m.hidden = true; }, 200);
+  }
+  btn.addEventListener('click', open);
+  m.addEventListener('click', function(e){ if (e.target.closest('[data-social-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
+<div class="lightbox" id="lb"><img alt=""><div class="lb-cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      im.src=i.src; im.alt=i.alt; cap.textContent=i.alt||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on'); im.src='';});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){lb.classList.remove('on');} });
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      var tip=el.querySelector('.copy-tip');
+      if(tip){var old=tip.textContent;tip.textContent='已复制';setTimeout(function(){tip.textContent=old;},1200);}
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  /* 折叠：功能介绍、界面截图 */
+  var g = document.getElementById('featsMore');
+  function openGroup(grp, btn){
+    grp.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    if (btn) btn.hidden = true;
+  }
+  document.querySelectorAll('[data-group-more]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openGroup(btn.closest('.feat-group'), btn); });
+  });
+  if (g) g.addEventListener('click', function(){
+    document.querySelectorAll('.feat-extra').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-group-more]').forEach(function(b){ b.hidden = true; });
+    g.hidden = true;
+  });
+  var sm = document.getElementById('shotsMore');
+  if (sm) sm.addEventListener('click', function(){
+    document.querySelectorAll('.shot-extra').forEach(function(el){ el.hidden = false; });
+    sm.hidden = true;
+  });
+
+  /* 下载次数（GitHub Release 资产累计）与浏览次数（abacus 计数） */
+  var box = document.getElementById('dhStats');
+  if (!box) return;
+  var repo = box.getAttribute('data-repo'), slug = box.getAttribute('data-slug');
+  var dl = box.querySelector('[data-dl]'), pv = box.querySelector('[data-pv]');
+  function fmt(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n < 1000) return String(n);
+    if (n < 10000) return (Math.round(n / 100) / 10) + 'k';
+    return Math.round(n / 1000) + 'k';
+  }
+  function cache(k, ttl){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ttl) return v.v; } catch (e) {}
+    return null;
+  }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+
+  if (repo && dl) {
+    var ck = 'yg-dl-' + repo, hit = cache(ck, 30 * 60 * 1000);
+    if (hit !== null) { dl.textContent = fmt(hit); }
+    else {
+      fetch('https://api.github.com/repos/XxxGBRCxxX/' + encodeURIComponent(repo) + '/releases?per_page=100')
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(list){
+          var n = 0;
+          (list || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ n += (a.download_count || 0); }); });
+          save(ck, n); dl.textContent = fmt(n);
+        })
+        .catch(function(){ dl.textContent = '—'; dl.title = '这次没连上 GitHub 接口，稍后刷新'; });
+    }
+  }
+
+  if (pv && slug) {
+    var pk = 'yg-pv-' + slug, cached = cache(pk, 5 * 60 * 1000);
+    if (cached !== null) { pv.textContent = fmt(cached); }
+    fetch('https://abacus.jasoncameron.dev/hit/yg-site/' + encodeURIComponent(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && typeof j.value === 'number') { save(pk, j.value); pv.textContent = fmt(j.value); }
+      })
+      .catch(function(){ pv.textContent = '—'; });
+  }
+})();
+</script>
+<script>
+(function(){
+  var go = document.getElementById('dlGo');
+  if (!go) return;
+  var base = go.getAttribute('data-base') || '';
+  var nodes = [].slice.call(document.querySelectorAll('.dl-node'));
+  var hint = document.getElementById('dlHint');
+  var KEY = 'yg-dl-mirror';
+  function apply(prefix, name){
+    go.href = (prefix || '') + base;
+    nodes.forEach(function(n){ n.classList.toggle('is-on', (n.getAttribute('data-prefix') || '') === prefix); });
+    if (hint && name) hint.textContent = '当前线路：' + name + '。换线路不会改变文件，只是换入口。';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null) {
+    var hit = nodes.filter(function(n){ return (n.getAttribute('data-prefix') || '') === saved; })[0];
+    if (hit) apply(saved, hit.querySelector('b').textContent);
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var p = n.getAttribute('data-prefix') || '';
+      apply(p, n.querySelector('b').textContent);
+      try { localStorage.setItem(KEY, p); } catch (e) {}
+    });
+  });
+  var copy = document.getElementById('dlCopy');
+  if (copy) copy.addEventListener('click', function(){
+    var url = go.href;
+    var done = function(){ var t = copy.textContent; copy.textContent = '已复制'; setTimeout(function(){ copy.textContent = t; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('复制这个链接：', url); });
+    else window.prompt('复制这个链接：', url);
+  });
+  var test = document.getElementById('dlTest');
+  if (test) test.addEventListener('click', function(){
+    test.disabled = true; test.textContent = '测速中…';
+    var left = nodes.length, best = null, bestMs = Infinity;
+    function allDone(){
+      test.disabled = false; test.textContent = '⚡ 测速';
+      if (best) { best.click(); if (hint) hint.textContent = '已切到最快的 ' + best.querySelector('b').textContent + '（首字节 ≈' + bestMs + 'ms）。'; }
+      else if (hint) hint.textContent = '这几条都没响应：把链接复制到浏览器手动试，或换个网络再测。';
+    }
+    nodes.forEach(function(n){
+      var prefix = n.getAttribute('data-prefix') || '';
+      var url = prefix + base;
+      var tag = n.querySelector('i');
+      if (!tag) { tag = document.createElement('i'); n.appendChild(tag); }
+      tag.textContent = '测试中'; tag.className = '';
+      var t0 = performance.now(), settled = false;
+      var ctl = new AbortController();
+      function settle(ok, why){
+        if (settled) return; settled = true; clearTimeout(timer);
+        var ms = Math.round(performance.now() - t0);
+        if (ok) {
+          tag.textContent = '≈' + ms + 'ms'; tag.className = 'ok';
+          if (ms < bestMs) { bestMs = ms; best = n; }
+        } else { tag.textContent = why || '无响应'; tag.className = 'bad'; }
+        if (--left === 0) allDone();
+      }
+      var timer = setTimeout(function(){ try { ctl.abort(); } catch (e) {} settle(false, '超时'); }, 8000);
+      fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
+        .then(function(){ settle(true); try { ctl.abort(); } catch (e) {} })
+        .catch(function(){ settle(false, '无响应'); });
+    });
+  });
+  if (/MicroMessenger|QQ\//i.test(navigator.userAgent)) {
+    var t = document.querySelector('.dl-hint');
+    if (t) t.textContent = '你在微信 / QQ 里打开的：这两个内置浏览器会拦 .apk 下载，点右上角「···」→ 在浏览器中打开，或先复制链接。';
+  }
+})();
+</script>
+</body></html>

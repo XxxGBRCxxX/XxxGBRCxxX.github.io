@@ -1,0 +1,75 @@
+The filename, directory name, or volume label syntax is incorrect.
+  ok   cx-listening     cx-listening-helper-1.11.0.zip  104,737 字节 / 0.1 MB  更新于 2026-12-12
+  ok   cxz-exporter     chaoxing-exporter-1.12.0.zip  51,953 字节 / 0.0 MB  更新于 2026-12-12
+  ok   english          jucheng-english-chatpopup.zip  1,928,583 字节 / 1.8 MB  更新于 2026-12-08
+  ok   haut-assistant   haut-assistant-9.68.0.apk  28,376,848 字节 / 27.1 MB  更新于 2026-12-13
+  没有可对账的包（跳过） haut-search       
+  ok   huyou-deepseek   huyou-node-20261108-1930-ready.zip  29,113,244 字节 / 27.8 MB  更新于 2026-12-08
+  ok   itest            ItestStudio-2.1.0-win-x64.zip  84,367,234 字节 / 80.5 MB  更新于 2026-12-13
+  ok   qqbot            haut-qqbot-26.1.2.zip  12,627,461 字节 / 12.0 MB  更新于 2026-12-08
+  ok   steamhelper      SteamHelper-v9.7.2-win-x64.zip  65,266,201 字节 / 62.2 MB  更新于 2026-12-08
+  没有可对账的包（跳过） tiku             tiku-1.9.0.zip 
+  ok   unipus           UnipusAI-Helper-3.9.23-algo-win64.zip  103,447,086 字节 / 98.7 MB  更新于 2026-12-12
+  ok   windows-cleaner  WindowsCleaner-0.9.9-win64.exe  66,377,252 字节 / 63.3 MB  更新于 2026-12-08
+  ok   xuetangx         xuetangx-helper-1.0.0.zip  72,120 字节 / 0.1 MB  更新于 2026-12-08
+
+对账完成：13 个项目，改写 0 份 meta
+[2/5] merge  _work\site_meta\*.json  ->  site\_gen\projects.json
+  FULL english 50 条功能
+  FULL steamhelper 51 条功能
+  FULL haut-assistant 74 条功能
+  FULL windows-cleaner 28 条功能
+  FULL huyou-deepseek 30 条功能
+  FULL unipus 31 条功能
+  FULL itest 31 条功能
+  FULL xuetangx 31 条功能
+  FULL cx-listening 46 条功能
+  FULL cxz-exporter 11 条功能
+  FULL haut-protocol 24 条功能
+  DOCS haut-protocol 15 篇
+  FULL mc-modpack 21 条功能
+  FULL tiku 27 条功能
+合并 14 个项目 → D:/DeepSeek Works/site/_gen/projects.json
+  english | 聚合英语 | feats 50 | shots 9 | repo english-aggregator
+  steamhelper | SteamHelper | feats 51 | shots 9 | repo steamhelper
+  haut-assistant | 工大小助手 | feats 74 | shots 9 | repo haut-assistant
+  windows-cleaner | WindowsCleaner | feats 28 | shots 9 | repo windows-cleaner
+  huyou-deepseek | 狐友 × DeepSeek 运营 | feats 30 | shots 6 | repo huyou-deepseek
+  unipus | U校园助手 | feats 31 | shots 4 | repo unipus-helper
+  itest | iTEST 自动答题 | feats 31 | shots 2 | repo itest-helper
+  xuetangx | 学堂在线刷课助手 | feats 31 | shots 6 | repo xuetangx-helper
+  cx-listening | 学习通英语听力助手 | feats 46 | shots 6 | repo cx-listening-helper
+  cxz-exporter | 超星题目导出器 | feats 11 | shots 2 | repo chaoxing-exporter
+  haut-protocol | 全平台协议文档库 | feats 24 | shots 0 | repo haut-protocol
+  mc-modpack | XPlus 26.1.2 服务端整合包 | feats 21 | shots 0 | repo mc-modpack
+  qqbot | 工大 QQ 机器人 | feats 8 | shots 3 | repo astrbot-haut-qqbot
+  tiku | 刷题宝典 | feats 27 | shots 5 | repo tiku
+[3/5] build  index.html + 14 detail pages (rank/docs synced)
+截图：拷贝 70 张，缺失 0 张
+二维码：生成 12 张，跳过 0 张
+已生成：index.html + 14 个详情页 + 15 篇文档预览
+[4/5] regenerate per-repo README (copies screenshots)
+english-aggregator   README    8.1 KB  截图 9
+steamhelper          README    8.2 KB  截图 9
+haut-assistant       README    9.2 KB  截图 9
+windows-cleaner      README    4.8 KB  截图 9
+huyou-deepseek       README    5.0 KB  截图 6
+unipus-helper        README    6.7 KB  截图 4
+  skip itest（专用生成器负责）
+xuetangx-helper      README    5.5 KB  截图 6
+cx-listening-helper  README    6.4 KB  截图 6
+chaoxing-exporter    README    3.2 KB  截图 2
+haut-protocol        README    7.0 KB  截图 0
+mc-modpack           README    4.9 KB  截图 0
+astrbot-haut-qqbot   README    4.0 KB  截图 3
+
+共写 12 份 README，拷入 63 张截图
+iTEST README 写入 6.8KB
+meta 已更新：shots=2, tagline/summary 改为 .NET 主线
+[5/5] sync to home repo _work\github-stage\XxxGBRCxxX.github.io
+
+=== site rebuilt ===
+next:
+  cd /d "D:\DeepSeek Works\_work\github-stage\XxxGBRCxxX.github.io"  && git add -A && git commit -m "sync site" && git push
+  for repos with README changes: cd _work\github-stage\{repo} then commit && push
+live: https://XxxGBRCxxX.github.io/

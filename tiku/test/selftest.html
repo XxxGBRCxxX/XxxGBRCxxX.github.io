@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>刷题宝典 · 自检</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>#out{white-space:pre-wrap;font:13px/1.6 ui-monospace,Consolas,monospace;padding:12px;background:#fff;color:#111}</style>
+</head>
+<body style="padding-bottom:0">
+<div id="app"></div>
+<nav class="tabbar"><button class="tab" data-tab="home"><span>题库</span></button></nav>
+<div id="toast" class="toast"></div>
+<div id="modalWrap" class="modal-wrap" hidden><div class="modal" id="modalBox"></div></div>
+<pre id="out">（等待自检）</pre>
+
+<script>
+  /* 出错也要把已完成的部分打出来，别让故障吞掉结果 */
+  var _log = [], _pass = 0, _fail = 0;
+  function flush() {
+    document.getElementById('out').textContent =
+      'PASS ' + _pass + ' / FAIL ' + _fail + '\n' + _log.join('\n');
+  }
+  window.addEventListener('error', function (ev) {
+    var where = (ev.filename || '').split('/').pop() + ':' + ev.lineno + ':' + ev.colno;
+    var stack = ev.error && ev.error.stack ? String(ev.error.stack).split('\n').slice(0, 4).join(' << ') : '';
+    _log.push('ERROR ' + (ev.message || '?') + ' @' + where + (stack ? '\n   ' + stack : ''));
+    _fail++;
+    flush();
+  });
+</script>
+
+<script src="../assets/zip.js"></script>
+<script src="../assets/docx.js"></script>
+<script src="../assets/bank-core.js"></script>
+<script src="../assets/builtin/builtin.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="../assets/reader.js"></script>
+<script>
+(function () {
+  var log = _log, pass = 0, fail = 0;
+  function ok(name, cond, extra) {
+    if (cond) { pass++; _pass++; log.push('PASS ' + name); }
+    else { fail++; _fail++; log.push('FAIL ' + name + (extra ? ' :: ' + extra : '')); }
+  }
+  function eq(name, a, b) { ok(name + ' (' + JSON.stringify(a) + ' == ' + JSON.stringify(b) + ')', JSON.stringify(a) === JSON.stringify(b)); }
+
+  var C = window.Ciku || window.TikuCore;
+  var TK = window.TK;
+
+  /* 1. 纯逻辑：判分 */
+  var mk = function (type, answer, extra) {
+    var q = { id: C.uid('q'), type: type, stem: 'S', options: [], answer: answer };
+    if (type === 'single' || type === 'multiple') q.options = [{ key: 'A', text: 'a' }, { key: 'B', text: 'b' }, { key: 'C', text: 'c' }, { key: 'D', text: 'd' }];
+    return Object.assign(q, extra || {});
+  };
+  var q1 = mk('single', 'B', { score: 4 });
+  eq('单选判对', C.grade(q1, { keys: ['B'] }).verdict, 'right');
+  eq('单选判错', C.grade(q1, { keys: ['A'] }).verdict, 'wrong');
+  var q2 = mk('multiple', 'AC', { score: 4, partial: '1/4' });
+  eq('多选全对', C.grade(q2, { keys: ['A', 'C'] }).score, 4);
+  eq('多选少选 1 项', C.grade(q2, { keys: ['A'] }).score, 1);
+  eq('多选错选', C.grade(q2, { keys: ['A', 'B'] }).verdict, 'wrong');
+  var q3 = mk('judge', 'T');
+  eq('判断 √ 当对', C.grade(q3, { judge: '√' }).verdict, 'right');
+  var q4 = { id: C.uid('q'), type: 'blank', stem: 'b', blanks: [['0.25', '四分之一'], ['NaCl']], answer: ['0.25', 'NaCl'] };
+  eq('填空双候选', C.grade(q4, { text: ['四分之一', 'NaCl'] }).verdict, 'right');
+  eq('填空错一个（按空给部分分）', C.grade(q4, { text: ['0.25', 'Na2CO3'] }).score, 0.5);
+
+  /* 2. 粘贴文本解析 */
+  var txt = ['一、单项选择题', '1. 下列哪个是气体常数？A. 8.314 B. 9.8 C. 3.14 D. 1.0', '答案：A',
+    '2. 判断：水的沸点在标准压力下是 100 ℃。', '答案：对'].join('\n');
+  var parsed = C.parseText(txt, '自检题库');
+  eq('粘贴解析题数', parsed.questions.length, 2);
+  eq('粘贴解析题型', parsed.questions.map(function (q) { return q.type; }), ['single', 'judge']);
+  eq('粘贴解析选项数', (parsed.questions[0].options || []).length, 4);
+
+  /* 3. UI：注入题库 + 打开练习 */
+  var bank0 = C.normalizeBank(parsed, '自检题库');
+  TK.state().banks.push(bank0);
+  parsed = bank0;
+  TK.save(true);
+  TK.nav('home');
+  ok('首页出现题库名', document.getElementById('app').innerHTML.indexOf('自检题库') >= 0);
+
+  TK.state().prefs.order = 'seq';   /* 自检要确定性顺序 */
+  TK.startConfig('practice', parsed.id);
+  setTimeout(function () {
+    var go = document.getElementById('cfgGo');
+    ok('配置弹窗有开始按钮', !!go);
+    go.click();
+    ok('进入练习页', document.body.classList.contains('in-quiz'));
+    var html = document.getElementById('app').innerHTML;
+    ok('练习页有题干', html.indexOf('下列哪个是气体常数') >= 0);
+    ok('练习页有答题卡', html.indexOf('navigator') >= 0);
+
+    /* 点第一个选项 */
+    var allOpts = document.querySelectorAll('.opt');
+    ok('渲染出选项', allOpts.length === 4, 'opts=' + allOpts.length);
+    allOpts[1].click();   /* 故意选 B（正确答案是 A） */
+    ok('点选后高亮', document.querySelector('.opt.on') !== null);
+
+    /* 收藏 */
+    var star = document.querySelector('.star');
+    star.click();
+    ok('收藏写入', Object.keys(TK.state().fav[parsed.id] || {}).length === 1);
+
+    /* 跳到最后一题再交卷 */
+    var lastDot = document.querySelector('[data-act="jump"][data-i="' + (parsed.questions.length - 1) + '"]');
+    ok('有题号跳转', !!lastDot, 'dots=' + document.querySelectorAll('.dot').length);
+    if (lastDot) lastDot.click();
+    var btn = document.querySelector('[data-act="submit"]');
+    ok('有交卷按钮', !!btn);
+    if (btn) btn.click();
+    var recsBefore = TK.state().records.length;
+    var cf = document.querySelector('#modalWrap #okBtn');
+    ok('交卷前有确认', !!cf);
+    if (cf) cf.click();
+    setTimeout(function () {
+      var h = document.getElementById('app').innerHTML;
+      ok('结果页出现得分', h.indexOf('result-hero') >= 0);
+      eq('记录已落库', TK.state().records.length, recsBefore + 1);
+      ok('错题本有收错题', Object.keys(TK.state().wrong[parsed.id] || {}).length >= 1);
+
+      /* 4. Word 导出 */
+      var b = TK.bankById(parsed.id);
+      try {
+        var model = { title: b.name, meta: ['自检'], blocks: [{ kind: 'section', text: '一、' },
+          { kind: 'question', head: '1. ', stem: '示例题', rows: [['A. x']], answers: [{ text: '答案：A' }] }] };
+        var bytes = window.CXZ_DOCX.build(model, []);
+        ok('docx 生成字节', bytes && bytes.length > 2000, bytes && bytes.length);
+        ok('docx 是 zip', bytes[0] === 0x50 && bytes[1] === 0x4b);
+      } catch (e) { ok('docx 生成字节', false, e.message); }
+
+      /* 5. 题库 JSON 往返 */
+      var j = C.bankFromJSON(JSON.stringify(b), b.name);
+      ok('bankFromJSON 也吃对象', C.bankFromJSON(b, b.name).questions.length === b.questions.length);
+      eq('JSON 往返题数', j.questions.length, b.questions.length);
+
+      /* 6. LaTeX → HTML */
+      var th = C.texHtml('\\frac{\\sin 3x}{2x}');
+      ok('分式渲染成两层', th.indexOf('class="frac"') > 0 && th.indexOf('sin 3x') > 0, th);
+      ok('根号渲染', C.texHtml('\\sqrt[3]{x^2+1}').indexOf('class="sqrt"') > 0);
+      ok('上下标', C.texHtml('x_0^2').indexOf('<sub>0</sub>') > 0 && C.texHtml('x_0^2').indexOf('<sup>2</sup>') > 0);
+      ok('希腊字母与箭头', C.texHtml('\\Delta H\\to 0').indexOf('Δ') === 0 && C.texHtml('a\\to b').indexOf('→') > 0);
+      eq('mixHtml 非公式部分保留', C.mixHtml('当 $x=1$ 时'), '当 <span class="m">x=1</span> 时');
+      ok('mixHtml 转义尖括号', C.mixHtml('<b>').indexOf('&lt;b&gt;') === 0);
+      eq('stripTex 摘成纯文本', C.stripTex('$\\frac{1}{2}$ 分').replace(/\s+/g, ' '), '1/2 分');
+
+      /* 6.5 难度：五档、认中文/英文/数字，认不出回空串 */
+      (function () {
+        eq('五档顺序', C.DIFFS.map(function (d) { return d.key; }), ['basic', 'mid', 'advanced', 'kaoyan', 'extend']);
+        eq('中文基础', C.toDiff('基础'), 'basic');
+        eq('中文中档', C.toDiff('中档'), 'mid');
+        eq('难度系数写法', C.toDiff('难度系数 3'), 'advanced');
+        eq('英文 hard', C.toDiff('hard'), 'advanced');
+        eq('数字 1', C.toDiff('1'), 'basic');
+        eq('认不出回空串', C.toDiff('★'), '');
+        eq('空值回空串', C.toDiff(''), '');
+        var q = C.normalizeQuestion({ type: 'single', stem: 'x', options: ['A.1'], answer: 'A', difficulty: '考研' }, 0);
+        eq('difficulty 字段也能读', q.diff, 'kaoyan');
+        eq('difficulty 未给 = 空', C.normalizeQuestion({ type: 'judge', stem: 'y', answer: 'T' }, 0).diff, '');
+        eq('难度中文标签', C.diffLabel('extend'), '拓展');
+        var bank = C.normalizeBank({ name: 'd', questions: [
+          { type: 'single', stem: 'a', options: ['A.1', 'B.2'], answer: 'A', diff: '基础' },
+          { type: 'single', stem: 'b', options: ['A.1', 'B.2'], answer: 'B', diff: '进阶' },
+          { type: 'judge', stem: 'c', answer: 'T', diff: '基础' }
+        ] });
+        eq('难度索引带计数', bank.index.diffs, [{ key: 'basic', label: '基础', n: 2 }, { key: 'advanced', label: '进阶', n: 1 }]);
+        eq('按难度筛', C.filterQuestions(bank.questions, { diffs: ['basic'] }).length, 2);
+        eq('难度多选取并集', C.filterQuestions(bank.questions, { diffs: ['basic', 'advanced'] }).length, 3);
+        eq('难度 + 章节取交集', C.filterQuestions(bank.questions, { diffs: ['advanced'], chapters: [] }).length, 1);
+        eq('不选难度 = 全都要', C.filterQuestions(bank.questions, { diffs: [] }).length, 3);
+      })();
+
+      /* 6.6 只留客观题：简答/论述类型一律丢掉 */
+      (function () {
+        eq('题型表里没有简答', !!C.TYPES.short, false);
+        eq('题型顺序只剩四种', C.TYPE_ORDER, ['single', 'multiple', 'judge', 'blank']);
+        var bank = C.normalizeBank({ name: 'e', questions: [
+          { type: 'short', stem: '简答题', answer: ['要点'] },
+          { type: '简答', stem: '中文简答', answer: ['要点'] },
+          { type: 'judge', stem: '判断题', answer: 'T' }
+        ] });
+        eq('简答题被丢掉', bank.questions.length, 1);
+        eq('留下的还是判断题', bank.questions[0].type, 'judge');
+      })();
+
+      /* 7. 章节 / 知识点 / 种子 */
+      (function () {
+        var bank = C.normalizeBank({ name: 't', questions: [
+          { type: 'single', stem: 'a', options: ['A.1', 'B.2'], answer: 'A', chapter: '第一章 极限', tags: '极限,计算' },
+          { type: 'single', stem: 'b', options: ['A.1', 'B.2'], answer: 'B', chapter: '第一章 极限', knowledge: ['导数'] },
+          { type: 'judge', stem: 'c', answer: '对', chapter: '第二章 导数', tags: ['导数', '极限'] }
+        ] });
+        eq('章节标签落在题上', bank.questions[0].chapter, '第一章 极限');
+        eq('tags 字符串拆成数组', bank.questions[0].tags, ['极限', '计算']);
+        eq('knowledge 也能当知识点', bank.questions[1].tags, ['导数']);
+        eq('章节索引', bank.index.chapters, [{ name: '第一章 极限', n: 2 }, { name: '第二章 导数', n: 1 }]);
+        eq('知识点索引去重计数', bank.index.tags, [{ name: '极限', n: 2 }, { name: '计算', n: 1 }, { name: '导数', n: 2 }]);
+        eq('按章筛', C.filterQuestions(bank.questions, { chapters: ['第二章 导数'] }).length, 1);
+        eq('按知识点筛', C.filterQuestions(bank.questions, { tags: ['导数'] }).length, 2);
+        eq('章 + 知识点取交集', C.filterQuestions(bank.questions, { chapters: ['第一章 极限'], tags: ['导数'] }).length, 1);
+        eq('不选 = 全都要', C.filterQuestions(bank.questions, { chapters: [], tags: [] }).length, 3);
+        var ids = function (seed) { return C.pickQuestions(bank.questions, { seed: seed }).map(function (q) { return q.id; }).join(','); };
+        eq('同种子同一套题', ids('abc123'), ids('abc123'));
+        ok('换了种子会变', ids('abc123') !== ids('zzz999'));
+        ok('空种子也能出题', C.pickQuestions(bank.questions, { seed: '' }).length === 3);
+        ok('随机种子 6 位', C.randomSeed().length === 6);
+        var pool = C.filterQuestions(bank.questions, { chapters: ['第一章 极限'] });
+        eq('筛完再抽只在本章里', C.pickQuestions(pool, { seed: 'k1' }).length, 2);
+      })();
+
+      /* 8. 题量上限：不能超过题库里该类题的数量 */
+      (function () {
+        var qs = C.normalizeBank({ name: 'c', questions: [
+          { type: 'single', stem: 's1', options: ['A.1', 'B.2'], answer: 'A' },
+          { type: 'single', stem: 's2', options: ['A.1', 'B.2'], answer: 'B' },
+          { type: 'judge', stem: 'j1', answer: '对' }
+        ] }).questions;
+        var c1 = C.clampCounts({ single: 99, judge: 9, multiple: 3, blank: 1, short: 2 }, qs);
+        eq('单选压到实际题量', c1.counts.single, 2);
+        eq('没有的题型一律给 0', [c1.counts.multiple, c1.counts.blank], [0, 0]);
+        eq('合计不超过题库', c1.total, 3);
+        eq('超了要报出来', c1.over.map(function (x) { return x.type + ':' + x.want + '>' + x.max; }),
+          ['single:99>2', 'multiple:3>0', 'judge:9>1', 'blank:1>0']);
+        eq('抽题也不超', C.pickQuestions(qs, { counts: { single: 50, judge: 50 } }).length, 3);
+        var seq = C.pickQuestions(qs, { counts: { single: 1 }, order: 'seq' }).map(function (q) { return q.stem; });
+        eq('按顺序抽只出一题', seq, ['s1']);
+        eq('负数当 0', C.clampCounts({ single: -5 }, qs).counts.single, 0);
+        eq('小数向下取整', C.clampCounts({ single: 1.9 }, qs).counts.single, 1);
+      })();
+
+      /* 9. 文字题型的 Word 往返：题型行要能定回类型 */
+      (function () {
+        var txt = [
+          '第 1 部分　单选题（共 1 题）',
+          '1. 选一个对的',
+          'A. 甲',
+          'B. 乙',
+          '题型：单选题',
+          '答案：B',
+          '第 2 部分　判断题（共 1 题）',
+          '1. 判断：水是液体（ ）',
+          '题型：判断题',
+          '答案：对',
+          '第 3 部分　填空题（共 1 题）',
+          '1. 速度单位是（ ），加速度单位是（ ）',
+          '题型：填空题',
+          '答案：m/s；m/s2'
+        ].join('\n');
+        var r = C.parseText(txt, '往返');
+        eq('题型行能定回题型', r.questions.map(function (q) { return q.type; }), ['single', 'judge', 'blank']);
+        eq('判断题答案是「对」', C.grade(r.questions[1], { judge: '√' }).verdict, 'right');
+        eq('填空题按组分答案', r.questions[2].answer.length, 2);
+      })();
+
+      /* 10. 文档导出 / 打包：Markdown 结构 + zip 写出 */
+      (function () {
+        var doc = { name: '测试讲义', chapters: [
+          { title: '第一章 热身', sections: [{ title: '1.1 起步', text: '正文一段\n\n正文二段' }] }
+        ] };
+        var md = window.TikuReader.docToMd(doc);
+        ok('md 有一级标题', /^# 测试讲义/.test(md));
+        ok('md 有章节标题（原本带编号就不重复加）', md.indexOf('## 第一章 热身') >= 0);
+        ok('md 有知识点标题', md.indexOf('### 1.1 起步') >= 0);
+        ok('md 正文没丢', md.indexOf('正文二段') > 0);
+        var zip = window.CXZ_ZIP.make([{ name: 'a.png', data: new Uint8Array([1, 2, 3]) },
+          { name: '图片/二.png', data: new Uint8Array([4, 5]) }]);
+        eq('zip 以 PK 开头', [zip[0], zip[1]], [0x50, 0x4B]);
+        ok('zip 里有中央目录', zip.length > 100);
+      })();
+
+      /* 11. 标注存取的键名与结构（纯数据，不碰 DOM） */
+      (function () {
+        var K = 'tiku_marks_v1';
+        var sample = [{ s: 3, e: 9, k: 'key' }, { s: 20, e: 26, k: 'fml' }];
+        localStorage.setItem(K, JSON.stringify({ d1: sample }));
+        var back = JSON.parse(localStorage.getItem(K)).d1;
+        eq('标注能存能取', back, sample);
+        eq('标注偏移是数字', [typeof back[0].s, typeof back[0].e], ['number', 'number']);
+        ok('标注类型在白名单里', ['key', 'ext', 'prf', 'fml'].indexOf(back[1].k) >= 0);
+        localStorage.removeItem(K);
+      })();
+
+      /* 12. 六科内置题库 / 讲义都在，题量与章节对得上（新增政治经济学） */
+      (function () {
+        var all = window.TIKU_BUILTIN || {};
+        eq('内置六科', Object.keys(all).length, 6);
+        ok('政治经济学在册', !!all.marxpe && all.marxpe.questions.length === 180, all.marxpe && all.marxpe.questions.length);
+        var chs = {}, tg = {};
+        (all.marxpe || { questions: [] }).questions.forEach(function (q) {
+          if (q.chapter) chs[q.chapter] = 1;
+          (q.tags || []).forEach(function (t) { tg[t] = 1; });
+        });
+        eq('政治经济学 12 章', Object.keys(chs).length, 12);
+        ok('政治经济学知识点够多', Object.keys(tg).length >= 30, Object.keys(tg).length);
+        var total = 0;
+        Object.keys(all).forEach(function (k) { total += all[k].questions.length; });
+        eq('内置题量合计 1657', total, 1657);
+      })();
+
+      /* 13. AI 换成十讲作业题库 700 题；选题去重 + 按章分层；会话存档的键名 */
+      (function () {
+        var ai = (window.TIKU_BUILTIN || {}).ai;
+        ok('AI 题库在册', !!ai, ai && ai.name);
+        eq('AI 共 700 题', ai.questions.length, 700);
+        var types = {}, chs = {};
+        ai.questions.forEach(function (q) { types[q.type] = (types[q.type] || 0) + 1; if (q.chapter) chs[q.chapter] = 1; });
+        eq('AI 单选 500 / 判断 200', [types.single, types.judge], [500, 200]);
+        eq('AI 十讲', Object.keys(chs).length, 10);
+        ok('AI 每题都有答案', ai.questions.every(function (q) {
+          return q.type === 'judge' ? (q.answer === 'T' || q.answer === 'F') : (q.answer || []).length > 0;
+        }));
+        ok('AI 单选题都有四个选项', ai.questions.filter(function (q) { return q.type === 'single'; })
+          .every(function (q) { return q.options.length === 4 && q.options.every(function (o) { return o.text; }); }));
+
+        var qs = [];
+        ['甲', '乙', '丙'].forEach(function (ch) {
+          for (var i = 0; i < 5; i++) qs.push({ id: ch + i, type: 'single', stem: '题 ' + ch + i, options: [{ key: 'A', text: 'a' }], answer: ['A'], chapter: ch, tags: [], diff: '' });
+          qs.push({ id: ch + 'dup', type: 'single', stem: '题 ' + ch + '0', options: [{ key: 'A', text: 'a' }], answer: ['A'], chapter: ch, tags: [], diff: '' });
+        });
+        eq('同题干去重', C.dedupeByStem(qs).length, 15);
+        var pick = C.pickQuestions(qs, { counts: { single: 6 }, seed: 'fix1' });
+        var per = {};
+        pick.forEach(function (q) { per[q.chapter] = (per[q.chapter] || 0) + 1; });
+        eq('按章分层：三章各 2 道', [per['甲'], per['乙'], per['丙']], [2, 2, 2]);
+        eq('同一颗种子出同一套', C.pickQuestions(qs, { counts: { single: 6 }, seed: 'fix1' }).map(function (q) { return q.id; }).join(),
+          pick.map(function (q) { return q.id; }).join());
+        eq('要的比有的多就全给', C.pickQuestions(qs, { counts: { single: 99 }, seed: 'fix1' }).length, 15);
+        eq('配额不超过组内题量', C.allocate(10, [{ items: [1, 2] }, { items: [1, 2, 3, 4] }]), [2, 4]);
+        eq('配额按题量等分', C.allocate(6, [{ items: [1, 2, 3, 4] }, { items: [5, 6, 7, 8] }]), [3, 3]);
+        eq('配额补齐余数', C.allocate(5, [{ items: [1, 2, 3] }, { items: [4, 5, 6] }]), [3, 2]);
+
+        localStorage.setItem('tiku_sess_v1', JSON.stringify({ b1: { ids: ['q1'], idx: 0, answers: {}, remainMs: 60000 } }));
+        var back = JSON.parse(localStorage.getItem('tiku_sess_v1')).b1;
+        eq('会话存档能存能取', [back.ids.length, back.remainMs], [1, 60000]);
+        localStorage.removeItem('tiku_sess_v1');
+      })();
+
+      /* 14. 旧版残留题库识别：示例题库 / 已下线的 AI 导论 / 裁剪残留要被清掉，内置完整副本与自编题不误伤 */
+      (function () {
+        var all = window.TIKU_BUILTIN || {};
+        function small(name, subject, n) {
+          var qs = [];
+          for (var i = 0; i < n; i++) qs.push({ id: 'old' + i, type: 'single', stem: '旧题 ' + i,
+            options: [{ key: 'A', text: 'a' }, { key: 'B', text: 'b' }], answer: ['A'], chapter: '一', tags: [], diff: '', analysis: '' });
+          return C.normalizeBank({ name: name, subject: subject, questions: qs }, name);
+        }
+        var dplan = C.legacyBanks([small('示例题库 · 高数极限', '数学', 3)], all);
+        eq('示例题库被识别', dplan.length, 1);
+        ok('示例题库判为已下线', dplan.length === 1 && /示例题库/.test(dplan[0].why), dplan[0] && dplan[0].why);
+
+        var ai = all.ai;
+        var slice = C.normalizeBank({ name: '人工智能导论 期末题库', subject: '人工智能',
+          questions: JSON.parse(JSON.stringify(ai.questions.slice(0, 20))) }, '旧AI');
+        var splan = C.legacyBanks([slice], all);
+        eq('旧版 AI 导论被识别', splan.length, 1);
+        ok('旧版 AI 导论提示已下线', splan.length === 1 && /已下线/.test(splan[0].why), splan[0] && splan[0].why);
+        eq('旧版 AI 导论指向替代', splan[0] && splan[0].into, ai.name);
+
+        var chem = all.chem;
+        var cslice = C.normalizeBank({ name: '大学化学(无机及分析化学)期末题库', subject: '化学',
+          questions: JSON.parse(JSON.stringify(chem.questions.slice(0, 45))) }, '旧化学');
+        var cplan = C.legacyBanks([cslice], all);
+        eq('裁剪残留被识别', cplan.length, 1);
+        eq('裁剪件指向新题库', cplan[0] && cplan[0].into, chem.name);
+
+        eq('内置完整副本不误伤', C.legacyBanks([C.normalizeBank(JSON.parse(JSON.stringify(ai)), '副本')], all).length, 0);
+        eq('同名半份副本不误伤', C.legacyBanks([C.normalizeBank({ name: ai.name, subject: ai.subject,
+          questions: JSON.parse(JSON.stringify(ai.questions.slice(0, 300))) }, '半份')], all).length, 0);
+        eq('自编题不误伤', C.legacyBanks([small('我的数学小测', '数学', 8)], all).length, 0);
+        eq('名字不同但题目全新的不误伤', C.legacyBanks([small('高数极限专题 期末题库', '数学', 12)], all).length, 0);
+      })();
+
+      /* 15. 本批（m00386）：去重按整题指纹、700 题全出、用时格式、评级、统计、题目文本、更新合并 */
+      (function () {
+        var ai = (window.TIKU_BUILTIN || {}).ai;
+        var allAi = C.pickQuestions(ai.questions, {});
+        eq('AI 题库默认抽题能出满 700 题', allAi.length, 700);
+        var pickAi = C.pickQuestions(ai.questions, { counts: { single: 500, judge: 200 }, seed: 'ai700' });
+        eq('AI 按 500+200 抽题出 700 题', pickAi.length, 700);
+        eq('AI 抽出的题 id 不重复', new Set(pickAi.map(function (q) { return q.id; })).size, 700);
+
+        /* 题干相同、选项不同：两道都是真题，都得留下；题干+选项+答案全同才算重复 */
+        var dup = [
+          { id: 'd1', type: 'single', stem: '下列说法正确的是', options: [{ key: 'A', text: '甲' }, { key: 'B', text: '乙' }], answer: ['A'] },
+          { id: 'd2', type: 'single', stem: '下列说法正确的是', options: [{ key: 'A', text: '丙' }, { key: 'B', text: '丁' }], answer: ['B'] },
+          { id: 'd3', type: 'single', stem: '下列说法正确的是', options: [{ key: 'A', text: '甲' }, { key: 'B', text: '乙' }], answer: ['A'] }
+        ];
+        eq('同题干不同选项不误删，全同才删', C.dedupeByStem(dup).map(function (q) { return q.id; }), ['d1', 'd2']);
+
+        eq('用时 0 秒', C.fmtClock(0), '00:00');
+        eq('用时 61 秒', C.fmtClock(61000), '01:01');
+        eq('用时 1 小时', C.fmtClock(3723000), '62:03');
+
+        eq('评级 95 → S', C.evalGrade(95).grade, 'S');
+        eq('评级 94.9 → A', C.evalGrade(94.9).grade, 'A');
+        eq('评级 90 → A', C.evalGrade(90).grade, 'A');
+        eq('评级 80 → B', C.evalGrade(80).grade, 'B');
+        eq('评级 70 → C', C.evalGrade(70).grade, 'C');
+        eq('评级 60 → D', C.evalGrade(60).grade, 'D');
+        eq('评级 59.9 → E', C.evalGrade(59.9).grade, 'E');
+        eq('评级 0 → E', C.evalGrade(0).grade, 'E');
+
+        var result = { total: 4, score: 65, max: 100, right: 2, wrong: 1, half: 1, empty: 0,
+          details: [
+            { g: { verdict: 'right', score: 25, max: 25 }, q: { type: 'single' } },
+            { g: { verdict: 'right', score: 25, max: 25 }, q: { type: 'single' } },
+            { g: { verdict: 'half', score: 15, max: 25 }, q: { type: 'multiple' } },
+            { g: { verdict: 'wrong', score: 0, max: 25 }, q: { type: 'judge' } }
+          ] };
+        var ev = C.evalStats(result);
+        eq('评级统计：得分率 65 → D', ev.grade, 'D');
+        eq('评级统计：错题 2 / 4 = 50%', ev.wrongPct, 50);
+        eq('评级统计：单选 2 题 50/50', [ev.types[0].type, ev.types[0].n, ev.types[0].score, ev.types[0].max], ['single', 2, 50, 50]);
+        eq('评级统计：单选正确率 100%', ev.types[0].acc, 100);
+        eq('评级统计：多选正确率 0%（半对不算答对）', ev.types[1].acc, 0);
+        eq('评级统计：判断正确率 0%', ev.types[2].acc, 0);
+        eq('评级统计：填空题未考 n=0', [ev.types[3].n, ev.types[3].acc], [0, 0]);
+        eq('评级统计：正确率 = 100 - 错误率', ev.accuracy, 50);
+        eq('评级统计：无用时 → 均速 0 / 速度分 100', [ev.avgSec, ev.speed], [0, 100]);
+        eq('评级统计：默认方案 6 档', ev.grades.length, 6);
+        eq('预设 Phi：98 → φ', C.evalGrade(98, 'phi').grade, 'φ');
+        eq('预设 Phi：95 → V', C.evalGrade(95, 'phi').grade, 'V');
+        eq('预设 Phi：90 → S', C.evalGrade(90, 'phi').grade, 'S');
+        eq('预设 Phi：89.9 → A', C.evalGrade(89.9, 'phi').grade, 'A');
+        eq('预设 Phi：60 → C', C.evalGrade(60, 'phi').grade, 'C');
+        eq('预设 Phi：59.9 → F', C.evalGrade(59.9, 'phi').grade, 'F');
+        eq('预设 Arc：98 → EX+', C.evalGrade(98, 'arc').grade, 'EX+');
+        eq('预设 Arc：95 → EX', C.evalGrade(95, 'arc').grade, 'EX');
+        eq('预设 Arc：90 → AA', C.evalGrade(90, 'arc').grade, 'AA');
+        eq('预设 Arc：80 → A', C.evalGrade(80, 'arc').grade, 'A');
+        eq('预设 Arc：79.9 → B', C.evalGrade(79.9, 'arc').grade, 'B');
+        eq('预设 Arc：60 → C', C.evalGrade(60, 'arc').grade, 'C');
+        eq('预设 Arc：59.9 → TrackLost', C.evalGrade(59.9, 'arc').grade, 'TrackLost');
+        eq('预设档位数', [C.resolveGrades('default').length, C.resolveGrades('phi').length, C.resolveGrades('arc').length], [6, 7, 7]);
+        var custom = { grades: [
+          { grade: '甲', name: '顶尖', min: 80, color: '#123456' },
+          { grade: '乙', name: '一般', min: 40, color: '#654321' },
+          { grade: '丙', name: '垫底', min: 0, color: '#000000' }
+        ] };
+        eq('自定义方案：85 → 甲', C.evalGrade(85, custom).grade, '甲');
+        eq('自定义方案：79.9 → 乙', C.evalGrade(79.9, custom).grade, '乙');
+        eq('自定义方案：39.9 → 丙', C.evalGrade(39.9, custom).grade, '丙');
+        eq('自定义方案：名称与颜色跟随', [C.evalGrade(50, custom).name, C.evalGrade(50, custom).color], ['一般', '#654321']);
+        eq('自定义方案乱序也能按分数线评', C.evalGrade(85, [custom.grades[2], custom.grades[0], custom.grades[1]]).grade, '甲');
+        var evT = C.evalStats(Object.assign({}, result, { usedMs: 240000 }), 'arc');
+        eq('评级统计按方案出等级（Arc 65 → C）', evT.grade, 'C');
+        eq('用时 240 秒 / 4 题 → 均速 60 秒', evT.avgSec, 60);
+        eq('均速 60 秒 → 速度分 10', evT.speed, 10);
+        var evFast = C.evalStats(Object.assign({}, result, { usedMs: 40000 }), 'phi');
+        eq('均速 10 秒 → 速度分 100', evFast.speed, 100);
+        eq('评级统计按方案出等级（Phi 65 → C）', evFast.grade, 'C');
+
+        var q1 = { id: 'x', type: 'single', stem: '极限 lim(x→0) sinx/x =（ ）',
+          options: [{ key: 'A', text: '0' }, { key: 'B', text: '1' }], answer: ['B'], analysis: '重要极限', score: 2 };
+        var txt = C.questionText(q1);
+        ok('复制文本含题干和选项', txt.indexOf('sinx/x') >= 0 && txt.indexOf('A. 0') >= 0 && txt.indexOf('B. 1') >= 0, txt);
+        ok('复制文本不含答案', txt.indexOf('答案') < 0 && txt.indexOf('解析') < 0, txt);
+        var sh = C.shareText(q1, '高数题库', 2);
+        ok('分享文本含题型、答案、解析和站点', sh.indexOf('第 3 题') >= 0 && sh.indexOf('答案：B') >= 0 && sh.indexOf('重要极限') >= 0 && sh.indexOf('xxxgbrcxxx.github.io/tiku') >= 0, sh);
+
+        var base = C.normalizeBank({ name: '测试题库', questions: [
+          { id: 'q1', type: 'judge', stem: '天是蓝的', answer: 'T' },
+          { id: 'own', type: 'judge', stem: '我自己加的题', answer: 'F' }
+        ] }, '测试题库');
+        var add = { name: '测试题库', questions: [
+          { id: 'q1', type: 'judge', stem: '天是蓝的', answer: 'T', analysis: '新版加了这句解析' },
+          { id: 'q2', type: 'judge', stem: '水是湿的', answer: 'T' }
+        ] };
+        var ur = C.updateBank(base, add);
+        eq('更新合并：新增 1 / 更新 1 / 保留 1', [ur.added, ur.updated, ur.kept, ur.total], [1, 1, 1, 3]);
+        eq('更新合并：同题沿用旧 id', ur.bank.questions[0].id, 'q1');
+        ok('更新合并：新解析写进来了', ur.bank.questions[0].analysis === '新版加了这句解析');
+        ok('更新合并：本机自加的题还在', ur.bank.questions.some(function (q) { return q.id === 'own'; }));
+        eq('更新合并：索引与题量重算', [ur.bank.counts.judge, ur.bank.counts.total], [3, 3]);
+        var ur2 = C.updateBank(ur.bank, add);
+        eq('再更新一次：零新增零改动', [ur2.added, ur2.updated, ur2.kept, ur2.total], [0, 0, 1, 3]);
+      })();
+
+      /* 16. 本批（m00872）：去重报告、CSV 导入、错题排序与移出、趋势点、二维码矩阵 */
+      (function () {
+        var dd = C.dedupeReport([
+          { type: 'judge', stem: '天是蓝的', answer: 'T' },
+          { type: 'judge', stem: '天是蓝的', answer: 'T' },
+          { type: 'judge', stem: '天是蓝的', answer: 'F' },
+          { type: 'single', stem: '', options: [], answer: [] }
+        ]);
+        eq('去重报告：去掉 1 条重复 + 1 条空题干', [dd.list.length, dd.removed], [2, 2]);
+
+        /* 选项里带逗号的 CSV 字段要加引号 */
+        var csv = '题型,题干,选项,答案,解析,分值,章节,知识点\n' +
+          '单选,"1+1=?",A.1|B.2,B,基础,2,第一章,加法|算术\n' +
+          '多选,下列属于水果的有,A.苹果|B.香蕉|C.石头,"A,B",,,,水果\n' +
+          '判断,地球是圆的,,对,,,,\n' +
+          '填空,水的化学式是__,,H2O,,,,\n' +
+          '单选,"1+1=?",A.1|B.2,B,,,,\n';
+        var cr = C.parseCSV(csv, 'csv测试');
+        eq('CSV：5 行去重后剩 4 题', cr.questions.length, 4);
+        ok('CSV：重复题有提醒', cr.warnings.join('').indexOf('去掉了 1 道重复题') >= 0, cr.warnings.join('；'));
+        var c0 = cr.questions[0];
+        eq('CSV：单选选项/答案/分值/章节/知识点', [c0.type, c0.options.length, c0.answer.join(''), c0.score, c0.chapter, (c0.tags || []).join(',')],
+          ['single', 2, 'B', 2, '第一章', '加法,算术']);
+        eq('CSV：多选答案 A,B', [cr.questions[1].type, cr.questions[1].answer.join(',')], ['multiple', 'A,B']);
+        eq('CSV：判断题答案归一', [cr.questions[2].type, cr.questions[2].answer], ['judge', 'T']);
+        eq('CSV：填空题答案', [cr.questions[3].type, cr.questions[3].answer[0].join('')], ['blank', 'H2O']);
+
+        var w = {};
+        w = C.recordWrong(w, 'a', false, 2, 1000).w;
+        w = C.recordWrong(w, 'b', false, 2, 2000).w;
+        w = C.recordWrong(w, 'a', false, 2, 3000).w;
+        eq('错题列表按错误次数从多到少排', C.wrongList({ b1: w }, 'b1').map(function (x) { return x.id + x.count; }), ['a2', 'b1']);
+        var r1 = C.recordWrong(w, 'b', true, 2, 4000);
+        eq('答对 1 次不移出、连对 +1', [r1.movedOut, r1.streak, !!r1.w.b], [false, 1, true]);
+        var r2 = C.recordWrong(r1.w, 'b', true, 2, 5000);
+        eq('连对 2 次移出错题本', [r2.movedOut, !!r2.w.b], [true, false]);
+        var r0 = C.recordWrong(w, 'b', true, 0, 6000);
+        eq('移出设为 0 时永不移出', [r0.movedOut, !!r0.w.b], [false, true]);
+        var rw = C.recordWrong(w, 'c', true, 2, 7000);
+        eq('不在错题本里答对不新增', [Object.keys(rw.w).length, rw.movedOut], [2, false]);
+        var rb = C.recordWrong(w, 'a', false, 2, 8000);
+        eq('再答错：次数 +1、连对归零', [rb.w.a.count, rb.w.a.streak], [3, 0]);
+
+        var tp = C.trendPoints([{ total: 4, right: 3, score: 3, max: 4 }, { total: 0 }, { total: 2, right: 2, score: 2, max: 2 }], 5);
+        eq('趋势点：空记录跳过', tp.length, 2);
+        eq('趋势点：答对率与得分率', [tp[0].rate, tp[0].scoreRate, tp[1].rate], [75, 75, 100]);
+
+        var m = C.qrMatrix('https://xxxgbrcxxx.github.io/tiku/');
+        eq('二维码：站点链接落在版本 3（29×29）', [m.length, m[0].length], [29, 29]);
+        eq('二维码：三个定位角全黑、定时线黑白相间', [m[0][0], m[0][6], m[6][0], m[8][0], m[8][1]], [true, true, true, true, false]);
+        ok('二维码：数据区有明有暗', (function () {
+          var s = 0, n = 0;
+          for (var y = 9; y < 20; y++) for (var x = 9; x < 20; x++) { s += m[y][x] ? 1 : 0; n++; }
+          return s > 0 && s < n;
+        })());
+      })();
+
+      (function () {
+        /* 本批：图片 markdown、评价权重 */
+        var mh = C.mixHtml('看图 ![示意图](https://example.com/a.png) 结束');
+        ok('图片 markdown 转成 img 标签', mh.indexOf('<img class="qimg"') >= 0 && mh.indexOf('src="https://example.com/a.png"') >= 0, mh);
+        var bad = C.mixHtml('![x](javascript:alert(1))');
+        ok('非 http/data 图片地址不生成 img', bad.indexOf('<img') < 0 && bad.indexOf('![x]') >= 0, bad);
+        var dm = C.mixHtml('数据图 ![图](data:image/png;base64,AAAA)');
+        ok('data:image 图片允许', dm.indexOf('<img class="qimg"') >= 0, dm);
+        ok('stripTex 把图片换成〔图片〕', C.stripTex('前 ![图](https://x/y.png) 后').indexOf('〔图片〕') >= 0, C.stripTex('前 ![图](https://x/y.png) 后'));
+        var imgs = C.mixHtml('$$x^2$$ ![a](https://x/y.png) $$y$$');
+        ok('公式与图片混排共存', imgs.indexOf('<img class="qimg"') >= 0 && imgs.indexOf('<sup>2</sup>') >= 0, imgs);
+
+        var rr = { total: 4, score: 3, max: 4, usedMs: 60000,
+          details: [
+            { q: { type: 'single' }, g: { score: 1, max: 1, verdict: 'right' } },
+            { q: { type: 'single' }, g: { score: 0, max: 1, verdict: 'wrong' } },
+            { q: { type: 'judge' }, g: { score: 1, max: 1, verdict: 'right' } },
+            { q: { type: 'blank' }, g: { score: 1, max: 1, verdict: 'right' } }
+          ] };
+        var e0 = C.evalStats(rr, 'default');
+        eq('不开权重：weighted=false、composite=null', [e0.weighted, e0.composite], [false, null]);
+        eq('不开权重：accuracy=75、completion=100', [e0.accuracy, e0.completion], [75, 100]);
+        eq('均速 15 秒/题 → 速度满分 100', e0.speed, 100);
+        var e1 = C.evalStats(rr, 'default', { on: true, accuracy: 60, speed: 20, completion: 20 });
+        eq('权重归一化 pct', e1.weights.pct, { accuracy: 60, speed: 20, completion: 20 });
+        eq('综合分 = (75*60+100*20+100*20)/100 = 85', e1.composite, 85);
+        eq('综合分作为评级依据', e1.basis, 85);
+        eq('综合分改变评级', e1.grade, C.evalGrade(85, 'default').grade);
+        var e2 = C.evalStats(rr, 'default', { on: false, accuracy: 60, speed: 20, completion: 20 });
+        eq('on=false 时忽略权重', [e2.weighted, e2.basis], [false, 75]);
+        var e3 = C.evalStats(rr, 'default', { on: true, accuracy: 0, speed: 0, completion: 0 });
+        eq('权重全 0 回退到得分率', [e3.weighted, e3.basis], [false, 75]);
+      })();
+
+      document.getElementById('out').textContent =
+        'PASS ' + pass + ' / FAIL ' + fail + '\n' + log.join('\n');
+    }, 80);
+  }, 80);
+})();
+</script>
+</body>
+</html>

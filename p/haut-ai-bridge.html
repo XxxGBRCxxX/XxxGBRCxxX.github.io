@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>/* 首帧前定主题 */
+try{
+  var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  var t = q || localStorage.getItem('yg-theme');
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<title>工大 AI 桥 · XxxGBRCxxX</title>
+<meta name="description" content="工大 AI 桥：用统一身份认证登录取票，把河南工业大学的工大 AI（Dify）包装成 OpenAI 兼容接口，自带网页控制台与代理日志；零依赖 Node.js，一条 start.bat 起服务。">
+<meta property="og:title" content="工大 AI 桥 · XxxGBRCxxX">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">Y</span><span>XxxGBRCxxX<span class="logo-sub" style="color:var(--dim);font-weight:400"> · 项目集</span></span></a>
+  <nav class="topnav">
+    <a class="m-keep" href="../index.html#projects"><span class="lbl">我的项目</span><span class="lbl-s">我的</span></a>
+    <a class="m-keep" href="../recommend.html"><span class="lbl">项目推荐</span><span class="lbl-s">项目</span></a>
+    <a class="m-keep" href="../software.html"><span class="lbl">软件推荐</span><span class="lbl-s">软件</span></a>
+    <a class="m-keep" href="../sites.html"><span class="lbl">网站推荐</span><span class="lbl-s">网站</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗配色"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <a class="gh-btn" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener"><span class="gh-full">GitHub ↗</span><span class="gh-mini">GH</span></a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="detail-hero">
+    <a class="back" href="../index.html">← 返回全部项目</a>
+    <div class="dh-grid">
+      <div>
+        <h1>工大 AI 桥</h1>
+        <p class="lede">统一认证登录 · OpenAI 兼容反代 · 网页控制台与代理日志</p>
+        <div class="meta-list">
+          <span class="pill brand">Node.js</span>
+          <span class="pill">零依赖</span><span class="pill">Windows</span><span class="pill">Linux</span>
+          <span class="pill">OpenAI 兼容</span><span class="pill">MIT</span><span class="pill">v1.32.0</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn btn-primary" href="https://github.com/XxxGBRCxxX/haut-ai-bridge/raw/main/versions/haut-ai-bridge-1.32.0-win64.zip" target="_blank" rel="noopener">下载 Windows 免安装包（1.32.0）↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目简介</h2>
+    <p class="sub">把学校的 AI 接进任何 OpenAI 客户端</p>
+    <div class="panel">
+      <p style="margin:0;color:var(--muted)">工大 AI（chat.haut.edu.cn 上的 Dify）只能在学校自己的网页里用。这个桥用统一身份认证登录，把票换成接口票，再把对话包装成 <code>/v1/chat/completions</code>：DSH、Cherry Studio、Open WebUI 这类客户端填一个地址加个模型名就能用，流式输出和思考过程（<code>reasoning_content</code>）都会透出来。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态（v1.32.0）：真账号登录已实测通过，拿到票后真打一次对话能正常回话；票坏了/过期时上游回 401：有保存凭据时自动续票并重放本次请求，续票失败才清掉本地票并提示重新登录；统一认证要验证码时在提交凭据之前就停手。代理自检全绿（假上游，不联网）。<b>票保活与自动登录（1.32.0）</b>：勾选「记住登录」后账号、密码与登录 Cookie 本机加密存 <code>.auth.json</code>；默认每 40 分钟定时续票、console/Web 票 exp 临近 10 分钟提前续；上游 401 自动续票（Cookie SSO → console 票 → 保存的账号密码）并重放本次请求一次；连续失败指数退避、6 次后暂停；控制台有自动保活状态与「立即续票」。<b>思考复读折叠（1.31.1）</b>：同一回合连续工具调用时同一条思考重复三遍的问题已修——历史不再回放 <code>reasoning_content</code>，<code>THINK_HINT</code> 三档只写本轮新进展，并用 <code>thinkFingerprint</code> / <code>thinkPieces</code> / <code>makeThinkFilter</code> 按回合逐句折叠（旧句丢弃、夹带新句保留），缓存命中不折叠。<b>上游应用能力（1.31.0）</b>：<code>GET /haut/features</code> 返回开场白、推荐问题与六项开关；<code>/v1/chat/completions</code>、<code>/v1/completions</code>、<code>/v1/responses</code> 的响应（流式在最后一帧）带 <code>x_haut</code>——检索资源 <code>retriever_resources</code>、注释回复 <code>annotation_reply</code>、追问推荐 <code>suggested_questions</code>、猜你想问 <code>more_like_this</code>，不污染回答正文并过滤 <code>account</code> 字段；<code>/v1/responses</code> 流式新增 <code>event: response.haut</code>；<code>/haut/messages/{id}/suggested-questions</code> 与 <code>/more-like-this</code> 转发上游。学校后台目前只开着检索资源，其余四项关闭时零额外请求、失败不打断主回答。<b>思考过程（1.26.0）</b>：模型写在正文里的【思考】块（有没有【/思考】都认，多行思考按空行分界，正文中段出现的思考块也切出来）翻成 <code>reasoning_content</code>，流式与非流式一致、跨分片也认；1.25.0 时真上游非流式 / 流式都实测带出思考、正文干净，缓存命中同样带回思考；1.30.0 起思考提示词按 <code>reasoning_effort</code> 分 low/medium/high 三档（工具轮 high 档要求先想清楚、逐项核对必填参数）；selftest <b>473 项全绿</b>（1.32.0 新增保活与自动登录 23 条；1.30.0 第 66 组 12 条；1.28.0：括号错位的工具围栏先由 <code>fixBrackets</code> 补齐结构括号再解析，第 64 组 12 条含非流式与流式端到端；1.27.0：思考上限 8000、空行后等 400 字且收尾标记优先、<code>&lt;思考&gt;</code> 只在行首才算；<code>inputs.online</code> 从 <code>/api/parameters</code> 表单读；新增 <code>ctl.mjs</code> 进程托管；补 7 份原始上游 SSE 真语料；真上游 1 次非流式实测带出 31 字思考与 119 字干净正文）。<b>真上游实测（1.24.0）</b>：文本垫片流式 / 非流式都在 3.5–4 秒内回 <code>tool_calls</code>，坏 JSON 触发一次修复重试后拿回正确调用；四个变体的 <code>tools</code> 探针证明学校 Dify 是 9 节点固定工作流、忽略 <code>tools</code> / <code>tool_choice</code> / <code>response_format</code>，原生 function calling 走不通，文本协议垫片仍是主路。
+
+<b>v1.1.0 的重点是「工具调用」</b>：上游 Dify 版没有 function calling，而 DSH 的插件、skill、MCP 全靠工具调用，所以桥加了一层文本协议垫片——把 <code>tools</code> 写成清单塞进 prompt，模型只回一个 <code>```tool {"tool":"…","arguments":{…}}</code> 代码块，桥再翻回 OpenAI 的 <code>tool_calls</code>；流式时先憋住开头判断是正文还是工具块，不会把 JSON 漏进正文。真账号实测三件事：<code>file_list</code> → 回 <code>{"path":"/tmp"}</code>；把工具结果回传 → 模型用中文总结「有两个文件」；<code>tool_choice: required</code> + <code>get_weather</code> → 回 <code>{"city":"郑州"}</code> 而不是直接答天气。代价是不能再复用 Dify 的服务端会话（整轮对话每轮重发），会话状态交给客户端。
+
+<b>v1.1.1 加了两道闸</b>：上下文超过 <code>HAUT_MAX_QUERY</code>（默认 32000 字）先保「系统提示 + 最近几轮」，从中间丢；上游回 <code>rerank / PluginInvokeError / Run failed / 400</code> 或干脆回空内容时，自动换「系统提示 + 最后一条用户消息」精简重试一次，两次都不行就明确报错。实测 19 万字的请求截到 32k 后 200 正常回答。<code>start.bat</code> 多了 <code>kill</code>；端口被 <code>node.exe</code> 占着且 <code>/health</code> 不通时，脚本会自己判定旧桥并杀掉再起。
+
+<b>v1.6–v1.8 补的是「看得见东西」与「协议细节」</b>：图片走 <code>POST /api/files/upload</code> 拿 <code>upload_file_id</code>，再以 <code>files:[{type:"image"|"document",transfer_method:"local_file",upload_file_id}]</code> 随消息发出，base64 不再进文本上下文；实测 3/3 次认出截图里的软件与界面，266KB 的课程论文 PDF 也能说出主题。另外补了 <code>response_format</code>（转成提示词硬约束，实测回 <code>{"name":"明途守护"}</code>）、<code>n&gt;1</code>（非流式真重发，流式明确 400）、<code>logprobs</code> 明确 400，以及 <code>compat</code> 里把「收了但不生效」的参数（<code>stop/top_p/presence_penalty/frequency_penalty/seed</code>）如实列出。自检 99 项。
+
+<b>v1.5.0 补的是「上游不听话的时候」</b>：连接 20 秒没有响应头就退避重试（<code>HAUT_MAX_RETRIES</code> 次），429/502/503/504 先看上游的 <code>Retry-After</code>（秒数与 HTTP 日期都认），没有就 600ms 起步的指数退避加确定性抖动；401/403 不重试，照旧清票让人重登；一次请求超过 180 秒主动收线，客户端先断开就把上游一起撤掉；同时在飞超过 4 条时如实回 429 <code>rate_limit_error</code> 而不是排队——排队只会把超时堆到客户端头上。<code>/api/status</code> 多报 <code>gate</code>（在飞/峰值/拒单/上限）与 <code>plan</code>（超时与重试），判据全在纯逻辑 <code>src/netguard.mjs</code> 里，自检 75 项全绿。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.11.0 加的是「桥自己的账」</b>：<code>/api/stats</code> + 首页一张卡片，记请求数 / 工具轮 / 缓存命中率 / tokens / 平均耗时 / 上游错误 / 被限流。客户端上那个「缓存 0/0」是它自己的统计；卡片下面会直说工具模式下每一轮上下文都不同、桥不做整段缓存。实测一次真实调用：<code>请求 1 次 · 缓存命中 0/1 · tokens 666→2 · 平均 5152ms</code>。同一轮还修了非流式请求不计入平均耗时的问题。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.12.0 补齐兼容面</b>：<code>stop</code> 真生效（非流式命中就砍，多个序列取最靠前）· 多工具调用全部收下（<code>parallel_tool_calls:false</code> 只留第一个）· CORS + <code>OPTIONS</code> 204 · <code>x-request-id</code> 原样回 · <code>/v1/completions</code> 旧版补全 · <code>/v1/models</code> 同时给 <code>context_length</code>。真机实测：OPTIONS 204、<code>context_length 32000</code>、<code>completions → text_completion「收到」</code>、<code>stop:["智能"]</code> 把回答砍在「于一体的」处。自检 117 项全绿。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.13.0 把「没做」的三条做了两条</b>：流式 <code>stop</code> 真截断（留 maxStopLen-1 回看窗口，跨分片也砍，实测 <code>stop:["的"]</code> 砍在「为特色」）· 工具调用改成增量 delta（先 id+name、参数每 24 字符一包，实测 2 包拼出 <code>{"path":"/tmp"}</code>）· 新增最小可用的 <code>/v1/responses</code>（instructions/input/usage/output_text，非流式）。<b>logprobs 仍回 400</b>：上游不给 token 概率，编一个就是假数据，这条不用「兼容」糊过去。自检 126 项全绿。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.14.0 给 /v1/responses 加了流式</b>：<code>response.created → in_progress → output_item.added → content_part.added → N×output_text.delta → output_text.done → content_part.done → output_item.done → completed</code>；工具调用也有 <code>function_call</code> 的 added / arguments.delta / arguments.done 一整套。真机实测一次流式：3 个 delta、拼出「宜早睡，养精蓄锐。」、<code>usage {"input_tokens":682,"output_tokens":9}</code>、<code>status completed</code>。自检 135 项全绿。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.15.0 把推理摘要也接进 Responses 事件流</b>：<code>output_item.added(type: reasoning) → reasoning_summary_part.added → N×reasoning_summary_text.delta → ...done → output_item.done</code>；<code>output_index</code> 改动态发放（推理 0、正文 1、工具接后面），<code>completed.output</code> 按序排列。上游不吐 <code>agent_thought</code> 时一个推理事件都不发。自检 <b>140 项全绿</b>。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.16.0 让 <code>/v1/responses</code> 的 input 完整起来</b>：<code>[{role, content}]</code> 的 parts 支持 <code>input_text</code> / <code>input_image</code>（data URL 或 http，走上传进上游 files）/ <code>input_file</code>；<code>function_call</code> → assistant tool_calls、<code>function_call_output</code> → tool 消息，多轮工具来回能接。只给 <code>file_id</code> 的一律 <b>400</b> 并说明「桥里没有 OpenAI 文件库」。自检 <b>145 项全绿</b>；真跑：file_id 400 带原因、input 数组 401（放行了，卡在没有票）。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.17.0 把「接受了但做不到」的摊开说</b>：每个 chat 响应带 <code>x-haut-ignored-params</code> 头（<code>top_p / presence_penalty / frequency_penalty / seed / logit_bias</code> 里非默认值才点名）；<code>/v1/embeddings</code>、<code>/v1/audio/*</code>、<code>/v1/images/*</code> 六条路由从 404 改 <b>501</b> + 原因（<code>error.type: unsupported_endpoint</code>）。自检 <b>151 项全绿</b>，三条 501 真跑命中。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.18.0 对齐官方语义</b>：<code>stream</code> 不写就是 <b>false</b>（以前默认流式，curl 一打就拿到 SSE）；补 <code>system_fingerprint</code>（<code>fp_haut_1_18_0</code>，非流式/每个流式块/usage 尾块/缓存路径/completions 五处都带）；<code>reasoning_effort</code> 非 medium 时进 <code>x-haut-ignored-params</code>。自检 <b>154 项全绿</b>。真跑：不写 stream 回 <code>application/json</code>。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.19.0 修掉「工具调用显示两遍」</b>：流式正文到一半才出现的 ```json 工具围栏以前会漏进 <code>content</code>（真机截图里的重复代码块）。现在正文一遇 ``` 就扣住，收尾按段判定 —— 能解成工具调用的整段丢掉，普通代码块原样补回、顺序不乱；「先说一句话再调工具」也能正常发出 tool_calls。自检 <b>158 项全绿</b>。
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.20.0 补第二种长相</b>：裸写的一行 JSON（<code>{"tool":...}</code> / <code>{"tool_calls":[...]}</code>、没有围栏）也会被扣住，收尾时文本段与围栏段一样判 <code>parseToolCall</code>，能解成工具调用的都不进正文；普通 <code>{"a":1}</code> 照旧保留。自检 <b>159 项全绿</b>。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.20.1 是「改完没重启」</b>：1.19/1.20 改的是文件，而 8790 上跑的还是 16:14 起的旧进程（代码 16:29 才改完），所以截图里依旧漏。重启后真上游重验：流式 1 工具 → <code>content</code> 为空 + <code>tool_calls</code> 正常；非流式 → <code>finish_reason:"tool_calls"</code>、<code>content:null</code>。顺带堵住五个通路：反引号被拆成两个增量、客户端没声明 tools、重试继承上一轮半截缓冲、缓存把扣下的围栏又翻出来、非流式完全不剔；日志新增「工具 N 个 / 无工具（按纯文本走）」。自检 <b>174 项全绿</b>。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.20.3–v1.20.4 是「模型把 JSON 写坏」</b>：模型吐的工具围栏里多一个 <code>)</code>（<code>…storage };\n"})}</code>），严格 <code>JSON.parse</code> 一失败，整段围栏就被当正文放出去 —— 现象是正文里出现一串带 <code>\n</code> 的代码，紧跟「已写入文件」。现在 <code>tryParseLoose()</code> 四段兜底（原样 / 去掉字符串外的 <code>(</code> <code>)</code> / 去尾逗号 / 两者叠加），字符串里的内容一个字不动，四种都失败才放弃；同一份抓包：改前 <code>content</code> 3666 字全是围栏，改后 <code>content</code> 空、<code>tool_args</code> 2906 字完整。另修思考块吞围栏（先到围栏就切、400 字兜底改按行）。顺带提速只做「少喂字」：工具清单预算统一 5000 字、说明档位 <code>[40,24,0]</code>、工具结果留 2500 字，实测提示词 <b>30998 → 25440 字</b>（清单 ≈10000 → 2801 字）。自检 <b>204 项全绿</b>。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.22.0 是「认原生 &lt;tool_call&gt; 标签 + 加固手写块」</b>：新增 <code>&lt;tool_call&gt;…&lt;/tool_call&gt;</code> / <code>&lt;function_call&gt;…&lt;/function_call&gt;</code> 解析（整段 JSON / 首行工具名+JSON / <code>name({…})</code> 三种芯，流式标签拆片也扣得住、没带 tools 时从正文剔除）；<code>[[tool]]</code> 手写块修五处（只认行首、名字带反引号/冒号能洗掉、<code>key = value</code> 去空格、多行 JSON 参数续行、漏写 <code>[[/tool]]</code> 不再吃下一块）；宽容 JSON 补字符串内裸控制字符与 BOM/零宽字符。selftest <b>270 项全绿</b>（本批 +20）。票过期，本批离线验证，真上游未测。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.32.0 是「票保活与自动登录」</b>：新增 <code>src/authkeep.mjs</code>（票龄 40 分钟续票、每 60 秒检查、console/Web 票 exp 临近 10 分钟提前续、失败 1/2/4/8/16/15 分钟退避、6 次后暂停）与 <code>src/authstore.mjs</code>（主机名+用户名经 scrypt 派生密钥，AES-256-GCM 加密账号/密码/登录 Cookie 存 <code>.auth.json</code>，0600，不写日志）；<code>src/cas.mjs</code> 新增 <code>refreshWithCookie</code> / <code>refreshWithConsole</code>；<code>server.mjs</code> 的 <code>refreshCred</code> 按「Cookie SSO → console 票 → 保存的账号密码」续票，聊天上游 401 时自动续票并重放本次请求一次，失败退避与暂停；控制台状态卡显示自动保活/最近续票并提供「立即续票」，登录卡默认勾选「记住登录」；<code>/api/status</code> 带 <code>autoLogin</code>，新增 <code>POST /api/auth/refresh</code> 与 <code>POST /api/auth/keepalive</code>。selftest <strong>473 项全绿</strong>（1.31.1 的 450 + 第 69 组 23 条；假 CAS 登录页/SSO 回调 + 假外围 401 自动续票重放 + 定时续票 + 加密记住登录 + 暂停恢复）；本批未真打上游。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.31.1 是「思考复读折叠」</b>：DSH 截图里同一轮三次工具调用前都显示同一条「① 用户目标…验收标准…」——根因是 <code>src/tools.mjs</code> 的 <code>renderMessage</code> 把历史 <code>reasoning_content</code> 放进 <code>[之前的思考]</code> 回喂上游，且 high 档工具轮每轮要求先写用户目标。现在历史不回放思考，三档提示词只写本轮新进展，并新增 <code>thinkFingerprint</code> / <code>thinkPieces</code> / <code>makeThinkFilter(maxSeen=400)</code>；<code>server.mjs</code> 的 <code>THINK_FILTERS</code>（最多 96 key）按「affinity + 最后一条 user 内容哈希」分回合，同一回合工具多轮共享过滤器、旧句丢弃、夹带的新句保留（流式与非流式共用），缓存命中原样回放不折叠。selftest <strong>450 项全绿</strong>（1.31.0 的 445 + 第 68 组 5 条；第 14 组改为断言历史不回放思考）。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.31.0 是「上游应用能力与附属资源透出」</b>：新增 <code>src/upstream-extras.mjs</code> 纯逻辑（<code>parseAppExtras</code> / <code>normalizeRetrieverResources</code> / <code>normalizeAnnotationReply</code> / <code>parseSuggestedQuestions</code> / <code>parseMoreLikeThis</code> / <code>buildHautExtras</code>）；<code>/haut/features</code> 返回开场白、推荐问题与六开关；回答响应带 <code>x_haut</code>（检索资源 / 注释回复 / 追问推荐 / 猜你想问，白名单字段、过滤 account）；两条 <code>/haut/messages/{id}/…</code> 转发路由；<code>/v1/responses</code> 流式补 <code>response.haut</code>；开关关闭时零额外请求，上游失败回空不打断主回答。selftest <strong>445 项全绿</strong>（1.30.0 的 424 + 第 67 组 21 条）；真上游只做只读探针：检索资源有内容，其余四项开关目前关闭。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.30.0 是「思考深度分档 + 工具轮先想清楚再调」</b>：按 <code>reasoning_effort</code>（别名 <code>reasoning</code>，low/medium/high，默认 medium，环境变量 <code>HAUT_THINK_DEPTH</code> 改默认档）把思考提示词分三档；工具轮 low 一句 ≤40 字、medium 2~4 句 ≤150 字、high 4~6 句 ≤350 字，high 档要求先分点想清楚目标与验收 / 证据与不能猜的事实 / 下一步工具、逐项核对必填参数（带 *）、上一轮失败过的同参数调用不要再发；<code>TOOL_RULES</code> 补「调工具前先在思考块里想清楚、参数逐项核对」与工具报错处理；<code>reasoning_effort</code> 不再进忽略清单、缓存 key 带 <code>|think:档位</code>。selftest <strong>424 项全绿</strong>（第 66 组 12 条）。<strong>真上游实测（2026-12-17 18:25，票有效，流式 + 1 个工具 file_list）</strong>：high 档 3/3 正确调用、思考 232/220/234 字（总 6.0~7.8s）；medium 83 字 1/1；low 21 字 1/2（一次没发起工具调用）。</p>
+            <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.29.0 是「工具注入提效 + 前缀稳定」</b>：工具清单只按「核心工具在前 + 非核心按名字」排序（顺序不再随焦点变，前缀逐字稳定、利于上游缓存），预算按 40/24/0 三档均分说明并写出枚举值与必填星号；本轮相关 / 最近用过的工具改成清单之后的末尾提示 <code>toolHintOf</code>（≤300 字，无关不占字数）；系统提示头尾保留、中段注明省略，被裁的旧对话留提纲；新增 <code>tool_choice=none</code>（不注入清单、不解析工具块、按正文回）与 <code>parallel_tool_calls:false</code>（非流式与流式收尾只发一个调用）。selftest <strong>413 项全绿</strong>（第 65 组 24 条）。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.28.0 是「括号错位的工具围栏」</b>：模型先写 <code>【思考】</code>、再吐 <code>```tool</code> 围栏时，JSON 结尾把 <code>arguments</code> 的 <code>}</code> 后直接写成 <code>]}</code>（少一层调用对象的 <code>}</code>），1.27.0 解析失败后整块围栏当正文显示。现在 <code>src/tools.mjs</code> 新增 <code>fixBrackets</code>（栈式补齐 / 丢弃不配对的结构括号，字符串内不动，首次配平即停），接进 <code>tryParseLoose</code> 与 <code>pickJson</code>；selftest <b>389 项全绿</b>（+12，第 64 组含非流式与流式端到端）。本批没跑真上游（票过期）。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.27.0 是「思考块四项 + inputs.online + 进程托管 + 真语料」</b>：<code>THINK_STREAM_MAX</code> 1200 → <strong>8000</strong>；<code>【思考】</code> 没收尾时见到空行先按住 400 字等收尾标记，或遇分隔线才切；<code>&lt;思考&gt;</code> 只在行首才当开头标记（行中字面的 <code>&lt;思考&gt;</code> 是正文）；单换行单行思考攒到 flush / 上限按首行切。<code>inputs.online</code> 改从 <code>/api/parameters</code> 的 <code>user_input_form</code> 读选项映射（实测 是/否，10 分钟缓存，没有该变量就不发）。新增零依赖 <code>ctl.mjs</code>（<code>status|start|stop|restart</code>，PID/日志在 <code>run/</code>）。<code>fixtures/</code> 补 7 份原始上游 SSE，selftest <b>377 项全绿</b>（+22）。真上游 1 次非流式（21:58）200 / 5874ms，<code>reasoning_content</code> 31 字、<code>content</code> 119 字干净。真 CAS 登录页无验证码/滑块，错密码 12 次仍只回「用户名或密码错误.」。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.26.0 是「多行思考块 + 正文中段思考块」</b>：<code>【思考】</code> 没收尾时按<strong>空行</strong>分界（空行之前全算多行思考），<code>&lt;思考&gt;…&lt;/思考&gt;</code> 与多块思考一起收；流式改由 <code>src/tools.mjs</code> 的 <code>makeThinkStream({think, content})</code> 路由，正文态持续检测开始标记（标记被分片拆开也认），正文中段出现的思考块进 <code>reasoning_content</code>、块前后正文按序进 <code>content</code>。非流式 <code>splitThink()</code> 同步。selftest <b>355 项全绿</b>（+9，含任意两刀分片一致性 4 例）。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.25.0 是「思考块透传」</b>：模型只写 <code>【思考】…</code> 不写 <code>【/思考】</code>、也不接工具块时，非流式 <code>splitThink()</code> 与流式 <code>emitText</code> 都按第一个换行切——换行前当思考进 <code>reasoning_content</code>、换行后当正文（换行前空着不切、没换行一个字不动）；流式思考后正文开头的空白由 <code>leadSkip</code> 吃掉；本地缓存（非流式 / 流式）把 <code>think</code> 一起存，命中缓存也带回 <code>reasoning_content</code>。selftest <b>346 项全绿</b>（+6）。<b>真上游实测</b>：非流式 / 流式都拿到思考 + 干净正文；浏览器抓包的请求头与正文字段和桥一致；同一 user 连问「记住 73」→「刚才的数字」回 73，会话续接有效。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.24.0 是「原生工具的瘦身与回流 + 解析器 fuzz」</b>：<code>HAUT_NATIVE_TOOLS=1</code> 时工具清单过 <code>slimNativeTools</code>（五档裁说明、剥 <code>$schema</code>、超预算从尾部丢工具，预算 <code>HAUT_NATIVE_TOOL_CHARS</code> 默认 24000）；新 <code>src/native.mjs</code> 能从 OpenAI 流式分片 / 非流式 / Dify <code>tool_call</code> 事件拼回原生调用并统一走校验与记账（<code>nativeCalls</code> / <code>nativeTrimmed</code>）；<code>renderTools</code> 加 16 条 LRU memo；新 <code>fuzz_tools.mjs</code> 随机分片测三道缓冲，修掉围栏行首 <code>{</code>、单字符标记漏出、<code>atLineStart</code> 缺失致同块扣两次三个真 bug。selftest <b>340 项全绿</b>（+16）。<b>真上游实测</b>：非流式 / 流式 <code>file_list</code> 都在 3.5–4 秒回 <code>tool_calls</code>；截断 JSON → <code>parseFail=1</code> → <code>repairRetries=1</code> → 正确调用；<code>probe_tools.mjs</code> 四个变体结论是学校 Dify 工作流忽略 <code>tools</code>，原生 function calling 走不通，文本协议垫片仍是主路。</p>
+      <p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.23.0 是「调用可靠性 + 观测 + 提速」</b>：解析失败先计数（<code>parseFail</code>）并在当轮带修复提示重试一次（<code>repairQueryOf</code> / <code>repairTry</code>）；工具名归一化（<code>functions.</code> / <code>mcp__</code> / 连字符 / 大小写）唯一近似才接受；<code>tool_choice</code> 指定名字/required 没照做会计 <code>forceMiss</code> 并点名；单条工具结果进正文前硬上限（头 20% 尾 80%，中间省略标字数）；最近用过的工具排序加权；<code>/v1/responses</code>、<code>/v1/completions</code> 改进程内直调；<code>/api/stats</code> 拆细（写法命中、修复次数、首字 p50/p90、按模型分账）、<code>HAUT_LOG_FILE</code> 按天落盘、<code>/api/status</code> 加票龄/最后成功时刻/登录退避；<code>HAUT_NATIVE_TOOLS=1</code> 灰度把 <code>tools</code> 发上游 + <code>probe_tools.mjs</code> 探针；<code>fixtures/</code> 真语料回放、<code>bench.mjs</code> 基准。selftest <b>324 项全绿</b>（本批 +54）。票过期，本批离线验证，真上游未测。</p>
+<p style="margin:10px 0 0;color:var(--dim);font-size:13.5px"><b>v1.20.5 是「模型名可改 + 流式加固 + 少等一轮」</b>：模型名不再写死，默认 <code>HAUT-DeepSeek-V4.1Flash</code>，网页控制台填一行就换（<code>GET/POST /api/config</code>，落 <code>prefs.json</code>，重启还在；客户端写 <code>haut-ai</code> 之类的别名照样认）。流式三条：连上就先发 <code>: connected</code> 与空 role 帧（界面不用干等模型第一个字），工具轮每 6 秒补一行 <code>: ping</code> 心跳（客户端不再判流中断），客户端自己断开不再记 error。另修一个现场抓到的真 bug：模型只写 <code>【思考】</code> 不写 <code>【/思考】</code> 时，回答会整段被塞进 <code>reasoning_content</code>、正文 0 字 —— 现在只有「开了头又收过尾」才算思考块。提速只做「少等」：工具清单按名字排序（前缀稳定）、要调工具的那一轮思考块只要一句、工具参数分片 24→160 字。实测首字 <b>2.5 秒</b>。自检 <b>226 项全绿</b>。</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>界面截图</h2>
+    <p class="sub">网页控制台：状态卡、登录表单与代理日志</p>
+    <div class="panel">
+      <img src="../assets/shots/haut-ai-bridge/01.png" alt="工大 AI 桥控制台截图" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)">
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>怎么用</h2>
+    <p class="sub">三步，Windows 上双击就完事</p>
+    <div class="panel">
+      <ol style="margin:0;padding-left:20px;color:var(--muted);line-height:1.9">
+        <li>双击 <code>start.bat</code>（会自动找 Node、打开控制台、再起服务）。</li>
+        <li>在 <code>http://127.0.0.1:8790/</code> 填学号与统一认证密码，点「登录并取票」；状态卡会显示账号、应用码、OpenAI 地址、模型、<b>端口</b>与版本。</li>
+        <li>客户端里填 Base URL <code>http://127.0.0.1:8790/v1</code>、模型 <code>haut-ai</code>，Key 随便填。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>功能</h2>
+    <p class="sub">8 项，逐条对应源码</p>
+    <div class="feature-grid">
+      <div class="feature"><h4>统一认证登录</h4><p>抠 <code>lt/execution</code>、按 <code>{gilight}_</code> + Base64 编码密码、跟四跳拿票；密码不落盘、不进日志。</p></div>
+      <div class="feature"><h4>应用码与换票</h4><p>从 <code>/chat/&lt;code&gt;</code> 取应用码，再用 passport 把登录票换成 Web 票（带 <code>X-App-Code</code>）。</p></div>
+      <div class="feature"><h4>OpenAI 兼容</h4><p><code>/v1/chat/completions</code> 流式与非流式、<code>/v1/models</code>；<code>agent_thought</code> 翻成 <code>reasoning_content</code>。</p></div>
+      <div class="feature"><h4>会话复用</h4><p>按 <code>user</code> 记 <code>conversation_id</code>，只有「最后一条 user、上一条 assistant」时复用；history 里的 system 压进 query。</p></div>
+      <div class="feature"><h4>网页控制台</h4><p>亮/暗色单页：状态卡、登录表单、日志窗（1.5 秒轮询），密码框不回显也不保存。</p></div>
+      <div class="feature"><h4>代理日志</h4><p>环形 500 条，票自动打码；每条带时间、等级与原因，失败时说清是票过期、上游 4xx 还是连不上。</p></div>
+      <div class="feature"><h4>一键启动</h4><p><code>start.bat</code> 先 <code>where node</code>，找不到再试 DSH 运行时与系统安装路径；起服务前自动打开控制台。</p></div>
+      <div class="feature"><h4>自检</h4><p><code>node selftest.mjs</code> 起假 Dify + 假票跑 473 项断言，不联网、不需要真账号。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>接到客户端里</h2>
+    <p class="sub">对着「自定义模型 API / 第三方模型提供商」这张表填</p>
+    <div class="panel">
+      <table style="width:100%;border-collapse:collapse;color:var(--muted);font-size:14px">
+        <tr><td style="padding:6px 10px 6px 0;white-space:nowrap">Provider ID</td><td><code>haut-bridge</code>（小写开头，随便起）</td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">API 地址</td><td><code>http://127.0.0.1:8790/v1</code></td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">API 协议</td><td>OpenAI Chat Completions</td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">API 密钥</td><td>随便写（如 <code>sk-local</code>；没设 <code>PROXY_KEY</code> 就不校验）</td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">客户端报 No API key</td><td>这不是桥的问题：DSH 这类客户端「没有 Key 就不发请求」。把密钥框填成 <code>sk-local</code> 保存即可，桥不看这个值</td></tr>
+        <tr><td style="padding:6px 0;white-space:nowrap">模型 ID</td><td><code>haut-ai</code>（模型目录留空也能手动加）</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>已知边界</h2>
+    <div class="panel">
+      <p style="margin:0;color:var(--muted)">图片与 PDF/文本附件已支持（先上传到学校，再以 <code>files</code> 输入随消息发出；单图 ≤3MB、附件 ≤8MB，最多各 3 个；http(s) 图片先下载再上传，内网地址默认拒绝）；function calling 由文本协议垫片模拟（模型不按格式回时退化成普通回答）；页面要验证码或滑块时自动登录会明确失败，需要浏览器登录后手动粘票（README 有写）；票过期时接口回 401、桥会清票并让你重登（不会把上游原文直接怼给用户）；端口默认只绑 <code>127.0.0.1</code>，默认不校验 Key，别随手暴露到公网。文档里的学号、用户 UUID 与应用码都已换成占位符。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" style="padding:26px 0 60px;color:var(--dim);font-size:13px">
+  <div>© XxxGBRCxxX · <a href="https://github.com/XxxGBRCxxX/haut-ai-bridge" target="_blank" rel="noopener">haut-ai-bridge</a></div>
+</footer>
+
+<script>
+(function(){
+  var b = document.getElementById('themeBtn');
+  if (b) b.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', cur);
+    try { localStorage.setItem('yg-theme', cur); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

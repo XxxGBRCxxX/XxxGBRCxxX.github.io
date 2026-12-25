@@ -1,0 +1,402 @@
+[
+  {
+    "cat": "校园与教务",
+    "items": [
+      {
+        "name": "河南工业大学",
+        "desc": "学校官网，通知与院系入口。",
+        "url": "https://www.haut.edu.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "教务处",
+        "desc": "课表、成绩、考试安排、校历都在这里。",
+        "url": "https://jwgl.haut.edu.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "图书馆",
+        "desc": "借阅查询、数据库入口、座位预约。",
+        "url": "https://lib.haut.edu.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "学习通（网页版）",
+        "desc": "超星的学习平台，课程、作业与考试。",
+        "url": "https://i.chaoxing.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "U 校园",
+        "desc": "外研社的英语学习与测试平台。",
+        "url": "https://u.unipus.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "iTEST",
+        "desc": "外研社的在线测试系统。",
+        "url": "https://itestcloud.unipus.cn/",
+        "tag": "官方"
+      },
+      {
+        "name": "学堂在线",
+        "desc": "清华发起的慕课平台。",
+        "url": "https://www.xuetangx.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "中国大学 MOOC",
+        "desc": "国内高校课程最全的慕课站。",
+        "url": "https://www.icourse163.org/",
+        "tag": "官方"
+      }
+    ]
+  },
+  {
+    "cat": "学习与文档",
+    "items": [
+      {
+        "name": "MDN Web Docs",
+        "desc": "Web 标准与 API 的权威文档。",
+        "url": "https://developer.mozilla.org/zh-CN/",
+        "tag": "文档"
+      },
+      {
+        "name": "Android 开发者文档",
+        "desc": "四大组件、权限、后台限制的官方说明。",
+        "url": "https://developer.android.com/docs",
+        "tag": "官方"
+      },
+      {
+        "name": "AOSP 源码",
+        "desc": "想改系统、看框架实现时的唯一真相源。",
+        "url": "https://source.android.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "CTF Wiki",
+        "desc": "中文的安全与逆向知识库，逆向 / 密码 / Web 全覆盖。",
+        "url": "https://ctf-wiki.org/",
+        "tag": "文档"
+      },
+      {
+        "name": "Python 官方文档",
+        "desc": "标准库与语言参考，查函数签名最快。",
+        "url": "https://docs.python.org/zh-cn/3/",
+        "tag": "官方"
+      },
+      {
+        "name": "GitHub Docs",
+        "desc": "Actions、Pages、API 的官方说明。",
+        "url": "https://docs.github.com/",
+        "tag": "官方"
+      },
+      {
+        "name": "阮一峰 ES6 教程",
+        "desc": "中文写的最好的 JS 新特性入门。",
+        "url": "https://es6.ruanyifeng.com/",
+        "tag": "文档"
+      },
+      {
+        "name": "菜鸟教程",
+        "desc": "语法速查，查一个冷门写法够用。",
+        "url": "https://www.runoob.com/",
+        "tag": "文档"
+      },
+      {
+        "name": "Stack Overflow",
+        "desc": "报错原文粘进去，八成已经有人问过。",
+        "url": "https://stackoverflow.com/",
+        "tag": "社区"
+      }
+    ]
+  },
+  {
+    "cat": "在线工具",
+    "items": [
+      {
+        "name": "regex101",
+        "desc": "正则调试，实时高亮每一步匹配。",
+        "url": "https://regex101.com/",
+        "tag": "工具"
+      },
+      {
+        "name": "JSON 在线解析",
+        "desc": "格式化、压缩、转义，看接口回包必备。",
+        "url": "https://www.json.cn/",
+        "tag": "工具"
+      },
+      {
+        "name": "Can I use",
+        "desc": "查某个 CSS / JS 特性在各浏览器的支持。",
+        "url": "https://caniuse.com/",
+        "tag": "工具"
+      },
+      {
+        "name": "TinyPNG",
+        "desc": "图片压缩，截图放 README 前先过一遍。",
+        "url": "https://tinypng.com/",
+        "tag": "工具"
+      },
+      {
+        "name": "draw.io",
+        "desc": "画流程图与时序图，导出 SVG / PNG。",
+        "url": "https://app.diagrams.net/",
+        "tag": "工具"
+      },
+      {
+        "name": "Excalidraw",
+        "desc": "手绘风白板，画架构示意图快。",
+        "url": "https://excalidraw.com/",
+        "tag": "工具"
+      },
+      {
+        "name": "Carbon",
+        "desc": "把代码贴成好看的图片，写文档用。",
+        "url": "https://carbon.now.sh/",
+        "tag": "工具"
+      },
+      {
+        "name": "JWT.io",
+        "desc": "解 JWT、看 header 与签名算法。",
+        "url": "https://jwt.io/",
+        "tag": "工具"
+      },
+      {
+        "name": "Webhook.site",
+        "desc": "收一次性的回调请求，验 OAuth 与推送。",
+        "url": "https://webhook.site/",
+        "tag": "工具"
+      },
+      {
+        "name": "httpbin",
+        "desc": "回显请求头与参数，调接口自测用。",
+        "url": "https://httpbin.org/",
+        "tag": "工具"
+      }
+    ]
+  },
+  {
+    "cat": "网络测试",
+    "items": [
+      {
+        "name": "ITDOG",
+        "desc": "全国节点 ping / 测速 / DNS，判断是不是只有你这里慢。",
+        "url": "https://www.itdog.cn/",
+        "tag": "工具"
+      },
+      {
+        "name": "ping.pe",
+        "desc": "从全球节点测端口与路由。",
+        "url": "https://ping.pe/",
+        "tag": "工具"
+      },
+      {
+        "name": "站长工具",
+        "desc": "备案、域名、DNS、HTTP 状态码一把查。",
+        "url": "https://tool.chinaz.com/",
+        "tag": "工具"
+      },
+      {
+        "name": "DoH 查询（阿里）",
+        "desc": "用 HTTPS 查 DNS，绕开本地劫持。",
+        "url": "https://dns.alidns.com/resolve?name=example.com&type=A",
+        "tag": "工具"
+      },
+      {
+        "name": "Cloudflare 控制台",
+        "desc": "域名解析、CDN、Workers 都在这里配。",
+        "url": "https://dash.cloudflare.com/",
+        "tag": "控制台"
+      },
+      {
+        "name": "阿里云万网",
+        "desc": "域名注册与备案入口。",
+        "url": "https://wanwang.aliyun.com/",
+        "tag": "服务商"
+      },
+      {
+        "name": "DNSPod",
+        "desc": "腾讯的域名解析，免费额度够个人站用。",
+        "url": "https://www.dnspod.cn/",
+        "tag": "服务商"
+      }
+    ]
+  },
+  {
+    "cat": "设计素材",
+    "items": [
+      {
+        "name": "iconfont",
+        "desc": "阿里矢量图标库，中文项目找图标最快。",
+        "url": "https://www.iconfont.cn/",
+        "tag": "素材"
+      },
+      {
+        "name": "Remix Icon",
+        "desc": "开源图标集，风格统一、可商用。",
+        "url": "https://remixicon.com/",
+        "tag": "素材"
+      },
+      {
+        "name": "Font Awesome",
+        "desc": "老牌图标字体，覆盖广。",
+        "url": "https://fontawesome.com/",
+        "tag": "素材"
+      },
+      {
+        "name": "unDraw",
+        "desc": "开源插画，配色可改，做落地页配图。",
+        "url": "https://undraw.co/",
+        "tag": "素材"
+      },
+      {
+        "name": "Unsplash",
+        "desc": "免费高清图库，注意署名要求。",
+        "url": "https://unsplash.com/",
+        "tag": "素材"
+      },
+      {
+        "name": "SVGRepo",
+        "desc": "SVG 图标与插画，可直接改颜色。",
+        "url": "https://www.svgrepo.com/",
+        "tag": "素材"
+      }
+    ]
+  },
+  {
+    "cat": "协议与逆向",
+    "items": [
+      {
+        "name": "我的协议文档库",
+        "desc": "9 个校园 / 生活平台的登录与接口协议，39 篇。",
+        "url": "https://github.com/XxxGBRCxxX/haut-protocol",
+        "tag": "我的仓库"
+      },
+      {
+        "name": "Frida 文档",
+        "desc": "运行时 hook 的官方文档与示例。",
+        "url": "https://frida.re/docs/home/",
+        "tag": "文档"
+      },
+      {
+        "name": "jadx Releases",
+        "desc": "APK 反编译，看别人的实现怎么写的。",
+        "url": "https://github.com/skylot/jadx/releases",
+        "tag": "工具"
+      },
+      {
+        "name": "mitmproxy",
+        "desc": "命令行抓包与改包，写协议脚本比 GUI 顺手。",
+        "url": "https://mitmproxy.org/",
+        "tag": "开源"
+      },
+      {
+        "name": "Charles 文档",
+        "desc": "HTTPS 抓包的证书与映射配置。",
+        "url": "https://www.charlesproxy.com/documentation/",
+        "tag": "文档"
+      },
+      {
+        "name": "OneBot v11 标准",
+        "desc": "QQ 机器人协议的公共标准，插件对接都按它。",
+        "url": "https://github.com/botuniverse/onebot-11",
+        "tag": "文档"
+      }
+    ]
+  },
+  {
+    "cat": "AI 与模型",
+    "items": [
+      {
+        "name": "DeepSeek 网页版",
+        "desc": "长上下文与代码，日常问答够用。",
+        "url": "https://chat.deepseek.com/",
+        "tag": "AI"
+      },
+      {
+        "name": "Claude",
+        "desc": "长文档与代码能力强，支持上传文件。",
+        "url": "https://claude.ai/",
+        "tag": "AI"
+      },
+      {
+        "name": "ChatGPT",
+        "desc": "通用问答与多模态。",
+        "url": "https://chatgpt.com/",
+        "tag": "AI"
+      },
+      {
+        "name": "Kimi",
+        "desc": "长文档阅读与写作，中文顺。",
+        "url": "https://kimi.moonshot.cn/",
+        "tag": "AI"
+      },
+      {
+        "name": "通义千问",
+        "desc": "阿里的通用助手，附办公套件。",
+        "url": "https://tongyi.aliyun.com/",
+        "tag": "AI"
+      },
+      {
+        "name": "智谱清言",
+        "desc": "GLM 系列，注册送额度。",
+        "url": "https://chatglm.cn/",
+        "tag": "AI"
+      },
+      {
+        "name": "豆包",
+        "desc": "字节的助手，语音与图片理解顺手。",
+        "url": "https://www.doubao.com/",
+        "tag": "AI"
+      },
+      {
+        "name": "硅基流动",
+        "desc": "开源模型的统一 API 入口，按量计费。",
+        "url": "https://siliconflow.cn/",
+        "tag": "平台"
+      }
+    ]
+  },
+  {
+    "cat": "社区与资讯",
+    "items": [
+      {
+        "name": "GitHub",
+        "desc": "代码托管与开源协作的主场。",
+        "url": "https://github.com/",
+        "tag": "社区"
+      },
+      {
+        "name": "V2EX",
+        "desc": "技术圈的老牌社区，问答质量还行。",
+        "url": "https://www.v2ex.com/",
+        "tag": "社区"
+      },
+      {
+        "name": "掘金",
+        "desc": "中文前端与工程实践文章最多的地方。",
+        "url": "https://juejin.cn/",
+        "tag": "社区"
+      },
+      {
+        "name": "LINUX DO",
+        "desc": "中文技术社区，折腾与自建有专题。",
+        "url": "https://linux.do/",
+        "tag": "社区"
+      },
+      {
+        "name": "B 站",
+        "desc": "教程与实录视频的主战场。",
+        "url": "https://www.bilibili.com/",
+        "tag": "社区"
+      },
+      {
+        "name": "知乎",
+        "desc": "查「为什么」类问题，注意辨别。",
+        "url": "https://www.zhihu.com/",
+        "tag": "社区"
+      }
+    ]
+  }
+]
