@@ -74,8 +74,8 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>UnipusAI-Helper-3.9.29-algo-win64.zip</strong>
-          <span>104,342,696 字节 / 99.5 MB</span>
+          <strong>UnipusAI-Helper-3.9.30-algo-win64.zip</strong>
+          <span>104,365,052 字节 / 99.5 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v3.9.24</span>
@@ -83,12 +83,12 @@ try{
         </div>
         <p class="dl-note">解压后运行 UnipusAI-Helper.exe；保持上游开源项目许可证约定（AGPL-3.0）。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.29-algo-win64.zip" data-base="https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.29-algo-win64.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.30-algo-win64.zip" data-base="https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.30-algo-win64.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>f7fe886ecc88e5338d030d5fd27348cc9c443efdc4e33d2bcffb0edbab881eec</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>d26b3d0a90679933f3638418f1f5a2ba8dc9af5a209b161600f2e494f1f992c5</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -106,6 +106,12 @@ try{
     <h2>更新日志</h2>
     <p class="sub">每一版改了什么，都是真跑过才写上来</p>
     <ul class="log"><li class="log-row">
+        <div class="log-head">
+          <span class="log-ver">3.9.30</span>
+          <span class="log-date">2026-12-28</span>
+        </div>
+        <ul class="log-items"><li>新增河工大AI 通道（ai_vendor = &quot;haut&quot;）：用学校统一身份（学号 + 密码）走 CAS 协议登录 auth.haut.edu.cn，自动拿 console / web 双票，不需要填 API Key；对话接口走 chat.haut.edu.cn 的 SSE，OpenAI 兼容层自动把 messages 拼成单段 query、把回答折回 choices[0].message.content</li><li>客户端类 unipus_helper/haut_ai.py（纯标准库、不引第三方包）：cas_login / refresh_with_console / refresh_with_cookie / build_query / parse_sse / HautAIClient（chat、401 自动续票一次） / HautOpenAIAdapter（refresh_credentials、chat.completions.create）；真账号实测登录 0.8 秒、对话 4 秒出答案</li><li>Config 新增 ai_vendor / haut_username / haut_password / haut_app_code；ai_configured、_make_ai_client、OpenAICompatibleClient、VideoHandler、AISolver.apply_config 全部按通道分流；从旧配置读入时缺 ai_vendor 一律按 openai</li><li>配置窗口新增「AI 通道」下拉（openai / haut）与河工大AI 学号 / 密码 / 应用编号三个字段（密码掩码输入）；保存校验按通道分开：haut 只查学号 + 密码，openai 仍是 api_key / base_url / model 三缺一</li><li>新增 tests/test_haut_ai.py 16 条（密码编码、回调地址、CAS 登录成功 / 密码错 / 验证码 / 票据落点、SSE 解析、对话、401 续票、适配器、Config 接线）；主程序 487 条 + 算法层 454 条测试通过；冻结包自检 9/9</li></ul>
+      </li><li class="log-row">
         <div class="log-head">
           <span class="log-ver">3.9.29</span>
           <span class="log-date">2026-12-28</span>
@@ -148,13 +154,13 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在主程序里的取答案、对答案、排顺序、算时长、控正确率收敛成十二个纯函数模块，补上官方答案接口、提交回读、题库检索、听力排序与课时调度，再接回原程序。成品是免安装的 exe，登录后扫描单元、勾选任务就能跑，算法层缺席时自动退回上游逻辑并如实显示状态。 出包后每项都报完成度与剩余时间，提交间隔会随平台反应自动收窄或回退。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v3.9.29：多账号管理 · 章节并行 · 配置即时生效 · 隐藏命令行黑框；单测 454 passed（算法层）/ 471 passed（主程序）；冻结包自检 9/9 双向。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v3.9.30：新增河工大AI 通道（学校统一账号 CAS 登录 + SSE 对话，免 API Key）；单测 454 passed（算法层）/ 487 passed（主程序）；冻结包自检 9/9 双向。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 38 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 39 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">安装与启动<span>3</span></h3>
       <div class="feature-grid">
@@ -184,16 +190,17 @@ try{
       </div>
       <button class="more-btn" type="button" data-group-more>展开这一组（还有 3 项）</button>
     </div>
-  <div class="feat-group" data-extra="1">
-      <h3 class="feat-group-h">自动化<span>5</span></h3>
+  <div class="feat-group" data-extra="2">
+      <h3 class="feat-group-h">自动化<span>6</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>失败重试、多章节并行与多账号（3.9.27）</h4><p>auto_retry（0~3，默认 1）让失败任务自动重试；协议目录按 parallel_units（1~8，默认 4）分组并发拉取各单元学习记录，结果保序、单章失败不影响整棵树；accounts 列表 + active_account / --account / UNIPUS_ACCOUNT 可切多个账号。</p></div>
         <div class="feature"><h4>重试/跳过策略重构（3.9.28）</h4><p>手机端任务自动跳过（正文命中手机端提示即记为「手机端任务」，不计入未完成、不重试）；限流重试次数与总等待预算可配（rate_limit_retries 默认 5、rate_limit_budget 默认 1800s），冷却结束自动重提；主循环后按 sweep_rounds（默认 1）再跑一轮收尾重试，把剩下的失败/待确认任务补完。</p></div>
         <div class="feature"><h4>多账号管理 · 章节并行 · 配置即时生效（3.9.29）</h4><p>主窗口「账号」栏一键切换账号（自动重新登录并重扫目录），多账号时多一颗「逐个账号处理」按钮；章节并行 1–4 道（parallel_lanes），每道各自一个浏览器只处理分到自己章节的任务并各自显示进度；配置保存即时生效无需重启；配置窗口补上并行 / 重试相关字段；打包版隐藏命令行黑框。</p></div>
-        <div class="feature"><h4>无头运行与登录态复用</h4><p>UNIPUS_HEADLESS=1（或配置 automation_mode=headless）就不开浏览器窗口跑；UNIPUS_PROFILE_DIR 复用档案保留登录态，scripts/export_cookies.py 走 CDP 从运行中的 Edge 导 cookie，启动时注入。登录失败不再静默：没有登录表单、主页超时、被弹回 SSO 三种情况各自给一句能照做的提示。</p></div>
+        <div class="feature"><h4>河工大AI 通道：学校统一账号登录（3.9.30）</h4><p>AI 通道新增「河工大AI（学号 + 密码）」，走 CAS 协议登录 auth.haut.edu.cn，无需 API Key；自动拿 console / web 双票并支持过期续票，OpenAI 兼容层直接复用全部现有问答链路；配置窗口加入通道下拉与学号 / 密码 / 应用编号字段，保存按通道分开校验。</p></div>
+        <div class="feature feat-extra" hidden><h4>无头运行与登录态复用</h4><p>UNIPUS_HEADLESS=1（或配置 automation_mode=headless）就不开浏览器窗口跑；UNIPUS_PROFILE_DIR 复用档案保留登录态，scripts/export_cookies.py 走 CDP 从运行中的 Edge 导 cookie，启动时注入。登录失败不再静默：没有登录表单、主页超时、被弹回 SSO 三种情况各自给一句能照做的提示。</p></div>
         <div class="feature feat-extra" hidden><h4>无人值守多轮续跑</h4><p>--auto=all --auto-rounds=N：扫到未完成任务就开跑，跑完一轮重新扫描接力。本轮 0 新增、没有待处理或到轮数上限就停，原因原话进日志。实测一门课 122 项：第 1 轮 35 分钟完成 33 项（27%），续跑只选剩下 89 项，视频转写缓存命中不重复识别。</p></div>
       </div>
-      <button class="more-btn" type="button" data-group-more>展开这一组（还有 1 项）</button>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
     </div>
   <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">官方答案接口<span>3</span></h3>
@@ -271,7 +278,7 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 38 项功能（还有 4 项）</button>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 39 项功能（还有 5 项）</button>
   </section>
 
   <section class="section" id="shots">

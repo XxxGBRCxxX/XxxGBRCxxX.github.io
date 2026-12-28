@@ -74,21 +74,21 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>ItestStudio-2.2.1-win-x64.zip</strong>
-          <span>84,376,174 字节 / 80.5 MB</span>
+          <strong>ItestStudio-2.2.2-win-x64.zip</strong>
+          <span>84,386,461 字节 / 80.5 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v2.2.0</span>
-          <span class="dl-updated">更新于 2026-12-22</span>
+          <span class="dl-updated">更新于 2026-12-28</span>
         </div>
         <p class="dl-note">解压后双击 ItestStudio.exe（或 启动.bat）。第一次启动会自己装运行环境；需要 .NET 8 桌面运行时。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/itest-helper/raw/main/versions/ItestStudio-2.2.1-win-x64.zip" data-base="https://github.com/XxxGBRCxxX/itest-helper/raw/main/versions/ItestStudio-2.2.1-win-x64.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/itest-helper/raw/main/versions/ItestStudio-2.2.2-win-x64.zip" data-base="https://github.com/XxxGBRCxxX/itest-helper/raw/main/versions/ItestStudio-2.2.2-win-x64.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>6dbf2dd8b98ab419a62f7aeeecc29b4a650e0a5d895290c153d2922392dc0c15</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>4eef77d20315dac577cde014e30219f93e07afde13b40bbe031cb90924e768d2</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -106,6 +106,12 @@ try{
     <h2>更新日志</h2>
     <p class="sub">每一版改了什么，都是真跑过才写上来</p>
     <ul class="log"><li class="log-row">
+        <div class="log-head">
+          <span class="log-ver">2.2.2</span>
+          <span class="log-date">2026-12-28</span>
+        </div>
+        <ul class="log-items"><li>作答模型新增「AI 通道」：openai（默认，兼容接口 + API Key）/ 河工大AI（学校统一身份学号 + 密码，CAS 协议登录后走 SSE 对话，免 API Key）</li><li>新增 backend/haut_ai.py（纯标准库）：cas_login / refresh_with_console / refresh_with_cookie / build_query / parse_sse / HautAIClient / HautOpenAIAdapter；401 自动续票一次</li><li>Agent 新增 has_ai_config() / make_ai_client()：登录与列试卷不需要 AI，开始作答前才校验；河工大AI 缺学号密码时明确提示</li><li>主窗口「作答模型」卡片新增：AI 通道 / 河工大AI 学号 / 密码（DPAPI 加密存 haut-password.bin，不写进 config.json）/ 应用编号</li><li>backend/selftest.py 新增 7 条（encode_password、quote_target、build_query、parse_sse、has_ai_config、HautOpenAIAdapter、默认 openai）→ 87/87 通过</li></ul>
+      </li><li class="log-row">
         <div class="log-head">
           <span class="log-ver">2.2.1</span>
           <span class="log-date">2026-12-22</span>
@@ -148,13 +154,13 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">iTEST Studio 2.0 是 iTEST 云平台的自动作答工具：界面负责学号登录、读卷选卷与交卷，Python 后端用 Selenium 接管浏览器，逐页读题、剥掉答题卡与倒计时后交给大模型，只要一份「题号到答案」的对应关系，填法由程序自己生成；听力先整段录音再转写，每页按答题卡核对，缺题最多补问 4 轮，答案在本地缓存。另附两套旧实现。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：协议层按 iTEST 2026 重写后能量到整卷 25 题（实测全填、答题卡 25/25）；不足是不支持口语录音、附件上传与拖拽匹配，听力识别率一般，真模型准确率还没数据。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v2.2.2：作答模型新增河工大AI 通道（学校统一身份学号+密码，CAS 协议登录 + SSE 对话，免 API Key）；密码 DPAPI 加密存 haut-password.bin；后端自检 87/87。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 32 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 33 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">登录<span>4</span></h3>
       <div class="feature-grid">
@@ -222,6 +228,13 @@ try{
       
     </div>
   <div class="feat-group" data-extra="0">
+      <h3 class="feat-group-h">作答模型<span>1</span></h3>
+      <div class="feature-grid">
+        <div class="feature"><h4>河工大AI 通道（2.2.2）</h4><p>作答模型新增「AI 通道」：openai / 河工大AI（学号 + 密码走 CAS 协议登录，免 API Key）。</p></div>
+      </div>
+      
+    </div>
+  <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">旧实现对照<span>2</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>旧 Tkinter 界面版</h4><p>gui 目录是上一代界面：保存配置、登录并读取试卷、刷新列表、开始答题、单独提交当前试卷、停止，进考试时弹框要六位考试码。</p></div>
@@ -229,7 +242,7 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 32 项功能（还有 7 项）</button>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 33 项功能（还有 7 项）</button>
   </section>
 
   <section class="section" id="shots">
