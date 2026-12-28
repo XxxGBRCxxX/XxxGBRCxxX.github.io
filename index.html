@@ -43,7 +43,7 @@ try{
   <section class="hero"><div class="wrap hero-in">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span>持续更新 · 11 个项目全部开源</span>
+        <span class="eyebrow"><span class="dot"></span>持续更新 · 12 个项目全部开源</span>
         <h1 class="title">写给自己用的<span class="grad">小工具</span>，<br>也顺手开源出来。</h1>
         <p class="lede">从校园里的 Android 助手、协议实现和 AI 反代，到桌面工具、浏览器扩展与 Minecraft 整合包：都是自己每天在用的小东西，源码、文档和踩过的坑一起开源放出来。</p>
         <div class="hero-cta">
@@ -51,8 +51,8 @@ try{
           <a class="btn btn-ghost" href="https://github.com/XxxGBRCxxX" target="_blank" rel="noopener">GitHub 主页 ↗</a>
         </div>
         <div class="stats">
-          <div class="stat"><b>11</b><span>个项目</span></div>
-          <div class="stat"><b>11</b><span>个仓库</span></div>
+          <div class="stat"><b>12</b><span>个项目</span></div>
+          <div class="stat"><b>12</b><span>个仓库</span></div>
           <div class="stat"><b>—</b><span>个项目文件</span></div>
           <div class="stat"><b id="dlTotal">—</b><span>Release 累计下载</span></div>
           <div class="stat stat-views"><b id="viewsToday">—</b><span>今日访问 · 仅本机记录</span></div>
@@ -88,8 +88,8 @@ try{
       <input id="q" type="search" placeholder="搜索项目名、功能、技术栈…" autocomplete="off" spellcheck="false">
       <span class="kbd">/</span>
     </div>
-    <div class="chips"><button class="chip on" data-cat="all">全部 <span style="color:var(--dim)">11</span></button><button class="chip" data-cat="android">手机软件 <span style="color:var(--dim)">2</span></button><button class="chip" data-cat="desktop">电脑软件 <span style="color:var(--dim)">6</span></button><button class="chip" data-cat="extension">Edge 拓展 <span style="color:var(--dim)">2</span></button><button class="chip" data-cat="web">网页工具 <span style="color:var(--dim)">1</span></button></div>
-    <span class="count-hint" id="hint">共 11 个项目</span>
+    <div class="chips"><button class="chip on" data-cat="all">全部 <span style="color:var(--dim)">12</span></button><button class="chip" data-cat="android">手机软件 <span style="color:var(--dim)">2</span></button><button class="chip" data-cat="desktop">电脑软件 <span style="color:var(--dim)">6</span></button><button class="chip" data-cat="extension">Edge 拓展 <span style="color:var(--dim)">3</span></button><button class="chip" data-cat="web">网页工具 <span style="color:var(--dim)">1</span></button></div>
+    <span class="count-hint" id="hint">共 12 个项目</span>
   </div></section>
 
   <div class="wrap">
@@ -240,6 +240,21 @@ try{
           <span class="pill brand">JavaScript</span><span class="pill brand">Chrome MV3</span>
           <span class="card-ver">v1.6.0</span>
           <span class="card-dlcount" data-repo="chaoxing-exporter" title="Release 累计下载">↓ —</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+<a class="card" href="p/cxz-auto-answer.html" data-cat="extension"
+      data-key="超星自动答题 超星考试 / 作业一键读题、题库 + ai 双验证作答，带图题把图片一起发给 ai 超星学习通考试 / 作业页面的自动答题浏览器扩展（chrome / edge，manifest v3）：复用超星题目导出器的行规则读题（公式转 $...$、题干与选项图片按「图1、图2」编号随题一起发给 ai），两种 ai 通道——河工大ai（学号 + 统一身份密码走 cas 协议换票，免 api key）或任意 openai 兼容接口；三种模式（题库+ai复核 / 纯ai+ai复核 / 仅题库），逐题填回页面，可选答完自动点提交。当前版本 v1.0.0。 javascript chrome mv3 chrome edge 考试 / 作业页读题 复用超星题目导出器同一套行规则（content/extract.js），支持单选 / 多选 / 判断 / 填空 / 简答，公式转成 $...$。 河工大ai 通道 学号 + 统一身份密码，按 cas 协议登录换票，sse 流式对话，免 api key；token 过期自动重登。 openai 兼容接口 任意 baseurl / model / apikey（deepseek、通义、kimi 等），视觉模型走 image_url data url。 带图题一起问 题干 / 选项里的 img（排除公式图、图标）按「图1、图2…」编号，题干里标上 [图n] 后随消息发给 ai；河工大ai 走 dify 文件上传 upload_file_id。 三种答题模式 题库+ai复核 / 纯ai+ai复核 / 仅题库；题库可导入超星题目导出器导出的题库 json（支持多份）。 逐题填回页面 单选 / 多选 / 判断 / 填空 / 简答都能填；面板逐题显示答案、来源与是否已填，可重扫、重答、停止。 答完自动提交 勾选「答完所有题后自动点提交 / 交卷」后，全部填完自动点页面上的提交按钮（确认弹窗仍需你自己点）。 悬浮球 + 弹窗 超星页面右下角悬浮球 ✍ 带题数角标，面板可最小化；工具栏弹窗配 ai 通道、题库导入与面板开关，alt+a 随时开合。 学习通 自动答题 ai">
+      <div class="card-cover-wrap"><div class="card-cover ph"><b>超星</b><small>超星自动答题</small></div><button class="card-dl" type="button" data-full="https://github.com/XxxGBRCxxX/chaoxing-auto-answer/releases/download/v1.0.0/chaoxing-auto-answer-1.0.0.zip" title="走当前线路直接下载">↓ 下载</button></div>
+      <div class="card-body">
+        <div class="card-head"><span class="card-title">超星自动答题</span><span class="card-tag">Edge 拓展</span></div>
+        <div class="card-desc">超星考试 / 作业一键读题、题库 + AI 双验证作答，带图题把图片一起发给 AI</div>
+        <div class="card-foot">
+          <span class="pill">Chrome</span><span class="pill">Edge</span>
+          <span class="pill brand">JavaScript</span><span class="pill brand">Chrome MV3</span>
+          <span class="card-ver">v1.0.0</span>
+          <span class="card-dlcount" data-repo="chaoxing-auto-answer" title="Release 累计下载">↓ —</span>
           <span class="arrow">→</span>
         </div>
       </div>
