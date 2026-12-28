@@ -74,21 +74,21 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>UnipusAI-Helper-3.9.27-algo-win64.zip</strong>
-          <span>104,281,274 字节 / 99.5 MB</span>
+          <strong>UnipusAI-Helper-3.9.28-algo-win64.zip</strong>
+          <span>104,320,900 字节 / 99.5 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v3.9.24</span>
-          <span class="dl-updated">更新于 2026-12-26</span>
+          <span class="dl-updated">更新于 2026-12-28</span>
         </div>
         <p class="dl-note">解压后运行 UnipusAI-Helper.exe；保持上游开源项目许可证约定（AGPL-3.0）。</p>
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.27-algo-win64.zip" data-base="https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.27-algo-win64.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.28-algo-win64.zip" data-base="https://github.com/XxxGBRCxxX/unipus-helper/raw/main/versions/UnipusAI-Helper-3.9.28-algo-win64.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>e2bc70b2e3ac4a47197784d98f9f26c6a1a38a0b0af361c6454ddefd8485a2b8</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>c411eb9ea02ecf4ad00e4d2b856fa2b5cff68489fb9f6d1868b2ed80e5fff2bf</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -106,6 +106,12 @@ try{
     <h2>更新日志</h2>
     <p class="sub">每一版改了什么，都是真跑过才写上来</p>
     <ul class="log"><li class="log-row">
+        <div class="log-head">
+          <span class="log-ver">3.9.28</span>
+          <span class="log-date">2026-12-28</span>
+        </div>
+        <ul class="log-items"><li>重试/跳过策略重构（算法层新增 retry_policy.py，纯逻辑零依赖）：手机端任务自动跳过、限流自动重试可配置、收尾重试轮</li><li>手机端任务自动跳过：任务页正文命中「需在手机端完成」提示就记为「手机端任务」，不计入未完成、不重试、收尾轮也不再碰</li><li>限流自动重试：600001/600002 重提次数从写死 2 次改成 rate_limit_retries（0~20，默认 5），总等待预算 rate_limit_budget（默认 1800s，上限 7200s）；冷却结束自动点「返回修改」重提、预算用尽才留下未完成</li><li>收尾重试轮 sweep_rounds（0~3，默认 1）：主循环跑完再补跑一轮「失败 / 跳过无答案 / 待确认」任务，排除手机端、待上传、被前置锁住、未配 AI 的任务</li><li>algo_bridge 新增六个桥接入口（detect_mobile_only / is_mobile_tab / collect_sweep_targets / make_rate_limit_budget / extend_wait_cap / summarize_retry_plan），算法层缺失时逐项安全回退</li><li>新增 algorithm/tests/test_retry_policy.py 与收尾轮用例；算法层 454 条 + 主程序 454 条测试通过；冻结包自检 9/9 双向</li></ul>
+      </li><li class="log-row">
         <div class="log-head">
           <span class="log-ver">3.9.27</span>
           <span class="log-date">2026-12-26</span>
@@ -136,13 +142,13 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">U 校园助手在上游 UnipusAI-Helper 的基础上重写算法层：把散在主程序里的取答案、对答案、排顺序、算时长、控正确率收敛成十二个纯函数模块，补上官方答案接口、提交回读、题库检索、听力排序与课时调度，再接回原程序。成品是免安装的 exe，登录后扫描单元、勾选任务就能跑，算法层缺席时自动退回上游逻辑并如实显示状态。 出包后每项都报完成度与剩余时间，提交间隔会随平台反应自动收窄或回退。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v3.9.27：登录态自动恢复 · 失败自动重试 · 多章节并行 · 多账号切换；单测 445 passed；冻结包自检 7/7 双向。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v3.9.28：限流自动重试 · 手机端自动跳过 · 收尾重试轮；单测 454 passed（算法层）/ 454 passed（主程序）；冻结包自检 9/9 双向。</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 36 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 37 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">安装与启动<span>3</span></h3>
       <div class="feature-grid">
@@ -173,9 +179,10 @@ try{
       <button class="more-btn" type="button" data-group-more>展开这一组（还有 3 项）</button>
     </div>
   <div class="feat-group" data-extra="0">
-      <h3 class="feat-group-h">自动化<span>3</span></h3>
+      <h3 class="feat-group-h">自动化<span>4</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>失败重试、多章节并行与多账号（3.9.27）</h4><p>auto_retry（0~3，默认 1）让失败任务自动重试；协议目录按 parallel_units（1~8，默认 4）分组并发拉取各单元学习记录，结果保序、单章失败不影响整棵树；accounts 列表 + active_account / --account / UNIPUS_ACCOUNT 可切多个账号。</p></div>
+        <div class="feature"><h4>重试/跳过策略重构（3.9.28）</h4><p>手机端任务自动跳过（正文命中手机端提示即记为「手机端任务」，不计入未完成、不重试）；限流重试次数与总等待预算可配（rate_limit_retries 默认 5、rate_limit_budget 默认 1800s），冷却结束自动重提；主循环后按 sweep_rounds（默认 1）再跑一轮收尾重试，把剩下的失败/待确认任务补完。</p></div>
         <div class="feature"><h4>无头运行与登录态复用</h4><p>UNIPUS_HEADLESS=1（或配置 automation_mode=headless）就不开浏览器窗口跑；UNIPUS_PROFILE_DIR 复用档案保留登录态，scripts/export_cookies.py 走 CDP 从运行中的 Edge 导 cookie，启动时注入。登录失败不再静默：没有登录表单、主页超时、被弹回 SSO 三种情况各自给一句能照做的提示。</p></div>
         <div class="feature"><h4>无人值守多轮续跑</h4><p>--auto=all --auto-rounds=N：扫到未完成任务就开跑，跑完一轮重新扫描接力。本轮 0 新增、没有待处理或到轮数上限就停，原因原话进日志。实测一门课 122 项：第 1 轮 35 分钟完成 33 项（27%），续跑只选剩下 89 项，视频转写缓存命中不重复识别。</p></div>
       </div>
@@ -257,7 +264,7 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 36 项功能（还有 3 项）</button>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 37 项功能（还有 3 项）</button>
   </section>
 
   <section class="section" id="shots">
