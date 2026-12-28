@@ -74,8 +74,8 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>cx-listening-helper-1.12.0.zip</strong>
-          <span>111,540 字节 / 0.1 MB</span>
+          <strong>cx-listening-helper-1.14.0.zip</strong>
+          <span>28,587,927 字节 / 27.3 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v1.12.0</span>
@@ -83,12 +83,12 @@ try{
         </div>
         
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-helper-1.12.0.zip" data-base="https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-helper-1.12.0.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-helper-1.14.0.zip" data-base="https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-helper-1.14.0.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>7881041522d8ca786b3ef3be4774db1f62b0209743993248604e123a20b835e8</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>d296021419510dd92daf42dc640bc2ba5f59f9631553a4f8bdbb6a8210170c56</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -106,13 +106,13 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从页面主世界、DOM 与网络请求三层嗅探听力音频，解析出 iframe 里的真实直链，调用语音识别转成文字，再交给 AI 逐题给出答案，面板里点一下就能应用到页面或一键全应用。另有原文页可看整页转写、翻成中文，页面上还能把播放器就地换成文字；转写带清洗与缓存，答案解析兼容多种写法，漏答会自动补问，所有配置与 key 只留在本机。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.12.0</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.14.0</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 48 项，按模块分组，逐条对应源码里的实现</p>
+    <p class="sub">共 49 项，按模块分组，逐条对应源码里的实现</p>
     <div class="feat-group" data-extra="4">
       <h3 class="feat-group-h">主要功能<span>8</span></h3>
       <div class="feature-grid">
@@ -155,17 +155,18 @@ try{
       </div>
       
     </div>
-  <div class="feat-group" data-extra="2">
-      <h3 class="feat-group-h">转写<span>6</span></h3>
+  <div class="feat-group" data-extra="3">
+      <h3 class="feat-group-h">转写<span>7</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>四种识别通道</h4><p>OpenAI 兼容接口（OpenAI、硅基流动、Groq 都走这条）、阿里云百炼的多模态接口、本机 Whisper 服务（免 Key），以及「关闭识别」走手动贴原文。</p></div>
+        <div class="feature"><h4>五种识别通道</h4><p>OpenAI 兼容接口（OpenAI、硅基流动、Groq 都走这条）、阿里云百炼的多模态接口、本机 Whisper 服务（免 Key）、插件内置 Whisper（离线、免 Key、免装服务），以及「关闭识别」走手动贴原文。</p></div>
         <div class="feature"><h4>连通性自测</h4><p>各通道点一次测试就发一段一秒静音音频，返回成功即说明地址、key、模型与网络这条链通了，返回空文本也属正常。</p></div>
         <div class="feature"><h4>转写清洗</h4><p>去掉字幕提供商、感谢观看、音乐符号这类幻觉尾巴，相邻重复行去重，同一句循环三遍以上的直接折叠成一句。</p></div>
         <div class="feature"><h4>转写缓存</h4><p>转写按音频内容 + 通道 + 模型 + 语言缓存到本机，上限三百条，同一段音频重跑不出网不计费；空转写不缓存。</p></div>
         <div class="feature feat-extra" hidden><h4>限流退避</h4><p>识别被限流或返回 429 时按零点八、一点六、三点二秒逐次退避重试三次，仍失败就把这条标红，不影响其他音频继续。</p></div>
         <div class="feature feat-extra" hidden><h4>本机 Whisper 回落</h4><p>没配 ASR API Key 时自动改送本机 OpenAI 兼容 Whisper 服务（默认 127.0.0.1:8080/v1，可改），也可直接把识别通道选为「本机 Whisper」。</p></div>
+        <div class="feature feat-extra" hidden><h4>插件内置 Whisper</h4><p>在扩展自己的 offscreen 文档里用 transformers.js（WASM）跑 whisper-tiny.en，模型随扩展打包，不联网、不要 Key、不用另开本机服务。</p></div>
       </div>
-      <button class="more-btn" type="button" data-group-more>展开这一组（还有 2 项）</button>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 3 项）</button>
     </div>
   <div class="feat-group" data-extra="2">
       <h3 class="feat-group-h">AI 答题<span>6</span></h3>
@@ -233,7 +234,7 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 48 项功能（还有 8 项）</button>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 49 项功能（还有 9 项）</button>
   </section>
 
   <section class="section" id="shots">
