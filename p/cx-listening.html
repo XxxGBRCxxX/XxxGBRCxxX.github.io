@@ -74,8 +74,8 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>cx-listening-helper-1.14.0.zip</strong>
-          <span>28,587,927 字节 / 27.3 MB</span>
+          <strong>cx-listening-helper-1.14.1.zip</strong>
+          <span>28,588,648 字节 / 27.3 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v1.12.0</span>
@@ -83,12 +83,12 @@ try{
         </div>
         
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-helper-1.14.0.zip" data-base="https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-helper-1.14.0.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-helper-1.14.1.zip" data-base="https://github.com/XxxGBRCxxX/cx-listening-helper/raw/main/dist/cx-listening-helper-1.14.1.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>d296021419510dd92daf42dc640bc2ba5f59f9631553a4f8bdbb6a8210170c56</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>4aaf0a2ace24a117611f5966ae03b334544cc6bce1677f0e47aafd7fca911ac0</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -106,15 +106,15 @@ try{
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
     <div class="panel"><p style="margin:0;color:var(--muted)">针对超星学习通 exam-ans 听力考试页的 MV3 浏览器扩展：从页面主世界、DOM 与网络请求三层嗅探听力音频，解析出 iframe 里的真实直链，调用语音识别转成文字，再交给 AI 逐题给出答案，面板里点一下就能应用到页面或一键全应用。另有原文页可看整页转写、翻成中文，页面上还能把播放器就地换成文字；转写带清洗与缓存，答案解析兼容多种写法，漏答会自动补问，所有配置与 key 只留在本机。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.14.0</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.14.1</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 49 项，按模块分组，逐条对应源码里的实现</p>
-    <div class="feat-group" data-extra="4">
-      <h3 class="feat-group-h">主要功能<span>8</span></h3>
+    <p class="sub">共 50 项，按模块分组，逐条对应源码里的实现</p>
+    <div class="feat-group" data-extra="5">
+      <h3 class="feat-group-h">主要功能<span>9</span></h3>
       <div class="feature-grid">
         <div class="feature"><h4>音频三层嗅探</h4><p>主世界钩住媒体元素的 src 与 fetch/XHR，再扫 DOM 的 audio/source，最后用 webRequest 观察媒体请求。</p></div>
         <div class="feature"><h4>题目提取三策略</h4><p>以选项组为锚点：class 命中、只剩一个字母 A–H 的徽标叶子节点、以及剥掉 A. 前缀的老式页面。</p></div>
@@ -122,10 +122,11 @@ try{
         <div class="feature"><h4>转写清洗与缓存</h4><p>去掉「字幕由…提供」「[音乐]」这类幻觉尾巴并折叠复读；清洗后按音频 URL 缓存，上限 300 条。</p></div>
         <div class="feature feat-extra" hidden><h4>四个答题后端</h4><p>DeepSeek 官方 API、任意 OpenAI 兼容端点、免 key 的网页版，以及河工大AI（学号 + 密码走 CAS 统一认证换票）。</p></div>
         <div class="feature feat-extra" hidden><h4>答案解析与补答</h4><p>兼容 1:A、第1题：A、**1:A** 等写法，多选去重；AI 漏答的题只带缺的那几道再问一次。</p></div>
+        <div class="feature feat-extra" hidden><h4>自动清除已选项</h4><p>「全部应用」填答案前先取消该题已选中的选项（多选逐个点掉，单选直接换选新项）；弹窗里可关掉自动清除（autoClear，默认开）。</p></div>
         <div class="feature feat-extra" hidden><h4>一键应用到页面</h4><p>点卡片里的选项即选中打勾，「全部应用」逐题自动点；按显示顺序点，间隔 240~700ms 随机。</p></div>
         <div class="feature feat-extra" hidden><h4>原文可见与替换播放器</h4><p>答案卡片、音频条目、原文页都能看转写；播放器旁一键隐藏 iframe、原地显示原文并可中英切换。</p></div>
       </div>
-      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 5 项）</button>
     </div>
   <div class="feat-group" data-extra="0">
       <h3 class="feat-group-h">安装与入口<span>2</span></h3>
@@ -234,7 +235,7 @@ try{
       </div>
       
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 49 项功能（还有 9 项）</button>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 50 项功能（还有 10 项）</button>
   </section>
 
   <section class="section" id="shots">
