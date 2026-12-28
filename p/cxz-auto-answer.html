@@ -14,10 +14,10 @@ try{
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<title>超星自动答题 · XxxGBRCxxX</title>
-<meta name="description" content="超星学习通考试 / 作业页面的自动答题浏览器扩展（Chrome / Edge，Manifest V3）：复用超星题目导出器的行规则读题（公式转 $...$、题干与选项图片按「图1、图2」编号随题一起发给 AI），两种 AI 通道——河工大AI（学号 + 统一身份密码走 CAS 协议换票，免 API Key）或任意 OpenAI 兼容接口；三种模式（题库+AI复核 / 纯AI+AI复核 / 仅题库），逐题填回页面，可选答完自动点提交。当前版本 v1.0.0。">
-<meta property="og:title" content="超星自动答题 · XxxGBRCxxX">
-<meta property="og:description" content="超星学习通考试 / 作业页面的自动答题浏览器扩展（Chrome / Edge，Manifest V3）：复用超星题目导出器的行规则读题（公式转 $...$、题干与选项图片按「图1、图2」编号随题一起发给 AI），两种 AI 通道——河工大AI（学号 + 统一身份密码走 CAS 协议换票，免 API Key）或任意 OpenAI 兼容接口；三种模式（题库+AI复核 / 纯AI+AI复核 / 仅题库），逐题填回页面，可选答完自动点提交。当前版本 v1.0.0。">
+<title>学习通学习助手 · XxxGBRCxxX</title>
+<meta name="description" content="学习通（超星）考试 / 作业 / 章节自测的学习助手浏览器扩展（Chrome / Edge，Manifest V3）：每题旁注入学习面板——AI 做题（题库 + AI 双验证）、AI 解析、分步思路（一步一下）、生成同类例题、笔记与知识点总结；一键检查整页已做题（对照题库找错题并给出正确解析）；两种 AI 通道（河工大AI CAS 协议登录免 Key / 任意 OpenAI 兼容接口），带图题把图片一起发给 AI。当前版本 v2.0.0。">
+<meta property="og:title" content="学习通学习助手 · XxxGBRCxxX">
+<meta property="og:description" content="学习通（超星）考试 / 作业 / 章节自测的学习助手浏览器扩展（Chrome / Edge，Manifest V3）：每题旁注入学习面板——AI 做题（题库 + AI 双验证）、AI 解析、分步思路（一步一下）、生成同类例题、笔记与知识点总结；一键检查整页已做题（对照题库找错题并给出正确解析）；两种 AI 通道（河工大AI CAS 协议登录免 Key / 任意 OpenAI 兼容接口），带图题把图片一起发给 AI。当前版本 v2.0.0。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -44,8 +44,8 @@ try{
     <a class="back" href="../index.html">← 返回全部项目</a>
     <div class="dh-grid">
       <div>
-        <h1>超星自动答题</h1>
-        <p class="lede">超星考试 / 作业一键读题、题库 + AI 双验证作答，带图题把图片一起发给 AI</p>
+        <h1>学习通学习助手</h1>
+        <p class="lede">学习通考试 / 作业 / 自测：每题旁 AI 做题、分步思路、生成例题、笔记，还能检查整页已做题</p>
         <div class="meta-list">
           <span class="pill brand">Edge 拓展</span>
           <span class="pill ver">v1.0.0</span>
@@ -74,8 +74,8 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>chaoxing-auto-answer-1.0.0.zip</strong>
-          <span>42,923 字节 / 0.0 MB</span>
+          <strong>chaoxing-auto-answer-2.0.0.zip</strong>
+          <span>60,737 字节 / 0.1 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v1.0.0</span>
@@ -83,12 +83,12 @@ try{
         </div>
         
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/chaoxing-auto-answer/releases/download/v1.0.0/chaoxing-auto-answer-1.0.0.zip" data-base="https://github.com/XxxGBRCxxX/chaoxing-auto-answer/releases/download/v1.0.0/chaoxing-auto-answer-1.0.0.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/chaoxing-auto-answer/releases/download/v2.0.0/chaoxing-auto-answer-2.0.0.zip" data-base="https://github.com/XxxGBRCxxX/chaoxing-auto-answer/releases/download/v2.0.0/chaoxing-auto-answer-2.0.0.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>24abe3fa6e53ff1a51649138242e33769769d6e279f2d956c1ec1f596b45ede7</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>02c6726f4c7d5509b57956f3aa9b088eca35c07ac0fd0b747c00133a55b65b29</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -96,7 +96,7 @@ try{
         </ul>
       </div>
       <div class="dl-side">
-        <img class="dl-qr" src="../assets/qr/cxz-auto-answer.png" alt="扫码下载 超星自动答题" loading="lazy">
+        <img class="dl-qr" src="../assets/qr/cxz-auto-answer.png" alt="扫码下载 学习通学习助手" loading="lazy">
         <div class="dl-nodes"><button type="button" class="dl-node is-on" data-prefix="https://gh-proxy.com/"><b>gh-proxy.com</b><span>中转直出 · 国内首选</span></button><button type="button" class="dl-node" data-prefix="https://gh-proxy.org/"><b>gh-proxy.org</b><span>中转直出 · 备用</span></button><button type="button" class="dl-node" data-prefix="https://cdn.gh-proxy.com/"><b>cdn.gh-proxy.com</b><span>CDN · 会 302 回 GitHub</span></button><button type="button" class="dl-node" data-prefix="https://edgeone.gh-proxy.com/"><b>edgeone.gh-proxy.com</b><span>EdgeOne · 会 302</span></button><button type="button" class="dl-node" data-prefix=""><b>github.com</b><span>GitHub 官方直连</span></button></div>
       </div>
     </div>
@@ -105,29 +105,31 @@ try{
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">超星学习通考试 / 作业页面的自动答题浏览器扩展（Chrome / Edge，Manifest V3）：复用超星题目导出器的行规则读题（公式转 $...$、题干与选项图片按「图1、图2」编号随题一起发给 AI），两种 AI 通道——河工大AI（学号 + 统一身份密码走 CAS 协议换票，免 API Key）或任意 OpenAI 兼容接口；三种模式（题库+AI复核 / 纯AI+AI复核 / 仅题库），逐题填回页面，可选答完自动点提交。当前版本 v1.0.0。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v1.0.0</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">学习通（超星）考试 / 作业 / 章节自测的学习助手浏览器扩展（Chrome / Edge，Manifest V3）：每题旁注入学习面板——AI 做题（题库 + AI 双验证）、AI 解析、分步思路（一步一下）、生成同类例题、笔记与知识点总结；一键检查整页已做题（对照题库找错题并给出正确解析）；两种 AI 通道（河工大AI CAS 协议登录免 Key / 任意 OpenAI 兼容接口），带图题把图片一起发给 AI。当前版本 v2.0.0。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v2.0.0</p>
     </div>
   </section>
 
   <section class="section">
     <h2>完整功能</h2>
-    <p class="sub">共 8 项，按模块分组，逐条对应源码里的实现</p>
-    <div class="feat-group" data-extra="4">
-      <h3 class="feat-group-h">主要功能<span>8</span></h3>
+    <p class="sub">共 10 项，按模块分组，逐条对应源码里的实现</p>
+    <div class="feat-group" data-extra="6">
+      <h3 class="feat-group-h">主要功能<span>10</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>考试 / 作业页读题</h4><p>复用超星题目导出器同一套行规则（content/extract.js），支持单选 / 多选 / 判断 / 填空 / 简答，公式转成 $...$。</p></div>
-        <div class="feature"><h4>河工大AI 通道</h4><p>学号 + 统一身份密码，按 CAS 协议登录换票，SSE 流式对话，免 API Key；token 过期自动重登。</p></div>
-        <div class="feature"><h4>OpenAI 兼容接口</h4><p>任意 baseUrl / model / apiKey（DeepSeek、通义、Kimi 等），视觉模型走 image_url data URL。</p></div>
-        <div class="feature"><h4>带图题一起问</h4><p>题干 / 选项里的 img（排除公式图、图标）按「图1、图2…」编号，题干里标上 [图N] 后随消息发给 AI；河工大AI 走 Dify 文件上传 upload_file_id。</p></div>
-        <div class="feature feat-extra" hidden><h4>三种答题模式</h4><p>题库+AI复核 / 纯AI+AI复核 / 仅题库；题库可导入超星题目导出器导出的题库 JSON（支持多份）。</p></div>
-        <div class="feature feat-extra" hidden><h4>逐题填回页面</h4><p>单选 / 多选 / 判断 / 填空 / 简答都能填；面板逐题显示答案、来源与是否已填，可重扫、重答、停止。</p></div>
-        <div class="feature feat-extra" hidden><h4>答完自动提交</h4><p>勾选「答完所有题后自动点提交 / 交卷」后，全部填完自动点页面上的提交按钮（确认弹窗仍需你自己点）。</p></div>
-        <div class="feature feat-extra" hidden><h4>悬浮球 + 弹窗</h4><p>超星页面右下角悬浮球 ✍ 带题数角标，面板可最小化；工具栏弹窗配 AI 通道、题库导入与面板开关，Alt+A 随时开合。</p></div>
+        <div class="feature"><h4>每题学习面板</h4><p>每题右侧一块竖排按钮：AI做题 / 提供思路 / 生成例题 / 笔记，下方四个分区（解析、思路、例题、笔记）互不覆盖，也不污染题干（面板与注入内容都带 data-cxz-ui，读题与填答会跳过）。</p></div>
+        <div class="feature"><h4>AI 做题 + AI 解析</h4><p>先给答案，再流式给出解析（公式渲染成 MathML）；可关掉「AI解析」只看答案。支持单选 / 多选 / 判断 / 填空 / 简答与带图题（题干 / 选项图片按「图1、图2」编号随题发送）。</p></div>
+        <div class="feature"><h4>提供思路（分步）</h4><p>生成循序渐进的解题步骤，点「下一步」逐步展开，不直接给答案；步骤里的中文序号前缀会自动去掉。</p></div>
+        <div class="feature"><h4>生成例题</h4><p>按当前题的知识点生成同类新例题（带选项 / 答案 / 解析），可「查看答案」展开，也可「再出一题」——出过的题会告诉模型不要重复。</p></div>
+        <div class="feature feat-extra" hidden><h4>笔记 + AI 笔记</h4><p>手写笔记自动存本机（cxzStudyNotes），可一键让 AI 生成笔记并追加，或用「AI笔记」把笔记整理成知识点总结。</p></div>
+        <div class="feature feat-extra" hidden><h4>检查整页已做题</h4><p>对照导入的题库逐题核对已作答题目，列出做错的题、正确答案与解析，未做的跳过，不调用 AI。</p></div>
+        <div class="feature feat-extra" hidden><h4>题库 + AI 双验证</h4><p>三种模式：题库+AI复核 / 纯AI+AI复核 / 仅题库；题库可导入超星题目导出器导出的题库 JSON（支持多份）。</p></div>
+        <div class="feature feat-extra" hidden><h4>AI 通道</h4><p>河工大AI（学号 + 统一身份密码，CAS 协议换票，免 API Key，token 过期自动重登）或任意 OpenAI 兼容接口（视觉模型走 image_url data URL）。</p></div>
+        <div class="feature feat-extra" hidden><h4>自动答题（原功能）</h4><p>面板逐题填回页面，可重扫、重答、停止；勾选「答完所有题后自动点提交 / 交卷」后，全部填完自动点提交按钮（确认弹窗仍需自己点）。</p></div>
+        <div class="feature feat-extra" hidden><h4>悬浮球 + 弹窗</h4><p>学习通页面右下角悬浮球 ✍ 带题数角标，面板可最小化；工具栏弹窗配 AI 通道、题库导入、面板开关与「AI解析」开关，Alt+A 随时开合。</p></div>
       </div>
-      <button class="more-btn" type="button" data-group-more>展开这一组（还有 4 项）</button>
+      <button class="more-btn" type="button" data-group-more>展开这一组（还有 6 项）</button>
     </div>
-    <button class="more-btn wide" type="button" id="featsMore">展开全部 8 项功能（还有 4 项）</button>
+    <button class="more-btn wide" type="button" id="featsMore">展开全部 10 项功能（还有 6 项）</button>
   </section>
 
   <section class="section" id="shots">
@@ -144,7 +146,7 @@ try{
     <p class="sub">技术栈、参考项目与引用资源</p>
     <div class="two-col">
       <div class="panel" style="grid-column:1/-1"><h3>技术栈</h3><div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Chrome MV3</span></div>
-        <p class="tech-arch">从超星题目导出器 1.8.0 里拆出来的独立扩展：同一套行规则读题，题库 + AI 双验证，回答前把题干和选项里的图片按编号一起塞给模型。</p>
+        <p class="tech-arch">在超星题目导出器和自动答题基础上加的一层：每题旁一个学习面板，做题、思路、例题、笔记都在题边上，不跳页、不抢答案。</p>
         
       </div>
       <div class="panel"><h3>参考的开源项目</h3><p class="refs-note">本项目为原创实现，未直接复用他人代码。</p></div>
