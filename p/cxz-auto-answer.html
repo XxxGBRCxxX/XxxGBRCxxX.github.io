@@ -15,9 +15,9 @@ try{
 }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
 <title>学习通学习助手 · XxxGBRCxxX</title>
-<meta name="description" content="学习通（超星）考试 / 作业 / 章节自测的答题助手浏览器扩展（Chrome / Edge，Manifest V3）：每题旁一颗「AI答题」按钮，拿到答案后先清除该题已选选项、再自动点选正确选项，同一轮自动生成解析（公式渲染成 MathML）；「检查」只核对当前这道已做题；悬浮球面板保留题库 + AI 双验证的整套自动答题（河工大AI 学号密码走 CAS 统一认证免 Key，或任意 OpenAI 兼容接口）、带图题把图片一起发给 AI、逐题填回页面，答完勾选自动提交后可自动点掉确认弹窗。当前版本 v2.1.0。">
+<meta name="description" content="学习通（超星）考试 / 作业 / 章节自测的答题助手浏览器扩展（Chrome / Edge，Manifest V3）：每题旁一块学习面板——AI答题（拿答案后先清除该题已选选项、再自动点选正确选项，同时生成解析并渲染公式）、检查（核对当前已做题）、提供思路（分步展开）、生成例题（可看答案）、笔记（手写或 AI 整理，存本机）；悬浮球面板是整套自动答题（纯 AI 作答 → AI 复核，带图题把图片一起发给 AI，逐题填回，可自动提交并点掉确认弹窗）。支持章节自测三层 iframe 内嵌页。当前版本 v2.2.0。">
 <meta property="og:title" content="学习通学习助手 · XxxGBRCxxX">
-<meta property="og:description" content="学习通（超星）考试 / 作业 / 章节自测的答题助手浏览器扩展（Chrome / Edge，Manifest V3）：每题旁一颗「AI答题」按钮，拿到答案后先清除该题已选选项、再自动点选正确选项，同一轮自动生成解析（公式渲染成 MathML）；「检查」只核对当前这道已做题；悬浮球面板保留题库 + AI 双验证的整套自动答题（河工大AI 学号密码走 CAS 统一认证免 Key，或任意 OpenAI 兼容接口）、带图题把图片一起发给 AI、逐题填回页面，答完勾选自动提交后可自动点掉确认弹窗。当前版本 v2.1.0。">
+<meta property="og:description" content="学习通（超星）考试 / 作业 / 章节自测的答题助手浏览器扩展（Chrome / Edge，Manifest V3）：每题旁一块学习面板——AI答题（拿答案后先清除该题已选选项、再自动点选正确选项，同时生成解析并渲染公式）、检查（核对当前已做题）、提供思路（分步展开）、生成例题（可看答案）、笔记（手写或 AI 整理，存本机）；悬浮球面板是整套自动答题（纯 AI 作答 → AI 复核，带图题把图片一起发给 AI，逐题填回，可自动提交并点掉确认弹窗）。支持章节自测三层 iframe 内嵌页。当前版本 v2.2.0。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b8cff'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
@@ -45,7 +45,7 @@ try{
     <div class="dh-grid">
       <div>
         <h1>学习通学习助手</h1>
-        <p class="lede">学习通考试 / 作业 / 自测：每题旁 AI 答题并自动选正确选项、自动清除错选、自动生成解析，还能检查已做题</p>
+        <p class="lede">学习通考试 / 作业 / 章节自测：每题旁 AI 答题、提供思路、生成例题、记笔记，自动选正确选项、自动清除错选、自动生成解析，还能检查已做题</p>
         <div class="meta-list">
           <span class="pill brand">Edge 拓展</span>
           <span class="pill ver">v2.0.0</span>
@@ -74,8 +74,8 @@ try{
     <div class="dl-box">
       <div class="dl-main">
         <div class="dl-lead">
-          <strong>chaoxing-auto-answer-2.1.0.zip</strong>
-          <span>65,213 字节 / 0.1 MB</span>
+          <strong>chaoxing-auto-answer-2.2.0.zip</strong>
+          <span>62,818 字节 / 0.1 MB</span>
         </div>
         <div class="dl-meta">
           <span class="pill ver">v2.0.0</span>
@@ -83,12 +83,12 @@ try{
         </div>
         
         <div class="dl-actions">
-          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/chaoxing-auto-answer/releases/download/v2.1.0/chaoxing-auto-answer-2.1.0.zip" data-base="https://github.com/XxxGBRCxxX/chaoxing-auto-answer/releases/download/v2.1.0/chaoxing-auto-answer-2.1.0.zip" rel="noopener">下载当前线路</a>
+          <a id="dlGo" class="btn btn-primary" href="https://gh-proxy.com/https://github.com/XxxGBRCxxX/chaoxing-auto-answer/releases/download/v2.2.0/chaoxing-auto-answer-2.2.0.zip" data-base="https://github.com/XxxGBRCxxX/chaoxing-auto-answer/releases/download/v2.2.0/chaoxing-auto-answer-2.2.0.zip" rel="noopener">下载当前线路</a>
           <button type="button" class="btn btn-ghost" id="dlCopy">复制链接</button>
           <button type="button" class="btn btn-ghost" id="dlTest">⚡ 测速</button>
         </div>
         <p class="dl-hint" id="dlHint">默认走 gh-proxy.com（服务器直出，不经 GitHub）；点过的线路会记住，下次直接用它。</p>
-        <details class="dl-sha"><summary>校验 SHA256</summary><code>5d2034c00da17128d9e5d566c801a77071b8f7a992c0f18518867acbaee2f397</code></details>
+        <details class="dl-sha"><summary>校验 SHA256</summary><code>43a5118e0fba93a73a5b83940c42919a8ef5516a62f02412b7ebb2306fbde85c</code></details>
         <ul class="dl-foot">
           <li>线路只换前缀，文件名和内容保持一致，选下载最快的那个就行。</li>
           <li>「复制链接」复制的是当前线路的完整地址，可以粘到别的设备下。</li>
@@ -105,8 +105,8 @@ try{
   <section class="section">
     <h2>项目简介</h2>
     <p class="sub">这个项目解决什么问题、怎么做的</p>
-    <div class="panel"><p style="margin:0;color:var(--muted)">学习通（超星）考试 / 作业 / 章节自测的答题助手浏览器扩展（Chrome / Edge，Manifest V3）：每题旁一颗「AI答题」按钮，拿到答案后先清除该题已选选项、再自动点选正确选项，同一轮自动生成解析（公式渲染成 MathML）；「检查」只核对当前这道已做题；悬浮球面板保留题库 + AI 双验证的整套自动答题（河工大AI 学号密码走 CAS 统一认证免 Key，或任意 OpenAI 兼容接口）、带图题把图片一起发给 AI、逐题填回页面，答完勾选自动提交后可自动点掉确认弹窗。当前版本 v2.1.0。</p>
-      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v2.1.0</p>
+    <div class="panel"><p style="margin:0;color:var(--muted)">学习通（超星）考试 / 作业 / 章节自测的答题助手浏览器扩展（Chrome / Edge，Manifest V3）：每题旁一块学习面板——AI答题（拿答案后先清除该题已选选项、再自动点选正确选项，同时生成解析并渲染公式）、检查（核对当前已做题）、提供思路（分步展开）、生成例题（可看答案）、笔记（手写或 AI 整理，存本机）；悬浮球面板是整套自动答题（纯 AI 作答 → AI 复核，带图题把图片一起发给 AI，逐题填回，可自动提交并点掉确认弹窗）。支持章节自测三层 iframe 内嵌页。当前版本 v2.2.0。</p>
+      <p style="margin:14px 0 0;color:var(--dim);font-size:13.5px">当前状态：v2.2.0</p>
     </div>
   </section>
 
@@ -116,16 +116,16 @@ try{
     <div class="feat-group" data-extra="6">
       <h3 class="feat-group-h">主要功能<span>10</span></h3>
       <div class="feature-grid">
-        <div class="feature"><h4>每题 AI 答题面板</h4><p>每题右侧一块学习面板，只保留两颗按钮：AI答题（给答案并自动点选页面选项，可一键「填入页面」）与检查（只查当前这道已做题，标 ✓ / ✗ 并给原因）；面板与注入内容都带 data-cxz-ui，读题与填答会跳过，不污染题干。</p></div>
+        <div class="feature"><h4>每题 AI 答题面板</h4><p>每题右侧一块学习面板，五颗按钮：AI答题（给答案并自动点选页面选项，可一键「填入页面」）、检查（只查当前这道已做题，标 ✓ / ✗ 并给原因）、提供思路（分步展开，点下一步逐步推进）、生成例题（同类型例题，可查看答案与解析）、笔记（手写保存或 AI 生成笔记 / 知识点）；面板与注入内容都带 data-cxz-ui，读题与填答会跳过，不污染题干。</p></div>
         <div class="feature"><h4>自动解析</h4><p>勾选后 AI 答题的同时生成该题解析（Markdown + LaTeX 公式渲染成 MathML），显示在 AI 答案下方、右侧面板内；可随时关掉只看答案。</p></div>
         <div class="feature"><h4>自动选择正确选项</h4><p>AI 答题后自动把答案点选到页面上（单选 / 多选 / 判断），不用再手点「填入页面」；可在弹窗里关闭。</p></div>
         <div class="feature"><h4>自动清除已选的选项</h4><p>再作答前先取消页面上该题已选中的选项：多选逐个点掉，单选直接换选新项，避免多选残留旧选项；可在弹窗里关闭。</p></div>
-        <div class="feature feat-extra" hidden><h4>检查已做题</h4><p>面板「检查」核对当前这道已做的题并给出原因；悬浮球面板「检查整页已做题」对照导入题库逐题核对已作答题目，列出错题与正确答案、解析，未做的跳过、不调用 AI。</p></div>
-        <div class="feature feat-extra" hidden><h4>整套自动答题（悬浮球面板）</h4><p>题库 + AI 双验证三种模式（题库+AI复核 / 纯AI+AI复核 / 仅题库），逐题填回页面，可重扫、重答、停止；进度显示在面板顶部与悬浮球徽标（已答 / 总数）。</p></div>
+        <div class="feature feat-extra" hidden><h4>检查已做题</h4><p>面板「检查」核对当前这道已做的题并给出原因；悬浮球面板「检查整页已做题」逐题核对已作答题目，列出错题与正确答案、原因，未做的跳过、不调用 AI。</p></div>
+        <div class="feature feat-extra" hidden><h4>整套自动答题（悬浮球面板）</h4><p>纯 AI 作答 → AI 复核（复核与原答案不一致就用复核答案），逐题填回页面，可重扫、重答、停止；进度显示在面板顶部与悬浮球徽标（已答 / 总数）；支持章节自测 iframe 内嵌页，悬浮球与答题面板挂在顶层文档。</p></div>
         <div class="feature feat-extra" hidden><h4>自动提交 + 自动确认弹窗</h4><p>勾选「答完所有题后自动点提交 / 交卷」后，全部填完自动点提交按钮并自动点掉页面确认弹窗（最多 3 轮，每轮 12 次 × 350ms 轮询）。</p></div>
         <div class="feature feat-extra" hidden><h4>带图题 + 图片选项</h4><p>题干与选项的图片按「图1、图2」编号随题发送给 AI；选项是图片时按选项图归属匹配字母。</p></div>
         <div class="feature feat-extra" hidden><h4>AI 通道</h4><p>河工大AI（学号 + 统一身份密码，CAS 协议换票，免 API Key，token 过期自动重登，图片走 Dify 文件上传）或任意 OpenAI 兼容接口（视觉模型走 image_url data URL）。</p></div>
-        <div class="feature feat-extra" hidden><h4>悬浮球 + 弹窗配置</h4><p>学习通页面右下角悬浮球 ✍ 带进度角标，面板可最小化；工具栏弹窗配 AI 通道与题库导入，页面开关：自动显示悬浮球 / 自动解析 / 自动选择正确选项 / 自动清除已选的选项；Alt+A 随时开合。</p></div>
+        <div class="feature feat-extra" hidden><h4>悬浮球 + 弹窗配置</h4><p>学习通页面右下角悬浮球 ✍ 带进度角标，面板可最小化；工具栏弹窗配 AI 通道与页面开关：自动显示悬浮球 / 自动解析 / 自动选择正确选项 / 自动清除已选的选项；Alt+A 随时开合。</p></div>
       </div>
       <button class="more-btn" type="button" data-group-more>展开这一组（还有 6 项）</button>
     </div>
